@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technology & AI Learning Roadmap</title>
+<style>
+:root{--green:#04aa6d;--green-dark:#059862;--ink:#202a35;--muted:#64748b;--line:#e5eaf0;--bg:#f6f8fa;--sidebar:#fff;--card:#fff;--soft:#eaf8f1;--yellow:#fff7db;--shadow:0 3px 14px rgba(15,23,42,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Segoe UI",Arial,sans-serif}
+.topbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:0 24px;position:sticky;top:0;z-index:20}
+.logo{font-weight:800;font-size:20px;color:var(--green);white-space:nowrap}.logo span{color:#263238}
+.toplinks{display:flex;gap:18px;margin-left:12px;font-size:14px}.toplinks a{color:#334155;text-decoration:none}.toplinks a:hover{color:var(--green)}
+.search-wrap{margin-left:auto;position:relative;width:min(360px,38vw)}.search-wrap input{width:100%;border:1px solid #cbd5e1;border-radius:22px;padding:10px 40px 10px 15px;font:inherit;outline:none}.search-wrap input:focus{border-color:var(--green);box-shadow:0 0 0 3px #04aa6d20}.search-icon{position:absolute;right:14px;top:8px;color:#64748b}
+.layout{display:grid;grid-template-columns:275px minmax(0,1fr);max-width:1600px;margin:auto}
+.sidebar{background:var(--sidebar);border-right:1px solid var(--line);height:calc(100vh - 64px);position:sticky;top:64px;overflow:auto;padding:20px 14px 35px}
+.side-title{font-size:12px;font-weight:800;color:#64748b;letter-spacing:.09em;padding:8px 12px 10px;text-transform:uppercase}
+.nav a{display:block;text-decoration:none;color:#334155;padding:7px 12px;border-radius:6px;font-size:14px;margin:2px 0}
+.nav a:hover,.nav a.active{background:var(--soft);color:#087f51;font-weight:650}
+.nav .sub{padding-left:26px;font-size:13px;color:#536273}
+main{padding:34px clamp(22px,4vw,64px) 80px;min-width:0;max-width:1250px}
+.hero{background:linear-gradient(120deg,#063b2b,#087f55 65%,#12a66d);color:#fff;border-radius:14px;padding:34px 38px;margin-bottom:28px;box-shadow:var(--shadow)}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b9f2d6;font-weight:700}.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:8px 0 12px}.hero p{max-width:760px;color:#e1f7eb;margin:0 0 20px}.hero-meta{display:flex;flex-wrap:wrap;gap:9px}.pill{display:inline-block;border:1px solid #ffffff55;border-radius:20px;padding:4px 11px;font-size:12px;color:#f0fff6}
+.notice{background:#fff7db;border-left:4px solid #eab308;padding:14px 17px;border-radius:7px;margin:18px 0 28px;color:#594a18}
+.section{margin:38px 0 48px}.section-head{border-bottom:2px solid var(--green);padding-bottom:9px;margin-bottom:20px}.section-head h2{font-size:27px;line-height:1.25;margin:0 0 5px}.section-head p{margin:0;color:var(--muted)}
+h3{font-size:20px;margin:26px 0 12px}h4{font-size:16px;margin:18px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:15px 0;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.mini{background:#fff;border:1px solid var(--line);border-radius:9px;padding:16px}.mini h3,.mini h4{margin:0 0 7px}.mini p{margin:0;color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff;margin:12px 0 22px;font-size:14px;border:1px solid var(--line)}th{background:#eaf4ef;text-align:left;color:#183b2b;font-weight:700}th,td{padding:10px 12px;border:1px solid var(--line);vertical-align:top}tr:nth-child(even) td{background:#fafcfb}
+ul,ol{padding-left:23px}li{margin:4px 0}.tag{display:inline-block;background:#edf7f1;color:#087f51;border-radius:5px;padding:2px 7px;margin:2px 3px 2px 0;font-size:12px}
+details{background:#fff;border:1px solid var(--line);border-radius:8px;margin:10px 0;overflow:hidden}summary{cursor:pointer;padding:13px 16px;font-weight:700;color:#263b32;list-style:none}summary:after{content:"＋";float:right;color:var(--green)}details[open] summary:after{content:"−"}details .detail-body{padding:0 17px 15px;border-top:1px solid #edf0f2}
+.checklist{list-style:none;padding:0}.checklist li{display:flex;gap:9px;align-items:flex-start;margin:7px 0}.checklist input{accent-color:var(--green);margin-top:5px;flex:0 0 auto}.checklist label{cursor:pointer}.progress-box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin:14px 0}.progress-top{display:flex;justify-content:space-between;gap:12px;font-weight:700}.bar{height:9px;background:#e8edf0;border-radius:9px;margin-top:12px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+.callout{background:#eef7ff;border-left:4px solid #3696d8;padding:13px 16px;border-radius:6px;margin:14px 0}.muted{color:var(--muted)}.small{font-size:13px}.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.code{background:#f1f5f9;border-radius:6px;padding:12px;font:13px/1.7 ui-monospace,monospace;overflow:auto;white-space:pre}
+.footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px;margin-top:55px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.btn{border:0;border-radius:6px;padding:9px 14px;font:600 13px inherit;cursor:pointer;background:var(--green);color:white}.btn.secondary{background:#e8f1ec;color:#176344}.btn:hover{filter:brightness(.96)}
+#noResults{display:none;background:#fff;border:1px solid var(--line);padding:20px;border-radius:8px;color:#64748b}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:0;height:auto;max-height:260px;border-right:0;border-bottom:1px solid var(--line)}main{padding:22px 18px 60px}.toplinks{display:none}.hero{padding:26px 22px}.two-col{grid-template-columns:1fr}}
+@media(max-width:520px){.topbar{padding:0 13px}.search-wrap{width:55vw}.logo{font-size:17px}.section-head h2{font-size:23px}table{display:block;overflow-x:auto;white-space:normal}}
+@media print{.topbar,.sidebar,.actions{display:none!important}.layout{display:block}main{max-width:none;padding:0}.hero{background:#eaf8f1;color:#163c2b;box-shadow:none}.hero p,.eyebrow{color:#245b42}.card,.mini{box-shadow:none;break-inside:avoid}body{background:white}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">W3<span>TechPath</span></div>
+  <nav class="toplinks"><a href="#overview">Home</a><a href="#learning-sequence">Roadmap</a><a href="#tracker">Progress</a></nav>
+  <div class="search-wrap"><input id="search" type="search" placeholder="Search technologies or topics..." aria-label="Search roadmap"><span class="search-icon">⌕</span></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <div class="side-title">Technology roadmap</div>
+  <nav class="nav" id="nav">
+    <a href="#overview">Overview</a>
+    <a href="#languages">1. Programming languages</a>
+    <a class="sub" href="#python">Python ecosystem</a><a class="sub" href="#java">Java ecosystem</a><a class="sub" href="#typescript">JavaScript / TypeScript</a><a class="sub" href="#other-languages">Other languages</a>
+    <a href="#engineering">2. Software engineering</a>
+    <a href="#ai-roadmap">3. AI & GenAI roadmap</a>
+    <a class="sub" href="#foundations">Foundations</a><a class="sub" href="#deep-learning">Deep learning</a><a class="sub" href="#llms">LLMs</a><a class="sub" href="#rag">RAG</a><a class="sub" href="#agents">Agentic AI</a><a class="sub" href="#multimodal">Multimodal AI</a><a class="sub" href="#llmops">LLMOps</a><a class="sub" href="#rl">Reinforcement learning</a><a class="sub" href="#specialized">Specialized tools</a>
+    <a href="#cloud">4. Cloud & infrastructure</a>
+    <a class="sub" href="#cloud-agnostic">Cloud-agnostic tools</a><a class="sub" href="#cloud-compare">Cloud comparison</a><a class="sub" href="#agent-deploy">Agent deployment</a>
+    <a href="#mtech">5. M.Tech</a><a href="#classification">6. Technology classification</a><a href="#projects">7. Projects</a><a href="#experience">8. Work experience</a><a href="#tracker">9. Progress tracker</a><a href="#learning-sequence">10. Learning sequence</a>
+  </nav>
+</aside>
+<main id="content">
+<section class="hero" id="overview">
+  <div class="eyebrow">Your personal knowledge base</div>
+  <h1>Technology & AI<br>Learning Roadmap</h1>
+  <p>A structured, practical reference for software engineering, AI/ML, Generative AI, cloud infrastructure, M.Tech coursework, projects and professional growth.</p>
+  <div class="hero-meta"><span class="pill">Software Engineering</span><span class="pill">AI / ML / GenAI</span><span class="pill">Cloud & MLOps</span><span class="pill">Projects & Career</span></div>
+</section>
+<div class="notice"><strong>How to use this roadmap:</strong> Treat this as a knowledge library, not a checklist to master all at once. Prioritise a small core stack, build projects, and explore other tools when a use case requires them. Tick items in the progress tracker; progress is saved in this browser.</div>
+<div class="actions"><button class="btn" onclick="window.print()">Print / Save as PDF</button><button class="btn secondary" onclick="expandAll(true)">Expand all topics</button><button class="btn secondary" onclick="expandAll(false)">Collapse all topics</button><button class="btn secondary" onclick="resetProgress()">Reset progress</button></div>
+<div id="noResults">No matching topic found. Try another technology or category name.</div>
+
+<section class="section searchable" id="languages">
+<div class="section-head"><h2>1. Programming Languages & Technology Ecosystems</h2><p>Language-specific frameworks, libraries, tools and development ecosystems.</p></div>
+<h3 id="python">1.1 Python</h3>
+<table><tr><th>Category</th><th>Technologies</th></tr>
+<tr><td>Web / API development</td><td>FastAPI, Django, Flask, Django REST Framework, Streamlit</td></tr>
+<tr><td>AI / GenAI frameworks</td><td>LangChain, LangGraph, LlamaIndex, Hugging Face Transformers, OpenAI SDK, CrewAI</td></tr>
+<tr><td>Machine learning</td><td>scikit-learn, XGBoost, LightGBM</td></tr>
+<tr><td>Deep learning</td><td>PyTorch, TensorFlow / Keras, JAX</td></tr>
+<tr><td>Data processing</td><td>Pandas, NumPy, PySpark, Polars, Dask</td></tr>
+<tr><td>Data pipelines / MLOps</td><td>Airflow, MLflow, Kubeflow, Prefect, Ray</td></tr>
+<tr><td>Async / task processing</td><td>Celery, asyncio, aiohttp</td></tr>
+<tr><td>ORM / validation</td><td>SQLAlchemy, Pydantic</td></tr>
+<tr><td>Testing</td><td>pytest, unittest, Selenium, Playwright, Locust</td></tr>
+<tr><td>Visualization</td><td>Matplotlib, Plotly, Seaborn</td></tr>
+<tr><td>LLM models</td><td>Hugging Face Transformers</td></tr>
+<tr><td>LLM applications / RAG</td><td>LangChain, LlamaIndex</td></tr>
+<tr><td>AI agents</td><td>LangGraph, CrewAI, AutoGen, OpenAI Agents SDK, Google ADK, MCP (Model Context Protocol)</td></tr>
+<tr><td>LLM serving</td><td>vLLM, Ollama, TensorRT-LLM</td></tr>
+<tr><td>Fine-tuning</td><td>PEFT / LoRA, Unsloth, DeepSpeed</td></tr>
+<tr><td>Vector databases</td><td>Pinecone, pgvector, Weaviate, Milvus, Chroma</td></tr>
+<tr><td>LLM evaluation</td><td>RAGAS, DeepEval, LangSmith</td></tr></table>
+<div class="callout"><strong>Python learning details:</strong> Include type hints and <code>typing</code>, <code>async</code>/<code>await</code>, packaging with <code>uv</code>, virtual environments, testing, project structure and API development.</div>
+
+<h3 id="java">1.2 Java</h3>
+<table><tr><th>Category</th><th>Technologies</th></tr>
+<tr><td>Backend frameworks</td><td>Spring Boot, Spring MVC, Spring WebFlux, Quarkus, Micronaut, Jakarta EE, Vert.x, Dropwizard</td></tr>
+<tr><td>Microservices</td><td>Spring Cloud, Resilience4j, Netflix OSS (Eureka / Zuul)</td></tr>
+<tr><td>Security</td><td>Spring Security, Keycloak</td></tr>
+<tr><td>Data / ORM</td><td>Hibernate / JPA, Spring Data, MyBatis, jOOQ</td></tr>
+<tr><td>Messaging / streaming</td><td>Kafka, RabbitMQ, Apache Flink, Kafka Streams</td></tr>
+<tr><td>Big data</td><td>Apache Spark, Hadoop, Apache Beam</td></tr>
+<tr><td>API</td><td>gRPC, OpenAPI / Swagger, GraphQL Java</td></tr>
+<tr><td>Build</td><td>Maven, Gradle</td></tr>
+<tr><td>Testing</td><td>JUnit 5, Mockito, TestNG, Testcontainers, RestAssured, Selenium</td></tr>
+<tr><td>Utilities</td><td>Lombok, MapStruct, Jackson</td></tr></table>
+
+<h3 id="typescript">1.3 JavaScript / TypeScript</h3>
+<table><tr><th>Category</th><th>Technologies</th></tr>
+<tr><td>Frontend</td><td>React, Angular, Vue, Svelte, Solid</td></tr>
+<tr><td>Meta-frameworks</td><td>Next.js, Nuxt, Remix, Astro, SvelteKit</td></tr>
+<tr><td>Backend</td><td>Node.js, Express, NestJS, Fastify, Hono</td></tr>
+<tr><td>State management</td><td>Redux Toolkit, Zustand, TanStack Query, RxJS</td></tr>
+<tr><td>Mobile / desktop</td><td>React Native, Expo, Electron, Ionic</td></tr>
+<tr><td>Styling / UI</td><td>Tailwind CSS, Material UI, shadcn/ui</td></tr>
+<tr><td>API</td><td>GraphQL (Apollo), tRPC</td></tr>
+<tr><td>ORM</td><td>Prisma ORM</td></tr>
+<tr><td>Build</td><td>Vite, Webpack, Turbopack</td></tr>
+<tr><td>Testing</td><td>Jest, Vitest, Cypress, Playwright, React Testing Library</td></tr></table>
+
+<h3 id="other-languages">1.4 Other Programming Languages</h3>
+<div class="grid">
+<div class="mini"><h4>4. SQL & GraphQL</h4><p>Query languages, relational data and API query technologies.</p></div>
+<div class="mini"><h4>5. Go</h4><p>Backend services, concurrency and cloud-native systems.</p></div>
+<div class="mini"><h4>6. C & C++</h4><p>Systems programming, performance and memory management.</p></div>
+<div class="mini"><h4>7. Rust</h4><p>Memory-safe systems and high-performance applications.</p></div>
+<div class="mini"><h4>8. Kotlin + Flutter & Dart</h4><p>Android, cross-platform mobile and application development.</p></div>
+<div class="mini"><h4>9. Swift</h4><p>Apple platform and iOS development.</p></div>
+<div class="mini"><h4>10. Bash / Shell scripting</h4><p>Command-line automation, Linux operations and developer workflows.</p></div>
+</div>
+</section>
+
+<section class="section searchable" id="engineering">
+<div class="section-head"><h2>2. Core Software Engineering Fundamentals</h2><p>Foundational concepts that support backend, distributed systems and AI engineering.</p></div>
+<div class="two-col">
+<div class="card"><h3>System design & architecture</h3><ul><li>System Design</li><li>High-Level Design (HLD)</li><li>Low-Level Design (LLD)</li><li>Object-Oriented Programming (OOP)</li><li>SOLID principles and design patterns</li><li>Distributed systems</li><li>Microservices architecture</li><li>Event-driven architecture</li><li>API design</li></ul></div>
+<div class="card"><h3>Data structures & algorithms</h3><ul><li><strong>Low:</strong> Basic programming, arrays, strings, sorting and searching</li><li><strong>Medium:</strong> Trees, graphs, recursion, dynamic programming and hashing</li><li><strong>High:</strong> Advanced graphs, complex DP, greedy algorithms and advanced problem solving</li></ul></div>
+</div>
+<div class="card"><h3>Core computer science topics</h3><div class="grid"><div><strong>Databases</strong><p class="muted">DBMS, SQL, database design, query optimization</p></div><div><strong>Operating systems</strong><p class="muted">Processes, threads, memory, scheduling</p></div><div><strong>Computer networks</strong><p class="muted">TCP/IP, HTTP, DNS, networking fundamentals</p></div><div><strong>Concurrency</strong><p class="muted">Multithreading, synchronization and async programming</p></div><div><strong>Systems</strong><p class="muted">Memory management, Linux internals</p></div><div><strong>Engineering practices</strong><p class="muted">Git, testing, debugging and code quality</p></div></div></div>
+</section>
+
+<section class="section searchable" id="ai-roadmap">
+<div class="section-head"><h2>3. AI & Generative AI Learning Roadmap</h2><p>Progress from programming and mathematics to building, evaluating and deploying production AI systems.</p></div>
+
+<h3 id="foundations">3.1 Foundation – Programming, Mathematics & Data</h3>
+<details open><summary>Programming foundations</summary><div class="detail-body"><ul><li><strong>Python:</strong> typing and type hints, async / await, packaging with uv</li><li><strong>TypeScript</strong></li></ul></div></details>
+<details open><summary>Mathematics</summary><div class="detail-body"><ul><li>Linear algebra</li><li>Probability and statistics</li><li>Calculus</li><li>Optimization</li></ul></div></details>
+<details open><summary>Data processing</summary><div class="detail-body"><ul><li>NumPy</li><li>Pandas</li><li>Polars – high-performance alternative to Pandas</li><li>SQL</li><li>DuckDB</li></ul></div></details>
+<details><summary>Classical machine learning</summary><div class="detail-body"><ul><li>scikit-learn</li><li>XGBoost</li><li>LightGBM</li></ul></div></details>
+<details><summary>Visualization & notebooks</summary><div class="detail-body"><p><strong>Visualization:</strong> Matplotlib, Seaborn, Plotly</p><p><strong>Notebooks:</strong> Jupyter, Google Colab</p></div></details>
+
+<h3 id="deep-learning">3.2 Deep Learning</h3>
+<div class="card"><h4>Frameworks & libraries</h4><ul><li><strong>PyTorch:</strong> torchvision, timm</li><li>TensorFlow / Keras</li><li>JAX</li><li>Hugging Face</li></ul><h4>Core concepts to learn</h4><ul><li>Neural networks and backpropagation</li><li>CNNs, RNNs and LSTMs</li><li>Transformers and attention mechanisms</li><li>Loss functions and optimizers</li><li>Training, validation and model evaluation</li></ul></div>
+
+<h3 id="llms">3.3 Large Language Models (LLMs)</h3>
+<details open><summary>Model APIs</summary><div class="detail-body"><ul><li>Anthropic (Claude)</li><li>OpenAI SDK</li><li>Google Gemini SDK</li></ul><p>Capabilities: tool calling, structured output, caching and streaming.</p></div></details>
+<details><summary>API abstraction and local models</summary><div class="detail-body"><p><strong>API abstraction:</strong> LiteLLM</p><p><strong>Local models:</strong> Ollama, LM Studio</p></div></details>
+<details><summary>Fine-tuning</summary><div class="detail-body"><ul><li>PEFT</li><li>LoRA / QLoRA</li><li>TRL</li><li>Unsloth</li><li>Axolotl</li><li>DeepSpeed</li></ul></div></details>
+<details><summary>Quantization</summary><div class="detail-body"><ul><li>bitsandbytes</li><li>GPTQ</li><li>AWQ</li><li>GGUF</li></ul></div></details>
+<details><summary>LLM serving</summary><div class="detail-body"><ul><li>vLLM</li><li>SGLang</li><li>TGI</li><li>llama.cpp</li><li>TensorRT-LLM</li></ul></div></details>
+
+<h3 id="rag">3.4 Retrieval-Augmented Generation (RAG)</h3>
+<details open><summary>RAG frameworks</summary><div class="detail-body"><ul><li>LlamaIndex</li><li>LangChain</li><li>Haystack</li></ul></div></details>
+<details open><summary>Embeddings</summary><div class="detail-body"><ul><li>OpenAI embeddings</li><li>Voyage AI embeddings</li><li>Cohere embeddings</li><li>Sentence Transformers</li><li>BGE</li><li>E5</li></ul></div></details>
+<details open><summary>Vector databases</summary><div class="detail-body"><ul><li>pgvector</li><li>Qdrant</li><li>Weaviate</li><li>Pinecone</li><li>Chroma</li><li>Milvus</li></ul></div></details>
+<details><summary>Search techniques</summary><div class="detail-body"><ul><li>Hybrid search</li><li>BM25</li><li>Elasticsearch</li><li>OpenSearch</li></ul></div></details>
+<details><summary>Reranking</summary><div class="detail-body"><ul><li>Cohere Rerank</li><li>Cross-Encoders</li><li>ColBERT</li></ul></div></details>
+<details><summary>Document parsing</summary><div class="detail-body"><ul><li>Unstructured</li><li>Docling</li><li>LlamaParse</li><li>PyMuPDF</li></ul></div></details>
+<details><summary>Advanced RAG patterns</summary><div class="detail-body"><ul><li>GraphRAG</li><li>Agentic RAG</li><li>Contextual Retrieval</li><li>Query Rewriting</li></ul></div></details>
+
+<h3 id="agents">3.5 Agentic AI & Multi-Agent Systems</h3>
+<div class="card"><h4>Frameworks and SDKs</h4><ul><li>LangGraph</li><li>Claude Agent SDK</li><li>OpenAI Agents SDK</li><li>CrewAI</li><li>AutoGen</li><li>Microsoft Agent Framework</li><li>Google ADK</li><li>Pydantic AI</li><li>DSPy</li><li>smolagents (Hugging Face)</li></ul><h4>Protocols</h4><ul><li>MCP – Model Context Protocol</li><li>A2A – Agent-to-Agent Protocol</li></ul><h4>Concepts</h4><ul><li>Tool and function calling</li><li>Agent planning and orchestration</li><li>Memory and state management</li><li>Multi-agent collaboration</li><li>Human-in-the-loop workflows</li></ul></div>
+
+<h3 id="multimodal">3.6 Multimodal AI</h3>
+<details><summary>Vision + language</summary><div class="detail-body"><ul><li>GPT-4o-class vision models</li><li>Claude Vision</li><li>Gemini Vision</li><li>Open models: Qwen-VL, LLaVA, PaliGemma</li></ul></div></details>
+<details><summary>Image generation</summary><div class="detail-body"><ul><li>Hugging Face Diffusers</li><li>Stable Diffusion</li><li>FLUX</li><li>ComfyUI</li></ul></div></details>
+<details><summary>Speech</summary><div class="detail-body"><ul><li>Whisper (speech-to-text)</li><li>ElevenLabs</li><li>Open text-to-speech (TTS) models</li><li>Pipecat</li><li>LiveKit (real-time voice agents)</li></ul></div></details>
+<details><summary>Video</summary><div class="detail-body"><ul><li>Sora / Veo-class APIs</li><li>Open video diffusion models</li></ul></div></details>
+<details><summary>Computer vision</summary><div class="detail-body"><ul><li>YOLO (Ultralytics)</li><li>SAM (Segment Anything)</li><li>CLIP / SigLIP</li><li>OpenCV</li></ul></div></details>
+
+<h3 id="llmops">3.7 LLMOps & Production Engineering</h3>
+<table><tr><th>Area</th><th>Technologies</th></tr>
+<tr><td>Evaluation</td><td>RAGAS (RAG), DeepEval, promptfoo, OpenAI Evals, LLM-as-a-Judge</td></tr>
+<tr><td>Observability</td><td>LangSmith, Langfuse (open-source), Arize Phoenix, Weights & Biases Weave</td></tr>
+<tr><td>Experiment tracking</td><td>MLflow, Weights & Biases</td></tr>
+<tr><td>Guardrails</td><td>NeMo Guardrails, Guardrails AI, Llama Guard</td></tr>
+<tr><td>Structured output</td><td>Pydantic, Instructor, Outlines</td></tr>
+<tr><td>APIs</td><td>FastAPI</td></tr>
+<tr><td>UI & demos</td><td>Streamlit, Gradio, Chainlit, Vercel AI SDK (Next.js)</td></tr>
+<tr><td>Infrastructure</td><td>Docker, Kubernetes, Ray (distributed compute), Modal / RunPod (GPU cloud)</td></tr>
+<tr><td>Cloud AI</td><td>AWS Bedrock / SageMaker, Azure AI Foundry, Google Vertex AI</td></tr>
+<tr><td>Data pipelines</td><td>Airflow, Prefect, dbt, Kafka</td></tr></table>
+
+<h3 id="rl">3.8 Reinforcement Learning</h3>
+<div class="card"><p><strong>Frameworks:</strong> Gymnasium, Stable-Baselines3, CleanRL</p><p><strong>LLM alignment and optimisation:</strong> RLHF, RLAIF, DPO, GRPO (via TRL)</p></div>
+
+<h3 id="specialized">3.9 Other Specialized Technologies</h3>
+<table><tr><th>Area</th><th>Technologies</th></tr><tr><td>Scientific computing</td><td>SciPy</td></tr><tr><td>Audio processing</td><td>Librosa</td></tr><tr><td>Video processing</td><td>FFmpeg, PyAV, Decord</td></tr><tr><td>Action recognition</td><td>MMAction2</td></tr><tr><td>Search / retrieval</td><td>rank_bm25, Pyserini</td></tr><tr><td>Graph processing</td><td>NetworkX</td></tr><tr><td>Recommendation systems</td><td>implicit, LightFM</td></tr><tr><td>Web scraping</td><td>Scrapy</td></tr></table>
+</section>
+
+<section class="section searchable" id="cloud">
+<div class="section-head"><h2>4. Cloud, Infrastructure & Deployment</h2><p>Build portable infrastructure skills, learn one cloud deeply, and understand equivalent services across providers.</p></div>
+<h3 id="cloud-agnostic">4.1 Cloud-Agnostic Tools</h3>
+<p class="muted">Learn these first: they work across cloud providers and on many self-managed environments.</p>
+<table><tr><th>Category</th><th>Tools</th><th>Purpose</th></tr>
+<tr><td>Containers & orchestration</td><td>Docker</td><td>Package applications, models and agents into containers.</td></tr>
+<tr><td></td><td>Kubernetes (K8s)</td><td>Run and scale containers.</td></tr>
+<tr><td></td><td>Helm</td><td>Package and manage Kubernetes applications.</td></tr>
+<tr><td>Infrastructure as Code</td><td>Terraform / OpenTofu</td><td>Create and manage cloud resources from code.</td></tr>
+<tr><td></td><td>Pulumi (optional)</td><td>Infrastructure as Code using languages such as Python.</td></tr>
+<tr><td>CI/CD & automation</td><td>GitHub Actions</td><td>Automate build → test → deploy on code changes.</td></tr>
+<tr><td></td><td>Argo CD</td><td>GitOps deployments to Kubernetes.</td></tr>
+<tr><td>ML pipelines & orchestration</td><td>Kubeflow Pipelines</td><td>ML training pipelines on Kubernetes.</td></tr>
+<tr><td></td><td>Airflow / Prefect / Dagster</td><td>Schedule and orchestrate data and training jobs.</td></tr>
+<tr><td></td><td>ZenML / Metaflow</td><td>Simpler ML pipeline frameworks.</td></tr>
+<tr><td>Model registry & tracking</td><td>MLflow</td><td>Experiments, model registry and versioning.</td></tr>
+<tr><td></td><td>DVC</td><td>Version datasets and ML artifacts like code.</td></tr>
+<tr><td>Model serving</td><td>KServe</td><td>Standard model serving on Kubernetes.</td></tr>
+<tr><td></td><td>BentoML</td><td>Package and serve models as APIs.</td></tr>
+<tr><td></td><td>NVIDIA Triton</td><td>High-performance multi-model GPU serving.</td></tr>
+<tr><td></td><td>vLLM / Ray Serve</td><td>LLM serving and autoscaling.</td></tr>
+<tr><td>Distributed compute</td><td>Ray (Train / Tune / Serve)</td><td>Distributed training, tuning and serving.</td></tr>
+<tr><td>Feature store</td><td>Feast</td><td>Consistent features for training and serving.</td></tr>
+<tr><td>Monitoring</td><td>Prometheus + Grafana</td><td>System metrics and dashboards.</td></tr>
+<tr><td></td><td>OpenTelemetry</td><td>Traces for agents and APIs.</td></tr>
+<tr><td></td><td>Evidently AI</td><td>Data drift and model-quality monitoring.</td></tr></table>
+
+<h3 id="cloud-compare">4.2 Cloud-Specific Services</h3>
+<p class="muted">Master one cloud platform; learn the equivalents in the others.</p>
+<table><tr><th>Need</th><th>AWS</th><th>Azure</th><th>Google Cloud</th></tr>
+<tr><td>Foundation-model APIs</td><td>Bedrock</td><td>Azure AI Foundry (Azure OpenAI)</td><td>Vertex AI (Gemini, Model Garden)</td></tr>
+<tr><td>Agent hosting</td><td>Bedrock AgentCore, Bedrock Agents</td><td>AI Foundry Agent Service</td><td>Vertex AI Agent Engine (with ADK)</td></tr>
+<tr><td>ML platform</td><td>SageMaker</td><td>Azure Machine Learning</td><td>Vertex AI</td></tr>
+<tr><td>Training pipelines</td><td>SageMaker Pipelines</td><td>Azure ML Pipelines</td><td>Vertex AI Pipelines (Kubeflow)</td></tr>
+<tr><td>Model endpoints</td><td>SageMaker Endpoints</td><td>Azure ML Online Endpoints</td><td>Vertex AI Endpoints</td></tr>
+<tr><td>Serverless containers</td><td>Lambda, App Runner, Fargate</td><td>Container Apps, Functions</td><td>Cloud Run, Cloud Functions</td></tr>
+<tr><td>Managed Kubernetes</td><td>EKS</td><td>AKS</td><td>GKE</td></tr>
+<tr><td>GPUs / accelerators</td><td>EC2 (P5, G6), Trainium / Inferentia</td><td>ND / NC GPU VMs</td><td>A3 GPUs, TPUs</td></tr>
+<tr><td>Storage / data lake</td><td>S3</td><td>Blob Storage / ADLS</td><td>Cloud Storage</td></tr>
+<tr><td>Data warehouse</td><td>Redshift, Athena</td><td>Synapse / Fabric</td><td>BigQuery</td></tr>
+<tr><td>Vector search</td><td>OpenSearch, Aurora pgvector</td><td>AI Search</td><td>Vertex AI Vector Search, AlloyDB pgvector</td></tr>
+<tr><td>Streaming</td><td>Kinesis, MSK (Kafka)</td><td>Event Hubs</td><td>Pub/Sub</td></tr>
+<tr><td>Workflow scheduling</td><td>Step Functions, MWAA (Airflow)</td><td>Data Factory</td><td>Cloud Composer (Airflow), Workflows</td></tr>
+<tr><td>Secrets</td><td>Secrets Manager</td><td>Key Vault</td><td>Secret Manager</td></tr>
+<tr><td>Container registry</td><td>ECR</td><td>ACR</td><td>Artifact Registry</td></tr>
+<tr><td>Monitoring</td><td>CloudWatch</td><td>Azure Monitor</td><td>Cloud Monitoring</td></tr></table>
+
+<h3 id="agent-deploy">4.3 Agent Deployment</h3>
+<div class="card"><h4>Agent runtimes</h4><ul><li>Bedrock AgentCore (AWS)</li><li>Vertex AI Agent Engine (Google Cloud)</li><li>AI Foundry Agent Service (Azure)</li></ul>
+<h4>Framework hosting</h4><ul><li>LangGraph Platform (LangSmith)</li><li>CrewAI Enterprise</li></ul>
+<h4>DIY deployment pattern</h4><div class="code">FastAPI + LangGraph → Docker → Cloud Run / Container Apps / Kubernetes</div>
+<h4>Agent state</h4><ul><li>Redis</li><li>PostgreSQL (checkpoints)</li><li>DynamoDB</li><li>Firestore</li><li>Cosmos DB</li></ul>
+<h4>Async tasks</h4><ul><li>Celery / queues</li><li>SQS (AWS)</li><li>Pub/Sub (Google Cloud)</li><li>Service Bus (Azure)</li></ul>
+<h4>MCP server deployment</h4><ul><li>Deploy MCP servers as containers.</li><li>Place them behind an API gateway.</li><li>Implement authentication and authorisation (OAuth).</li></ul>
+<h4>AI gateways</h4><ul><li>LiteLLM Proxy</li><li>Portkey</li><li>Kong AI Gateway</li></ul><p><strong>Gateway capabilities:</strong> rate limits, fallbacks and cost tracking.</p></div>
+</section>
+
+<section class="section searchable" id="mtech">
+<div class="section-head"><h2>5. M.Tech Academic Learning</h2><p>Keep university learning, coursework and academic projects organised separately from self-directed technology learning.</p></div>
+<div class="grid"><div class="mini"><h3>Semester 1 (SEM 1)</h3><ul><li>Subjects and syllabus</li><li>Important concepts</li><li>Assignments</li><li>Group projects</li><li>Individual projects</li><li>Practical implementations</li><li>Research papers</li><li>Exam preparation</li><li>Learnings and outcomes</li></ul></div><div class="mini"><h3>Semester 2 (SEM 2)</h3><ul><li>Subjects and syllabus</li><li>Important concepts</li><li>Assignments</li><li>Group projects</li><li>Individual projects</li><li>Practical implementations</li><li>Research papers</li><li>Exam preparation</li><li>Learnings and outcomes</li></ul></div></div>
+<h3>Academic project record</h3><table><tr><th>Field</th><th>What to capture</th></tr><tr><td>Project name / subject</td><td>Project title and related M.Tech subject.</td></tr><tr><td>Problem statement</td><td>Problem being addressed and project objective.</td></tr><tr><td>Technologies</td><td>Languages, frameworks, libraries and tools.</td></tr><tr><td>Implementation</td><td>How the solution was developed.</td></tr><tr><td>Contribution</td><td>Your individual contribution, especially in group work.</td></tr><tr><td>Results</td><td>Outcomes, measurements and performance.</td></tr><tr><td>Learnings</td><td>Concepts and skills acquired.</td></tr></table>
+</section>
+
+<section class="section searchable" id="classification">
+<div class="section-head"><h2>6. Technology Classification</h2><p>Classify tools by maturity and relevance to decide what to learn deeply and what to keep as a reference.</p></div>
+<div class="two-col"><div class="card"><h3>Modern technologies</h3><p>Emerging technologies, newer frameworks and tools gaining adoption.</p><ul><li>LangGraph</li><li>MCP</li><li>OpenAI Agents SDK</li><li>Google ADK</li><li>vLLM</li><li>SGLang</li><li>Qdrant</li><li>Polars</li><li>Pydantic AI</li></ul></div><div class="card"><h3>Standard / established technologies</h3><p>Widely adopted technologies with mature ecosystems and established industry usage.</p><ul><li>Java</li><li>Python</li><li>Spring Boot</li><li>SQL</li><li>PostgreSQL</li><li>Docker</li><li>Kubernetes</li><li>Kafka</li><li>Redis</li><li>PyTorch</li><li>TensorFlow</li><li>Airflow</li></ul></div></div>
+</section>
+
+<section class="section searchable" id="projects">
+<div class="section-head"><h2>7. Projects & Practical Implementation</h2><p>Turn concepts into demonstrable engineering skills through practical work.</p></div>
+<div class="two-col"><div class="card"><h3>Personal projects</h3><p>Independent projects to explore technologies and solve practical problems.</p><ul><li>Project name</li><li>Problem statement and objective</li><li>Architecture</li><li>Technology stack</li><li>Implementation details</li><li>Challenges faced</li><li>Solutions implemented</li><li>Results and performance</li><li>GitHub repository</li><li>Documentation</li></ul></div><div class="card"><h3>Business / real-world projects</h3><p>Projects focused on practical business problems and real-world use cases.</p><ul><li>Business problem and requirements</li><li>Proposed solution</li><li>System architecture</li><li>Technologies used</li><li>Data flow</li><li>Scalability and performance</li><li>Security</li><li>Business impact</li></ul></div></div>
+</section>
+
+<section class="section searchable" id="experience">
+<div class="section-head"><h2>8. Professional Work Experience</h2><p>Document engineering depth, problem-solving ability, ownership and measurable business impact.</p></div>
+<div class="card"><h3>Professional projects</h3><ul><li>Project overview and business context</li><li>Problem statement</li><li>Your role and responsibilities</li><li>Technology stack</li><li>System architecture</li><li>Implementation details</li><li>Challenges faced</li><li>Solutions implemented</li><li>Cross-team collaboration</li><li>Results and measurable impact</li></ul></div>
+<div class="card"><h3>Problems solved</h3><ul><li>Performance optimisation</li><li>Scalability improvements</li><li>Production issue resolution</li><li>System reliability</li><li>Database optimisation</li><li>API optimisation</li><li>Distributed system challenges</li><li>Automation</li><li>Cost optimisation</li><li>Architecture improvements</li></ul></div>
+<div class="card"><h3>Impact & achievements</h3><p>Quantify outcomes wherever possible:</p><ul><li>Latency reduced by X%.</li><li>Processing time reduced by X%.</li><li>Infrastructure cost reduced by X%.</li><li>Throughput increased by X%.</li><li>Manual effort reduced by X hours.</li><li>Reliability or availability improved by X%.</li></ul></div>
+</section>
+
+<section class="section searchable" id="tracker">
+<div class="section-head"><h2>9. Learning & Progress Tracker</h2><p>Track what you have studied, practised and applied. Your checkmarks are saved locally in this browser.</p></div>
+<div class="progress-box"><div class="progress-top"><span>Overall roadmap progress</span><span id="progressText">0% complete</span></div><div class="bar"><span id="progressBar"></span></div><p class="small muted" id="progressCount">0 of 0 topics completed</p></div>
+<div class="grid">
+<div class="card"><h3>Learning status</h3><ul class="checklist" data-group="status"><li><input type="checkbox" id="s1"><label for="s1">Not started</label></li><li><input type="checkbox" id="s2"><label for="s2">In progress</label></li><li><input type="checkbox" id="s3"><label for="s3">Theory understood</label></li><li><input type="checkbox" id="s4"><label for="s4">Hands-on practice completed</label></li><li><input type="checkbox" id="s5"><label for="s5">Applied in a project</label></li></ul></div>
+<div class="card"><h3>Priority classification</h3><ul><li><strong>High:</strong> Core technologies to master.</li><li><strong>Medium:</strong> Useful for specific projects or broader expertise.</li><li><strong>Low:</strong> Explore when required or when time permits.</li></ul></div></div>
+<h3>Personal topic checklist</h3>
+<p class="muted small">Use these as milestone checkboxes. Add more individual technologies as you choose your current focus.</p>
+<div class="two-col">
+<div class="card"><h4>Engineering foundations</h4><ul class="checklist"><li><input type="checkbox" id="t1"><label for="t1">Programming language foundations</label></li><li><input type="checkbox" id="t2"><label for="t2">DSA – low, medium and high difficulty</label></li><li><input type="checkbox" id="t3"><label for="t3">System Design, HLD and LLD</label></li><li><input type="checkbox" id="t4"><label for="t4">Databases, OS and networks</label></li></ul>
+<h4>AI foundations</h4><ul class="checklist"><li><input type="checkbox" id="t5"><label for="t5">Python, mathematics and data processing</label></li><li><input type="checkbox" id="t6"><label for="t6">Classical machine learning</label></li><li><input type="checkbox" id="t7"><label for="t7">Deep learning</label></li><li><input type="checkbox" id="t8"><label for="t8">LLMs and fine-tuning</label></li></ul></div>
+<div class="card"><h4>Applied AI</h4><ul class="checklist"><li><input type="checkbox" id="t9"><label for="t9">RAG and retrieval systems</label></li><li><input type="checkbox" id="t10"><label for="t10">Agentic AI and multi-agent systems</label></li><li><input type="checkbox" id="t11"><label for="t11">Multimodal AI</label></li><li><input type="checkbox" id="t12"><label for="t12">LLMOps and evaluation</label></li><li><input type="checkbox" id="t13"><label for="t13">Reinforcement learning</label></li></ul>
+<h4>Production & portfolio</h4><ul class="checklist"><li><input type="checkbox" id="t14"><label for="t14">Cloud, Docker and Kubernetes</label></li><li><input type="checkbox" id="t15"><label for="t15">MLOps and deployment</label></li><li><input type="checkbox" id="t16"><label for="t16">M.Tech coursework and projects</label></li><li><input type="checkbox" id="t17"><label for="t17">Personal / business projects</label></li><li><input type="checkbox" id="t18"><label for="t18">Professional projects and impact record</label></li></ul></div></div>
+</section>
+
+<section class="section searchable" id="learning-sequence">
+<div class="section-head"><h2>10. Recommended Learning Sequence</h2><p>A sensible progression from core engineering skills to advanced AI systems and production deployment.</p></div>
+<div class="card"><ol>
+<li><strong>Software engineering foundation:</strong> Python, Java, TypeScript, SQL, DSA, OOP, HLD, LLD and System Design.</li>
+<li><strong>Data science & machine learning:</strong> NumPy, Pandas, Polars, scikit-learn, XGBoost, statistics and mathematics.</li>
+<li><strong>Deep learning:</strong> PyTorch, TensorFlow, JAX, neural networks and Transformers.</li>
+<li><strong>Generative AI & LLMs:</strong> LLM APIs, Hugging Face, fine-tuning, quantization and model serving.</li>
+<li><strong>RAG & Agentic AI:</strong> Embeddings, vector databases, retrieval, LangGraph, MCP and multi-agent systems.</li>
+<li><strong>Multimodal AI:</strong> Computer vision, image generation, speech, video and real-time voice agents.</li>
+<li><strong>LLMOps & production:</strong> Evaluation, observability, guardrails, MLflow, Docker and Kubernetes.</li>
+<li><strong>Cloud & deployment:</strong> AWS / Azure / GCP, infrastructure, CI/CD, distributed computing and agent deployment.</li>
+<li><strong>Advanced AI:</strong> Reinforcement Learning, RLHF, DPO, GRPO and advanced AI research.</li>
+</ol></div>
+<div class="callout"><strong>Final recommendation:</strong> Do not try to master every technology in this list. Choose a focused core stack, understand the fundamentals, build end-to-end projects, and keep the remaining tools as a reference library. Depth in a few technologies plus the ability to evaluate alternatives is more valuable than shallow familiarity with everything.</div>
+</section>
+<footer class="footer">Technology & AI Learning Roadmap · Personal learning knowledge base · Progress is stored in this browser only.</footer>
+</main>
+</div>
+<script>
+const searchInput=document.getElementById('search');
+const searchable=[...document.querySelectorAll('.searchable')];
+searchInput.addEventListener('input',()=>{
+ const q=searchInput.value.trim().toLowerCase();let count=0;
+ document.querySelectorAll('.searchable').forEach(section=>{
+   const matches=!q||section.innerText.toLowerCase().includes(q);
+   section.style.display=matches?'':'none';if(matches)count++;
+ });
+ document.getElementById('noResults').style.display=count?'none':'block';
+});
+function expandAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+const boxes=[...document.querySelectorAll('#tracker input[type=checkbox]')];
+function updateProgress(){
+ const done=boxes.filter(b=>b.checked).length,total=boxes.length,pct=total?Math.round(done/total*100):0;
+ document.getElementById('progressText').textContent=pct+'% complete';
+ document.getElementById('progressBar').style.width=pct+'%';
+ document.getElementById('progressCount').textContent=done+' of '+total+' tracker items completed';
+}
+boxes.forEach(b=>{
+ const key='techroadmap_'+b.id;b.checked=localStorage.getItem(key)==='1';
+ b.addEventListener('change',()=>{localStorage.setItem(key,b.checked?'1':'0');updateProgress()});
+});
+function resetProgress(){if(confirm('Clear all saved progress checkboxes?')){boxes.forEach(b=>{b.checked=false;localStorage.removeItem('techroadmap_'+b.id)});updateProgress()}}
+updateProgress();
+const links=[...document.querySelectorAll('.nav a')];
+const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});
+sections.forEach(s=>observer.observe(s));
+</script>
+</body>
+</html>
