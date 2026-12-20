@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SRE and Production Engineering Track · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for SRE and Production Engineering Track.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="interview-depth/06-sre-production-engineering-track.html" data-root="../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html" class="active">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../index.html">Home</a> › Interview Depth &amp; Specialist Tracks</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><h1 id="sre-and-production-engineering-track">SRE and Production Engineering Track</h1>
+<p><a href="index.html">Depth index</a> · <a href="04-shell-and-linux-track.html">Shell/Linux</a> · <a href="../handbook/02-hld/08-reliability-resilience-scalability.html">Reliability concepts</a> · <a href="../handbook/02-hld/10-observability-deployment-platform.html">Observability/platform</a></p>
+<h2 id="interview-answer-loop">Interview answer loop</h2>
+<p>For every production scenario:</p>
+<ol>
+<li><strong>Protect:</strong> assess customer/safety impact; stop expansion; establish command and communication.</li>
+<li><strong>Observe:</strong> define symptoms and trustworthy signals; compare time, cohort, region, version.</li>
+<li><strong>Hypothesize:</strong> rank causes; choose the safest discriminating check.</li>
+<li><strong>Mitigate:</strong> prefer reversible, bounded action; monitor expected recovery.</li>
+<li><strong>Repair:</strong> identify contributing conditions and durable controls.</li>
+<li><strong>Learn:</strong> blameless review with owners, deadlines, verification, and risk acceptance.</li>
+</ol>
+<p>Do not start with random commands. Do not optimize root-cause purity while impact grows.</p>
+<h2 id="curriculum">Curriculum</h2>
+<h3 id="reliability-mathematics-and-policy">Reliability mathematics and policy</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> SLI, SLO, SLA; good-event and bad-event formulations</li>
+<li class="task"><input type="checkbox" class="chk"> Availability math; serial/parallel dependencies; correlated failures</li>
+<li class="task"><input type="checkbox" class="chk"> Error budgets and multi-window burn-rate alerts</li>
+<li class="task"><input type="checkbox" class="chk"> Latency distributions and tail behavior; percentiles cannot generally be averaged</li>
+<li class="task"><input type="checkbox" class="chk"> RTO, RPO, backup versus replication, restore testing</li>
+<li class="task"><input type="checkbox" class="chk"> Toil definition and automation economics</li>
+<li class="task"><input type="checkbox" class="chk"> Risk acceptance and launch/readiness review</li>
+</ul>
+<p><strong>Exercise:</strong> A 99.9% monthly availability SLO has used 60% of its budget in the first 5 days. Calculate the consumption ratio and explain why remaining-budget division alone is not a complete alert policy. Propose short/long windows and a response.</p>
+<h3 id="linux-networking-and-runtime">Linux, networking, and runtime</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Complete the <a href="04-shell-and-linux-track.html">shell/Linux track</a></li>
+<li class="task"><input type="checkbox" class="chk"> DNS, TCP, TLS, HTTP, load balancing, proxies</li>
+<li class="task"><input type="checkbox" class="chk"> CPU scheduling, memory/OOM, filesystems/inodes, file descriptors</li>
+<li class="task"><input type="checkbox" class="chk"> Process/thread/container isolation</li>
+<li class="task"><input type="checkbox" class="chk"> Connection pools, queues, thread pools, garbage collection concepts</li>
+<li class="task"><input type="checkbox" class="chk"> Kubernetes objects, probes, requests/limits, scheduling, rollout basics</li>
+</ul>
+<h3 id="observability">Observability</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Metrics/logs/traces/profiles and when each answers a question</li>
+<li class="task"><input type="checkbox" class="chk"> Golden signals and RED/USE methods</li>
+<li class="task"><input type="checkbox" class="chk"> Cardinality, sampling, aggregation, retention, cost</li>
+<li class="task"><input type="checkbox" class="chk"> Correlation IDs and trace context across asynchronous work</li>
+<li class="task"><input type="checkbox" class="chk"> Symptom-based paging versus cause-based tickets</li>
+<li class="task"><input type="checkbox" class="chk"> Dashboard design by decision, not data availability</li>
+<li class="task"><input type="checkbox" class="chk"> Synthetic versus real-user monitoring</li>
+</ul>
+<h3 id="resilience">Resilience</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Deadlines, timeout budgets, bounded retries, jitter, retry budgets</li>
+<li class="task"><input type="checkbox" class="chk"> Circuit breaking, load shedding, backpressure, bulkheads</li>
+<li class="task"><input type="checkbox" class="chk"> Idempotency and deduplication</li>
+<li class="task"><input type="checkbox" class="chk"> Health/readiness/startup checks; dependency handling</li>
+<li class="task"><input type="checkbox" class="chk"> Graceful degradation and feature flags</li>
+<li class="task"><input type="checkbox" class="chk"> Cell/shuffle-sharded architecture and blast-radius control</li>
+<li class="task"><input type="checkbox" class="chk"> Active/passive and active/active trade-offs</li>
+</ul>
+<h3 id="delivery-and-change-safety">Delivery and change safety</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> CI/CD, immutable artifacts, provenance and rollback</li>
+<li class="task"><input type="checkbox" class="chk"> Canary, blue/green, rolling deployment</li>
+<li class="task"><input type="checkbox" class="chk"> Progressive delivery metrics and automatic abort</li>
+<li class="task"><input type="checkbox" class="chk"> Database/API compatibility and expand-migrate-contract</li>
+<li class="task"><input type="checkbox" class="chk"> Configuration/secret changes and auditability</li>
+<li class="task"><input type="checkbox" class="chk"> Capacity-aware rollout and dark launch</li>
+</ul>
+<h3 id="incident-response">Incident response</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Severity and incident declaration</li>
+<li class="task"><input type="checkbox" class="chk"> Incident commander, operations, communications, scribe roles</li>
+<li class="task"><input type="checkbox" class="chk"> Timeline, decision log, handoff, status cadence</li>
+<li class="task"><input type="checkbox" class="chk"> Mitigation versus root cause</li>
+<li class="task"><input type="checkbox" class="chk"> Blameless review focused on system conditions</li>
+<li class="task"><input type="checkbox" class="chk"> Action quality: specific owner, due date, verification, risk reduction</li>
+</ul>
+<h3 id="capacity-and-performance">Capacity and performance</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Throughput, concurrency, service time; Little’s Law <code>L = λW</code></li>
+<li class="task"><input type="checkbox" class="chk"> Utilization/nonlinear queueing and saturation</li>
+<li class="task"><input type="checkbox" class="chk"> Peak, seasonality, growth, headroom, failover capacity</li>
+<li class="task"><input type="checkbox" class="chk"> Load/stress/soak/spike testing and coordinated omission concept</li>
+<li class="task"><input type="checkbox" class="chk"> Bottleneck identification; cost per transaction</li>
+<li class="task"><input type="checkbox" class="chk"> Autoscaling signal, delay, stabilization, and downstream limits</li>
+</ul>
+<h3 id="kubernetes-and-containers-for-service-owners">Kubernetes and containers for service owners</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Objects: Pod, Deployment/ReplicaSet, StatefulSet (stable identity/storage), DaemonSet, Job/CronJob, Service (ClusterIP/NodePort/LoadBalancer/headless), Ingress/Gateway, ConfigMap/Secret (base64 is encoding, not encryption), HPA, PodDisruptionBudget</li>
+<li class="task"><input type="checkbox" class="chk"> Pod states and first evidence: <code>Pending</code> (insufficient requests, taints, affinity, unbound PVC → <code>describe</code> events); <code>ImagePullBackOff</code> (tag/registry/credentials); <code>CrashLoopBackOff</code> (exponential restart back-off capped at 5 min → <code>logs --previous</code>); <code>OOMKilled</code> (exit 137, memory limit); <code>Terminating</code> stuck (finalizers, long grace period)</li>
+<li class="task"><input type="checkbox" class="chk"> Probes: <strong>startup</strong> protects slow boot; <strong>readiness</strong> removes the pod from Service endpoints; <strong>liveness</strong> restarts the container. Liveness checks only local unrecoverable state, never a shared dependency, or a downstream outage becomes a cluster-wide restart storm. Readiness that fails on a shared dependency can drain every pod at once</li>
+<li class="task"><input type="checkbox" class="chk"> Requests vs limits: the scheduler places by <strong>requests</strong>. A CPU <strong>limit</strong> causes CFS throttling: p99 rises while average CPU looks low (check <code>container_cpu_cfs_throttled_periods_total</code> / <code>nr_throttled</code>). A memory limit → OOMKill. QoS classes Guaranteed/Burstable/BestEffort set eviction order. JVM/runtime heap must be sized below the limit (see <code>12</code> §11.6)</li>
+<li class="task"><input type="checkbox" class="chk"> Rollout: RollingUpdate <code>maxSurge</code>/<code>maxUnavailable</code>, <code>minReadySeconds</code>, <code>progressDeadlineSeconds</code>; <code>kubectl rollout status|history|undo</code>; canary/progressive delivery via mesh or a rollout controller with metric-based abort</li>
+<li class="task"><input type="checkbox" class="chk"> Graceful termination: on delete, endpoint removal and <code>SIGTERM</code> happen <strong>concurrently</strong>, so add a short <code>preStop</code> delay, stop accepting work, drain in-flight requests, then exit before <code>terminationGracePeriodSeconds</code> (default 30 s) ends in <code>SIGKILL</code>. PID 1 must receive signals: use exec-form <code>ENTRYPOINT</code> or an init such as tini</li>
+<li class="task"><input type="checkbox" class="chk"> HPA: CPU utilization is measured <strong>relative to requests</strong>; custom/external metrics (queue lag, RPS); stabilization windows; scale-up lag vs spike duration; replicas × pool size must fit downstream connection limits</li>
+<li class="task"><input type="checkbox" class="chk"> Availability: PDBs for voluntary disruption (node drains/upgrades), topology spread/anti-affinity across zones, PriorityClass/preemption</li>
+<li class="task"><input type="checkbox" class="chk"> Triage commands: <code>kubectl get pods -o wide</code>, <code>describe pod</code> (Events, Last State reason), <code>logs --previous</code>, <code>get events --sort-by=.lastTimestamp</code>, <code>top pod/node</code>, <code>rollout history</code>, <code>debug</code> (ephemeral container) instead of installing tools in images</li>
+<li class="task"><input type="checkbox" class="chk"> Container images: layer caching and instruction order, multi-stage builds, minimal/distroless bases, non-root user, read-only root FS, pin by digest, image scanning and SBOM</li>
+</ul>
+<p><strong>Exercise:</strong> after a deploy, pods restart every few minutes with exit code 137. Separate an OOMKill (<code>Last State: OOMKilled</code>, RSS vs limit) from a liveness kill (<code>Liveness probe failed</code> events, slow GC/warm-up). Give one mitigation for each that does not just raise limits.</p>
+<p><strong>Exercise:</strong> p99 doubled after moving to a 2-CPU limit, while average CPU is 45%. Prove or rule out throttling and propose request/limit and thread-pool changes.</p>
+<h2 id="worked-scenario-1-latency-and-errors-after-deploy">Worked scenario 1: latency and errors after deploy</h2>
+<p><strong>Prompt:</strong> Five minutes after deploying to 20% of instances, p99 latency triples and 5xx rises. CPU is normal.</p>
+<h3 id="strong-response">Strong response</h3>
+<ol>
+<li>Declare impact and pause rollout. Compare canary versus control by version, route, region, and dependency.</li>
+<li>Verify whether errors are client, application, or dependency timeouts; inspect saturation signals (thread/connection pools, queue depth), not CPU alone.</li>
+<li>If version correlation is strong and rollback is safe, roll back canary while maintaining incident communication.</li>
+<li>Confirm recovery against user-visible SLIs; do not stop at successful rollback command.</li>
+<li>Preserve traces/profiles/logs and diff code/config/schema.</li>
+<li>Likely hypotheses include connection leak, changed query plan, lock contention, payload expansion, timeout mismatch, or downstream fan-out.</li>
+<li>Follow-up controls: canary gate on tail latency/error budget, representative load, resource-pool dashboards, and rollback rehearsal.</li>
+</ol>
+<h3 id="weak-response">Weak response</h3>
+<p>“Restart pods, scale up, and inspect logs.” It lacks version comparison, hypothesis, safe rollback decision, and customer validation; scaling may amplify a downstream overload.</p>
+<h2 id="worked-scenario-2-retry-storm">Worked scenario 2: retry storm</h2>
+<p><strong>Prompt:</strong> A dependency becomes slow; caller traffic to it rises 4x even though user traffic is flat.</p>
+<p>Expected reasoning:</p>
+<ul>
+<li>timeouts exceed user deadline or stack across layers;</li>
+<li>retries occur at multiple layers without budget/jitter;</li>
+<li>queues hold doomed work and amplify concurrency;</li>
+<li>dependency sees synchronized retries.</li>
+</ul>
+<p>Mitigation options: disable one retry layer, lower attempts with deadline awareness, shed noncritical traffic, serve stale/fallback, cap concurrency, and coordinate with dependency owner. Permanent controls: retry budget, exponential backoff with jitter, idempotency, propagated deadlines, and failure injection.</p>
+<p>Question: “When could reducing a timeout make the incident worse?” Answer should discuss more retries, premature failure, and mismatch with normal tail latency.</p>
+<h2 id="worked-scenario-3-regional-failover">Worked scenario 3: regional failover</h2>
+<p><strong>Prompt:</strong> Region A is unhealthy. Traffic management can move users to B, but B normally runs at 55% utilization and synchronous dependencies differ.</p>
+<p>Before failover:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Confirm B’s peak/failover capacity and bottleneck, not average CPU only.</li>
+<li class="task"><input type="checkbox" class="chk"> Check data replication lag, write authority, consistency, and RPO.</li>
+<li class="task"><input type="checkbox" class="chk"> Validate dependencies, quotas, certificates, routing, caches, and regional configuration.</li>
+<li class="task"><input type="checkbox" class="chk"> Define phased traffic increments and abort thresholds.</li>
+<li class="task"><input type="checkbox" class="chk"> Prevent dual writers/split brain where relevant.</li>
+<li class="task"><input type="checkbox" class="chk"> Communicate expected degradation.</li>
+</ul>
+<p>A strong answer may choose partial failover or static degraded mode instead of moving 100%.</p>
+<h2 id="worked-scenario-4-bad-alert">Worked scenario 4: bad alert</h2>
+<p><strong>Prompt:</strong> An alert pages weekly but almost never requires action.</p>
+<p>Analyze:</p>
+<ul>
+<li>Is it tied to user impact/SLO burn?</li>
+<li>What decision should the responder make?</li>
+<li>Is threshold static despite traffic seasonality?</li>
+<li>Is the signal noisy, lagging, or high-cardinality?</li>
+<li>Should it become a ticket/dashboard or be removed?</li>
+</ul>
+<p>Measure page precision, actionability, time-to-detect, and missed incidents. Do not keep it merely because it once caught an issue.</p>
+<h2 id="system-design-scenarios">System design scenarios</h2>
+<p>For each, include SLOs, load, failure modes, observability, rollout, and operations.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Global metrics ingestion and alerting platform</li>
+<li class="task"><input type="checkbox" class="chk"> Multi-tenant log pipeline with retention and cost controls</li>
+<li class="task"><input type="checkbox" class="chk"> Feature-flag service safe during control-plane outage</li>
+<li class="task"><input type="checkbox" class="chk"> Configuration distribution with staged rollout and rollback</li>
+<li class="task"><input type="checkbox" class="chk"> Job scheduler with retries, leases, and dead-worker recovery</li>
+<li class="task"><input type="checkbox" class="chk"> Rate-limiting service with regional autonomy</li>
+<li class="task"><input type="checkbox" class="chk"> Backup/restore platform with verifiable recovery</li>
+<li class="task"><input type="checkbox" class="chk"> Deployment platform for 5,000 services</li>
+</ul>
+<h2 id="incident-simulation-cards">Incident simulation cards</h2>
+<h3 id="card-a--certificate-expiry">Card A — certificate expiry</h3>
+<p>A public endpoint starts failing TLS in one region. CDN certificate is valid; origin path is not.</p>
+<ul>
+<li>What customer segments fail?</li>
+<li>How do SNI, chain, trust store, and clock affect diagnosis?</li>
+<li>What is the reversible mitigation?</li>
+<li>What inventory/renewal/synthetic controls prevent recurrence?</li>
+</ul>
+<h3 id="card-b--queue-backlog">Card B — queue backlog</h3>
+<p>Arrival rate increased 20%; consumer lag grows without errors.</p>
+<ul>
+<li>Apply <code>L = λW</code> carefully.</li>
+<li>Determine service rate, partition skew, downstream throttling, poison messages, and autoscaling delay.</li>
+<li>Choose scale, shed, prioritize, or pause producers.</li>
+<li>Prevent a catch-up storm.</li>
+</ul>
+<h3 id="card-c--database-saturation">Card C — database saturation</h3>
+<p>Database CPU is 95%, application latency rises, and replicas lag.</p>
+<ul>
+<li>Compare query mix and plan changes; connection/lock saturation; cache hit rate.</li>
+<li>Avoid blindly increasing app replicas/connections.</li>
+<li>Consider read shedding, expensive-feature flag, query cancellation, rollback, or traffic cap.</li>
+<li>Validate data correctness after recovery.</li>
+</ul>
+<h3 id="card-d--partial-network-partition">Card D — partial network partition</h3>
+<p>Only cross-zone calls intermittently time out.</p>
+<ul>
+<li>Treat as partial/gray failure; avoid binary-health assumptions.</li>
+<li>Compare paths and zones, connection establishment, packet loss, and retries.</li>
+<li>Discuss zonal evacuation versus overload and correlated dependencies.</li>
+</ul>
+<h2 id="production-code-exercise">Production code exercise</h2>
+<p>Build or review a worker that consumes at-least-once messages and calls an external API.</p>
+<p>Expected checklist:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Idempotency key and durable processed state</li>
+<li class="task"><input type="checkbox" class="chk"> Transaction boundary or outbox/inbox decision</li>
+<li class="task"><input type="checkbox" class="chk"> Bounded retries, backoff/jitter, timeout/deadline</li>
+<li class="task"><input type="checkbox" class="chk"> Poison-message handling and dead-letter workflow</li>
+<li class="task"><input type="checkbox" class="chk"> Concurrency/backpressure and graceful shutdown</li>
+<li class="task"><input type="checkbox" class="chk"> Metrics for rate, errors, duration, attempts, lag, saturation</li>
+<li class="task"><input type="checkbox" class="chk"> Structured logs/traces without secrets or sensitive payloads</li>
+<li class="task"><input type="checkbox" class="chk"> Safe deployment and compatibility</li>
+</ul>
+<h2 id="sre-rubric">SRE rubric</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th style="text-align:right">Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Impact/safety</td>
+<td>Ignores users</td>
+<td>Mentions impact</td>
+<td>Prioritizes mitigation and blast radius</td>
+<td>Balances safety, integrity, and reversibility</td>
+<td style="text-align:right">20%</td>
+</tr>
+<tr>
+<td>Diagnosis</td>
+<td>Random commands</td>
+<td>Single hypothesis</td>
+<td>Evidence-driven tree</td>
+<td>Efficient discrimination under uncertainty</td>
+<td style="text-align:right">20%</td>
+</tr>
+<tr>
+<td>Reliability design</td>
+<td>Happy path</td>
+<td>Lists patterns</td>
+<td>Mechanisms fit failures</td>
+<td>Quantifies and tests limits</td>
+<td style="text-align:right">15%</td>
+</tr>
+<tr>
+<td>Operations</td>
+<td>No ownership</td>
+<td>Basic dashboard</td>
+<td>Alerts/runbook/rollout</td>
+<td>Sustainable toil/cost/governance</td>
+<td style="text-align:right">15%</td>
+</tr>
+<tr>
+<td>Fundamentals</td>
+<td>Incorrect</td>
+<td>Memorized</td>
+<td>Applies Linux/network/distributed concepts</td>
+<td>Explains interactions and limits</td>
+<td style="text-align:right">15%</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>Silent/chaotic</td>
+<td>Reactive</td>
+<td>Clear incident cadence</td>
+<td>Leads, delegates, updates decisions</td>
+<td style="text-align:right">15%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Impact/safety below 2 is an automatic fail.</p>
+<h2 id="six-week-plan">Six-week plan</h2>
+<ul>
+<li><strong>Week 1:</strong> <a href="04-shell-and-linux-track.html">Shell/Linux</a>, process/network/disk drills.</li>
+<li><strong>Week 2:</strong> SLIs/SLOs, alert design, observability; critique five alerts.</li>
+<li><strong>Week 3:</strong> retries, overload, backpressure, resilience; run two incident cards.</li>
+<li><strong>Week 4:</strong> Kubernetes/delivery/change safety; design a staged rollout.</li>
+<li><strong>Week 5:</strong> capacity/DR; calculate one capacity model and rehearse failover.</li>
+<li><strong>Week 6:</strong> two incident mocks, one production coding review, one SRE system design.</li>
+</ul>
+<h2 id="exit-criteria">Exit criteria</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Define an SLI/SLO and derive an actionable alert.</li>
+<li class="task"><input type="checkbox" class="chk"> Lead an incident simulation with explicit roles, mitigation, and recovery checks.</li>
+<li class="task"><input type="checkbox" class="chk"> Diagnose host/network/application scenarios without command roulette.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain retry amplification, overload, idempotency, and backpressure.</li>
+<li class="task"><input type="checkbox" class="chk"> Produce a capacity/failover model with assumptions and headroom.</li>
+<li class="task"><input type="checkbox" class="chk"> Design safe rollout, rollback, observability, and post-incident actions.</li>
+<li class="task"><input type="checkbox" class="chk"> Score 2+ in every rubric dimension in two consecutive mocks.</li>
+</ul>
+</article>
+<nav class="pn"><a href="05-frontend-system-design-track.html">← Frontend System Design Track</a><a href="07-specialized-rounds-track.html">Specialized Rounds Track →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#interview-answer-loop">Interview answer loop</a></li><li class="l2"><a href="#curriculum">Curriculum</a></li><li class="l3"><a href="#reliability-mathematics-and-policy">Reliability mathematics and policy</a></li><li class="l3"><a href="#linux-networking-and-runtime">Linux, networking, and runtime</a></li><li class="l3"><a href="#observability">Observability</a></li><li class="l3"><a href="#resilience">Resilience</a></li><li class="l3"><a href="#delivery-and-change-safety">Delivery and change safety</a></li><li class="l3"><a href="#incident-response">Incident response</a></li><li class="l3"><a href="#capacity-and-performance">Capacity and performance</a></li><li class="l3"><a href="#kubernetes-and-containers-for-service-owners">Kubernetes and containers for service owners</a></li><li class="l2"><a href="#worked-scenario-1-latency-and-errors-after-deploy">Worked scenario 1: latency and errors after deploy</a></li><li class="l3"><a href="#strong-response">Strong response</a></li><li class="l3"><a href="#weak-response">Weak response</a></li><li class="l2"><a href="#worked-scenario-2-retry-storm">Worked scenario 2: retry storm</a></li><li class="l2"><a href="#worked-scenario-3-regional-failover">Worked scenario 3: regional failover</a></li><li class="l2"><a href="#worked-scenario-4-bad-alert">Worked scenario 4: bad alert</a></li><li class="l2"><a href="#system-design-scenarios">System design scenarios</a></li><li class="l2"><a href="#incident-simulation-cards">Incident simulation cards</a></li><li class="l3"><a href="#card-a--certificate-expiry">Card A — certificate expiry</a></li><li class="l3"><a href="#card-b--queue-backlog">Card B — queue backlog</a></li><li class="l3"><a href="#card-c--database-saturation">Card C — database saturation</a></li><li class="l3"><a href="#card-d--partial-network-partition">Card D — partial network partition</a></li><li class="l2"><a href="#production-code-exercise">Production code exercise</a></li><li class="l2"><a href="#sre-rubric">SRE rubric</a></li><li class="l2"><a href="#six-week-plan">Six-week plan</a></li><li class="l2"><a href="#exit-criteria">Exit criteria</a></li></ul></aside>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/items.js"></script>
+<script src="../assets/pages.js"></script>
+<script src="../assets/app.js"></script>
+</body></html>

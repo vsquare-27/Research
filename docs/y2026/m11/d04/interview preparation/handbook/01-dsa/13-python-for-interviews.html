@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python for Interviews (AI labs, practical rounds) · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for Python for Interviews (AI labs, practical rounds).">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="handbook/01-dsa/13-python-for-interviews.html" data-root="../../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../../index.html">Home</a> › Handbook</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><div class="refnote">📚 <b>Reference copy.</b> Study and tick progress on the main pages — <a href="../../data-structures/index.html">Data Structures</a> · <a href="../../algorithms/01-foundations.html">Algorithms</a> · <a href="../../system-design/hld/01-framework-estimation-foundations.html">HLD</a> · <a href="../../system-design/lld/01-oop-solid-uml.html">LLD</a> · <a href="../../plan/index.html">6-Month Plan</a>. Ticks on this page are not counted in your totals.</div>
+<h1 id="python-for-interviews-ai-labs-practical-rounds">Python for Interviews (AI labs, practical rounds)</h1>
+<blockquote>
+<p><strong>Data Structures &amp; Algorithms</strong> · page 13/14 · <a href="index.html">Module index</a> · <a href="../index.html">Handbook home</a> · <a href="../00-topic-map.html">Topic map</a><br />
+<a href="12-patterns-and-decision-tables.html">← Problem-Solving Patterns &amp; Decision Tables</a> · <a href="14-role-addons-and-readiness.html">Interview-Adjacent Topics, Role Add-ons, Resources &amp; Readiness →</a></p>
+</blockquote>
+<p>Built-ins &amp; complexity, 16 tested templates, Python for practical/ML/concurrency rounds.</p>
+<p>🔗 <strong>Related pages:</strong> <a href="../04-interview/04-practical-rounds.html">Practical &amp; Specialized Rounds</a> · <a href="../04-interview/05-ml-ai-coding.html">ML / AI-Engineering Coding</a></p>
+<h2 id="python-quick-reference">Python quick reference</h2>
+<h4 id="1-built-ins--complexity-you-must-know">1. Built-ins &amp; complexity you must know</h4>
+<p><sub>📅 <a href="../../plan/month-2/week-08.html">W08</a></sub></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Python</th>
+<th>Complexity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dynamic array</td>
+<td><code>list</code>: <code>append</code>, <code>pop()</code>, <code>pop(0)</code> ⚠ O(n)</td>
+<td>append/pop end O(1)</td>
+</tr>
+<tr>
+<td>Queue / deque</td>
+<td><code>collections.deque</code>: <code>append</code>, <code>appendleft</code>, <code>popleft</code></td>
+<td>O(1) ends</td>
+</tr>
+<tr>
+<td>Hash map / set</td>
+<td><code>dict</code>, <code>set</code>; <code>defaultdict(list)</code>, <code>Counter</code></td>
+<td>O(1) avg</td>
+</tr>
+<tr>
+<td>Min-heap</td>
+<td><code>heapq.heappush/heappop/heapify/nlargest/nsmallest</code>; max-heap via negation</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td>Sorted search</td>
+<td><code>bisect.bisect_left/bisect_right/insort</code></td>
+<td>O(log n) search, insort O(n)</td>
+</tr>
+<tr>
+<td>Sorted container</td>
+<td><code>sortedcontainers.SortedList</code> (3rd party, often allowed; ask first)</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td>Memoization</td>
+<td><code>functools.lru_cache(maxsize=None)</code> / <code>functools.cache</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Ordered dict (LRU)</td>
+<td><code>collections.OrderedDict.move_to_end/popitem(last=False)</code></td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Combinatorics</td>
+<td><code>itertools.permutations/combinations/product/accumulate/groupby</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Big ints</td>
+<td>Native arbitrary precision; <code>pow(a, b, mod)</code>, <code>pow(a, -1, mod)</code> (inverse, 3.8+)</td>
+<td></td>
+</tr>
+<tr>
+<td>Math</td>
+<td><code>math.gcd</code>, <code>math.lcm</code> (3.9+), <code>math.comb</code>, <code>math.isqrt</code>, <code>math.inf</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Strings</td>
+<td>Immutable; build with <code>&quot;&quot;.join(parts)</code>; <code>str.isalnum</code>, <code>ord</code>, <code>chr</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Sorting</td>
+<td><code>sorted(xs, key=lambda x: (x[1], -x[0]))</code>; stable (TimSort)</td>
+<td>O(n log n)</td>
+</tr>
+<tr>
+<td>Recursion</td>
+<td>Default limit ~1000: <code>sys.setrecursionlimit(10**6)</code> or go iterative</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Gotchas:</strong> <code>[[0]*m]*n</code> aliases rows (use a list comprehension) · mutable default arguments · <code>heapq</code> compares tuples element-wise (add a tie-breaker counter for non-comparable items) · integer division <code>//</code> floors toward −∞ (<code>-7 // 2 == -4</code>) · <code>is</code> vs <code>==</code>.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> 2. Templates (tested)</li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-python">import heapq, bisect
+from collections import deque, defaultdict, Counter, OrderedDict
+from functools import lru_cache
+
+# --- Binary search: first index with a[i] &gt;= target ---
+def lower_bound(a, target):
+    lo, hi = 0, len(a)
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        if a[mid] &lt; target: lo = mid + 1
+        else: hi = mid
+    return lo                                   # same as bisect.bisect_left(a, target)
+
+# --- Binary search on answer ---
+def min_capacity(weights, days):                # LC 1011
+    def feasible(cap):
+        need, cur = 1, 0
+        for w in weights:
+            if cur + w &gt; cap: need, cur = need + 1, 0
+            cur += w
+        return need &lt;= days
+    lo, hi = max(weights), sum(weights)
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        if feasible(mid): hi = mid
+        else: lo = mid + 1
+    return lo
+
+# --- Sliding window: longest substring without repeats ---
+def longest_unique(s):
+    last, left, best = {}, 0, 0
+    for right, ch in enumerate(s):
+        if ch in last and last[ch] &gt;= left: left = last[ch] + 1
+        last[ch] = right
+        best = max(best, right - left + 1)
+    return best
+
+# --- Prefix sum + hashmap: count subarrays summing to k ---
+def subarray_sum(nums, k):
+    seen, total, count = Counter({0: 1}), 0, 0
+    for x in nums:
+        total += x
+        count += seen[total - k]
+        seen[total] += 1
+    return count
+
+# --- Monotonic stack: next greater element ---
+def next_greater(a):
+    res, stack = [-1] * len(a), []
+    for i, x in enumerate(a):
+        while stack and a[stack[-1]] &lt; x: res[stack.pop()] = x
+        stack.append(i)
+    return res
+
+# --- BFS on grid (shortest path, 0 = open, 1 = wall) ---
+def grid_bfs(grid, start, target):
+    m, n = len(grid), len(grid[0])
+    q, seen = deque([(start, 0)]), {start}
+    while q:
+        (r, c), d = q.popleft()
+        if (r, c) == target: return d
+        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nr, nc = r + dr, c + dc
+            if 0 &lt;= nr &lt; m and 0 &lt;= nc &lt; n and grid[nr][nc] == 0 and (nr, nc) not in seen:
+                seen.add((nr, nc)); q.append(((nr, nc), d + 1))
+    return -1
+
+# --- Topological sort (Kahn) ---
+def topo_sort(n, edges):
+    g, indeg = defaultdict(list), [0] * n
+    for u, v in edges: g[u].append(v); indeg[v] += 1
+    q = deque(i for i in range(n) if indeg[i] == 0)
+    order = []
+    while q:
+        u = q.popleft(); order.append(u)
+        for v in g[u]:
+            indeg[v] -= 1
+            if indeg[v] == 0: q.append(v)
+    return order if len(order) == n else []     # [] → cycle
+
+# --- Dijkstra ---
+def dijkstra(n, adj, src):                      # adj[u] = [(v, w), ...]
+    dist = [float(&quot;inf&quot;)] * n
+    dist[src] = 0
+    pq = [(0, src)]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d &gt; dist[u]: continue
+        for v, w in adj[u]:
+            if d + w &lt; dist[v]:
+                dist[v] = d + w; heapq.heappush(pq, (dist[v], v))
+    return dist
+
+# --- Union-Find ---
+class DSU:
+    def __init__(self, n): self.parent, self.size = list(range(n)), [1] * n
+    def find(self, x):
+        while self.parent[x] != x:
+            self.parent[x] = self.parent[self.parent[x]]; x = self.parent[x]
+        return x
+    def union(self, a, b):
+        ra, rb = self.find(a), self.find(b)
+        if ra == rb: return False
+        if self.size[ra] &lt; self.size[rb]: ra, rb = rb, ra
+        self.parent[rb] = ra; self.size[ra] += self.size[rb]
+        return True
+
+# --- Trie with dicts ---
+class Trie:
+    def __init__(self): self.root = {}
+    def insert(self, word):
+        node = self.root
+        for ch in word: node = node.setdefault(ch, {})
+        node[&quot;$&quot;] = True
+    def search(self, word):
+        node = self._walk(word); return node is not None and &quot;$&quot; in node
+    def starts_with(self, prefix): return self._walk(prefix) is not None
+    def _walk(self, s):
+        node = self.root
+        for ch in s:
+            if ch not in node: return None
+            node = node[ch]
+        return node
+
+# --- Backtracking: subsets with duplicates ---
+def subsets_with_dup(nums):
+    nums.sort(); res, path = [], []
+    def bt(start):
+        res.append(path[:])
+        for i in range(start, len(nums)):
+            if i &gt; start and nums[i] == nums[i - 1]: continue
+            path.append(nums[i]); bt(i + 1); path.pop()
+    bt(0)
+    return res
+
+# --- DP with memoization: coin change ---
+def coin_change(coins, amount):
+    @lru_cache(maxsize=None)
+    def best(a):
+        if a == 0: return 0
+        if a &lt; 0: return float(&quot;inf&quot;)
+        return min(best(a - c) + 1 for c in coins)
+    ans = best(amount)
+    return -1 if ans == float(&quot;inf&quot;) else ans
+
+# --- LIS O(n log n) ---
+def lis(nums):
+    tails = []
+    for x in nums:
+        i = bisect.bisect_left(tails, x)
+        if i == len(tails): tails.append(x)
+        else: tails[i] = x
+    return len(tails)
+
+# --- Top-K frequent with heap ---
+def top_k_frequent(nums, k):
+    return [x for x, _ in Counter(nums).most_common(k)]     # or heapq.nlargest(k, cnt, key=cnt.get)
+
+# --- LRU cache ---
+class LRUCache:
+    def __init__(self, capacity): self.cap, self.data = capacity, OrderedDict()
+    def get(self, key):
+        if key not in self.data: return -1
+        self.data.move_to_end(key); return self.data[key]
+    def put(self, key, value):
+        self.data[key] = value; self.data.move_to_end(key)
+        if len(self.data) &gt; self.cap: self.data.popitem(last=False)
+
+# --- Heap with non-comparable payloads: add a counter tie-breaker ---
+import itertools
+_counter = itertools.count()
+def push_task(heap, priority, task): heapq.heappush(heap, (priority, next(_counter), task))
+</code></pre>
+<p><strong>2.1 More templates (tested)</strong></p>
+<pre><code class="language-python"># --- Two pointers: pair sum in sorted array ---
+def two_sum_sorted(a, target):
+    lo, hi = 0, len(a) - 1
+    while lo &lt; hi:
+        s = a[lo] + a[hi]
+        if s == target: return lo, hi
+        if s &lt; target: lo += 1
+        else: hi -= 1
+    return -1, -1
+
+# --- Monotonic deque: max of every window of size k ---
+def max_sliding_window(nums, k):
+    dq, out = deque(), []                  # indices, values decreasing
+    for i, x in enumerate(nums):
+        while dq and nums[dq[-1]] &lt;= x: dq.pop()
+        dq.append(i)
+        if dq[0] &lt;= i - k: dq.popleft()
+        if i &gt;= k - 1: out.append(nums[dq[0]])
+    return out
+
+# --- Intervals: merge overlapping ---
+def merge_intervals(intervals):
+    out = []
+    for s, e in sorted(intervals):
+        if out and s &lt;= out[-1][1]: out[-1][1] = max(out[-1][1], e)
+        else: out.append([s, e])
+    return out
+
+# --- Meeting rooms II: min rooms via end-time heap ---
+def min_rooms(intervals):
+    ends = []
+    for s, e in sorted(intervals):
+        if ends and ends[0] &lt;= s: heapq.heapreplace(ends, e)
+        else: heapq.heappush(ends, e)
+    return len(ends)
+
+# --- 0/1 knapsack (subset sum): iterate capacity DOWNWARD ---
+def can_partition(nums):
+    total = sum(nums)
+    if total % 2: return False
+    t = total // 2
+    dp = [True] + [False] * t
+    for x in nums:
+        for c in range(t, x - 1, -1):
+            dp[c] = dp[c] or dp[c - x]
+    return dp[t]
+
+# --- Unbounded knapsack (count combinations): items outer, capacity UPWARD ---
+def coin_change_ways(coins, amount):
+    dp = [1] + [0] * amount
+    for c in coins:
+        for a in range(c, amount + 1):
+            dp[a] += dp[a - c]
+    return dp[amount]
+
+# --- Two-string DP: edit distance with one rolling row ---
+def edit_distance(s, t):
+    prev = list(range(len(t) + 1))
+    for i in range(1, len(s) + 1):
+        cur = [i] + [0] * len(t)
+        for j in range(1, len(t) + 1):
+            if s[i - 1] == t[j - 1]: cur[j] = prev[j - 1]
+            else: cur[j] = 1 + min(prev[j], cur[j - 1], prev[j - 1])
+        prev = cur
+    return prev[-1]
+
+# --- State-machine DP: stock with cooldown (LC 309) ---
+def max_profit_cooldown(prices):
+    hold, sold, rest = float(&quot;-inf&quot;), 0, 0
+    for p in prices:
+        hold, sold, rest = max(hold, rest - p), hold + p, max(rest, sold)
+    return max(sold, rest)
+
+# --- Fenwick tree (1-indexed) ---
+class BIT:
+    def __init__(self, n): self.n, self.t = n, [0] * (n + 1)
+    def add(self, i, d):
+        while i &lt;= self.n: self.t[i] += d; i += i &amp; -i
+    def prefix(self, i):
+        s = 0
+        while i &gt; 0: s += self.t[i]; i -= i &amp; -i
+        return s
+    def range_sum(self, l, r): return self.prefix(r) - self.prefix(l - 1)
+
+# --- Bit tricks ---
+def bit_tricks_demo(x):
+    return {
+        &quot;is_pow2&quot;: x &gt; 0 and x &amp; (x - 1) == 0,
+        &quot;lowbit&quot;: x &amp; -x,
+        &quot;drop_lowbit&quot;: x &amp; (x - 1),
+        &quot;popcount&quot;: x.bit_count(),          # 3.10+; else bin(x).count(&quot;1&quot;)
+    }
+def single_number(nums):                     # every other value appears twice
+    r = 0
+    for x in nums: r ^= x
+    return r
+def submasks(m):                             # all non-empty submasks of m
+    s = m
+    while s:
+        yield s
+        s = (s - 1) &amp; m
+</code></pre>
+</details>
+<h4 id="3-python-for-practical-ml-and-concurrency-rounds">3. Python for practical, ML and concurrency rounds</h4>
+<p><sub>📅 <a href="../../plan/month-5/week-19.html">W19</a></sub></p>
+<ul>
+<li><strong>Typing &amp; dataclasses:</strong> <code>@dataclass(frozen=True)</code>, <code>typing.Protocol</code> (interfaces), <code>enum.Enum</code>, <code>abc.ABC</code></li>
+<li><strong>Concurrency:</strong> <code>threading.Lock/RLock/Condition/Semaphore</code>, <code>queue.Queue</code> (thread-safe), <code>concurrent.futures.ThreadPoolExecutor</code>, <code>asyncio</code> (event loop, <code>async/await</code>, <code>asyncio.Queue</code>, <code>gather</code>, <code>Semaphore</code>); GIL (CPU-bound → <code>multiprocessing</code>; free-threaded builds from 3.13 are experimental)</li>
+<li><strong>Iterators/generators:</strong> <code>yield</code>, generator pipelines, <code>itertools.islice</code> for streaming data</li>
+<li><strong>Context managers:</strong> <code>with</code>, <code>contextlib.contextmanager</code></li>
+<li><strong>Testing:</strong> <code>unittest</code>, <code>pytest</code>, <code>assert</code>; property testing with Hypothesis (concept)</li>
+<li><strong>NumPy</strong> (ML rounds): vectorization, broadcasting, <code>argpartition</code>, <code>einsum</code>, numerically stable ops (see <code>../interview-guide/03-practical-and-specialized-rounds.md</code> §8)</li>
+</ul>
+<h2 id="source-notes-reference">📎 Source notes (reference)</h2>
+<details><summary>From `dsa/08-python-quick-reference.md`</summary>
+<p><strong>Python Quick Reference for Coding Interviews</strong></p>
+<blockquote>
+<p>Many AI-lab and startup interviews (Anthropic, OpenAI, Databricks, Stripe, Tesla software teams) are friendlier to Python, and practical or ML rounds are often <strong>Python-only</strong>. Be fluent in Java <strong>and</strong> Python. All snippets below were executed and tested (Python 3.11).</p>
+</blockquote>
+</details>
+</article>
+<nav class="pn"><span></span><span></span></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#python-quick-reference">Python quick reference</a></li><li class="l2"><a href="#source-notes-reference">📎 Source notes (reference)</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/items.js"></script>
+<script src="../../assets/pages.js"></script>
+<script src="../../assets/app.js"></script>
+</body></html>

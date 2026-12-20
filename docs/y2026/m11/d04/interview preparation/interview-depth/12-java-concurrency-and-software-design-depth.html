@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Java Concurrency and Software Design — Practical Interview Depth · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for Java Concurrency and Software Design — Practical Interview Depth.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="interview-depth/12-java-concurrency-and-software-design-depth.html" data-root="../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html" class="active">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../index.html">Home</a> › Interview Depth &amp; Specialist Tracks</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><h1 id="java-concurrency-and-software-design--practical-interview-depth">Java Concurrency and Software Design — Practical Interview Depth</h1>
+<p>Use this page to move from naming concepts to defending a design under correctness, concurrency, persistence, compatibility and operational pressure. The goal is not to recite APIs. It is to state contracts, identify invariants and failure modes, choose the simplest mechanism that preserves them, and explain how the design will be verified and evolved.</p>
+<blockquote>
+<p><strong>Version note:</strong> Java language features, JVM implementations, collectors, framework behavior and structured-concurrency APIs evolve independently. Unless an interview supplies a baseline, explain the version-neutral principle first, then state which JDK/framework version you assume. Records, sealed types, pattern matching, virtual threads and structured-concurrency APIs have different availability or preview/final status across releases. Verify the target release rather than treating “modern Java” as one fixed platform.</p>
+</blockquote>
+<hr />
+<h2 id="1-role-expectations">1. Role expectations</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Senior Software Engineer</th>
+<th>Lead</th>
+<th>Architect / Staff+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Object model</td>
+<td>Makes invalid states difficult to represent; writes explicit contracts and preserves invariants</td>
+<td>Reviews ownership, behavioral subtyping and change seams across a feature</td>
+<td>Defines modeling standards and resolves incompatible models across boundaries</td>
+</tr>
+<tr>
+<td>Concurrency</td>
+<td>Implements a race-free component and explains happens-before, atomicity and cancellation</td>
+<td>Chooses execution model, bounds resources, specifies linearization and validates overload behavior</td>
+<td>Sets concurrency/runtime strategy across services and libraries; evaluates migration and operational impact</td>
+</tr>
+<tr>
+<td>DDD/persistence</td>
+<td>Models an aggregate and maps it without leaking ORM mechanics</td>
+<td>Places transaction boundaries, handles conflicts/events and prevents query pathologies</td>
+<td>Shapes bounded contexts, context maps and consistency policy across teams</td>
+</tr>
+<tr>
+<td>API/library</td>
+<td>Designs a small, hard-to-misuse API with lifecycle and errors</td>
+<td>Owns source/binary/behavior compatibility and deprecation plans</td>
+<td>Establishes compatibility policy, extension governance and multi-version migration strategy</td>
+</tr>
+<tr>
+<td>State/workflow</td>
+<td>Produces an explicit transition model with guarded, idempotent operations</td>
+<td>Handles persistence, retries, timers and side-effect recovery</td>
+<td>Chooses orchestration/choreography boundaries and cross-context workflow policy</td>
+</tr>
+<tr>
+<td>JVM/operations</td>
+<td>Uses evidence to diagnose CPU, locks, memory and GC symptoms</td>
+<td>Connects design choices to runtime behavior and capacity</td>
+<td>Establishes measurement, supportability and platform baselines; avoids implementation folklore</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>Explains alternatives and one chosen design</td>
+<td>Makes assumptions and decision criteria explicit; exposes residual risks</td>
+<td>Separates local optimization from organizational/system trade-offs and defines reversible rollout</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="interview-answer-spine">Interview answer spine</h3>
+<p>For any design prompt, proceed in this order:</p>
+<ol>
+<li><strong>Clarify:</strong> workload, callers, consistency, failure and version assumptions.</li>
+<li><strong>Contract:</strong> inputs, outputs, invariants, ownership, errors, ordering, blocking and lifecycle.</li>
+<li><strong>Model:</strong> entities/value objects, aggregate or component boundary, state machine and dependencies.</li>
+<li><strong>Concurrency:</strong> shared state, atomic operations, happens-before, cancellation and capacity bounds.</li>
+<li><strong>Persistence/integration:</strong> transaction boundary, conflicts, publication and compatibility.</li>
+<li><strong>Evidence:</strong> tests, metrics, diagnostic signals and rollout/rollback.</li>
+<li><strong>Evolution:</strong> likely change axes, migration path and deliberately unsupported extension points.</li>
+</ol>
+<p>A strong answer says what is guaranteed, what is not guaranteed and where each guarantee is enforced.</p>
+<hr />
+<h2 id="2-object-contracts-and-representation-invariants">2. Object contracts and representation invariants</h2>
+<h3 id="21-contract-vocabulary">2.1 Contract vocabulary</h3>
+<p>A useful object contract covers more than a Java signature:</p>
+<ul>
+<li><strong>Preconditions:</strong> what a caller must supply, including ranges, units, nullability and valid lifecycle state.</li>
+<li><strong>Postconditions:</strong> result and state after success.</li>
+<li><strong>Representation invariant:</strong> conditions true after construction and after every public operation.</li>
+<li><strong>Frame condition:</strong> which state may and may not change.</li>
+<li><strong>Failure contract:</strong> exception/result taxonomy, failure atomicity and retryability.</li>
+<li><strong>Ownership:</strong> whether inputs/outputs are copied, transferred, borrowed, immutable snapshots or live views.</li>
+<li><strong>Temporal contract:</strong> valid call order, start/close rules and whether operations are idempotent.</li>
+<li><strong>Concurrency contract:</strong> thread confinement/thread safety, atomic operation boundaries, ordering and blocking.</li>
+<li><strong>Complexity/capacity contract:</strong> only when callers may reasonably depend on it.</li>
+</ul>
+<p>Example aggregate invariant for a reservation inventory:</p>
+<pre><code class="language-text">0 &lt;= reserved &lt;= capacity
+confirmed reservation IDs are unique
+an expired hold cannot become confirmed
+available = capacity - reserved - activeHolds
+</code></pre>
+<p>Do not expose <code>isAvailable()</code> followed by <code>reserve()</code> when the business operation is atomic. Expose <code>tryReserve(...)</code> and make the check and transition one operation.</p>
+<h3 id="22-make-invalid-states-hard-to-represent">2.2 Make invalid states hard to represent</h3>
+<pre><code class="language-java">public record Money(BigDecimal amount, Currency currency) {
+    public Money {
+        Objects.requireNonNull(amount, &quot;amount&quot;);
+        Objects.requireNonNull(currency, &quot;currency&quot;);
+        if (amount.signum() &lt; 0) throw new IllegalArgumentException(&quot;negative amount&quot;);
+        amount = amount.stripTrailingZeros();
+    }
+}
+</code></pre>
+<p>A record makes components final and supplies value-oriented members; it does <strong>not</strong> make referenced objects deeply immutable. Copy mutable inputs and outputs. For ordinary classes, establish all invariants before publication and never let <code>this</code> escape a constructor through listeners, executors or overridable calls.</p>
+<h3 id="23-equality-identity-and-ordering">2.3 Equality, identity and ordering</h3>
+<ul>
+<li><code>equals</code> must be reflexive, symmetric, transitive, consistent and false for <code>null</code>; equal objects need equal hash codes.</li>
+<li>Never mutate equality/hash fields while an object is a key/member in a hash collection.</li>
+<li>Decide whether an entity's equality uses business identity, generated persistence identity or instance identity. Generated IDs complicate equality before persistence.</li>
+<li>ORM proxies can complicate exact-class checks and subclass equality. Choose and document one policy for the supported provider/model.</li>
+<li><code>compareTo</code> should normally be consistent with equality. If not, document effects in sorted sets/maps.</li>
+<li>Avoid equality that traverses lazy relationships or large cyclic object graphs.</li>
+</ul>
+<h3 id="24-behavioral-subtyping">2.4 Behavioral subtyping</h3>
+<p>A subtype must preserve semantics, not only compile:</p>
+<ul>
+<li>It must not strengthen preconditions.</li>
+<li>It must not weaken postconditions.</li>
+<li>It must preserve supertype invariants and history constraints.</li>
+<li>It must not introduce surprising exceptions, mutability or blocking behavior when the base contract excludes them.</li>
+<li>Thread-safety and resource behavior can be part of the contract.</li>
+</ul>
+<p><code>UnsupportedOperationException</code> in a subtype is often evidence that the supertype promises too much. Prefer smaller capability interfaces such as <code>ReadableCatalog</code> and <code>MutableCatalog</code> over pretending every implementation supports mutation.</p>
+<h3 id="25-variance-and-generic-api-design">2.5 Variance and generic API design</h3>
+<p>Java generic types are invariant: <code>List&lt;Dog&gt;</code> is not a subtype of <code>List&lt;Animal&gt;</code>. Use declaration/use-site contracts deliberately:</p>
+<pre><code class="language-java">static &lt;T&gt; void copy(
+        List&lt;? extends T&gt; source,
+        List&lt;? super T&gt; destination) {
+    destination.addAll(source);
+}
+</code></pre>
+<ul>
+<li><code>? extends T</code>: producer/read side; adding non-null values is generally unsafe.</li>
+<li><code>? super T</code>: consumer/write side; reads are only safely treated as <code>Object</code>.</li>
+<li>Avoid wildcard-heavy return types that force capture complexity on callers.</li>
+<li>Arrays are covariant and reified, so an invalid store fails at runtime. Generic invariance catches the analogous error at compile time.</li>
+<li>Type erasure affects reflection, overloads and generic array creation. Raw types/unchecked casts can cause heap pollution.</li>
+</ul>
+<h3 id="contract-review-questions">Contract review questions</h3>
+<ul>
+<li>Can a constructor/factory return an invalid instance?</li>
+<li>Is a returned collection a snapshot or a live view?</li>
+<li>Can callbacks observe an intermediate mutation?</li>
+<li>Is failure atomic—does state remain unchanged after rejection?</li>
+<li>Is a compound business operation represented as one method?</li>
+<li>Can a subtype or implementation silently weaken ordering, thread safety or lifecycle promises?</li>
+</ul>
+<hr />
+<h2 id="3-responsibility-assignment-solid-grasp-and-change-seams">3. Responsibility assignment: SOLID, GRASP and change seams</h2>
+<p>Use principles to compare concrete ownership options rather than to count classes.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Useful lens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who already has the information needed for this decision?</td>
+<td>GRASP Information Expert</td>
+</tr>
+<tr>
+<td>Who owns and contains the created object?</td>
+<td>Creator</td>
+</tr>
+<tr>
+<td>Who coordinates a system event without owning domain policy?</td>
+<td>Controller</td>
+</tr>
+<tr>
+<td>Which dependency changes for a different reason or actor?</td>
+<td>SRP / Protected Variations</td>
+</tr>
+<tr>
+<td>Would a strategy remove a real variation or merely add indirection?</td>
+<td>OCP / YAGNI</td>
+</tr>
+<tr>
+<td>Does a subtype preserve every observable promise?</td>
+<td>LSP</td>
+</tr>
+<tr>
+<td>Which interface does this specific client actually need?</td>
+<td>ISP</td>
+</tr>
+<tr>
+<td>Does high-level policy own the abstraction?</td>
+<td>DIP</td>
+</tr>
+</tbody>
+</table></div>
+<p>A pure fabrication such as a repository, gateway or mapper is appropriate when it keeps domain concepts cohesive. Indirection is not free: it adds navigation, lifecycle, errors and sometimes serialization. Add it around evidenced instability, not every method.</p>
+<p>A useful review sentence is:</p>
+<blockquote>
+<p>“<code>Reservation</code> owns the capacity invariant because it has the required state; the application service coordinates authorization and transaction boundaries; the payment gateway remains an adapter because its failures and lifecycle are infrastructure concerns.”</p>
+</blockquote>
+<hr />
+<h2 id="4-strategic-ddd-and-aggregate-correctness">4. Strategic DDD and aggregate correctness</h2>
+<h3 id="41-from-language-to-boundaries">4.1 From language to boundaries</h3>
+<ul>
+<li>Build a ubiquitous language with domain experts; preserve meaningful distinctions in types and operations.</li>
+<li>A bounded context is a boundary within which one model/language is consistent. It is not automatically a microservice.</li>
+<li>Classify subdomains as core, supporting or generic to guide investment.</li>
+<li>The same word may intentionally mean different things in different contexts. Translate rather than force one enterprise-wide canonical model.</li>
+</ul>
+<h3 id="42-context-map-relationships">4.2 Context-map relationships</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Relationship</th>
+<th>Design implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Partnership</td>
+<td>Both teams coordinate model/interface changes closely</td>
+</tr>
+<tr>
+<td>Shared kernel</td>
+<td>A deliberately small shared model has joint ownership and synchronized change</td>
+</tr>
+<tr>
+<td>Customer–supplier</td>
+<td>Downstream needs influence an upstream contract through an explicit relationship</td>
+</tr>
+<tr>
+<td>Conformist</td>
+<td>Downstream accepts upstream semantics; low autonomy but little translation</td>
+</tr>
+<tr>
+<td>Anti-corruption layer</td>
+<td>Downstream translates upstream concepts, errors and lifecycle into its own model</td>
+</tr>
+<tr>
+<td>Open-host service + published language</td>
+<td>Upstream offers a stable protocol/model for multiple consumers</td>
+</tr>
+<tr>
+<td>Separate ways</td>
+<td>Duplication is cheaper than integration/coupling</td>
+</tr>
+</tbody>
+</table></div>
+<p>A context map names upstream/downstream direction, ownership, semantic translation and evolution—not only arrows between systems.</p>
+<h3 id="43-aggregate-correctness">4.3 Aggregate correctness</h3>
+<p>An aggregate is an immediate consistency and transaction boundary.</p>
+<ul>
+<li>References across aggregates use identity, not navigable object graphs.</li>
+<li>Only the root accepts external mutation.</li>
+<li>Root methods enforce invariants and emit domain facts after valid transitions.</li>
+<li>Keep aggregates small enough to avoid unnecessary loading and conflicts.</li>
+<li>Do not split a true invariant merely to improve throughput without changing the business rule.</li>
+<li>Cross-aggregate consistency may use reservation, process manager/saga, compensation and reconciliation when the domain permits delay.</li>
+<li>Include expected version and idempotency identity where duplicate/concurrent commands are possible.</li>
+</ul>
+<p>Example command result:</p>
+<pre><code class="language-java">sealed interface ConfirmResult {
+    record Confirmed(ReservationId id, long newVersion) implements ConfirmResult {}
+    record Rejected(String reason) implements ConfirmResult {}
+    record Conflict(long actualVersion) implements ConfirmResult {}
+}
+</code></pre>
+<p>Sealed types and record syntax depend on the configured Java baseline. The design principle—a closed, explicit result algebra—can also be implemented with ordinary classes/enums.</p>
+<h3 id="44-domain-events-and-reliable-publication">4.4 Domain events and reliable publication</h3>
+<p>A domain event is a past-tense fact. Define:</p>
+<ul>
+<li>event identity and aggregate identity;</li>
+<li>aggregate sequence/version and ordering scope;</li>
+<li>occurred-at vs recorded-at time;</li>
+<li>schema/version compatibility;</li>
+<li>whether replay is supported;</li>
+<li>publication point and duplicate handling.</li>
+</ul>
+<p>Do not publish to a broker inside a database transaction and assume atomicity. A transactional outbox records state and publication intent together; a relay may deliver more than once, so consumers still need idempotency and ordering policy.</p>
+<hr />
+<h2 id="5-jpapersistence-mechanics-without-abstraction-leaks">5. JPA/persistence mechanics without abstraction leaks</h2>
+<h3 id="51-persistence-context-mental-model">5.1 Persistence context mental model</h3>
+<p>A JPA persistence context behaves as an identity map and unit of work. Entity states include new/transient, managed, detached and removed.</p>
+<ul>
+<li><code>persist</code> makes a new entity managed according to mapping/cascade rules.</li>
+<li><code>merge</code> copies state into and returns a managed instance; the argument does not become managed.</li>
+<li>Dirty checking detects changes to managed entities.</li>
+<li>Flush synchronizes pending changes with the database but does not commit.</li>
+<li>Auto-flush can make a query surface a constraint failure earlier than expected.</li>
+<li><code>clear</code>/detach ends management; <code>refresh</code> overwrites managed state from storage.</li>
+</ul>
+<p>Exact details vary by JPA specification version, provider, enhancement/proxy strategy and framework configuration. State assumptions and verify generated SQL.</p>
+<h3 id="52-loading-and-query-shape">5.2 Loading and query shape</h3>
+<p>Lazy loading is a promise to defer access, often implemented with proxies or managed collection wrappers. Common failure modes:</p>
+<ul>
+<li>accessing unloaded state after the context closes;</li>
+<li>N+1 queries while traversing a collection;</li>
+<li>eager loading that causes huge joins or cartesian multiplication;</li>
+<li>pagination combined with collection fetch joins;</li>
+<li>serialization that accidentally initializes the entire graph.</li>
+</ul>
+<p>Choose query shape per use case: fetch join/entity graph, projection, batching or separate bounded queries. Avoid leaking persistence entities directly through API boundaries.</p>
+<h3 id="53-transactions-and-isolation">5.3 Transactions and isolation</h3>
+<p>Place a transaction around one application use case that must commit atomically. Ask:</p>
+<ul>
+<li>Which invariant requires atomicity?</li>
+<li>What isolation anomalies are possible—lost updates, non-repeatable reads, phantoms or write skew?</li>
+<li>Does optimistic versioning detect the relevant conflict?</li>
+<li>If retrying, will external side effects repeat?</li>
+<li>Does declarative transaction interception actually apply (including self-invocation and visibility constraints)?</li>
+<li>When are constraints checked: statement, flush or commit?</li>
+</ul>
+<p>Optimistic locking detects a conflicting version; it does not decide whether to retry, merge or reject. Recompute from fresh state. Pessimistic locking requires lock-order, scope and timeout policy.</p>
+<h3 id="54-equality-and-bulk-operations">5.4 Equality and bulk operations</h3>
+<ul>
+<li>Generated identifiers are unavailable during transient construction and may change equality/hash behavior after persistence.</li>
+<li>Proxy subclasses complicate exact runtime-class equality.</li>
+<li>Never include mutable relationships in hash/equality.</li>
+<li>Bulk JPQL/SQL updates bypass managed entity state and callbacks; clear or refresh the context, or isolate the operation.</li>
+<li>Database triggers/native operations can similarly invalidate in-memory assumptions.</li>
+</ul>
+<h3 id="55-schema-evolution">5.5 Schema evolution</h3>
+<p>Use expand–migrate–contract across mixed application versions:</p>
+<ol>
+<li>Add backward-compatible schema/API support.</li>
+<li>Deploy code that handles old and new representations.</li>
+<li>Backfill with bounded batches and observable progress.</li>
+<li>Switch reads/writes and verify.</li>
+<li>Remove old representation only after rollback and compatibility windows close.</li>
+</ol>
+<h3 id="56-spring-container-proxy-and-transaction-mechanics">5.6 Spring container, proxy and transaction mechanics</h3>
+<p>State the baseline (for example Spring Framework 6 / Boot 3, Jakarta namespace, Java 17+); defaults below are Boot defaults and change across releases.</p>
+<p><strong>Bean lifecycle:</strong> bean definition → instantiation → dependency injection → <code>BeanPostProcessor</code> before-init → <code>@PostConstruct</code> / <code>InitializingBean</code> → after-init post-processors (where AOP proxies are created) → in service → <code>@PreDestroy</code> on context close. Prefer constructor injection: dependencies are explicit, final, testable and fail at startup. Circular references are rejected by default since Boot 2.6; treat them as a design smell, not a flag to flip.</p>
+<p><strong>Scopes:</strong> singleton (default; one per context, so it must be stateless or thread-safe), prototype (new per lookup; the container does not run destruction callbacks), request/session (web). Injecting a narrower scope into a singleton captures one instance unless you use a scoped proxy or <code>ObjectProvider</code>.</p>
+<p><strong>Proxies decide whether annotations work.</strong> Boot defaults to CGLIB class proxies (<code>proxyTargetClass=true</code>); JDK dynamic proxies need an interface. Advice runs only for calls that go <strong>through the proxy</strong>, so <code>@Transactional</code>, <code>@Async</code>, <code>@Cacheable</code> and <code>@Retryable</code> silently do nothing on:</p>
+<ul>
+<li>self-invocation (<code>this.save()</code> inside the same bean);</li>
+<li>private methods, and final methods/classes under CGLIB;</li>
+<li>objects created with <code>new</code> rather than obtained from the container.</li>
+</ul>
+<p>Fix by moving the method to another bean, using <code>TransactionTemplate</code> programmatically, or restructuring. Do not inject the bean into itself.</p>
+<p><strong><code>@Transactional</code> semantics:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>What to say</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>REQUIRED</code> (default)</td>
+<td>Join the existing transaction or start one. An inner failure marks the whole transaction rollback-only; catching the exception in the outer method still yields <code>UnexpectedRollbackException</code> at commit</td>
+</tr>
+<tr>
+<td><code>REQUIRES_NEW</code></td>
+<td>Suspends the outer transaction and takes a <strong>second connection</strong>; under load this can deadlock a small pool (every thread holds one connection and waits for another)</td>
+</tr>
+<tr>
+<td><code>NESTED</code></td>
+<td>Savepoint within the same JDBC transaction; requires savepoint support</td>
+</tr>
+<tr>
+<td><code>SUPPORTS</code> / <code>MANDATORY</code> / <code>NOT_SUPPORTED</code> / <code>NEVER</code></td>
+<td>Know they exist; state when <code>MANDATORY</code> documents an invariant</td>
+</tr>
+<tr>
+<td>Rollback rules</td>
+<td>Default rollback on unchecked exceptions and <code>Error</code> only; checked exceptions <strong>commit</strong> unless <code>rollbackFor</code> is set</td>
+</tr>
+<tr>
+<td><code>readOnly = true</code></td>
+<td>A hint (flush mode, driver/routing optimizations), not a security or isolation guarantee</td>
+</tr>
+<tr>
+<td>Isolation/timeout</td>
+<td>Enforced by the transaction manager and driver; verify the database supports the requested level</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keep the transaction around one use case. Never make a remote HTTP/payment call inside it, because the connection and row locks are held for the call's whole latency. <code>@TransactionalEventListener(phase = AFTER_COMMIT)</code> runs after commit but is in-memory: a crash between commit and listener loses the event, so use an outbox (§4.4) when publication must be guaranteed.</p>
+<p><strong>Auto-configuration:</strong> <code>@SpringBootApplication</code> = <code>@Configuration</code> + <code>@EnableAutoConfiguration</code> + <code>@ComponentScan</code>. Auto-config classes are listed in <code>META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports</code> (older releases use <code>spring.factories</code>). They are guarded by <code>@ConditionalOnClass</code>, <code>@ConditionalOnMissingBean</code> and <code>@ConditionalOnProperty</code>, so a user-defined bean wins. Diagnose with the condition-evaluation report (<code>--debug</code>) or <code>/actuator/conditions</code>.</p>
+<p><strong>Externalized configuration:</strong> command-line args &gt; environment variables &gt; profile-specific <code>application-{profile}.yml</code> &gt; <code>application.yml</code> &gt; defaults (simplified). Prefer validated <code>@ConfigurationProperties</code> over scattered <code>@Value</code>. Secrets come from a secret manager or workload identity, never from the image.</p>
+<p><strong>Request path (Spring MVC):</strong> servlet container worker thread (Tomcat default max 200) → servlet filters (Spring Security <code>FilterChainProxy</code>) → <code>DispatcherServlet</code> → handler mapping → interceptors → argument resolution and <code>@Valid</code> → controller → message converter (Jackson) → <code>@ControllerAdvice</code> exception mapping. WebFlux runs on Netty event loops: any blocking call there stalls many requests.</p>
+<p><strong>Defaults that cause incidents:</strong></p>
+<ul>
+<li>HikariCP <code>maximumPoolSize</code> defaults to 10 while Tomcat allows 200 threads, so threads queue for connections. Size the pool from database capacity ÷ replicas, and set <code>connectionTimeout</code> and statement/query timeouts.</li>
+<li><code>spring.jpa.open-in-view</code> defaults to true. It holds the persistence context and connection through response rendering and hides N+1 lazy loads in controllers. Disable it for APIs.</li>
+<li>The auto-configured <code>@Async</code> executor has an unbounded queue by default, and the <code>@Scheduled</code> scheduler has pool size 1 by default. Bound and size both explicitly.</li>
+<li><code>@Scheduled</code> runs on <strong>every replica</strong>. Use a lock (ShedLock-style), leader election or an external scheduler for single-run jobs.</li>
+</ul>
+<p><strong>Operations:</strong> Actuator health groups (<code>/actuator/health/liveness</code>, <code>/readiness</code>) map to Kubernetes probes. Micrometer exports metrics. <code>/heapdump</code>, <code>/threaddump</code> and <code>/env</code> are sensitive: expose the minimum and secure them. Graceful shutdown (<code>server.shutdown=graceful</code> + <code>spring.lifecycle.timeout-per-shutdown-phase</code>) must fit inside the pod's <code>terminationGracePeriodSeconds</code>.</p>
+<p><strong>Testing:</strong> slice tests (<code>@WebMvcTest</code>, <code>@DataJpaTest</code>) versus a full <code>@SpringBootTest</code>; context caching and how <code>@MockBean</code>/<code>@MockitoBean</code> or a changed property set causes new contexts; Testcontainers instead of an in-memory database with different SQL semantics.</p>
+<p><strong>Probe questions:</strong></p>
+<ul>
+<li>Why does <code>@Transactional</code> on a method called from the same class not roll back?</li>
+<li>A checked exception is thrown inside <code>@Transactional</code>. Commit or rollback? Why?</li>
+<li>Pool exhausted under load after adding <code>REQUIRES_NEW</code> audit logging. Explain the mechanism.</li>
+<li>How does Boot decide to create a <code>DataSource</code>, and how do you override it?</li>
+<li>A nightly <code>@Scheduled</code> job ran six times. Why, and what is the fix?</li>
+</ul>
+<hr />
+<h2 id="6-libraryapi-evolution-and-lifecycle">6. Library/API evolution and lifecycle</h2>
+<h3 id="61-compatibility-dimensions">6.1 Compatibility dimensions</h3>
+<p>Evaluate <strong>source compatibility</strong> and <strong>binary compatibility</strong> separately from behavioral, serialization/wire, data and operational compatibility:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Compatibility</th>
+<th>Example break</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source</td>
+<td>New overload makes a previously valid call ambiguous</td>
+</tr>
+<tr>
+<td>Binary</td>
+<td>Removing/changing a method or field causes linkage failure</td>
+</tr>
+<tr>
+<td>Behavioral</td>
+<td>Same signature changes null, ordering, exception or blocking semantics</td>
+</tr>
+<tr>
+<td>Serialization/wire</td>
+<td>Renamed field or enum value cannot be consumed by older code</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>New code writes data old code cannot read during rollback</td>
+</tr>
+<tr>
+<td>Operational</td>
+<td>New default creates more threads, memory, calls or log cardinality</td>
+</tr>
+</tbody>
+</table></div>
+<p>Adding a default interface method may preserve some binaries but can create conflicts or violate behavior. Adding an overload can alter selection after recompilation. Public generic bounds, annotations, constants, exceptions and service-provider behavior may all be API.</p>
+<h3 id="62-evolution-discipline">6.2 Evolution discipline</h3>
+<ul>
+<li>Keep the stable API surface small and separate experimental packages/contracts.</li>
+<li>Prefer composition and narrow SPIs over subclassing internal classes.</li>
+<li>Deprecate with replacement, rationale, migration example and removal policy.</li>
+<li>Measure actual usage where possible before removal.</li>
+<li>Run API/binary diff checks, downstream builds and behavioral contract suites.</li>
+<li>Use adapters/branch by abstraction for staged implementation replacement.</li>
+<li>Treat semantic versioning as communication, not proof.</li>
+</ul>
+<h3 id="63-lifecycle-contract">6.3 Lifecycle contract</h3>
+<p>Every resource-owning component should answer:</p>
+<ul>
+<li>Who constructs, starts, stops and closes it?</li>
+<li>Is start/close idempotent? Can it restart?</li>
+<li>What happens before start and after close?</li>
+<li>How does partial startup failure clean up already-acquired resources?</li>
+<li>Does shutdown reject new work, drain queued work, cancel active work or time out?</li>
+<li>Who owns shared executors, HTTP clients, pools and callback registrations?</li>
+<li>Are callbacks serialized, re-entrant or concurrent? How are callback failures isolated?</li>
+</ul>
+<p><code>AutoCloseable</code> supports lexical ownership, but closing a shared client/executor per operation is a lifecycle bug. Registration methods should return an unsubscribe/close handle to prevent listener leaks.</p>
+<hr />
+<h2 id="7-java-memory-model-and-concurrent-correctness">7. Java Memory Model and concurrent correctness</h2>
+<h3 id="71-three-separate-questions">7.1 Three separate questions</h3>
+<ul>
+<li><strong>Atomicity:</strong> can another thread observe or interleave a partial operation?</li>
+<li><strong>Visibility:</strong> when must one thread observe another thread's write?</li>
+<li><strong>Ordering:</strong> which apparent reorderings are prohibited by the language memory model?</li>
+</ul>
+<p><code>volatile</code> provides visibility and ordering for accesses to that variable; <code>count++</code> remains a compound read-modify-write. A thread-safe collection makes its specified operations safe, not an arbitrary <code>contains</code> then <code>put</code> sequence atomic.</p>
+<h3 id="72-happens-before-edges-worth-stating">7.2 Happens-before edges worth stating</h3>
+<p>Common edges include:</p>
+<ul>
+<li>actions in one thread follow program order;</li>
+<li>monitor unlock happens-before a later lock of that monitor;</li>
+<li>volatile write happens-before a subsequent read of that variable;</li>
+<li>actions before starting a thread happen-before actions in the started thread;</li>
+<li>actions in a thread happen-before successful return from joining it;</li>
+<li>specified task/concurrent-collection handoffs provide documented edges;</li>
+<li>happens-before is transitive.</li>
+</ul>
+<p>Without a happens-before relationship, a data race permits observations that invalidate intuitive “wall-clock happened first” reasoning.</p>
+<h3 id="73-safe-publication">7.3 Safe publication</h3>
+<p>Publish an object reference—and thereby make its initialized non-final state visible—through one of these mechanisms:</p>
+<ul>
+<li>static initialization;</li>
+<li>the same lock used by readers;</li>
+<li>a volatile/atomic reference;</li>
+<li>a concurrent utility with a documented memory-consistency guarantee.</li>
+</ul>
+<p>Final-field semantics are narrower and are not a general publication edge: if construction completes without <code>this</code> escaping, a thread that does see the object gets the JMM initialization guarantees for its final fields and construction-time state reached through those fields. That does not cover arbitrary non-final fields or later mutation, guarantee that another thread will discover the reference, or make a reachable mutable list immutable. Use an actual happens-before publication edge when non-final state must be observed, and prefer deeply immutable shared state.</p>
+<h3 id="74-linearizability-and-compound-operations">7.4 Linearizability and compound operations</h3>
+<p>Linearizability means each operation appears to take effect at one point between invocation and response, preserving real-time order. To defend a concurrent design:</p>
+<ol>
+<li>Define the sequential specification.</li>
+<li>Name which methods must be linearizable.</li>
+<li>Identify a candidate linearization point for success and failure.</li>
+<li>Explain visibility and atomicity at that point.</li>
+<li>Explain progress when contention/failure occurs.</li>
+</ol>
+<p>Do not apply linearizability indiscriminately to multi-resource workflows when serializability or explicitly eventual consistency is the actual contract.</p>
+<h3 id="75-progress-vocabulary">7.5 Progress vocabulary</h3>
+<ul>
+<li><strong>Blocking:</strong> a delayed thread may prevent another from progressing.</li>
+<li><strong>Obstruction-free:</strong> progresses when running in isolation.</li>
+<li><strong>Lock-free:</strong> system-wide progress is guaranteed, not per-thread progress.</li>
+<li><strong>Wait-free:</strong> each operation completes in a bounded number of its own steps.</li>
+</ul>
+<p>“No explicit synchronized block” does not prove lock freedom; libraries, allocation or I/O can block.</p>
+<h3 id="76-locks-versus-atomics">7.6 Locks versus atomics</h3>
+<p>Use a lock when multiple variables form one invariant, when operations have side effects that cannot be safely repeated, or when CAS logic becomes opaque. If using CAS, keep the retry body pure and make post-CAS effect ownership explicit:</p>
+<pre><code class="language-java">record Committed&lt;R, E&gt;(R result, List&lt;E&gt; effects) {}
+
+for (;;) {
+    State before = state.get();
+    Decision decision = decide(before, command); // pure/repeatable
+    if (state.compareAndSet(before, decision.next())) {
+        return new Committed&lt;&gt;(decision.result(), List.copyOf(decision.events()));
+    }
+}
+</code></pre>
+<p>This is a <strong>returned-effect contract</strong>: the CAS commits only in-memory state; the caller owns execution, retry, idempotency and reporting of the returned effects. It does not make broker publication durable or atomic with the state update. If durable state and publication intent must not diverge, commit both state and an outbox record in the same durable transaction, then have a retrying relay publish at least once. Do not perform an irreversible effect in the retry body or replace this contract with best-effort <code>publishAfterCommit</code>. Consider ABA when identity can cycle back to an equal-looking value; version/tag the state where relevant.</p>
+<p><code>LongAdder</code> is useful for high-contention metrics, but <code>sum()</code> is not an atomic snapshot with respect to concurrent updates. Do not use it for an exact balance, limit or check-then-act decision.</p>
+<hr />
+<h2 id="8-cancellation-structured-concurrency-and-resource-bounds">8. Cancellation, structured concurrency and resource bounds</h2>
+<h3 id="81-cooperative-cancellation">8.1 Cooperative cancellation</h3>
+<p>Interruption is a cooperative signal, not forced thread termination.</p>
+<ul>
+<li>Check or propagate interruption in long loops/blocking operations.</li>
+<li>If catching <code>InterruptedException</code> without terminating, restore status with <code>Thread.currentThread().interrupt()</code>.</li>
+<li>Cleanup belongs in <code>finally</code> or try-with-resources.</li>
+<li>Prefer a single propagated deadline to independent timeout budgets at each layer.</li>
+<li>Define whether cancellation stops queued work, running work and downstream work.</li>
+</ul>
+<p>Cancelling a <code>CompletableFuture</code> does not universally imply that all underlying operations are interrupted. Document the cancellation behavior of the actual stage/executor/client.</p>
+<h3 id="82-executors-and-overload">8.2 Executors and overload</h3>
+<p>Every executor design needs:</p>
+<ul>
+<li>workload classification (CPU, blocking I/O, mixed);</li>
+<li>maximum concurrency and queue capacity;</li>
+<li>admission/rejection policy;</li>
+<li>task deadline/cancellation behavior;</li>
+<li>context propagation policy;</li>
+<li>shutdown and ownership;</li>
+<li>queue depth, active count, rejection and latency metrics.</li>
+</ul>
+<p>An unbounded queue converts overload into latency and memory growth. A cached/unbounded thread strategy can convert it into scheduler/native-memory/downstream collapse. Bound the scarce dependency even when virtual threads make blocking threads cheaper.</p>
+<h3 id="83-virtual-threads-and-structured-lifetimes">8.3 Virtual threads and structured lifetimes</h3>
+<p>Virtual threads make a thread-per-task style practical for many blocking workloads. State the runtime baseline when discussing pinning: on JDK 21–23, a virtual thread that blocks while holding a <code>synchronized</code> monitor can pin its carrier; JDK 24 delivered JEP 491, which removes nearly all monitor-based pinning. Native methods/foreign-function calls and other runtime-specific constraints can still pin carriers or limit scalability. Across versions, virtual threads do not remove:</p>
+<ul>
+<li>races and synchronization requirements;</li>
+<li>database/API connection limits;</li>
+<li>cancellation design;</li>
+<li>memory/queue bounds;</li>
+<li>the need to measure carrier pinning, native blocking and downstream saturation on the actual JDK/runtime.</li>
+</ul>
+<p>Structured concurrency expresses parent/child task lifetime: children are forked in a scope, failures/cancellation are aggregated by policy, and the scope cannot silently outlive the parent operation. Specific APIs and preview/final status are Java-version-dependent; use the principle even when implementing with older executor/future primitives.</p>
+<hr />
+<h2 id="9-async-and-reactive-design">9. Async and reactive design</h2>
+<h3 id="91-completablefuture-design-review">9.1 <code>CompletableFuture</code> design review</h3>
+<ul>
+<li>Compose with <code>thenCompose</code> for async flattening; avoid nested futures.</li>
+<li>Know whether a stage runs inline, on a default pool or on an explicit executor.</li>
+<li>Do not block a constrained completion/event-loop pool with <code>join()</code> or synchronous I/O.</li>
+<li>Preserve the original failure cause and distinguish timeout, cancellation and domain failure.</li>
+<li>Apply deadlines across the whole graph; cancel unnecessary siblings after decisive failure.</li>
+<li>Make side effects idempotent before retrying a stage.</li>
+<li>Propagate trace/security/request context explicitly according to framework support.</li>
+</ul>
+<h3 id="92-reactive-streams-protocol">9.2 Reactive Streams protocol</h3>
+<p>The core contract is demand-aware asynchronous delivery:</p>
+<ul>
+<li>subscriber receives a subscription;</li>
+<li>demand is signaled with positive <code>request(n)</code>;</li>
+<li><code>onNext</code> must respect demand and signal serialization rules;</li>
+<li>exactly one terminal outcome (<code>onComplete</code> or <code>onError</code>) ends the sequence;</li>
+<li>cancellation stops demand and should release resources promptly.</li>
+</ul>
+<p>Framework operators add semantics, but do not replace the protocol. Verify operator behavior for ordering, concurrency, retries and buffering.</p>
+<h3 id="93-backpressure-decisions">9.3 Backpressure decisions</h3>
+<p>Backpressure must reach a controllable producer or become an explicit overload policy:</p>
+<ul>
+<li>slow/pause producer;</li>
+<li>bound and reject;</li>
+<li>batch;</li>
+<li>coalesce latest value;</li>
+<li>sample;</li>
+<li>drop oldest/newest with metrics;</li>
+<li>spill to a durable queue under a defined retention policy;</li>
+<li>load shed by priority.</li>
+</ul>
+<p>An unbounded buffer is delayed failure, not backpressure. A broker may provide durable buffering but still needs retention, consumer-lag and recovery-capacity planning.</p>
+<h3 id="94-hotcold-and-retry-semantics">9.4 Hot/cold and retry semantics</h3>
+<ul>
+<li>A cold source generally starts per subscription; a hot source can emit independently of a subscriber.</li>
+<li>Multicast may couple subscribers through the slowest consumer or use per-subscriber buffers, depending on implementation.</li>
+<li>Retry often means resubscription, so it can repeat upstream reads and writes.</li>
+<li>Ordering may be lost through concurrent flat mapping unless constrained.</li>
+<li>Blocking bridges must be isolated from event-loop/non-blocking workers.</li>
+</ul>
+<hr />
+<h2 id="10-state-machines-and-statecharts">10. State machines and statecharts</h2>
+<h3 id="101-model-elements">10.1 Model elements</h3>
+<ul>
+<li><strong>State:</strong> durable behavioral condition, not every boolean combination.</li>
+<li><strong>Event:</strong> something that happened; distinguish from a requested command.</li>
+<li><strong>Transition:</strong> source + event + guard → target + actions.</li>
+<li><strong>Guard:</strong> pure decision over current state/event; define exclusivity and priority.</li>
+<li><strong>Action:</strong> effect associated with transition; decide transaction/retry semantics.</li>
+<li><strong>Entry/exit/internal transition:</strong> statechart semantics for shared behavior.</li>
+<li><strong>Composite/orthogonal state:</strong> hierarchy or concurrent regions used to control state explosion.</li>
+<li><strong>Timer/history/final state:</strong> advanced semantics used only when needed and supported.</li>
+</ul>
+<h3 id="102-transition-table-example">10.2 Transition-table example</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Current</th>
+<th>Event</th>
+<th>Guard</th>
+<th>Next</th>
+<th>Durable effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AVAILABLE</td>
+<td>HoldRequested</td>
+<td>capacity still available</td>
+<td>HELD</td>
+<td>record hold ID + expiry</td>
+</tr>
+<tr>
+<td>HELD</td>
+<td>PaymentConfirmed</td>
+<td>same hold, not expired</td>
+<td>BOOKED</td>
+<td>record booking + outbox event</td>
+</tr>
+<tr>
+<td>HELD</td>
+<td>HoldExpired</td>
+<td>expiry reached</td>
+<td>AVAILABLE</td>
+<td>clear hold</td>
+</tr>
+<tr>
+<td>HELD</td>
+<td>CancelRequested</td>
+<td>same owner</td>
+<td>AVAILABLE</td>
+<td>clear hold</td>
+</tr>
+<tr>
+<td>BOOKED</td>
+<td>CancelRequested</td>
+<td>cancellation policy allows</td>
+<td>CANCELLED</td>
+<td>record refund intent</td>
+</tr>
+</tbody>
+</table></div>
+<p>Specify behavior for every state/event pair: accepted, idempotent no-op/result, rejected or deferred. Persist state and version together; two transitions based on one version cannot both commit.</p>
+<h3 id="103-side-effects-and-recovery">10.3 Side effects and recovery</h3>
+<p>If state and external side effect cannot share a transaction:</p>
+<ul>
+<li>persist intent/outbox then execute;</li>
+<li>mark resumable steps;</li>
+<li>make effects idempotent;</li>
+<li>capture causation/correlation IDs;</li>
+<li>reconcile stuck states;</li>
+<li>compensate only with a domain-valid inverse, not a blind technical rollback.</li>
+</ul>
+<p>Avoid state saying <code>PAID</code> merely because payment was requested. Model pending/authorized/failed distinctions required by recovery.</p>
+<h3 id="104-state-machine-tests">10.4 State-machine tests</h3>
+<ul>
+<li>all legal transitions;</li>
+<li>every state/event pair, including invalid pairs;</li>
+<li>guard boundaries and overlapping guards;</li>
+<li>duplicate commands/events;</li>
+<li>timeout versus success races;</li>
+<li>terminal-state behavior;</li>
+<li>persistence/restart midway;</li>
+<li>concurrent transitions with the same prior version;</li>
+<li>model-based generated command sequences.</li>
+</ul>
+<hr />
+<h2 id="11-jvm-execution-gc-and-diagnosis">11. JVM execution, GC and diagnosis</h2>
+<h3 id="111-execution-model">11.1 Execution model</h3>
+<p>A practical model is:</p>
+<pre><code class="language-text">source → bytecode → class loading → linking/verification → initialization
+       → interpretation/profile collection → JIT compilation/speculation
+       → possible deoptimization/recompilation
+</code></pre>
+<p>Class identity includes class name and defining class loader. Class-loader leaks can retain classes, metadata and application graphs after redeploy. JVMs may inline, devirtualize, scalar-replace and eliminate allocations/locks, but those are implementation-dependent optimizations—not Java language guarantees.</p>
+<p>Warm-up, tiered compilation, speculation and uncommon traps mean a short run may not represent steady state. Native-image/AOT, reflection and dynamic-code support have different trade-offs and vary by runtime/toolchain.</p>
+<h3 id="112-memory-map">11.2 Memory map</h3>
+<p>Investigate more than heap:</p>
+<ul>
+<li>Java heap/live set and allocation rate;</li>
+<li>per-thread stacks;</li>
+<li>metaspace/class metadata;</li>
+<li>code cache/JIT structures;</li>
+<li>direct byte buffers and mapped files;</li>
+<li>JNI/native libraries;</li>
+<li>GC/runtime bookkeeping;</li>
+<li>thread and socket/file-descriptor limits;</li>
+<li>container/OS page cache and memory accounting.</li>
+</ul>
+<p>Automatic GC reclaims unreachable managed memory. It does not close files/sockets and cannot reclaim reachable leaks such as unbounded caches, listeners, queues, thread-locals or class-loader-retained graphs.</p>
+<h3 id="113-gc-reasoning">11.3 GC reasoning</h3>
+<p>Choose/tune based on supported runtime and measured workload:</p>
+<ul>
+<li>pause/latency SLO;</li>
+<li>throughput/CPU budget;</li>
+<li>heap/live-set and allocation rate;</li>
+<li>object lifetime distribution and large-object behavior;</li>
+<li>container memory/headroom;</li>
+<li>collector-specific supported knobs and diagnostics.</li>
+</ul>
+<p>Do not memorize one collector as “best.” Collector design and options differ by JDK vendor/version. Reduce avoidable allocation or retained state only after evidence.</p>
+<h3 id="114-symptom-led-diagnosis">11.4 Symptom-led diagnosis</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Preserve first</th>
+<th>Differentiate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High CPU</td>
+<td>profile/JFR-like recording, GC/application logs, host CPU</td>
+<td>hot code, allocation/GC, lock spin, safepoints, kernel/native work</td>
+</tr>
+<tr>
+<td>Long latency</td>
+<td>percentiles, traces, queue/pool metrics, thread samples</td>
+<td>downstream wait, pool starvation, GC pause, lock contention, overload</td>
+</tr>
+<tr>
+<td>Hang</td>
+<td>several thread dumps over time</td>
+<td>deadlock, parked wait, stuck I/O, exhausted pool, lost signal</td>
+</tr>
+<tr>
+<td>Heap growth</td>
+<td>GC logs, histograms/dump, allocation profile</td>
+<td>leak/retention, growing workload, cache policy, insufficient collection</td>
+</tr>
+<tr>
+<td>Process memory growth with stable heap</td>
+<td>native-memory and OS/container evidence</td>
+<td>direct buffers, threads/stacks, metaspace, native library, mappings</td>
+</tr>
+<tr>
+<td>Throughput collapse</td>
+<td>arrival/concurrency/queue/rejection data</td>
+<td>saturation, retry storm, backpressure failure, database contention</td>
+</tr>
+</tbody>
+</table></div>
+<p>Preserve evidence before restarting when safe. Form a falsifiable hypothesis, change one factor and compare.</p>
+<h3 id="115-benchmark-discipline">11.5 Benchmark discipline</h3>
+<p>Use a harness such as JMH for JVM microbenchmarks so warm-up, forks, dead-code elimination and constant folding are handled deliberately. Still validate with production-like data, contention, I/O and end-to-end load. Average latency hides tails; load generators must account for coordinated omission and overload behavior.</p>
+<h3 id="116-hotspot-specifics-interviewers-still-probe">11.6 HotSpot specifics interviewers still probe</h3>
+<p>Reason version-neutrally first (§11.3), then name concrete OpenJDK HotSpot mechanisms and verify them on the target JDK.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Collector</th>
+<th>Design</th>
+<th>Typical fit</th>
+<th>Watch for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Serial</td>
+<td>Single-threaded stop-the-world young and old</td>
+<td>Tiny heaps, 1-CPU containers</td>
+<td>Pause grows with heap</td>
+</tr>
+<tr>
+<td>Parallel</td>
+<td>Multi-threaded stop-the-world; throughput-oriented</td>
+<td>Batch/throughput jobs</td>
+<td>Long full-GC pauses</td>
+</tr>
+<tr>
+<td>G1 (default on server-class machines since JDK 9)</td>
+<td>Region-based, generational; concurrent marking; mixed collections reclaim old regions; soft pause goal <code>-XX:MaxGCPauseMillis</code> (default 200 ms)</td>
+<td>General services, moderate heaps</td>
+<td>Humongous objects (≥ half a region), evacuation failure / to-space exhausted, full-GC fallback</td>
+</tr>
+<tr>
+<td>ZGC</td>
+<td>Concurrent marking <strong>and</strong> relocation via colored pointers + load barriers; pauses typically sub-millisecond and largely independent of heap size; generational since JDK 21 and the only mode from JDK 24</td>
+<td>Large heaps, strict tail latency</td>
+<td>Extra CPU and memory headroom; <strong>allocation stalls</strong> when the collector cannot keep up</td>
+</tr>
+<tr>
+<td>Shenandoah</td>
+<td>Concurrent compaction with load-reference barriers</td>
+<td>Low pause on builds that ship it</td>
+<td>Availability varies by JDK distribution</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Heap vocabulary:</strong> Eden + survivor spaces, tenuring/promotion, TLABs (thread-local bump-pointer allocation), old generation, Metaspace (native memory for class metadata; replaced PermGen in JDK 8), code cache, direct buffers.</p>
+<p><strong><code>OutOfMemoryError</code> messages map to different causes:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Message / signal</th>
+<th>Usual meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Java heap space</code></td>
+<td>Live set or retention exceeds <code>-Xmx</code>, or a legitimate workload grew</td>
+</tr>
+<tr>
+<td><code>GC overhead limit exceeded</code></td>
+<td>Parallel GC is spending nearly all its time collecting while recovering little memory</td>
+</tr>
+<tr>
+<td><code>Metaspace</code></td>
+<td>Class-loader leak (redeploys, dynamic proxies/codegen) or cap too small</td>
+</tr>
+<tr>
+<td><code>unable to create native thread</code></td>
+<td>Thread count vs <code>ulimit -u</code>/pid limit/native memory; often an unbounded executor</td>
+</tr>
+<tr>
+<td><code>Direct buffer memory</code></td>
+<td>NIO/Netty off-heap pool vs <code>-XX:MaxDirectMemorySize</code></td>
+</tr>
+<tr>
+<td>Container <code>OOMKilled</code> (exit 137) with no Java OOM</td>
+<td><strong>Process RSS</strong> (heap + metaspace + thread stacks + code cache + direct/native) exceeded the cgroup limit; heap alone is not the cause</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Container ergonomics:</strong> modern JDKs read cgroup limits. <code>-XX:MaxRAMPercentage</code> defaults to <strong>25%</strong> of the container limit for heap, so set it explicitly (commonly 50–75%) and leave headroom for non-heap memory. The CPU limit drives GC thread counts, <code>availableProcessors()</code> and common-pool sizing; <code>-XX:ActiveProcessorCount</code> overrides it.</p>
+<p><strong>Toolkit (production use only with authorization; dumps contain PII and secrets, see <code>14</code> §4):</strong></p>
+<ul>
+<li><code>jcmd &lt;pid&gt; help</code>, then <code>Thread.print</code>, <code>GC.heap_info</code>, <code>GC.class_histogram</code>, <code>GC.heap_dump</code>, <code>VM.flags</code>, <code>VM.native_memory summary</code> (requires <code>-XX:NativeMemoryTracking=summary</code> at startup), <code>JFR.start</code> / <code>JFR.dump</code>.</li>
+<li>Thread dumps (<code>jcmd Thread.print</code> / <code>jstack</code>): take 3 dumps 5–10 s apart. Look for the deadlock section, many threads <code>BLOCKED</code> on one monitor, or many <code>WAITING</code> in a pool's <code>getConnection</code>/<code>take</code>.</li>
+<li>Heap: <code>-XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=…</code>. Analyze in Eclipse MAT: dominator tree, retained versus shallow size, path to GC roots. A live-object histogram forces a full GC, so mind the pause.</li>
+<li>GC logs: unified logging <code>-Xlog:gc*:file=gc.log:time,uptime,level,tags</code>. Read pause distribution, allocation rate, live set after GC and promotion.</li>
+<li>Profiling: JFR + JDK Mission Control for low-overhead continuous recording. async-profiler for CPU/allocation/lock flame graphs without safepoint bias. <code>jstat -gcutil &lt;pid&gt; 1s</code> for quick live counters.</li>
+</ul>
+<p><strong>JIT specifics:</strong> tiered compilation (interpreter → C1 with profiling → C2 optimized), on-stack replacement, inlining limits on large methods, escape analysis/scalar replacement, deoptimization on failed speculation (<code>-XX:+PrintCompilation</code> to observe). Warm-up explains why the first minutes after deploy are slower (link <code>13</code> §7).</p>
+<p><strong>Class loading:</strong> parent-first delegation, bootstrap → platform (formerly extension) → application loader. Servlet containers and plugin systems may use child-first loaders.</p>
+<ul>
+<li><code>ClassNotFoundException</code>: explicit lookup by name failed.</li>
+<li><code>NoClassDefFoundError</code>: the class was present at compile time but is missing at runtime, <strong>or</strong> its static initializer failed earlier.</li>
+<li><code>NoSuchMethodError</code> / <code>LinkageError</code>: usually conflicting dependency versions. Diagnose with <code>mvn dependency:tree</code> / <code>gradle dependencies</code> and <code>-verbose:class</code>.</li>
+</ul>
+<p><strong>Probe questions:</strong></p>
+<ul>
+<li>Choose G1 or ZGC for a 32 GB heap with a 50 ms p99 SLO. What evidence would change your choice?</li>
+<li>Pod OOMKilled, heap graphs flat at 60%. What is your next evidence?</li>
+<li>p99 spikes every few minutes. How do you tell GC pauses from safepoint, lock or downstream waits?</li>
+<li>Service hangs with low CPU. Walk through three thread dumps.</li>
+</ul>
+<hr />
+<h2 id="12-safe-refactoring-and-advanced-testing">12. Safe refactoring and advanced testing</h2>
+<h3 id="121-refactoring-safety-protocol">12.1 Refactoring safety protocol</h3>
+<ol>
+<li>Define observable behavior: outputs, exceptions, ordering, timing, queries, side effects, synchronization and resource use.</li>
+<li>Add characterization/contract tests at the stable seam.</li>
+<li>Add observability for production equivalence where tests are insufficient.</li>
+<li>Separate structural change from intended behavior change.</li>
+<li>Make small compilable transformations; keep rollback possible.</li>
+<li>For large replacement, use branch by abstraction, shadow comparison or dual-read/write only with a reconciliation plan.</li>
+<li>Roll out gradually and delete the old path after evidence and rollback windows close.</li>
+</ol>
+<p>A refactor can accidentally change lock scope, callback timing, flush/query count, exception type, iteration order or allocation profile. “Tests pass” is evidence only for behavior the tests observe.</p>
+<h3 id="122-advanced-testing-portfolio">12.2 Advanced testing portfolio</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Best use</th>
+<th>Common trap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Characterization test</td>
+<td>Capture legacy behavior before change</td>
+<td>Freezing accidental defects without classifying them</td>
+</tr>
+<tr>
+<td>Property-based test</td>
+<td>Broad invariant/algebra coverage</td>
+<td>Weak generators or properties that restate implementation</td>
+</tr>
+<tr>
+<td>Model-based test</td>
+<td>Stateful systems and transition sequences</td>
+<td>Reference model as complicated as production code</td>
+</tr>
+<tr>
+<td>Mutation test</td>
+<td>Evaluate fault-detection strength</td>
+<td>Treating score as target without examining survivors</td>
+</tr>
+<tr>
+<td>Contract test</td>
+<td>Multiple implementations or consumers/providers</td>
+<td>Missing semantic/version scenarios</td>
+</tr>
+<tr>
+<td>Concurrency stress/jcstress-style test</td>
+<td>Memory-model races and linearization</td>
+<td>Assuming one successful run proves correctness</td>
+</tr>
+<tr>
+<td>Integration test with real DB semantics</td>
+<td>Transactions, mappings and query behavior</td>
+<td>Test transaction rollback hiding commit-time behavior</td>
+</tr>
+<tr>
+<td>Virtual-time async test</td>
+<td>Deadlines, retries, scheduling</td>
+<td>Mixing virtual and wall-clock time</td>
+</tr>
+<tr>
+<td>Load/soak test</td>
+<td>Capacity, tails, leaks and recovery</td>
+<td>Testing only happy steady state without saturation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Avoid sleeps for synchronization. Coordinate phases with barriers/latches or controllable schedulers. Capture random seed, schedule and environment for reproduction. Treat flakiness as a defect; quarantine only with an owner and expiry.</p>
+<hr />
+<h2 id="13-worked-scenarios">13. Worked scenarios</h2>
+<h3 id="scenario-a-linearizable-seat-hold-with-expiry">Scenario A: Linearizable seat hold with expiry</h3>
+<p><strong>Prompt:</strong> Design an in-memory seat inventory that supports concurrent hold, confirm and expiration.</p>
+<p><strong>Contract and invariants</strong></p>
+<ul>
+<li>A seat has at most one active hold or confirmed booking.</li>
+<li>A hold uses an injected monotonic/time abstraction and has identity plus expiry.</li>
+<li><code>tryHold(seat, customer, requestId)</code> is atomic and idempotent for the request ID.</li>
+<li>Confirm succeeds only for the matching active hold.</li>
+<li>Expiry and confirm racing against the same version have one winner.</li>
+</ul>
+<p><strong>Design</strong></p>
+<ul>
+<li>Keep immutable <code>SeatState</code> in an <code>AtomicReference</code> per seat, or use one lock per bounded seat entry.</li>
+<li>A successful CAS or locked state assignment is the linearization point.</li>
+<li>Compute decision without side effects; after state success, persist/publish using an outbox in a durable version.</li>
+<li>Expiration is a command carrying expected hold identity; stale timers become harmless no-ops.</li>
+<li>Bound per-seat lock/state retention; do not create an unbounded lock map without cleanup.</li>
+</ul>
+<p><strong>Follow-ups</strong></p>
+<ul>
+<li>Multi-seat all-or-nothing booking changes the atomic boundary; define lock ordering or move atomicity to a database transaction.</li>
+<li>Across partitions/services, offer reservation semantics rather than claiming global linearizability.</li>
+<li>Stress with concurrent hold/confirm/expire commands and assert conservation/uniqueness.</li>
+</ul>
+<h3 id="scenario-b-async-price-aggregation-under-overload">Scenario B: Async price aggregation under overload</h3>
+<p><strong>Prompt:</strong> Query three providers, return the best valid quote within 300 ms and avoid overload.</p>
+<p><strong>Design answer</strong></p>
+<ul>
+<li>Carry one deadline through all calls; derive remaining time per operation.</li>
+<li>Bound each provider's concurrency separately; rejection is explicit and measured.</li>
+<li>Fork calls concurrently and cancel unnecessary siblings once policy is satisfied, while recognizing client cancellation may not stop remote processing.</li>
+<li>Validate/provider-map responses behind anti-corruption adapters.</li>
+<li>Define partial-result policy: best available quote, or fail if mandatory provider unavailable.</li>
+<li>Retry only selected transient failures within remaining budget, with jitter and idempotent requests.</li>
+<li>Propagate correlation/security context explicitly and record provider latency, timeout, rejection and cancellation.</li>
+<li>A structured task scope expresses lifetime if supported by the target Java release; otherwise implement equivalent ownership with explicit futures/executor cleanup.</li>
+</ul>
+<p><strong>Trap:</strong> putting blocking provider calls on a shared common pool and adding an unbounded queue hides saturation until tail latency and memory collapse.</p>
+<h3 id="scenario-c-evolving-a-payment-library">Scenario C: Evolving a payment library</h3>
+<p><strong>Prompt:</strong> Add richer decline details without breaking existing clients.</p>
+<p><strong>Analysis</strong></p>
+<ul>
+<li>Inventory source, binary, behavioral and wire contracts, supported Java versions and SPI implementers.</li>
+<li>Do not replace <code>boolean charge()</code> in place.</li>
+<li>Introduce a new result-returning method/type, or a versioned interface, with an adapter preserving old semantics.</li>
+<li>If adding a default method, verify implementer conflicts and whether a safe default can preserve the contract.</li>
+<li>Keep result types immutable and forward-compatible; define unknown reason handling.</li>
+<li>Deprecate old API with migration example; run binary/API diff and downstream contract suites.</li>
+<li>Avoid removing the old path until usage and support window allow it.</li>
+</ul>
+<p><strong>Lifecycle follow-up:</strong> if the client owns threads/connections, document builder ownership, thread safety, close/drain behavior and whether caller-supplied executors are ever closed (usually not).</p>
+<h3 id="scenario-d-jpa-order-aggregate-and-duplicate-messages">Scenario D: JPA order aggregate and duplicate messages</h3>
+<p><strong>Prompt:</strong> Consume <code>AuthorizeOrder</code>, update an order and emit <code>OrderAuthorized</code> exactly once.</p>
+<p><strong>Precise answer</strong></p>
+<ul>
+<li>“Exactly once” end to end is usually not available as a blanket guarantee; define effectively-once business outcome.</li>
+<li>In one database transaction, insert/verify an inbox idempotency record, load aggregate, apply command with optimistic version and append outbox event.</li>
+<li>A duplicate command returns the stored prior outcome/no-op.</li>
+<li>Commit makes state plus outbox durable. A relay publishes at least once; consumer deduplicates by event identity.</li>
+<li>Retry optimistic conflict by reloading and re-evaluating, not by replaying an already-issued external side effect.</li>
+<li>Keep ORM entities inside the transaction. Use a projection for reads; inspect SQL for N+1.</li>
+</ul>
+<p><strong>Invariant:</strong> an authorized order has a matching authorization reference, and transition from terminal cancelled state is rejected.</p>
+<h3 id="scenario-e-workflow-with-external-refund">Scenario E: Workflow with external refund</h3>
+<p><strong>Prompt:</strong> Cancellation updates booking state and requests a refund from another service.</p>
+<p><strong>State model</strong></p>
+<pre><code class="language-text">BOOKED --CancelAccepted--&gt; CANCELLATION_PENDING
+CANCELLATION_PENDING --RefundSucceeded--&gt; CANCELLED
+CANCELLATION_PENDING --RefundFailedRetryable--&gt; CANCELLATION_PENDING
+CANCELLATION_PENDING --RefundFailedFinal--&gt; MANUAL_REVIEW
+</code></pre>
+<p>Persist the cancellation decision and outbox command atomically. The refund request carries an idempotency key. Duplicate success events are idempotent; optimistic versioning resolves races. Reconciliation finds pending items older than an SLO. Do not mark <code>CANCELLED</code> before the domain's required refund condition is satisfied.</p>
+<h3 id="scenario-f-production-memory-growth">Scenario F: Production memory growth</h3>
+<p><strong>Prompt:</strong> Container RSS grows until restart, but heap after GC is stable.</p>
+<p><strong>Investigation</strong></p>
+<ol>
+<li>Preserve container/OS memory, heap/GC evidence, thread count, direct-buffer metrics, class/metaspace and native-memory data where available.</li>
+<li>Check thread growth/stacks, direct or mapped buffers, JNI/native libraries, metaspace/class-loader churn and allocator/page-cache behavior.</li>
+<li>Compare growth rate with workload and lifecycle operations.</li>
+<li>Capture before/after evidence and form one hypothesis.</li>
+<li>Do not increase heap blindly; it may reduce native headroom and accelerate process termination.</li>
+</ol>
+<hr />
+<h2 id="14-evaluation-rubric">14. Evaluation rubric</h2>
+<p>Score each dimension from 0–4. A strong senior answer averages at least 3 with no zero in correctness; lead/architect answers should also score strongly in evolution, operations and boundary reasoning.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:right">Score</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td>Missing or materially incorrect</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td>Names terms/APIs but cannot connect them to guarantees</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>Plausible design with important unstated assumptions or failure gaps</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>Correct, explicit trade-offs, testable contract and practical implementation</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>Handles adversarial follow-ups, evolution/operations and teaches the reasoning clearly</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Evidence for a 3–4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contracts/invariants</td>
+<td>States pre/postconditions, ownership, invalid states and failure atomicity</td>
+</tr>
+<tr>
+<td>Object design</td>
+<td>Defends responsibility assignment, equality/subtyping and change seams</td>
+</tr>
+<tr>
+<td>Concurrency/JMM</td>
+<td>Separates atomicity/visibility/order; identifies happens-before and linearization</td>
+</tr>
+<tr>
+<td>Progress/cancellation</td>
+<td>Defines blocking/progress, deadlines, interruption and cleanup</td>
+</tr>
+<tr>
+<td>Async/reactive</td>
+<td>Bounds resources; explains demand, retry, ordering and context propagation</td>
+</tr>
+<tr>
+<td>DDD</td>
+<td>Separates contexts, sizes aggregate by invariants and handles cross-aggregate consistency</td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>Correct persistence-context/flush/loading/locking model and generated-query awareness</td>
+</tr>
+<tr>
+<td>State machine</td>
+<td>Explicit transition semantics, duplicate/race behavior and recovery</td>
+</tr>
+<tr>
+<td>API evolution</td>
+<td>Covers source/binary/behavior/data compatibility and lifecycle</td>
+</tr>
+<tr>
+<td>JVM diagnosis</td>
+<td>Uses symptom-led evidence; separates heap/native/CPU/locks/GC</td>
+</tr>
+<tr>
+<td>Testing/refactoring</td>
+<td>Chooses advanced techniques and preserves observable semantics incrementally</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>Assumptions, rejected alternatives, residual risks and version baseline are explicit</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="red-flags">Red flags</h3>
+<ul>
+<li>“<code>volatile</code> makes it thread-safe” without naming the invariant/compound operation.</li>
+<li>“ConcurrentHashMap solves concurrency” around multi-step actions.</li>
+<li>An unbounded queue, cache, retry loop or thread creation policy.</li>
+<li>Catching interruption and continuing silently.</li>
+<li>Treating virtual threads as removal of capacity limits.</li>
+<li>Marking an external side effect complete before reliable evidence.</li>
+<li>Calling every entity graph an aggregate or every service a bounded context.</li>
+<li>Using eager loading/Open Session in View as a universal N+1 fix.</li>
+<li>Claiming semantic versioning or default methods guarantee compatibility.</li>
+<li>Choosing GC flags before collecting workload evidence.</li>
+<li>Sleep-based concurrency tests or “ran it 100 times” as a proof.</li>
+<li>Mentioning a Java feature without checking the target JDK/support status.</li>
+</ul>
+<hr />
+<h2 id="15-tracked-drills">15. Tracked drills</h2>
+<p>Use <code>Not started → Drafted → Timed → Reviewed → Repeated</code> and retain links/notes in the Evidence column. Repeat a drill when the same weakness appears in two mock interviews.</p>
+<h3 id="a-explanation-drills-812-minutes-each">A. Explanation drills (8–12 minutes each)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">Done</th>
+<th>Drill</th>
+<th>Required proof</th>
+<th>Status</th>
+<th>Evidence / next action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td>Explain safe publication and constructor escape</td>
+<td>Three safe mechanisms + one broken example</td>
+<td>Not started</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td>Defend one linearizable <code>tryReserve</code></td>
+<td>Sequential spec + linearization point + progress</td>
+<td>Not started</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td>Compare lock, CAS and actor/thread confinement</td>
+<td>Invariant and workload-based choice</td>
+<td>Not started</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td>Explain cancellation through three async layers</td>
+<td>Deadline, interruption, cleanup and side effects</td>
+<td>Not started</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td>Explain backpressure to a non-reactive interviewer</td>
+<td>Bounded policy and overload example</td>
+<td>Not started</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td>Review a subtype for LSP</td>
+<td>Preconditions, postconditions, history and failures</td>
+<td>Not started</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td>Draw a context map for checkout</td>
+<td>Relationship types and translation ownership</td>
+<td>Not started</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td>Explain persistence context and <code>merge</code></td>
+<td>Managed/detached, flush vs commit, stale state</td>
+<td>Not started</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td>Diagnose stable heap + growing RSS</td>
+<td>Evidence tree, not a guessed fix</td>
+<td>Not started</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td>Evolve a public interface safely</td>
+<td>Five compatibility dimensions + migration</td>
+<td>Not started</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="b-design-drills-3045-minutes-each">B. Design drills (30–45 minutes each)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">Done</th>
+<th>Drill</th>
+<th>Acceptance checks</th>
+<th>Status</th>
+<th>Score / notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td>Concurrent expiring cache</td>
+<td>Bounded size, atomic load, expiry races, lifecycle, metrics</td>
+<td>Not started</td>
+<td>/4</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td>Seat hold/booking</td>
+<td>Statechart, linearization, idempotency, optimistic conflict</td>
+<td>Not started</td>
+<td>/4</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td>Plugin-based pricing SDK</td>
+<td>Minimal SPI, ordering, isolation, lifecycle, compatibility</td>
+<td>Not started</td>
+<td>/4</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td>Async quote aggregator</td>
+<td>Deadline, partial results, cancellation, provider bulkheads</td>
+<td>Not started</td>
+<td>/4</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td>Order aggregate in JPA</td>
+<td>Invariants, transaction, loading plan, outbox, equality</td>
+<td>Not started</td>
+<td>/4</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td>Reactive event processor</td>
+<td>Demand, ordering, retry, poison events, bounded buffers</td>
+<td>Not started</td>
+<td>/4</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td>Legacy refactor plan</td>
+<td>Characterization, branch by abstraction, rollout/rollback</td>
+<td>Not started</td>
+<td>/4</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td>JVM incident triage</td>
+<td>Symptom tree and exact evidence to preserve</td>
+<td>Not started</td>
+<td>/4</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c-adversarial-follow-ups">C. Adversarial follow-ups</h3>
+<p>For each completed design, answer all of these without changing guarantees accidentally:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> What if the same request arrives twice concurrently?</li>
+<li class="task"><input type="checkbox" class="chk"> What if cancellation arrives after the external system already completed?</li>
+<li class="task"><input type="checkbox" class="chk"> What is the maximum queue/cache/thread/connection usage?</li>
+<li class="task"><input type="checkbox" class="chk"> Which operation is linearizable, and which is deliberately eventual?</li>
+<li class="task"><input type="checkbox" class="chk"> What happens during shutdown and partial startup failure?</li>
+<li class="task"><input type="checkbox" class="chk"> Can an old binary/data reader coexist with the new writer?</li>
+<li class="task"><input type="checkbox" class="chk"> What if persistence flush fails after in-memory mutation?</li>
+<li class="task"><input type="checkbox" class="chk"> Which metrics distinguish slow dependency from local saturation?</li>
+<li class="task"><input type="checkbox" class="chk"> What changes if the target Java version lacks the proposed feature?</li>
+<li class="task"><input type="checkbox" class="chk"> How is the design tested without sleeps or production-only assumptions?</li>
+</ul>
+<h3 id="d-weekly-scorecard">D. Weekly scorecard</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Week</th>
+<th style="text-align:right">Timed designs completed</th>
+<th>Lowest rubric dimension</th>
+<th style="text-align:center">Failure reproduced?</th>
+<th>Improvement drill</th>
+<th style="text-align:right">Re-score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align:right">0</td>
+<td>—</td>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td>—</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align:right">0</td>
+<td>—</td>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td>—</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align:right">0</td>
+<td>—</td>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td>—</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align:right">0</td>
+<td>—</td>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td>—</td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="exit-criteria">Exit criteria</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Two timed designs score at least 3 in every rubric dimension.</li>
+<li class="task"><input type="checkbox" class="chk"> One concurrency design identifies its linearization point and happens-before argument without prompting.</li>
+<li class="task"><input type="checkbox" class="chk"> One persistence design explains generated SQL/query shape and commit-time failure behavior.</li>
+<li class="task"><input type="checkbox" class="chk"> One API evolution answer covers source, binary, behavioral, wire/data and operational compatibility.</li>
+<li class="task"><input type="checkbox" class="chk"> One statechart handles duplicate events, timeout races and external side-effect recovery.</li>
+<li class="task"><input type="checkbox" class="chk"> One JVM diagnosis starts from evidence and distinguishes heap from native memory.</li>
+<li class="task"><input type="checkbox" class="chk"> Every version-dependent feature is paired with a baseline/fallback statement.</li>
+</ul>
+</article>
+<nav class="pn"><a href="11-distributed-data-and-global-platform-mechanics.html">← Distributed Data and Global Platform Mechanics</a><a href="13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#1-role-expectations">1. Role expectations</a></li><li class="l3"><a href="#interview-answer-spine">Interview answer spine</a></li><li class="l2"><a href="#2-object-contracts-and-representation-invariants">2. Object contracts and representation invariants</a></li><li class="l3"><a href="#21-contract-vocabulary">2.1 Contract vocabulary</a></li><li class="l3"><a href="#22-make-invalid-states-hard-to-represent">2.2 Make invalid states hard to represent</a></li><li class="l3"><a href="#23-equality-identity-and-ordering">2.3 Equality, identity and ordering</a></li><li class="l3"><a href="#24-behavioral-subtyping">2.4 Behavioral subtyping</a></li><li class="l3"><a href="#25-variance-and-generic-api-design">2.5 Variance and generic API design</a></li><li class="l3"><a href="#contract-review-questions">Contract review questions</a></li><li class="l2"><a href="#3-responsibility-assignment-solid-grasp-and-change-seams">3. Responsibility assignment: SOLID, GRASP and change seams</a></li><li class="l2"><a href="#4-strategic-ddd-and-aggregate-correctness">4. Strategic DDD and aggregate correctness</a></li><li class="l3"><a href="#41-from-language-to-boundaries">4.1 From language to boundaries</a></li><li class="l3"><a href="#42-context-map-relationships">4.2 Context-map relationships</a></li><li class="l3"><a href="#43-aggregate-correctness">4.3 Aggregate correctness</a></li><li class="l3"><a href="#44-domain-events-and-reliable-publication">4.4 Domain events and reliable publication</a></li><li class="l2"><a href="#5-jpapersistence-mechanics-without-abstraction-leaks">5. JPA/persistence mechanics without abstraction leaks</a></li><li class="l3"><a href="#51-persistence-context-mental-model">5.1 Persistence context mental model</a></li><li class="l3"><a href="#52-loading-and-query-shape">5.2 Loading and query shape</a></li><li class="l3"><a href="#53-transactions-and-isolation">5.3 Transactions and isolation</a></li><li class="l3"><a href="#54-equality-and-bulk-operations">5.4 Equality and bulk operations</a></li><li class="l3"><a href="#55-schema-evolution">5.5 Schema evolution</a></li><li class="l3"><a href="#56-spring-container-proxy-and-transaction-mechanics">5.6 Spring container, proxy and transaction mechanics</a></li><li class="l2"><a href="#6-libraryapi-evolution-and-lifecycle">6. Library/API evolution and lifecycle</a></li><li class="l3"><a href="#61-compatibility-dimensions">6.1 Compatibility dimensions</a></li><li class="l3"><a href="#62-evolution-discipline">6.2 Evolution discipline</a></li><li class="l3"><a href="#63-lifecycle-contract">6.3 Lifecycle contract</a></li><li class="l2"><a href="#7-java-memory-model-and-concurrent-correctness">7. Java Memory Model and concurrent correctness</a></li><li class="l3"><a href="#71-three-separate-questions">7.1 Three separate questions</a></li><li class="l3"><a href="#72-happens-before-edges-worth-stating">7.2 Happens-before edges worth stating</a></li><li class="l3"><a href="#73-safe-publication">7.3 Safe publication</a></li><li class="l3"><a href="#74-linearizability-and-compound-operations">7.4 Linearizability and compound operations</a></li><li class="l3"><a href="#75-progress-vocabulary">7.5 Progress vocabulary</a></li><li class="l3"><a href="#76-locks-versus-atomics">7.6 Locks versus atomics</a></li><li class="l2"><a href="#8-cancellation-structured-concurrency-and-resource-bounds">8. Cancellation, structured concurrency and resource bounds</a></li><li class="l3"><a href="#81-cooperative-cancellation">8.1 Cooperative cancellation</a></li><li class="l3"><a href="#82-executors-and-overload">8.2 Executors and overload</a></li><li class="l3"><a href="#83-virtual-threads-and-structured-lifetimes">8.3 Virtual threads and structured lifetimes</a></li><li class="l2"><a href="#9-async-and-reactive-design">9. Async and reactive design</a></li><li class="l3"><a href="#91-completablefuture-design-review">9.1 CompletableFuture design review</a></li><li class="l3"><a href="#92-reactive-streams-protocol">9.2 Reactive Streams protocol</a></li><li class="l3"><a href="#93-backpressure-decisions">9.3 Backpressure decisions</a></li><li class="l3"><a href="#94-hotcold-and-retry-semantics">9.4 Hot/cold and retry semantics</a></li><li class="l2"><a href="#10-state-machines-and-statecharts">10. State machines and statecharts</a></li><li class="l3"><a href="#101-model-elements">10.1 Model elements</a></li><li class="l3"><a href="#102-transition-table-example">10.2 Transition-table example</a></li><li class="l3"><a href="#103-side-effects-and-recovery">10.3 Side effects and recovery</a></li><li class="l3"><a href="#104-state-machine-tests">10.4 State-machine tests</a></li><li class="l2"><a href="#11-jvm-execution-gc-and-diagnosis">11. JVM execution, GC and diagnosis</a></li><li class="l3"><a href="#111-execution-model">11.1 Execution model</a></li><li class="l3"><a href="#112-memory-map">11.2 Memory map</a></li><li class="l3"><a href="#113-gc-reasoning">11.3 GC reasoning</a></li><li class="l3"><a href="#114-symptom-led-diagnosis">11.4 Symptom-led diagnosis</a></li><li class="l3"><a href="#115-benchmark-discipline">11.5 Benchmark discipline</a></li><li class="l3"><a href="#116-hotspot-specifics-interviewers-still-probe">11.6 HotSpot specifics interviewers still probe</a></li><li class="l2"><a href="#12-safe-refactoring-and-advanced-testing">12. Safe refactoring and advanced testing</a></li><li class="l3"><a href="#121-refactoring-safety-protocol">12.1 Refactoring safety protocol</a></li><li class="l3"><a href="#122-advanced-testing-portfolio">12.2 Advanced testing portfolio</a></li><li class="l2"><a href="#13-worked-scenarios">13. Worked scenarios</a></li><li class="l3"><a href="#scenario-a-linearizable-seat-hold-with-expiry">Scenario A: Linearizable seat hold with expiry</a></li><li class="l3"><a href="#scenario-b-async-price-aggregation-under-overload">Scenario B: Async price aggregation under overload</a></li><li class="l3"><a href="#scenario-c-evolving-a-payment-library">Scenario C: Evolving a payment library</a></li><li class="l3"><a href="#scenario-d-jpa-order-aggregate-and-duplicate-messages">Scenario D: JPA order aggregate and duplicate messages</a></li><li class="l3"><a href="#scenario-e-workflow-with-external-refund">Scenario E: Workflow with external refund</a></li><li class="l3"><a href="#scenario-f-production-memory-growth">Scenario F: Production memory growth</a></li><li class="l2"><a href="#14-evaluation-rubric">14. Evaluation rubric</a></li><li class="l3"><a href="#red-flags">Red flags</a></li><li class="l2"><a href="#15-tracked-drills">15. Tracked drills</a></li><li class="l3"><a href="#a-explanation-drills-812-minutes-each">A. Explanation drills (8–12 minutes each)</a></li><li class="l3"><a href="#b-design-drills-3045-minutes-each">B. Design drills (30–45 minutes each)</a></li><li class="l3"><a href="#c-adversarial-follow-ups">C. Adversarial follow-ups</a></li><li class="l3"><a href="#d-weekly-scorecard">D. Weekly scorecard</a></li><li class="l3"><a href="#exit-criteria">Exit criteria</a></li></ul></aside>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/items.js"></script>
+<script src="../assets/pages.js"></script>
+<script src="../assets/app.js"></script>
+</body></html>

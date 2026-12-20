@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 — Portfolio Strategy and Multi-Year Ownership · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for 02 — Portfolio Strategy and Multi-Year Ownership.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-root="../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" class="active">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../index.html">Home</a> › Senior Architect Curriculum</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><h1 id="02--portfolio-strategy-and-multi-year-ownership">02 — Portfolio Strategy and Multi-Year Ownership</h1>
+<blockquote>
+<p>Architecture strategy is a set of choices about where to invest, what not to do, how capabilities should evolve, and how evidence will change the plan. A roadmap is useful only when it connects outcomes, dependencies, capacity, risk, and explicit decision points.</p>
+</blockquote>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>By the end of this page, you should be able to:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Diagnose a system landscape as a portfolio of business capabilities, not a catalog of technologies.</li>
+<li class="task"><input type="checkbox" class="chk"> Translate business goals into measurable architecture outcomes and guardrails.</li>
+<li class="task"><input type="checkbox" class="chk"> compare invest, contain, consolidate, modernize, replace, buy, and retire options.</li>
+<li class="task"><input type="checkbox" class="chk"> Sequence initiatives across horizons while preserving reversibility and delivery capacity.</li>
+<li class="task"><input type="checkbox" class="chk"> Balance customer value, risk reduction, economics, and learning in funding decisions.</li>
+<li class="task"><input type="checkbox" class="chk"> Design governance that accelerates decisions without becoming a central approval queue.</li>
+<li class="task"><input type="checkbox" class="chk"> Connect architecture to ownership boundaries, skills, and team topology.</li>
+<li class="task"><input type="checkbox" class="chk"> Adapt a multi-year direction when evidence invalidates assumptions.</li>
+<li class="task"><input type="checkbox" class="chk"> Present the strategy at executive, portfolio, and engineering levels.</li>
+</ul>
+<h2 id="1-what-an-architecture-strategy-contains">1. What an architecture strategy contains</h2>
+<p>A strategy is not a target-state diagram, project inventory, trend forecast, or technology mandate. It contains:</p>
+<ol>
+<li><strong>Diagnosis:</strong> the few conditions that explain current outcomes.</li>
+<li><strong>Intent:</strong> the measurable outcomes and capabilities needed.</li>
+<li><strong>Choices:</strong> where to concentrate resources and what not to pursue.</li>
+<li><strong>Principles:</strong> rules for repeated decisions, including exception conditions.</li>
+<li><strong>Portfolio:</strong> coherent bets, dependencies, owners, and capacity allocation.</li>
+<li><strong>Transition:</strong> safe intermediate states and sequencing constraints.</li>
+<li><strong>Operating model:</strong> ownership, governance, funding, skills, and support.</li>
+<li><strong>Evidence:</strong> leading indicators, lagging outcomes, review cadence, and pivot triggers.</li>
+</ol>
+<h3 id="detailed-subtopics">Detailed subtopics</h3>
+<ul>
+<li>Capability mapping and value streams.</li>
+<li>Current-state health, lifecycle, ownership, and dependency analysis.</li>
+<li>Business and architecture outcome trees.</li>
+<li>Quality-attribute scenarios and fitness functions.</li>
+<li>Portfolio segmentation and initiative scoring.</li>
+<li>Build vs buy vs open source vs reuse vs retire.</li>
+<li>Platform strategy, golden paths, and adoption economics.</li>
+<li>Data, integration, and API strategy.</li>
+<li>Technical debt and lifecycle investment.</li>
+<li>Multi-region, regulatory, and vendor constraints.</li>
+<li>Capacity allocation, funding horizons, and dual-run cost.</li>
+<li>Roadmap sequencing, optionality, and real-options thinking.</li>
+<li>Governance, decision rights, exception handling, and escalation.</li>
+<li>Architecture aligned with team boundaries and cognitive load.</li>
+<li>Outcome measurement, strategy review, and sunset criteria.</li>
+</ul>
+<p>For the source syllabus behind these topics, see <a href="../sources/sd/hld/01-topics-and-subtopics.html#part-q-cost--efficiency-finops">HLD Part Q: cost and efficiency</a> and <a href="../sources/sd/hld/01-topics-and-subtopics.html#part-r-architect--leadership-topics--lead-d-architect-l">Part R: Architect and leadership topics</a>.</p>
+<h2 id="2-start-with-diagnosis-not-aspiration">2. Start with diagnosis, not aspiration</h2>
+<h3 id="21-landscape-model">2.1 Landscape model</h3>
+<p>Map each business capability, then attach systems. This avoids allowing current application boundaries to define the future.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Business owner</th>
+<th>Technical owner</th>
+<th>Customer outcome</th>
+<th>Systems/data</th>
+<th>Health</th>
+<th>Change demand</th>
+<th>Risk</th>
+<th>Unit cost</th>
+<th>Lifecycle intent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Example: order promise</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Invest / contain / retire</td>
+</tr>
+</tbody>
+</table></div>
+<p>Health should include:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Customer fitness: quality, latency, availability, accessibility, trust.</li>
+<li class="task"><input type="checkbox" class="chk"> Delivery fitness: lead time, deploy frequency, change failure, dependency waits.</li>
+<li class="task"><input type="checkbox" class="chk"> Operational fitness: SLO, incidents, toil, supportability, recovery evidence.</li>
+<li class="task"><input type="checkbox" class="chk"> Security/privacy fitness: exposure, data sprawl, control gaps, audit evidence.</li>
+<li class="task"><input type="checkbox" class="chk"> Economic fitness: unit cost, idle capacity, licenses, egress, labor, dual run.</li>
+<li class="task"><input type="checkbox" class="chk"> Evolution fitness: modularity, compatibility, testability, vendor exit, skills.</li>
+</ul>
+<h3 id="22-causal-diagnosis">2.2 Causal diagnosis</h3>
+<p>Avoid “legacy technology” as the diagnosis. Ask five levels deeper:</p>
+<ul>
+<li>What outcome is poor?</li>
+<li>Which constraint or feedback loop causes it?</li>
+<li>Is the bottleneck technical, organizational, process, policy, skill, or incentive?</li>
+<li>Which evidence distinguishes root cause from symptom?</li>
+<li>What intervention changes the constraint with the least irreversible commitment?</li>
+</ul>
+<p>Example:</p>
+<blockquote>
+<p><strong>Symptom:</strong> releases take eight weeks.<br />
+<strong>Weak diagnosis:</strong> monolith.<br />
+<strong>Better diagnosis:</strong> tightly coupled release validation and shared data ownership cause twelve teams to synchronize; deployment mechanics are not the main bottleneck.<br />
+<strong>Implication:</strong> establish bounded ownership and contract tests before extracting services.</p>
+</blockquote>
+<p>The monolith/microservices trade-off is summarized in <a href="../sources/sd/hld/02-core-concepts-and-tradeoffs.html#74-monolith-vs-microservices">HLD core trade-offs</a>.</p>
+<h2 id="3-architect-decision-framework-choices">3. Architect decision framework: CHOICES</h2>
+<p>Use <strong>CHOICES</strong> for portfolio decisions.</p>
+<ol>
+<li><strong>C — Capability outcome:</strong> Which business capability and metric must change?</li>
+<li><strong>H — Health and horizon:</strong> What is the baseline, urgency, lifecycle state, and planning horizon?</li>
+<li><strong>O — Options and opportunity cost:</strong> Compare credible alternatives and displaced work.</li>
+<li><strong>I — Interdependencies:</strong> Identify data, contract, team, vendor, regulatory, and sequencing dependencies.</li>
+<li><strong>C — Capacity and cost:</strong> Include build, migration, dual-run, support, skills, and exit costs.</li>
+<li><strong>E — Evidence and experiments:</strong> Name assumptions, cheap tests, leading indicators, and review dates.</li>
+<li><strong>S — Sequencing and stewardship:</strong> Define transition states, owners, decision rights, and sunset gates.</li>
+</ol>
+<h3 id="31-portfolio-option-set">3.1 Portfolio option set</h3>
+<p>Do not reduce every problem to “modernize.” Consider:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Appropriate when</th>
+<th>Hidden cost to test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Invest</strong></td>
+<td>Capability differentiates and demand is growing</td>
+<td>Long-term ownership and opportunity cost</td>
+</tr>
+<tr>
+<td><strong>Contain</strong></td>
+<td>Stable capability has acceptable economics but high change risk</td>
+<td>Boundary maintenance and skill scarcity</td>
+</tr>
+<tr>
+<td><strong>Consolidate</strong></td>
+<td>Duplication creates material cost/risk and requirements overlap</td>
+<td>Migration, local exceptions, concentration risk</td>
+</tr>
+<tr>
+<td><strong>Modularize</strong></td>
+<td>Coupling blocks independent change</td>
+<td>New contracts, ownership, distributed complexity</td>
+</tr>
+<tr>
+<td><strong>Re-platform</strong></td>
+<td>Operating substrate constrains reliability, delivery, or compliance</td>
+<td>Functional parity, retraining, dual run</td>
+</tr>
+<tr>
+<td><strong>Replace / buy</strong></td>
+<td>Capability is non-differentiating and market offering fits</td>
+<td>Integration, data portability, roadmap dependence, exit cost</td>
+</tr>
+<tr>
+<td><strong>Retire</strong></td>
+<td>Outcome is no longer needed or served elsewhere</td>
+<td>Hidden consumers, records, legal retention</td>
+</tr>
+<tr>
+<td><strong>Defer</strong></td>
+<td>Evidence is insufficient or another dependency dominates</td>
+<td>Growing debt and lost option value</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32-weighted-decision-matrix">3.2 Weighted decision matrix</h3>
+<p>Use a matrix to make disagreement inspectable, not to automate judgment.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align:right">Weight</th>
+<th style="text-align:right">Option A</th>
+<th style="text-align:right">Option B</th>
+<th style="text-align:right">Option C</th>
+<th>Evidence/confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer outcome</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td></td>
+</tr>
+<tr>
+<td>Time to first value</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td></td>
+</tr>
+<tr>
+<td>Strategic differentiation</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td></td>
+</tr>
+<tr>
+<td>Reliability/DR</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td></td>
+</tr>
+<tr>
+<td>Security/privacy/compliance</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td></td>
+</tr>
+<tr>
+<td>Three-year TCO</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td></td>
+</tr>
+<tr>
+<td>Migration feasibility</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td></td>
+</tr>
+<tr>
+<td>Skills/operability</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td></td>
+</tr>
+<tr>
+<td>Reversibility/exit</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td></td>
+</tr>
+<tr>
+<td>Ecosystem leverage</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Checks:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Scores cite evidence or an explicit assumption.</li>
+<li class="task"><input type="checkbox" class="chk"> Weight sensitivity is tested; small weight changes should not silently flip the decision.</li>
+<li class="task"><input type="checkbox" class="chk"> Knockout constraints are separate from weighted preferences.</li>
+<li class="task"><input type="checkbox" class="chk"> Stakeholders agree on criteria before seeing preferred-option totals.</li>
+<li class="task"><input type="checkbox" class="chk"> The matrix is paired with narrative judgment and residual risks.</li>
+</ul>
+<h2 id="4-build-buy-reuse-or-retire">4. Build, buy, reuse, or retire</h2>
+<h3 id="41-decision-questions">4.1 Decision questions</h3>
+<p><strong>Differentiation</strong></p>
+<ul>
+<li>Does this capability materially distinguish the business?</li>
+<li>Is differentiation in the core capability or in configuration/integration around it?</li>
+</ul>
+<p><strong>Fit</strong></p>
+<ul>
+<li>What percentage of critical requirements fit without customization?</li>
+<li>Does the product’s operating and data model match the organization?</li>
+</ul>
+<p><strong>Economics</strong></p>
+<ul>
+<li>Include implementation, integration, migration, training, controls, support, growth tiers, egress, and exit—not only license or development cost.</li>
+<li>Compare a consistent horizon and confidence range.</li>
+</ul>
+<p><strong>Risk and control</strong></p>
+<ul>
+<li>Data residency, privileged access, supply chain, concentration, sub-processors, recovery, and auditability.</li>
+<li>Contractual commitments do not replace tested technical controls.</li>
+</ul>
+<p><strong>Option value</strong></p>
+<ul>
+<li>Can data and workflows be exported?</li>
+<li>Are interfaces portable?</li>
+<li>How much of the solution becomes vendor-specific?</li>
+<li>What triggers renegotiation, coexistence, or exit?</li>
+</ul>
+<h3 id="42-tco-frame">4.2 TCO frame</h3>
+<pre><code class="language-text">Three-year TCO = build/change
+               + migration and data remediation
+               + dual-run and verification
+               + platform/runtime consumption
+               + licenses and support
+               + operations/on-call/toil
+               + security/compliance evidence
+               + skills and organizational change
+               + expected incident and exit cost
+               - retired-system savings
+               - measurable productivity or revenue benefit
+</code></pre>
+<p>Present ranges and sensitivity rather than false precision.</p>
+<h2 id="5-from-outcomes-to-a-multi-year-roadmap">5. From outcomes to a multi-year roadmap</h2>
+<h3 id="51-outcome-tree">5.1 Outcome tree</h3>
+<pre><code class="language-text">Business outcome
+├── Customer behavior or service outcome
+│   ├── Product capability
+│   └── Quality attribute / SLO
+├── Operating outcome
+│   ├── Delivery and recovery capability
+│   └── Ownership and skills
+└── Economic/risk outcome
+    ├── Unit cost / avoided loss
+    └── Security, privacy, compliance, DR exposure
+</code></pre>
+<p>Every technical initiative must connect to one branch. If it cannot, challenge it.</p>
+<h3 id="52-horizon-model">5.2 Horizon model</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Horizon</th>
+<th>Purpose</th>
+<th>Typical commitments</th>
+<th>Evidence gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>H0: Stabilize (0–3 months)</strong></td>
+<td>Stop active harm and obtain baseline</td>
+<td>SLOs, ownership, inventory, controls, experiments</td>
+<td>Risks bounded; measurements trustworthy</td>
+</tr>
+<tr>
+<td><strong>H1: Enable (3–9 months)</strong></td>
+<td>Create prerequisites and first value</td>
+<td>Boundaries, contracts, platform minimum, first cohort</td>
+<td>First users succeed; assumptions tested</td>
+</tr>
+<tr>
+<td><strong>H2: Scale (9–18 months)</strong></td>
+<td>Expand adoption and migrate meaningful load</td>
+<td>Cohorts, automation, operating model</td>
+<td>Outcome trend and sustainable support</td>
+</tr>
+<tr>
+<td><strong>H3: Simplify (18–36 months)</strong></td>
+<td>Retire duplication and optimize portfolio</td>
+<td>Decommission, consolidate, renegotiate, reinvest</td>
+<td>Benefits realized; legacy obligations removed</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dates depend on context. Use horizons to communicate uncertainty; do not imply all multi-year details are fixed.</p>
+<h3 id="53-roadmap-item-anatomy">5.3 Roadmap item anatomy</h3>
+<p>Each item needs:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Outcome and baseline.</li>
+<li class="task"><input type="checkbox" class="chk"> Capability increment, not merely deliverable.</li>
+<li class="task"><input type="checkbox" class="chk"> Accountable owner and participating teams.</li>
+<li class="task"><input type="checkbox" class="chk"> Dependencies and required decisions.</li>
+<li class="task"><input type="checkbox" class="chk"> Leading indicator and lagging result.</li>
+<li class="task"><input type="checkbox" class="chk"> Resource range and displaced work.</li>
+<li class="task"><input type="checkbox" class="chk"> Top risks and controls.</li>
+<li class="task"><input type="checkbox" class="chk"> Stop, continue, scale, or pivot gate.</li>
+<li class="task"><input type="checkbox" class="chk"> Legacy impact and eventual retirement obligation.</li>
+</ul>
+<h3 id="54-sequencing-rules">5.4 Sequencing rules</h3>
+<ol>
+<li>Sequence by <strong>learning and risk retirement</strong>, not visual neatness.</li>
+<li>Stabilize before moving a failing workload unless the substrate is the cause and containment is impossible.</li>
+<li>Establish compatibility and observability before traffic or data movement.</li>
+<li>Use representative cohorts; do not prove only the easy path.</li>
+<li>Fund migration consumers, not only platform producers.</li>
+<li>Avoid too many simultaneous transition states; each adds cognitive and operational load.</li>
+<li>Make decommissioning a funded initiative with an owner.</li>
+<li>Keep capacity for incidents, emergent compliance work, and invalidated assumptions.</li>
+</ol>
+<h2 id="6-capacity-allocation-and-portfolio-controls">6. Capacity allocation and portfolio controls</h2>
+<p>A simple allocation model may reserve capacity across categories. Percentages are contextual; the decision and trade-off matter more than a universal ratio.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Purpose</th>
+<th>Candidate measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run and protect</td>
+<td>Reliability, security, compliance, support</td>
+<td>SLO/risk trend, toil, recovery evidence</td>
+</tr>
+<tr>
+<td>Evolve</td>
+<td>Capability outcomes and modernization</td>
+<td>Customer/business metric, adoption</td>
+</tr>
+<tr>
+<td>Simplify</td>
+<td>Debt, consolidation, decommissioning</td>
+<td>Systems/interfaces removed, cost avoided</td>
+</tr>
+<tr>
+<td>Explore</td>
+<td>Time-boxed uncertainty reduction</td>
+<td>Assumptions tested, option created or closed</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="portfolio-control-questions">Portfolio control questions</h3>
+<ul>
+<li>Which initiative has the highest opportunity cost if delayed?</li>
+<li>Which initiative creates a prerequisite or option for several others?</li>
+<li>Which risks are compounding faster than benefits?</li>
+<li>Where are teams overloaded by concurrent transitions?</li>
+<li>Which program is continuing because of sunk cost?</li>
+<li>Which benefit depends on decommissioning that is not funded?</li>
+<li>What evidence would move funding at the next review?</li>
+</ul>
+<h3 id="technical-debt-quantification">Technical-debt quantification</h3>
+<p>Treat debt as a financed decision: <strong>principal</strong> is the cost to remediate, and <strong>interest</strong> is the recurring cost of not remediating. Prioritize by interest and risk, not by how ugly the code looks.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Debt dimension</th>
+<th>Interest signal (measure)</th>
+<th>How to monetize or rank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delivery drag</td>
+<td>Lead time, change-failure rate, review/rework hours in the affected area</td>
+<td>Engineer-hours/quarter × loaded cost</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>Incidents, SLO burn, toil hours attributable to the component</td>
+<td>Error-budget consumption, expected loss per incident</td>
+</tr>
+<tr>
+<td>Security/compliance</td>
+<td>Unpatched/unsupported versions, audit findings, exceptions near expiry</td>
+<td>Expected loss × likelihood; hard deadline if regulatory</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Overprovisioning, duplicated platforms, dual-run spend</td>
+<td>Monthly run-rate delta</td>
+</tr>
+<tr>
+<td>Option cost</td>
+<td>Initiatives blocked or slowed by the debt</td>
+<td>Cost of delay of the blocked initiatives</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Debt register entry</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Owner</th>
+<th>Principal (range)</th>
+<th>Interest/quarter (range)</th>
+<th>Trend</th>
+<th>Risk trigger</th>
+<th>Blocked outcomes</th>
+<th>Decision (fix / contain / accept / retire)</th>
+<th>Review date</th>
+</tr>
+</thead>
+</table></div>
+<p>Ranking rules:</p>
+<ul>
+<li><strong>Payback ≈ principal ÷ interest per period.</strong> Fund short-payback items through normal capacity, and fund long-payback items only if they create options or remove risk.</li>
+<li><strong>SLO-linked prioritization:</strong> when a service exhausts its error budget, reliability debt on its critical path outranks features by policy, not by negotiation (see the <a href="04-reliability-security-privacy-compliance-and-dr.html#122-slo-and-error-budget-policy">SLO and error-budget policy</a>).</li>
+<li><strong>Compounding debt first:</strong> debt whose interest grows with scale, team count, or consumer count beats static debt.</li>
+<li><strong>Contain before fixing:</strong> a seam, adapter, or freeze on new usage often captures most of the interest reduction at a fraction of the principal.</li>
+<li><strong>Retire beats refactor:</strong> if the capability is in the &quot;Simplify&quot; category, decommissioning may remove both principal and interest.</li>
+</ul>
+<p>Interview probes:</p>
+<ul>
+<li>&quot;How do you convince leadership to fund debt reduction?&quot; → Show interest in business units (hours, incidents, blocked revenue), a payback range, and the leading indicator that will prove the effect within one quarter.</li>
+<li>&quot;How much capacity should go to debt?&quot; → No universal ratio. Tie it to error-budget state, interest trend, and blocked outcomes, and revisit it at each portfolio review.</li>
+</ul>
+<h2 id="7-governance-and-operating-model">7. Governance and operating model</h2>
+<h3 id="71-decision-rights">7.1 Decision rights</h3>
+<p>Use clear roles:</p>
+<ul>
+<li><strong>Accountable decision owner:</strong> makes and records the choice.</li>
+<li><strong>Contributors:</strong> provide domain, risk, operational, customer, and economic evidence.</li>
+<li><strong>Approvers:</strong> only where a policy or risk acceptance explicitly requires approval.</li>
+<li><strong>Implementers/operators:</strong> validate feasibility and own operational consequences.</li>
+<li><strong>Affected consumers:</strong> represented early, especially during contract or platform change.</li>
+</ul>
+<h3 id="72-lightweight-governance-stack">7.2 Lightweight governance stack</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Purpose</th>
+<th>Anti-bureaucracy design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Principles</td>
+<td>Guide repeated choices</td>
+<td>Few, testable, with conflict resolution</td>
+</tr>
+<tr>
+<td>Reference patterns</td>
+<td>Make safe paths easy</td>
+<td>Executable examples and automation</td>
+</tr>
+<tr>
+<td>ADRs</td>
+<td>Preserve decision context</td>
+<td>Short, local, linked to evidence</td>
+</tr>
+<tr>
+<td>Architecture review</td>
+<td>Challenge consequential decisions</td>
+<td>Risk-based entry criteria and time-boxed response</td>
+</tr>
+<tr>
+<td>Fitness functions</td>
+<td>Continuously check qualities</td>
+<td>Automated where possible</td>
+</tr>
+<tr>
+<td>Exception process</td>
+<td>Handle legitimate variance</td>
+<td>Named owner, expiry, compensating controls</td>
+</tr>
+<tr>
+<td>Portfolio review</td>
+<td>Reallocate based on outcomes</td>
+<td>Review decisions, not status theater</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="../sources/sd/hld/04-interview-framework-estimation.html#10-design-document--adr-templates-staff-must-write-these">HLD design-doc and ADR templates</a> provide a technical artifact base.</p>
+<h3 id="73-platform-adoption-as-a-product-problem">7.3 Platform adoption as a product problem</h3>
+<p>Track:</p>
+<ul>
+<li>Time to first successful use.</li>
+<li>Consumer lead time and failure rate.</li>
+<li>Support volume and top friction points.</li>
+<li>Eligible vs active adopters.</li>
+<li>Retention or continued use.</li>
+<li>Exceptions and reasons.</li>
+<li>Unit cost and reliability by cohort.</li>
+<li>Legacy capacity removed.</li>
+</ul>
+<p>Mandates may be necessary for risk controls, but a mandate does not prove usability or value.</p>
+<h3 id="74-conways-law-team-topology-and-ownership-boundaries">7.4 Conway's law, team topology, and ownership boundaries</h3>
+<p><strong>Conway's law:</strong> system structure tends to mirror the communication structure of the organization that builds it. <strong>Inverse Conway maneuver:</strong> shape team boundaries and interaction modes deliberately so that the intended architecture becomes the path of least resistance.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Team type (Team Topologies vocabulary)</th>
+<th>Owns</th>
+<th>Healthy signal</th>
+<th>Failure signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stream-aligned</td>
+<td>An end-to-end customer or business flow</td>
+<td>Ships independently; few hand-offs</td>
+<td>Waits on many teams for routine change</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>Self-service internal capabilities</td>
+<td>Consumers succeed without tickets</td>
+<td>Ticket queue; mandated but unloved</td>
+</tr>
+<tr>
+<td>Enabling</td>
+<td>Temporary capability uplift (e.g., observability, security)</td>
+<td>Leaves teams self-sufficient, then moves on</td>
+<td>Becomes a permanent dependency</td>
+</tr>
+<tr>
+<td>Complicated-subsystem</td>
+<td>Deep specialist component (e.g., pricing engine, codec)</td>
+<td>Clear interface; rare coordination</td>
+<td>Leaks complexity to consumers</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Interaction mode</th>
+<th>Use when</th>
+<th>Keep it time-boxed?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Collaboration</td>
+<td>Discovering a new boundary or capability</td>
+<td>Yes; agree on an exit date</td>
+</tr>
+<tr>
+<td>X-as-a-Service</td>
+<td>Boundary is stable and well understood</td>
+<td>No; this is the steady state</td>
+</tr>
+<tr>
+<td>Facilitating</td>
+<td>Enabling team is uplifting a stream-aligned team</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Design checks:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Does each critical capability have exactly one accountable owning team?</li>
+<li class="task"><input type="checkbox" class="chk"> Is each team's cognitive load (domains, technologies, on-call surfaces) within what it can operate safely?</li>
+<li class="task"><input type="checkbox" class="chk"> Do the highest-change-frequency boundaries sit <strong>inside</strong> teams rather than <strong>between</strong> them?</li>
+<li class="task"><input type="checkbox" class="chk"> Do API/event contracts align with team boundaries, so cross-team change requires versioning rather than meetings?</li>
+<li class="task"><input type="checkbox" class="chk"> Is a reorg proposed together with the architecture transition, migration funding, and on-call transfer, not as a separate memo?</li>
+</ul>
+<p>Diagnostic data: co-change analysis from version control (files or services that always change together across teams), cross-team PR or ticket volume, incident hand-offs, and dependency-wait time.</p>
+<p>Interview probe: &quot;Your target architecture has eight services, but the org has three teams. What do you do?&quot; → Either reduce the deployable units until each team owns a coherent set, or stage the reorg alongside the transition. Never ship a structure that no team can own.</p>
+<h2 id="8-staff-vs-architect-signal-comparisons">8. Staff-vs-Architect signal comparisons</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Strong Staff / Lead</th>
+<th>Architect / Principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Roadmap</td>
+<td>Sequences a multi-team technical program</td>
+<td>Balances multiple programs, outcomes, funding, and organizational capacity</td>
+</tr>
+<tr>
+<td>Target architecture</td>
+<td>Defines an effective end state</td>
+<td>Challenges whether an end state is needed; defines transition states and option value</td>
+</tr>
+<tr>
+<td>Prioritization</td>
+<td>Ranks technical debt and features</td>
+<td>Reallocates portfolio based on causal diagnosis, opportunity cost, and risk</td>
+</tr>
+<tr>
+<td>Build vs buy</td>
+<td>Compares technical fit and cost</td>
+<td>Includes strategic differentiation, operating model, concentration, contract, and exit</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>Builds reusable capabilities</td>
+<td>Creates adoption economics, product ownership, exceptions, and retirement plan</td>
+</tr>
+<tr>
+<td>Governance</td>
+<td>Leads design reviews</td>
+<td>Designs decision systems with risk-based autonomy and measurable cycle time</td>
+</tr>
+<tr>
+<td>Organization</td>
+<td>Coordinates teams</td>
+<td>Changes capability ownership and interfaces based on cognitive load and strategy</td>
+</tr>
+<tr>
+<td>Measurement</td>
+<td>Tracks delivery and health</td>
+<td>Links leading indicators to customer, economic, and risk outcomes over years</td>
+</tr>
+<tr>
+<td>Adaptation</td>
+<td>Adjusts execution</td>
+<td>Reframes or stops strategic bets when assumptions fail</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-scenario-questions-and-adversarial-follow-ups">9. Scenario questions and adversarial follow-ups</h2>
+<h3 id="scenario-a--duplicated-platforms">Scenario A — duplicated platforms</h3>
+<blockquote>
+<p>Seven divisions run separate workflow platforms. Leadership asks for one enterprise platform within two years. Create the strategy.</p>
+</blockquote>
+<p>Address capability variance, concentration risk, target users, option set, TCO, migration cohorts, product model, exceptions, funding, adoption, and retirement.</p>
+<p><strong>Adversarial follow-ups</strong></p>
+<ol>
+<li>Why is one platform better than interoperable platforms?</li>
+<li>The lowest-cost division has the oldest technology. Would you migrate it first?</li>
+<li>What if standardization slows the highest-growth division?</li>
+<li>How do you prevent the platform team from becoming a ticket queue?</li>
+<li>Savings appear only after decommissioning. Who funds the two-year dual run?</li>
+<li>A vendor meets 80% of needs now. When is customization worse than building?</li>
+<li>How do you manage the fifth exception request?</li>
+<li>At what evidence point do you stop consolidation?</li>
+</ol>
+<h3 id="scenario-b--three-year-data-direction">Scenario B — three-year data direction</h3>
+<blockquote>
+<p>The company has inconsistent customer identifiers, duplicated pipelines, regional privacy requirements, and growing AI use cases. Propose a three-year data strategy.</p>
+</blockquote>
+<p><strong>Adversarial follow-ups</strong></p>
+<ul>
+<li>Central warehouse, lakehouse, data mesh, or something else—why?</li>
+<li>Who owns data quality when producers and consumers disagree?</li>
+<li>How does deletion propagate into derived features and model artifacts?</li>
+<li>Which use case gets value in six months?</li>
+<li>How do you prevent governance from blocking experiments?</li>
+<li>What gets retired, and how is retirement verified?</li>
+</ul>
+<p>Use <a href="../sources/sd/hld/01-topics-and-subtopics.html#part-o-data-engineering--analytics">HLD data engineering topics</a> and <a href="../sources/sd/hld/01-topics-and-subtopics.html#part-v-privacy-trust--safety-compliance-engineering--meta-google-apple-ai-labs-payments">privacy topics</a> for mechanics.</p>
+<h3 id="scenario-c--strategy-under-a-30-budget-cut">Scenario C — strategy under a 30% budget cut</h3>
+<blockquote>
+<p>Midway through year one, the portfolio budget falls by 30% while a new regulatory deadline appears.</p>
+</blockquote>
+<p><strong>Adversarial follow-ups</strong></p>
+<ul>
+<li>Which outcomes remain invariant?</li>
+<li>Which initiative stops today, despite sunk cost?</li>
+<li>Can you reduce scope without creating an unsafe half-migration?</li>
+<li>What risk is explicitly accepted, by whom, and until when?</li>
+<li>How do you communicate the change to teams whose work is cancelled?</li>
+</ul>
+<h2 id="10-artifact-templates-and-examples">10. Artifact templates and examples</h2>
+<h3 id="101-strategy-on-a-page">10.1 Strategy-on-a-page</h3>
+<pre><code class="language-markdown"># &lt;Capability&gt; architecture strategy
+
+## Diagnosis
+- Business/customer baseline:
+- Root constraints and evidence:
+- Consequence of no action:
+
+## Outcomes over &lt;horizon&gt;
+| Outcome | Baseline | Target | Date | Owner |
+|---|---:|---:|---|---|
+
+## Choices
+- We will invest in:
+- We will contain:
+- We will consolidate/retire:
+- We will not do:
+
+## Principles
+1. &lt;testable decision rule and exception condition&gt;
+2. &lt;testable decision rule and exception condition&gt;
+
+## Portfolio
+| Bet | Outcome | First evidence | Dependency | Capacity | Stop/scale trigger |
+|---|---|---|---|---|---|
+
+## Transition and operating model
+- Horizon 0:
+- Horizon 1:
+- Horizon 2:
+- Horizon 3:
+- Ownership and decision rights:
+
+## Risks and open assumptions
+| Risk/assumption | Test/control | Owner | Review date |
+|---|---|---|---|
+</code></pre>
+<h3 id="102-portfolio-decision-record">10.2 Portfolio decision record</h3>
+<pre><code class="language-markdown"># Portfolio decision: &lt;title&gt;
+
+Decision date:
+Decision owner:
+Review date:
+
+## Outcome and constraints
+&lt;What must change; what is fixed; what remains uncertain&gt;
+
+## Options
+1. Continue current state
+2. &lt;option&gt;
+3. &lt;option&gt;
+4. Retire/defer where viable
+
+## Evaluation
+&lt;Weighted matrix plus sensitivity and knockout constraints&gt;
+
+## Decision
+&lt;Choice, rationale, displaced work, and expected option value&gt;
+
+## Commitments
+- First reversible step:
+- Evidence gate:
+- Funding/capacity:
+- Residual risk owner:
+- Reversal/exit trigger:
+</code></pre>
+<h3 id="103-example-outcome-and-initiative">10.3 Example outcome and initiative</h3>
+<p><strong>Weak initiative:</strong> “Move all services to Kubernetes.”</p>
+<p><strong>Stronger outcome chain:</strong></p>
+<ul>
+<li>Business problem: regional launches require twelve weeks and fail compliance evidence collection.</li>
+<li>Desired outcome: approved services launch in a new region within two weeks with inherited controls.</li>
+<li>Hypothesis: a standardized runtime plus automated evidence reduces repeated integration and review work.</li>
+<li>Initiative: prove a golden path with two representative services, including stateful and regulated workloads.</li>
+<li>Leading evidence: setup time, policy checks, support tickets, successful recovery test.</li>
+<li>Scale gate: target outcomes achieved without higher incident rate or unacceptable unit cost.</li>
+<li>Non-goal: forcing workloads with incompatible latency, hardware, or sovereignty requirements.</li>
+</ul>
+<p>For platform and deployment mechanics, see <a href="../sources/sd/hld/01-topics-and-subtopics.html#part-n-deployment-infrastructure--platform">HLD Part N</a>.</p>
+<h2 id="11-timed-exercises">11. Timed exercises</h2>
+<h3 id="exercise-1--60-minute-strategy-case">Exercise 1 — 60-minute strategy case</h3>
+<ul>
+<li><strong>0–8 min:</strong> Clarify business outcomes, constraints, stakeholders, and horizon.</li>
+<li><strong>8–18 min:</strong> Build capability and landscape diagnosis; identify root constraint.</li>
+<li><strong>18–30 min:</strong> Generate four portfolio options, including no-action or retirement.</li>
+<li><strong>30–40 min:</strong> Evaluate options with criteria, TCO range, risk, and reversibility.</li>
+<li><strong>40–50 min:</strong> Create horizon roadmap, owners, dependencies, and evidence gates.</li>
+<li><strong>50–56 min:</strong> Define governance, adoption, and decommissioning.</li>
+<li><strong>56–60 min:</strong> Deliver executive recommendation and first 90-day actions.</li>
+</ul>
+<p>Deliverables:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> One causal diagnosis.</li>
+<li class="task"><input type="checkbox" class="chk"> One option matrix.</li>
+<li class="task"><input type="checkbox" class="chk"> One four-horizon roadmap.</li>
+<li class="task"><input type="checkbox" class="chk"> Three non-bets or stopped items.</li>
+<li class="task"><input type="checkbox" class="chk"> Three pivot or stop triggers.</li>
+</ul>
+<h3 id="exercise-2--25-minute-budget-challenge">Exercise 2 — 25-minute budget challenge</h3>
+<p>Take an existing roadmap and reduce capacity by 25%.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Preserve outcomes, not project names.</li>
+<li class="task"><input type="checkbox" class="chk"> Identify prerequisite work that cannot be partially funded safely.</li>
+<li class="task"><input type="checkbox" class="chk"> Stop at least one active initiative.</li>
+<li class="task"><input type="checkbox" class="chk"> Update risk acceptance and benefit timing.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain the change in three minutes to an executive and five minutes to engineers.</li>
+</ul>
+<h3 id="exercise-3--20-minute-build-vs-buy-defense">Exercise 3 — 20-minute build-vs-buy defense</h3>
+<ul>
+<li><strong>5 min:</strong> Criteria and knockout constraints.</li>
+<li><strong>5 min:</strong> Three-year TCO with uncertainty.</li>
+<li><strong>5 min:</strong> vendor/control/exit risks and mitigations.</li>
+<li><strong>5 min:</strong> Decision, first reversible commitment, and renegotiation/exit trigger.</li>
+</ul>
+<h2 id="12-self-review-checklist">12. Self-review checklist</h2>
+<h3 id="diagnosis-and-choices">Diagnosis and choices</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> The diagnosis identifies causal constraints, not disliked technology.</li>
+<li class="task"><input type="checkbox" class="chk"> Outcomes have baselines, targets, horizons, and owners.</li>
+<li class="task"><input type="checkbox" class="chk"> The strategy names explicit non-bets and displaced work.</li>
+<li class="task"><input type="checkbox" class="chk"> Options include containment, retirement, buy, and no-action where viable.</li>
+</ul>
+<h3 id="portfolio-and-economics">Portfolio and economics</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Initiatives form a coherent causal chain rather than a project list.</li>
+<li class="task"><input type="checkbox" class="chk"> Migration, dual-run, skills, support, evidence, and exit costs are included.</li>
+<li class="task"><input type="checkbox" class="chk"> Dependencies and team cognitive load influence sequencing.</li>
+<li class="task"><input type="checkbox" class="chk"> Capacity exists for run/protect, evolution, simplification, and learning.</li>
+</ul>
+<h3 id="evolution-and-governance">Evolution and governance</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Intermediate states deliver value or retire meaningful risk.</li>
+<li class="task"><input type="checkbox" class="chk"> Every major bet has a stop/scale/pivot gate.</li>
+<li class="task"><input type="checkbox" class="chk"> Decision rights are explicit and approvals are risk-based.</li>
+<li class="task"><input type="checkbox" class="chk"> Exceptions have owners, compensating controls, and expiry.</li>
+</ul>
+<h3 id="communication-and-adaptation">Communication and adaptation</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> I can summarize the strategy in one page and three minutes.</li>
+<li class="task"><input type="checkbox" class="chk"> Engineers can trace initiatives to outcomes and decision principles.</li>
+<li class="task"><input type="checkbox" class="chk"> Executives can see investment, benefit, risk, and decision dates.</li>
+<li class="task"><input type="checkbox" class="chk"> New evidence can change the roadmap without discarding the direction blindly.</li>
+</ul>
+<h2 id="13-14-scoring-rubric">13. 1–4 scoring rubric</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:right">Score</th>
+<th>Portfolio strategy signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right"><strong>1 — Project list</strong></td>
+<td>Technology-led roadmap, no diagnosis, weak outcomes, no choices or economics.</td>
+</tr>
+<tr>
+<td style="text-align:right"><strong>2 — Program plan</strong></td>
+<td>Reasonable target and sequence for a multi-team program, but limited portfolio trade-offs, stop conditions, operating model, or decommissioning.</td>
+</tr>
+<tr>
+<td style="text-align:right"><strong>3 — Architect-ready</strong></td>
+<td>Causal diagnosis, explicit choices/non-bets, outcome-linked portfolio, realistic economics, transition states, governance, ownership, and evidence-driven adaptation.</td>
+</tr>
+<tr>
+<td style="text-align:right"><strong>4 — Principal stewardship</strong></td>
+<td>Reframes the portfolio, exposes hidden opportunity costs, creates durable decision mechanisms, preserves strategic options, and reallocates investment as evidence changes.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Score dimensions:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Diagnosis and outcome logic: __ /4</li>
+<li class="task"><input type="checkbox" class="chk"> Option quality and decision rigor: __ /4</li>
+<li class="task"><input type="checkbox" class="chk"> Portfolio economics and capacity: __ /4</li>
+<li class="task"><input type="checkbox" class="chk"> Sequencing and transition states: __ /4</li>
+<li class="task"><input type="checkbox" class="chk"> Operating model and governance: __ /4</li>
+<li class="task"><input type="checkbox" class="chk"> Measurement and adaptation: __ /4</li>
+<li class="task"><input type="checkbox" class="chk"> Communication under challenge: __ /4</li>
+</ul>
+<p><strong>Pass condition:</strong> all dimensions at 3 or above in one unseen scenario and in one real portfolio case.</p>
+<h2 id="14-failure-modes">14. Failure modes</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Failure mode</th>
+<th>Consequence</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Target-state worship</td>
+<td>Delays value and ignores transition risk</td>
+<td>Fund intermediate outcomes and learning gates</td>
+</tr>
+<tr>
+<td>Technology-first diagnosis</td>
+<td>Solves symptoms and misses organization/process constraints</td>
+<td>Model capability, flow, ownership, and evidence first</td>
+</tr>
+<tr>
+<td>Everything is priority one</td>
+<td>Hides choices and overloads teams</td>
+<td>Name non-bets and capacity constraints</td>
+</tr>
+<tr>
+<td>Benefits without retirement</td>
+<td>Savings never materialize</td>
+<td>Tie benefits to funded decommission milestones</td>
+</tr>
+<tr>
+<td>Build-vs-buy as license vs engineers</td>
+<td>Omits migration, control, integration, and exit</td>
+<td>Use full-horizon TCO and option-value analysis</td>
+</tr>
+<tr>
+<td>Central architecture approval</td>
+<td>Creates queue and weak local ownership</td>
+<td>Risk-tier reviews; automate rules; clarify decision rights</td>
+</tr>
+<tr>
+<td>Platform mandate without product model</td>
+<td>Creates bypasses and resentment</td>
+<td>Measure consumer outcomes and fund adoption</td>
+</tr>
+<tr>
+<td>Fixed three-year plan</td>
+<td>Pretends uncertainty does not exist</td>
+<td>Keep direction stable; gate commitments with evidence</td>
+</tr>
+<tr>
+<td>Metrics as status reporting</td>
+<td>Measures activity, not causal outcomes</td>
+<td>Pair leading indicators with lagging benefits</td>
+</tr>
+<tr>
+<td>Sunk-cost continuation</td>
+<td>Consumes capacity after assumptions fail</td>
+<td>Precommit stop criteria and independent reviews</td>
+</tr>
+<tr>
+<td>Unfunded migration</td>
+<td>Producer launches while consumers cannot move</td>
+<td>Fund cohorts, tooling, support, and retirement</td>
+</tr>
+<tr>
+<td>Ignoring team topology</td>
+<td>Architecture exceeds cognitive and ownership capacity</td>
+<td>Align boundaries and interfaces with accountable teams</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="15-exit-criteria">15. Exit criteria</h2>
+<p>Proceed to <a href="03-modernization-migrations-and-decommissioning.html">modernization, migrations, and decommissioning</a> when:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> You can produce a one-page strategy with diagnosis, outcomes, choices, non-bets, portfolio, and risks.</li>
+<li class="task"><input type="checkbox" class="chk"> Every proposed initiative traces to an outcome and includes a stop/scale/pivot trigger.</li>
+<li class="task"><input type="checkbox" class="chk"> You can compare at least four lifecycle options using shared criteria.</li>
+<li class="task"><input type="checkbox" class="chk"> Your TCO includes migration, dual run, support, controls, skills, and exit.</li>
+<li class="task"><input type="checkbox" class="chk"> The roadmap has safe intermediate states across at least three horizons.</li>
+<li class="task"><input type="checkbox" class="chk"> Capacity and displaced work are explicit.</li>
+<li class="task"><input type="checkbox" class="chk"> Decision rights, exception handling, and review cadence are defined.</li>
+<li class="task"><input type="checkbox" class="chk"> Adoption and retirement are funded and measured.</li>
+<li class="task"><input type="checkbox" class="chk"> You can adapt the portfolio to a 25–30% budget reduction without producing an unsafe half-state.</li>
+<li class="task"><input type="checkbox" class="chk"> A peer scores your real case and unseen scenario at 3 or above in every dimension.</li>
+</ul>
+<h2 id="related-source-material">Related source material</h2>
+<ul>
+<li><a href="index.html">Track overview</a></li>
+<li><a href="01-role-bar-and-evidence-map.html">Role bar and evidence map</a></li>
+<li><a href="../sources/sd/hld/01-topics-and-subtopics.html">HLD complete topics: architecture, platform, cost, and leadership</a></li>
+<li><a href="../sources/sd/hld/02-core-concepts-and-tradeoffs.html">Core architectural trade-offs</a></li>
+<li><a href="../sources/sd/hld/04-interview-framework-estimation.html#10-design-document--adr-templates-staff-must-write-these">Design-document and ADR templates</a></li>
+<li><a href="../sources/dsa/07-sse-lead-architect-syllabus.html#4-requirement--data-structure--algorithm-architects-decision-table">Systems algorithm decision table</a></li>
+<li><a href="../sources/interview-guide/02-behavioral-and-leadership.html#architect--principal">Behavioral Architect questions</a></li>
+</ul>
+</article>
+<nav class="pn"><a href="01-role-bar-and-evidence-map.html">← 01 — Role Bar and Evidence Map</a><a href="03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#learning-objectives">Learning objectives</a></li><li class="l2"><a href="#1-what-an-architecture-strategy-contains">1. What an architecture strategy contains</a></li><li class="l3"><a href="#detailed-subtopics">Detailed subtopics</a></li><li class="l2"><a href="#2-start-with-diagnosis-not-aspiration">2. Start with diagnosis, not aspiration</a></li><li class="l3"><a href="#21-landscape-model">2.1 Landscape model</a></li><li class="l3"><a href="#22-causal-diagnosis">2.2 Causal diagnosis</a></li><li class="l2"><a href="#3-architect-decision-framework-choices">3. Architect decision framework: CHOICES</a></li><li class="l3"><a href="#31-portfolio-option-set">3.1 Portfolio option set</a></li><li class="l3"><a href="#32-weighted-decision-matrix">3.2 Weighted decision matrix</a></li><li class="l2"><a href="#4-build-buy-reuse-or-retire">4. Build, buy, reuse, or retire</a></li><li class="l3"><a href="#41-decision-questions">4.1 Decision questions</a></li><li class="l3"><a href="#42-tco-frame">4.2 TCO frame</a></li><li class="l2"><a href="#5-from-outcomes-to-a-multi-year-roadmap">5. From outcomes to a multi-year roadmap</a></li><li class="l3"><a href="#51-outcome-tree">5.1 Outcome tree</a></li><li class="l3"><a href="#52-horizon-model">5.2 Horizon model</a></li><li class="l3"><a href="#53-roadmap-item-anatomy">5.3 Roadmap item anatomy</a></li><li class="l3"><a href="#54-sequencing-rules">5.4 Sequencing rules</a></li><li class="l2"><a href="#6-capacity-allocation-and-portfolio-controls">6. Capacity allocation and portfolio controls</a></li><li class="l3"><a href="#portfolio-control-questions">Portfolio control questions</a></li><li class="l3"><a href="#technical-debt-quantification">Technical-debt quantification</a></li><li class="l2"><a href="#7-governance-and-operating-model">7. Governance and operating model</a></li><li class="l3"><a href="#71-decision-rights">7.1 Decision rights</a></li><li class="l3"><a href="#72-lightweight-governance-stack">7.2 Lightweight governance stack</a></li><li class="l3"><a href="#73-platform-adoption-as-a-product-problem">7.3 Platform adoption as a product problem</a></li><li class="l3"><a href="#74-conways-law-team-topology-and-ownership-boundaries">7.4 Conway&#x27;s law, team topology, and ownership boundaries</a></li><li class="l2"><a href="#8-staff-vs-architect-signal-comparisons">8. Staff-vs-Architect signal comparisons</a></li><li class="l2"><a href="#9-scenario-questions-and-adversarial-follow-ups">9. Scenario questions and adversarial follow-ups</a></li><li class="l3"><a href="#scenario-a--duplicated-platforms">Scenario A — duplicated platforms</a></li><li class="l3"><a href="#scenario-b--three-year-data-direction">Scenario B — three-year data direction</a></li><li class="l3"><a href="#scenario-c--strategy-under-a-30-budget-cut">Scenario C — strategy under a 30% budget cut</a></li><li class="l2"><a href="#10-artifact-templates-and-examples">10. Artifact templates and examples</a></li><li class="l3"><a href="#101-strategy-on-a-page">10.1 Strategy-on-a-page</a></li><li class="l3"><a href="#102-portfolio-decision-record">10.2 Portfolio decision record</a></li><li class="l3"><a href="#103-example-outcome-and-initiative">10.3 Example outcome and initiative</a></li><li class="l2"><a href="#11-timed-exercises">11. Timed exercises</a></li><li class="l3"><a href="#exercise-1--60-minute-strategy-case">Exercise 1 — 60-minute strategy case</a></li><li class="l3"><a href="#exercise-2--25-minute-budget-challenge">Exercise 2 — 25-minute budget challenge</a></li><li class="l3"><a href="#exercise-3--20-minute-build-vs-buy-defense">Exercise 3 — 20-minute build-vs-buy defense</a></li><li class="l2"><a href="#12-self-review-checklist">12. Self-review checklist</a></li><li class="l3"><a href="#diagnosis-and-choices">Diagnosis and choices</a></li><li class="l3"><a href="#portfolio-and-economics">Portfolio and economics</a></li><li class="l3"><a href="#evolution-and-governance">Evolution and governance</a></li><li class="l3"><a href="#communication-and-adaptation">Communication and adaptation</a></li><li class="l2"><a href="#13-14-scoring-rubric">13. 1–4 scoring rubric</a></li><li class="l2"><a href="#14-failure-modes">14. Failure modes</a></li><li class="l2"><a href="#15-exit-criteria">15. Exit criteria</a></li><li class="l2"><a href="#related-source-material">Related source material</a></li></ul></aside>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/items.js"></script>
+<script src="../assets/pages.js"></script>
+<script src="../assets/app.js"></script>
+</body></html>

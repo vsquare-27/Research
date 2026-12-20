@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stacks, Monotonic Stacks, Queues &amp; Deques · Tech Interview Mastery</title>
+<meta name="description" content="LIFO/FIFO/deque invariants, monotonic structures and bounded circular buffers.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="data-structures/03-stacks-queues-deques.html" data-root="../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>Data Structures</summary><ul>
+<li><a href="index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html" class="active">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Data Structures</a></div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><h1 id="stacks-monotonic-stacks-queues--deques">Stacks, Monotonic Stacks, Queues &amp; Deques</h1>
+<p>LIFO/FIFO/deque invariants, monotonic structures and bounded circular buffers.</p>
+<h2 id="topics-on-this-page">🧭 Topics on this page</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">✓</th>
+<th>Topic</th>
+<th style="text-align:center">Priority</th>
+<th style="text-align:center">Subtopics</th>
+<th style="text-align:center">Problems</th>
+<th>Planner weeks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="u:dsa01:B9"></td>
+<td><a href="#b9-stack">B9. Stack</a></td>
+<td style="text-align:center">🔴</td>
+<td style="text-align:center">11</td>
+<td style="text-align:center">26</td>
+<td>📅 <a href="../plan/month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="u:dsa01:B10"></td>
+<td><a href="#b10-monotonic-stack">B10. Monotonic Stack</a></td>
+<td style="text-align:center">🔴</td>
+<td style="text-align:center">8</td>
+<td style="text-align:center">25</td>
+<td>📅 <a href="../plan/month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="u:dsa01:B11"></td>
+<td><a href="#b11-queue--deque">B11. Queue &amp; Deque</a></td>
+<td style="text-align:center">🔴</td>
+<td style="text-align:center">9</td>
+<td style="text-align:center">18</td>
+<td>📅 <a href="../plan/month-2/week-06.html">W06</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How to study this page:</strong> read each topic’s subtopics → tick what you can explain <em>and</em> implement → solve the listed problems → write the templates from memory → answer the senior questions aloud. Re-solve misses on day 1 / 3 / 7 / 21.</p>
+<p class="legend"><b>Legend</b> 🔴 must-know (asked very often) · 🟡 should-know · 🟢 advanced / differentiator · 📅 planner week · LeetCode: <span class="dot d1"></span>Easy <span class="dot d2"></span>Medium <span class="dot d3"></span>Hard · 🔒 Premium · tick a problem once and it is ticked everywhere</p>
+<h2 id="topics">Topics</h2>
+<h3 id="b9-stack">B9. Stack 🔴</h3>
+<p><sub>🔴 11 subtopics · 📅 <a href="../plan/month-2/week-06.html">W06</a></sub></p>
+<div class="scard" data-card="dsa01:B9">
+<div class="sc-idea"><span class="sc-k">💡 Key idea</span> LIFO: the most recent unfinished item is resolved first, so stacks model nesting, matching, undo and simulated recursion. In Java use <code>ArrayDeque</code> with push, pop and peek.</div>
+<div class="sc-grid">
+<div><div class="sc-h">🔎 Recognise it when</div><ul><li>Matching brackets or nested structure → push openers, pop on closers</li><li>Evaluate postfix/infix or decode <code>k[...]</code> → operand and operator stacks</li><li>O(1) getMin alongside push/pop → store (value, minSoFar) pairs</li><li>Adjacent cancellation (backspace, duplicate removal) → stack as canceller</li><li>Recursion too deep → explicit stack of frames</li></ul></div>
+<div><div class="sc-h">⚠️ Pitfalls</div><ul><li>Calling <code>pop()</code> on an empty stack; check <code>isEmpty()</code> first</li><li>Using the legacy synchronized <code>Stack</code> class instead of <code>ArrayDeque</code></li><li>Mixing <code>push</code> (head end) with <code>addLast</code>/<code>pollLast</code> on <code>ArrayDeque</code></li><li>Valid parentheses: forgetting the stack must be empty at the end</li></ul></div>
+</div>
+<div class="sc-cx"><span class="sc-k">⏱ Remember</span> push/pop/peek O(1) (amortized when array-backed); queue built from two stacks is O(1) amortized per operation.</div>
+<details class="quiz"><summary>🧠 Quiz me — answer aloud, then reveal</summary><ol><li><details><summary>Design a min stack with O(1) getMin.</summary><p>Push pairs (value, min(value, currentMin)), or keep a second stack of minima and push when value ≤ its top; pop it when the popped value equals its top. Using ≤ handles duplicates. All operations are O(1).</p></details></li><li><details><summary>Why is a queue built from two stacks O(1) amortized?</summary><p>Enqueue pushes to <code>in</code>. Dequeue pops from <code>out</code>, first moving everything from <code>in</code> to <code>out</code> only when <code>out</code> is empty. Each element is moved at most once, so n operations cost O(n) total.</p></details></li><li><details><summary>Follow-up: maximum frequency stack (LC 895)?</summary><p>Keep value → frequency and frequency → stack of values, plus maxFreq. Push increments the value&#x27;s frequency and pushes it on that frequency&#x27;s stack. Pop takes from maxFreq&#x27;s stack, decrements the frequency, and lowers maxFreq when that stack empties. All O(1).</p></details></li></ol></details>
+</div>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> LIFO contract: <code>push</code>, <code>pop</code>, <code>peek</code> are O(1) amortized with a dynamic array and O(1) with a linked representation; define empty-stack underflow and fixed-capacity overflow behavior</li>
+<li class="task"><input type="checkbox" class="chk"> Implementation (array, linked list), <code>ArrayDeque</code> as stack; keep the top-end convention consistent and never use Java's legacy <code>Stack</code> by default</li>
+<li class="task"><input type="checkbox" class="chk"> Balanced parentheses, expression evaluation (infix/postfix), calculators</li>
+<li class="task"><input type="checkbox" class="chk"> Min stack, max stack (LC <a class="lcref d3" data-lc="716" href="https://leetcode.com/problems/max-stack/" target="_blank" rel="noopener" title="Max Stack · Hard · Premium">716</a> P), max frequency stack</li>
+<li class="task"><input type="checkbox" class="chk"> Decode / nested structure parsing, simplify path</li>
+<li class="task"><input type="checkbox" class="chk"> Stack with two queues / queue with two stacks</li>
+<li class="task"><input type="checkbox" class="chk"> Celebrity problem (LC <a class="lcref d2" data-lc="277" href="https://leetcode.com/problems/find-the-celebrity/" target="_blank" rel="noopener" title="Find the Celebrity · Medium · Premium">277</a> P)</li>
+<li class="task"><input type="checkbox" class="chk"> Recursion ↔ explicit stack: store frame state (node, phase) to convert DFS / postorder / backtracking to iteration; JVM default stack overflows around 10⁴–10⁵ frames on skewed input</li>
+<li class="task"><input type="checkbox" class="chk"> Two stacks in one array (grow from both ends) and k stacks with a free list (concept) 🟢</li>
+<li class="task"><input type="checkbox" class="chk"> Undo / redo and back / forward with two stacks; call-stack simulation for exclusive time of functions (LC <a class="lcref d2" data-lc="636" href="https://leetcode.com/problems/exclusive-time-of-functions/" target="_blank" rel="noopener" title="Exclusive Time of Functions · Medium">636</a>) </li>
+<li class="task"><input type="checkbox" class="chk"> Stack-as-canceller patterns: backspace compare (LC <a class="lcref d1" data-lc="844" href="https://leetcode.com/problems/backspace-string-compare/" target="_blank" rel="noopener" title="Backspace String Compare · Easy">844</a>), adjacent-duplicate removal (LC <a class="lcref d1" data-lc="1047" href="https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/" target="_blank" rel="noopener" title="Remove All Adjacent Duplicates In String · Easy">1047</a>, <a class="lcref d2" data-lc="1209" href="https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/" target="_blank" rel="noopener" title="Remove All Adjacent Duplicates in String II · Medium">1209</a>), min insertions to make valid (LC <a class="lcref d2" data-lc="921" href="https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/" target="_blank" rel="noopener" title="Minimum Add to Make Parentheses Valid · Medium">921</a>), score of parentheses (LC <a class="lcref d2" data-lc="856" href="https://leetcode.com/problems/score-of-parentheses/" target="_blank" rel="noopener" title="Score of Parentheses · Medium">856</a>), stack with increment via lazy offsets (LC <a class="lcref d2" data-lc="1381" href="https://leetcode.com/problems/design-a-stack-with-increment-operation/" target="_blank" rel="noopener" title="Design a Stack With Increment Operation · Medium">1381</a>) (template 62)</li>
+<li class="plist"><span class="plabel">Core practice</span> <span class="lcs"><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:20" aria-label="Solved LeetCode 20: Valid Parentheses"><a href="https://leetcode.com/problems/valid-parentheses/" target="_blank" rel="noopener" data-lc="20" title="Valid Parentheses · Easy"><b>20</b> Valid Parentheses</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:155" aria-label="Solved LeetCode 155: Min Stack"><a href="https://leetcode.com/problems/min-stack/" target="_blank" rel="noopener" data-lc="155" title="Min Stack · Medium"><b>155</b> Min Stack</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:150" aria-label="Solved LeetCode 150: Evaluate Reverse Polish Notation"><a href="https://leetcode.com/problems/evaluate-reverse-polish-notation/" target="_blank" rel="noopener" data-lc="150" title="Evaluate Reverse Polish Notation · Medium"><b>150</b> Evaluate Reverse Polish Notation</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:224" aria-label="Solved LeetCode 224: Basic Calculator"><a href="https://leetcode.com/problems/basic-calculator/" target="_blank" rel="noopener" data-lc="224" title="Basic Calculator · Hard"><b>224</b> Basic Calculator</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:227" aria-label="Solved LeetCode 227: Basic Calculator II"><a href="https://leetcode.com/problems/basic-calculator-ii/" target="_blank" rel="noopener" data-lc="227" title="Basic Calculator II · Medium"><b>227</b> Basic Calculator II</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:394" aria-label="Solved LeetCode 394: Decode String"><a href="https://leetcode.com/problems/decode-string/" target="_blank" rel="noopener" data-lc="394" title="Decode String · Medium"><b>394</b> Decode String</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:71" aria-label="Solved LeetCode 71: Simplify Path"><a href="https://leetcode.com/problems/simplify-path/" target="_blank" rel="noopener" data-lc="71" title="Simplify Path · Medium"><b>71</b> Simplify Path</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:32" aria-label="Solved LeetCode 32: Longest Valid Parentheses"><a href="https://leetcode.com/problems/longest-valid-parentheses/" target="_blank" rel="noopener" data-lc="32" title="Longest Valid Parentheses · Hard"><b>32</b> Longest Valid Parentheses</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1249" aria-label="Solved LeetCode 1249: Minimum Remove to Make Valid Parentheses"><a href="https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/" target="_blank" rel="noopener" data-lc="1249" title="Minimum Remove to Make Valid Parentheses · Medium"><b>1249</b> Minimum Remove to Make Valid Parentheses</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:735" aria-label="Solved LeetCode 735: Asteroid Collision"><a href="https://leetcode.com/problems/asteroid-collision/" target="_blank" rel="noopener" data-lc="735" title="Asteroid Collision · Medium"><b>735</b> Asteroid Collision</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:895" aria-label="Solved LeetCode 895: Maximum Frequency Stack"><a href="https://leetcode.com/problems/maximum-frequency-stack/" target="_blank" rel="noopener" data-lc="895" title="Maximum Frequency Stack · Hard"><b>895</b> Maximum Frequency Stack</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:946" aria-label="Solved LeetCode 946: Validate Stack Sequences"><a href="https://leetcode.com/problems/validate-stack-sequences/" target="_blank" rel="noopener" data-lc="946" title="Validate Stack Sequences · Medium"><b>946</b> Validate Stack Sequences</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:716" aria-label="Solved LeetCode 716: Max Stack"><a href="https://leetcode.com/problems/max-stack/" target="_blank" rel="noopener" data-lc="716" title="Max Stack · Hard · Premium"><b>716</b> Max Stack 🔒</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:277" aria-label="Solved LeetCode 277: Find the Celebrity"><a href="https://leetcode.com/problems/find-the-celebrity/" target="_blank" rel="noopener" data-lc="277" title="Find the Celebrity · Medium · Premium"><b>277</b> Find the Celebrity 🔒</a></span></span></li>
+<li class="plist"><span class="plabel">More practice</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:636" aria-label="Solved LeetCode 636: Exclusive Time of Functions"><a href="https://leetcode.com/problems/exclusive-time-of-functions/" target="_blank" rel="noopener" data-lc="636" title="Exclusive Time of Functions · Medium"><b>636</b> Exclusive Time of Functions</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:844" aria-label="Solved LeetCode 844: Backspace String Compare"><a href="https://leetcode.com/problems/backspace-string-compare/" target="_blank" rel="noopener" data-lc="844" title="Backspace String Compare · Easy"><b>844</b> Backspace String Compare</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:1047" aria-label="Solved LeetCode 1047: Remove All Adjacent Duplicates In String"><a href="https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/" target="_blank" rel="noopener" data-lc="1047" title="Remove All Adjacent Duplicates In String · Easy"><b>1047</b> Remove All Adjacent Duplicates In String</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1209" aria-label="Solved LeetCode 1209: Remove All Adjacent Duplicates in String II"><a href="https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/" target="_blank" rel="noopener" data-lc="1209" title="Remove All Adjacent Duplicates in String II · Medium"><b>1209</b> Remove All Adjacent Duplicates in String II</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:921" aria-label="Solved LeetCode 921: Minimum Add to Make Parentheses Valid"><a href="https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/" target="_blank" rel="noopener" data-lc="921" title="Minimum Add to Make Parentheses Valid · Medium"><b>921</b> Minimum Add to Make Parentheses Valid</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:856" aria-label="Solved LeetCode 856: Score of Parentheses"><a href="https://leetcode.com/problems/score-of-parentheses/" target="_blank" rel="noopener" data-lc="856" title="Score of Parentheses · Medium"><b>856</b> Score of Parentheses</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1381" aria-label="Solved LeetCode 1381: Design a Stack With Increment Operation"><a href="https://leetcode.com/problems/design-a-stack-with-increment-operation/" target="_blank" rel="noopener" data-lc="1381" title="Design a Stack With Increment Operation · Medium"><b>1381</b> Design a Stack With Increment Operation</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:1544" aria-label="Solved LeetCode 1544: Make The String Great"><a href="https://leetcode.com/problems/make-the-string-great/" target="_blank" rel="noopener" data-lc="1544" title="Make The String Great · Easy"><b>1544</b> Make The String Great</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:2390" aria-label="Solved LeetCode 2390: Removing Stars From a String"><a href="https://leetcode.com/problems/removing-stars-from-a-string/" target="_blank" rel="noopener" data-lc="2390" title="Removing Stars From a String · Medium"><b>2390</b> Removing Stars From a String</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:682" aria-label="Solved LeetCode 682: Baseball Game"><a href="https://leetcode.com/problems/baseball-game/" target="_blank" rel="noopener" data-lc="682" title="Baseball Game · Easy"><b>682</b> Baseball Game</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1003" aria-label="Solved LeetCode 1003: Check If Word Is Valid After Substitutions"><a href="https://leetcode.com/problems/check-if-word-is-valid-after-substitutions/" target="_blank" rel="noopener" data-lc="1003" title="Check If Word Is Valid After Substitutions · Medium"><b>1003</b> Check If Word Is Valid After Substitutions</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:1598" aria-label="Solved LeetCode 1598: Crawler Log Folder"><a href="https://leetcode.com/problems/crawler-log-folder/" target="_blank" rel="noopener" data-lc="1598" title="Crawler Log Folder · Easy"><b>1598</b> Crawler Log Folder</a></span></span></li>
+</ul>
+<h3 id="b10-monotonic-stack">B10. Monotonic Stack 🔴</h3>
+<p><sub>🔴 8 subtopics · 📅 <a href="../plan/month-2/week-06.html">W06</a></sub></p>
+<div class="scard" data-card="dsa01:B10">
+<div class="sc-idea"><span class="sc-k">💡 Key idea</span> Keep a stack of indices whose values stay monotonic; when a new element breaks the order, each popped index has found its next greater (or smaller) element. Each index is pushed and popped once, so O(n).</div>
+<div class="sc-grid">
+<div><div class="sc-h">🔎 Recognise it when</div><ul><li>Next or previous greater/smaller element → monotonic stack of indices</li><li>Days until warmer, stock span → decreasing stack</li><li>Largest rectangle in histogram → increasing stack; width from neighbors after pop</li><li>Sum of subarray minimums/ranges → contribution = left count × right count</li><li>Lexicographically smallest after removing k digits → increasing stack greedy</li></ul></div>
+<div><div class="sc-h">⚠️ Pitfalls</div><ul><li>Storing values instead of indices when widths or distances are needed</li><li>Double-counting equal values: strict comparison on one side, non-strict on the other</li><li>Not flushing the remaining stack at the end; add a sentinel</li><li>Circular arrays: loop 2n with i % n, push only during the first pass</li></ul></div>
+</div>
+<div class="sc-cx"><span class="sc-k">⏱ Remember</span> O(n) amortized time (each index pushed and popped at most once), O(n) space.</div>
+<pre class="diagram" aria-label="Diagram">next greater, scan left → right, stack decreasing
+nums: [2, 1, 5, 3, 4]
+i=0  push 2                       stack [2]
+i=1  push 1                       stack [2,1]
+i=2  5 pops 1,2: ng(1)=ng(2)=5    stack [5]
+i=3  push 3                       stack [5,3]
+i=4  4 pops 3:   ng(3)=4          stack [5,4]
+end: 5 and 4 remain → next greater = -1</pre>
+<details class="quiz"><summary>🧠 Quiz me — answer aloud, then reveal</summary><ol><li><details><summary>Why is the histogram algorithm O(n) despite a nested while loop?</summary><p>Each index is pushed exactly once and popped at most once, so the inner loop runs at most n times across the entire scan. The cost is amortized O(1) per element.</p></details></li><li><details><summary>Sum of subarray minimums (LC 907): how?</summary><p>For each i, let left = distance to the previous strictly smaller element and right = distance to the next smaller-or-equal element, both via monotonic stacks. arr[i] is the minimum of left × right subarrays; sum arr[i]·left·right mod 1e9+7. Mixed strictness counts duplicates once.</p></details></li><li><details><summary>Follow-up: remove K digits to get the smallest number (LC 402)?</summary><p>Scan digits keeping an increasing stack: while k &gt; 0 and the top exceeds the current digit, pop and decrement k; then push. Remove any remaining k from the end, strip leading zeros, and return &quot;0&quot; if empty. A larger digit earlier hurts most, so greedy is optimal.</p></details></li></ol></details>
+</div>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Next greater / smaller element (left &amp; right), circular arrays</li>
+<li class="task"><input type="checkbox" class="chk"> Stock span, daily temperatures</li>
+<li class="task"><input type="checkbox" class="chk"> Largest rectangle in histogram, maximal rectangle</li>
+<li class="task"><input type="checkbox" class="chk"> Contribution technique (sum of subarray minimums/ranges)</li>
+<li class="task"><input type="checkbox" class="chk"> Remove K digits / smallest subsequence (lexicographic greedy with stack)</li>
+<li class="task"><input type="checkbox" class="chk"> Strictness &amp; duplicates: strict on one side, non-strict on the other (<code>&lt;</code> vs <code>&lt;=</code>) so equal values are counted exactly once in contribution sums; sentinel push (0 / ±∞) to flush the stack at the end</li>
+<li class="task"><input type="checkbox" class="chk"> Previous-less / next-less arrays in one pass; amortized O(n) proof — each index is pushed and popped at most once </li>
+<li class="task"><input type="checkbox" class="chk"> Monotonic stacks for trees: Cartesian-tree construction in O(n), verify BST preorder (LC <a class="lcref d2" data-lc="255" href="https://leetcode.com/problems/verify-preorder-sequence-in-binary-search-tree/" target="_blank" rel="noopener" title="Verify Preorder Sequence in Binary Search Tree · Medium · Premium">255</a> P), min-cost tree from leaf values (LC <a class="lcref d2" data-lc="1130" href="https://leetcode.com/problems/minimum-cost-tree-from-leaf-values/" target="_blank" rel="noopener" title="Minimum Cost Tree From Leaf Values · Medium">1130</a>); two-stack next-greater-II variant (LC <a class="lcref d3" data-lc="2454" href="https://leetcode.com/problems/next-greater-element-iv/" target="_blank" rel="noopener" title="Next Greater Element IV · Hard">2454</a>)</li>
+<li class="plist"><span class="plabel">Core practice</span> <span class="lcs"><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:496" aria-label="Solved LeetCode 496: Next Greater Element I"><a href="https://leetcode.com/problems/next-greater-element-i/" target="_blank" rel="noopener" data-lc="496" title="Next Greater Element I · Easy"><b>496</b> Next Greater Element I</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:503" aria-label="Solved LeetCode 503: Next Greater Element II"><a href="https://leetcode.com/problems/next-greater-element-ii/" target="_blank" rel="noopener" data-lc="503" title="Next Greater Element II · Medium"><b>503</b> Next Greater Element II</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:739" aria-label="Solved LeetCode 739: Daily Temperatures"><a href="https://leetcode.com/problems/daily-temperatures/" target="_blank" rel="noopener" data-lc="739" title="Daily Temperatures · Medium"><b>739</b> Daily Temperatures</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:901" aria-label="Solved LeetCode 901: Online Stock Span"><a href="https://leetcode.com/problems/online-stock-span/" target="_blank" rel="noopener" data-lc="901" title="Online Stock Span · Medium"><b>901</b> Online Stock Span</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:853" aria-label="Solved LeetCode 853: Car Fleet"><a href="https://leetcode.com/problems/car-fleet/" target="_blank" rel="noopener" data-lc="853" title="Car Fleet · Medium"><b>853</b> Car Fleet</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:84" aria-label="Solved LeetCode 84: Largest Rectangle in Histogram"><a href="https://leetcode.com/problems/largest-rectangle-in-histogram/" target="_blank" rel="noopener" data-lc="84" title="Largest Rectangle in Histogram · Hard"><b>84</b> Largest Rectangle in Histogram</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:85" aria-label="Solved LeetCode 85: Maximal Rectangle"><a href="https://leetcode.com/problems/maximal-rectangle/" target="_blank" rel="noopener" data-lc="85" title="Maximal Rectangle · Hard"><b>85</b> Maximal Rectangle</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:42" aria-label="Solved LeetCode 42: Trapping Rain Water"><a href="https://leetcode.com/problems/trapping-rain-water/" target="_blank" rel="noopener" data-lc="42" title="Trapping Rain Water · Hard"><b>42</b> Trapping Rain Water</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:907" aria-label="Solved LeetCode 907: Sum of Subarray Minimums"><a href="https://leetcode.com/problems/sum-of-subarray-minimums/" target="_blank" rel="noopener" data-lc="907" title="Sum of Subarray Minimums · Medium"><b>907</b> Sum of Subarray Minimums</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:2104" aria-label="Solved LeetCode 2104: Sum of Subarray Ranges"><a href="https://leetcode.com/problems/sum-of-subarray-ranges/" target="_blank" rel="noopener" data-lc="2104" title="Sum of Subarray Ranges · Medium"><b>2104</b> Sum of Subarray Ranges</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:402" aria-label="Solved LeetCode 402: Remove K Digits"><a href="https://leetcode.com/problems/remove-k-digits/" target="_blank" rel="noopener" data-lc="402" title="Remove K Digits · Medium"><b>402</b> Remove K Digits</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:316" aria-label="Solved LeetCode 316: Remove Duplicate Letters"><a href="https://leetcode.com/problems/remove-duplicate-letters/" target="_blank" rel="noopener" data-lc="316" title="Remove Duplicate Letters · Medium"><b>316</b> Remove Duplicate Letters</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1081" aria-label="Solved LeetCode 1081: Smallest Subsequence of Distinct Characters"><a href="https://leetcode.com/problems/smallest-subsequence-of-distinct-characters/" target="_blank" rel="noopener" data-lc="1081" title="Smallest Subsequence of Distinct Characters · Medium"><b>1081</b> Smallest Subsequence of Distinct Characters</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:456" aria-label="Solved LeetCode 456: 132 Pattern"><a href="https://leetcode.com/problems/132-pattern/" target="_blank" rel="noopener" data-lc="456" title="132 Pattern · Medium"><b>456</b> 132 Pattern</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:2289" aria-label="Solved LeetCode 2289: Steps to Make Array Non-decreasing"><a href="https://leetcode.com/problems/steps-to-make-array-non-decreasing/" target="_blank" rel="noopener" data-lc="2289" title="Steps to Make Array Non-decreasing · Medium"><b>2289</b> Steps to Make Array Non-decreasing</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1856" aria-label="Solved LeetCode 1856: Maximum Subarray Min-Product"><a href="https://leetcode.com/problems/maximum-subarray-min-product/" target="_blank" rel="noopener" data-lc="1856" title="Maximum Subarray Min-Product · Medium"><b>1856</b> Maximum Subarray Min-Product</a></span></span></li>
+<li class="plist"><span class="plabel">More practice</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:962" aria-label="Solved LeetCode 962: Maximum Width Ramp"><a href="https://leetcode.com/problems/maximum-width-ramp/" target="_blank" rel="noopener" data-lc="962" title="Maximum Width Ramp · Medium"><b>962</b> Maximum Width Ramp</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1944" aria-label="Solved LeetCode 1944: Number of Visible People in a Queue"><a href="https://leetcode.com/problems/number-of-visible-people-in-a-queue/" target="_blank" rel="noopener" data-lc="1944" title="Number of Visible People in a Queue · Hard"><b>1944</b> Number of Visible People in a Queue</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1793" aria-label="Solved LeetCode 1793: Maximum Score of a Good Subarray"><a href="https://leetcode.com/problems/maximum-score-of-a-good-subarray/" target="_blank" rel="noopener" data-lc="1793" title="Maximum Score of a Good Subarray · Hard"><b>1793</b> Maximum Score of a Good Subarray</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2454" aria-label="Solved LeetCode 2454: Next Greater Element IV"><a href="https://leetcode.com/problems/next-greater-element-iv/" target="_blank" rel="noopener" data-lc="2454" title="Next Greater Element IV · Hard"><b>2454</b> Next Greater Element IV</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1130" aria-label="Solved LeetCode 1130: Minimum Cost Tree From Leaf Values"><a href="https://leetcode.com/problems/minimum-cost-tree-from-leaf-values/" target="_blank" rel="noopener" data-lc="1130" title="Minimum Cost Tree From Leaf Values · Medium"><b>1130</b> Minimum Cost Tree From Leaf Values</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:2866" aria-label="Solved LeetCode 2866: Beautiful Towers II"><a href="https://leetcode.com/problems/beautiful-towers-ii/" target="_blank" rel="noopener" data-lc="2866" title="Beautiful Towers II · Medium"><b>2866</b> Beautiful Towers II</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:1475" aria-label="Solved LeetCode 1475: Final Prices With a Special Discount in a Shop"><a href="https://leetcode.com/problems/final-prices-with-a-special-discount-in-a-shop/" target="_blank" rel="noopener" data-lc="1475" title="Final Prices With a Special Discount in a Shop · Easy"><b>1475</b> Final Prices With a Special Discount in a Shop</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1762" aria-label="Solved LeetCode 1762: Buildings With an Ocean View"><a href="https://leetcode.com/problems/buildings-with-an-ocean-view/" target="_blank" rel="noopener" data-lc="1762" title="Buildings With an Ocean View · Medium · Premium"><b>1762</b> Buildings With an Ocean View 🔒</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:255" aria-label="Solved LeetCode 255: Verify Preorder Sequence in Binary Search Tree"><a href="https://leetcode.com/problems/verify-preorder-sequence-in-binary-search-tree/" target="_blank" rel="noopener" data-lc="255" title="Verify Preorder Sequence in Binary Search Tree · Medium · Premium"><b>255</b> Verify Preorder Sequence in Binary Search Tree 🔒</a></span></span></li>
+</ul>
+<h3 id="b11-queue--deque">B11. Queue &amp; Deque 🔴</h3>
+<p><sub>🔴 9 subtopics · 📅 <a href="../plan/month-2/week-06.html">W06</a></sub></p>
+<div class="scard" data-card="dsa01:B11">
+<div class="sc-idea"><span class="sc-k">💡 Key idea</span> A FIFO queue serves items in arrival order (BFS, scheduling, streams); a deque adds O(1) at both ends, enabling monotonic deques for window extremes. A ring buffer implements both in a fixed array with wrapping indices.</div>
+<div class="sc-grid">
+<div><div class="sc-h">🔎 Recognise it when</div><ul><li>Level-by-level traversal or unweighted shortest path → queue (BFS)</li><li>Max or min of every sliding window → monotonic deque of indices</li><li>Fixed-capacity or circular queue → ring buffer with head and size</li><li>DP max over the last k states (LC 1696) → monotonic deque optimization</li><li>Shortest subarray with sum ≥ K and negatives (LC 862) → deque over prefix sums</li></ul></div>
+<div><div class="sc-h">⚠️ Pitfalls</div><ul><li>Using <code>ArrayList.remove(0)</code> as dequeue → O(n^2) overall</li><li>Ring buffer with only head and tail: full and empty look identical</li><li>Adding null to <code>ArrayDeque</code> throws <code>NullPointerException</code></li><li>Expecting <code>PriorityQueue</code> to be FIFO or its iterator to be sorted</li></ul></div>
+</div>
+<div class="sc-cx"><span class="sc-k">⏱ Remember</span> Enqueue/dequeue O(1) (amortized if resizable); monotonic deque O(n) total; <code>ArrayList.remove(0)</code> is O(n).</div>
+<pre class="diagram" aria-label="Diagram">cap=6  head=4  size=3   tail=(head+size)%cap=1
+  idx:  0   1   2   3   4   5
+      ┌───┬───┬───┬───┬───┬───┐
+      │ c │   │   │   │ a │ b │
+      └───┴───┴───┴───┴───┴───┘
+            ↑ tail      ↑ head
+dequeue: x=buf[head]; head=(head+1)%cap; size--
+enqueue: buf[(head+size)%cap]=x; size++</pre>
+<details class="quiz"><summary>🧠 Quiz me — answer aloud, then reveal</summary><ol><li><details><summary>Sliding window maximum: why store indices rather than values in the deque?</summary><p>Indices tell you when the front has left the window (index ≤ i - k) while still giving access to values. Keep values decreasing front to back; the front is the current max. Total O(n) since each index enters and leaves once.</p></details></li><li><details><summary>Shortest subarray with sum at least K, negatives allowed (LC 862)?</summary><p>Compute prefix sums and keep a deque of indices with increasing prefix values. For each j: while P[j] - P[front] ≥ K, record j - front and pop front; while P[j] ≤ P[back], pop back since it can never be a better start. Push j. O(n).</p></details></li><li><details><summary>Follow-up: <code>offer</code>/<code>poll</code>/<code>peek</code> vs <code>add</code>/<code>remove</code>/<code>element</code> in Java&#x27;s Queue?</summary><p>The first group reports failure with special values: offer returns false when a bounded queue is full, poll and peek return null when empty. The second group throws: add throws IllegalStateException when full, remove and element throw NoSuchElementException when empty.</p></details></li></ol></details>
+</div>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> FIFO queue contract: O(1) amortized enqueue at tail and dequeue/peek at head; deque adds O(1) operations at both ends; define empty underflow, null-element and capacity behavior</li>
+<li class="task"><input type="checkbox" class="chk"> Queue via array / linked list / two stacks; circular queue / ring buffer; avoid O(n) front removal from a plain dynamic array</li>
+<li class="task"><input type="checkbox" class="chk"> Ring-buffer contract: maintain <code>head</code>, <code>tail</code>, <code>size</code> (or reserve one slot), distinguish full from empty, wrap indices safely, and specify reject/block/overwrite behavior at capacity</li>
+<li class="task"><input type="checkbox" class="chk"> Deque; monotonic deque (sliding window max)</li>
+<li class="task"><input type="checkbox" class="chk"> Priority queue (see E6)</li>
+<li class="task"><input type="checkbox" class="chk"> Java queue API contract: <code>offer</code>/<code>poll</code>/<code>peek</code> return special values vs <code>add</code>/<code>remove</code>/<code>element</code> throw; <code>ArrayDeque</code> rejects null, is not thread-safe and beats <code>LinkedList</code>; <code>PriorityQueue</code> is not FIFO</li>
+<li class="task"><input type="checkbox" class="chk"> Queue-family map: FIFO, deque, priority queue (E6), double-ended PQ, circular, blocking / delay / synchronous handoff (L5), work-stealing and SPSC/MPMC lock-free queues (L5)</li>
+<li class="task"><input type="checkbox" class="chk"> Monotonic-deque variants: window min and max together (LC <a class="lcref d2" data-lc="1438" href="https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/" target="_blank" rel="noopener" title="Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit · Medium">1438</a>), DP transition optimization (LC <a class="lcref d3" data-lc="1425" href="https://leetcode.com/problems/constrained-subsequence-sum/" target="_blank" rel="noopener" title="Constrained Subsequence Sum · Hard">1425</a>, <a class="lcref d3" data-lc="1499" href="https://leetcode.com/problems/max-value-of-equation/" target="_blank" rel="noopener" title="Max Value of Equation · Hard">1499</a>); two-stack queue for sliding aggregation when the operation is associative but not monotone (template 78)</li>
+<li class="task"><input type="checkbox" class="chk"> Queue simulation: round-robin elimination (LC <a class="lcref d2" data-lc="649" href="https://leetcode.com/problems/dota2-senate/" target="_blank" rel="noopener" title="Dota2 Senate · Medium">649</a>), reveal cards (LC <a class="lcref d2" data-lc="950" href="https://leetcode.com/problems/reveal-cards-in-increasing-order/" target="_blank" rel="noopener" title="Reveal Cards In Increasing Order · Medium">950</a>), ticket line (LC <a class="lcref d1" data-lc="2073" href="https://leetcode.com/problems/time-needed-to-buy-tickets/" target="_blank" rel="noopener" title="Time Needed to Buy Tickets · Easy">2073</a>), first unique element in a stream (LC <a class="lcref d2" data-lc="1429" href="https://leetcode.com/problems/first-unique-number/" target="_blank" rel="noopener" title="First Unique Number · Medium · Premium">1429</a> P), front-middle-back queue with two deques (LC <a class="lcref d2" data-lc="1670" href="https://leetcode.com/problems/design-front-middle-back-queue/" target="_blank" rel="noopener" title="Design Front Middle Back Queue · Medium">1670</a>)</li>
+<li class="plist"><span class="plabel">Core practice</span> <span class="lcs"><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:232" aria-label="Solved LeetCode 232: Implement Queue using Stacks"><a href="https://leetcode.com/problems/implement-queue-using-stacks/" target="_blank" rel="noopener" data-lc="232" title="Implement Queue using Stacks · Easy"><b>232</b> Implement Queue using Stacks</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:225" aria-label="Solved LeetCode 225: Implement Stack using Queues"><a href="https://leetcode.com/problems/implement-stack-using-queues/" target="_blank" rel="noopener" data-lc="225" title="Implement Stack using Queues · Easy"><b>225</b> Implement Stack using Queues</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:622" aria-label="Solved LeetCode 622: Design Circular Queue"><a href="https://leetcode.com/problems/design-circular-queue/" target="_blank" rel="noopener" data-lc="622" title="Design Circular Queue · Medium"><b>622</b> Design Circular Queue</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:641" aria-label="Solved LeetCode 641: Design Circular Deque"><a href="https://leetcode.com/problems/design-circular-deque/" target="_blank" rel="noopener" data-lc="641" title="Design Circular Deque · Medium"><b>641</b> Design Circular Deque</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:933" aria-label="Solved LeetCode 933: Number of Recent Calls"><a href="https://leetcode.com/problems/number-of-recent-calls/" target="_blank" rel="noopener" data-lc="933" title="Number of Recent Calls · Easy"><b>933</b> Number of Recent Calls</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:346" aria-label="Solved LeetCode 346: Moving Average from Data Stream"><a href="https://leetcode.com/problems/moving-average-from-data-stream/" target="_blank" rel="noopener" data-lc="346" title="Moving Average from Data Stream · Easy · Premium"><b>346</b> Moving Average from Data Stream 🔒</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:239" aria-label="Solved LeetCode 239: Sliding Window Maximum"><a href="https://leetcode.com/problems/sliding-window-maximum/" target="_blank" rel="noopener" data-lc="239" title="Sliding Window Maximum · Hard"><b>239</b> Sliding Window Maximum</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:862" aria-label="Solved LeetCode 862: Shortest Subarray with Sum at Least K"><a href="https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/" target="_blank" rel="noopener" data-lc="862" title="Shortest Subarray with Sum at Least K · Hard"><b>862</b> Shortest Subarray with Sum at Least K</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1696" aria-label="Solved LeetCode 1696: Jump Game VI"><a href="https://leetcode.com/problems/jump-game-vi/" target="_blank" rel="noopener" data-lc="1696" title="Jump Game VI · Medium"><b>1696</b> Jump Game VI</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2398" aria-label="Solved LeetCode 2398: Maximum Number of Robots Within Budget"><a href="https://leetcode.com/problems/maximum-number-of-robots-within-budget/" target="_blank" rel="noopener" data-lc="2398" title="Maximum Number of Robots Within Budget · Hard"><b>2398</b> Maximum Number of Robots Within Budget</a></span></span></li>
+<li class="plist"><span class="plabel">More practice</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1438" aria-label="Solved LeetCode 1438: Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit"><a href="https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/" target="_blank" rel="noopener" data-lc="1438" title="Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit · Medium"><b>1438</b> Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1425" aria-label="Solved LeetCode 1425: Constrained Subsequence Sum"><a href="https://leetcode.com/problems/constrained-subsequence-sum/" target="_blank" rel="noopener" data-lc="1425" title="Constrained Subsequence Sum · Hard"><b>1425</b> Constrained Subsequence Sum</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1499" aria-label="Solved LeetCode 1499: Max Value of Equation"><a href="https://leetcode.com/problems/max-value-of-equation/" target="_blank" rel="noopener" data-lc="1499" title="Max Value of Equation · Hard"><b>1499</b> Max Value of Equation</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:649" aria-label="Solved LeetCode 649: Dota2 Senate"><a href="https://leetcode.com/problems/dota2-senate/" target="_blank" rel="noopener" data-lc="649" title="Dota2 Senate · Medium"><b>649</b> Dota2 Senate</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:950" aria-label="Solved LeetCode 950: Reveal Cards In Increasing Order"><a href="https://leetcode.com/problems/reveal-cards-in-increasing-order/" target="_blank" rel="noopener" data-lc="950" title="Reveal Cards In Increasing Order · Medium"><b>950</b> Reveal Cards In Increasing Order</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:2073" aria-label="Solved LeetCode 2073: Time Needed to Buy Tickets"><a href="https://leetcode.com/problems/time-needed-to-buy-tickets/" target="_blank" rel="noopener" data-lc="2073" title="Time Needed to Buy Tickets · Easy"><b>2073</b> Time Needed to Buy Tickets</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1670" aria-label="Solved LeetCode 1670: Design Front Middle Back Queue"><a href="https://leetcode.com/problems/design-front-middle-back-queue/" target="_blank" rel="noopener" data-lc="1670" title="Design Front Middle Back Queue · Medium"><b>1670</b> Design Front Middle Back Queue</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1429" aria-label="Solved LeetCode 1429: First Unique Number"><a href="https://leetcode.com/problems/first-unique-number/" target="_blank" rel="noopener" data-lc="1429" title="First Unique Number · Medium · Premium"><b>1429</b> First Unique Number 🔒</a></span></span></li>
+</ul>
+<h2 id="java-templates">Java templates</h2>
+<ul>
+<li class="task" id="t5"><input type="checkbox" class="chk" data-id="u:dsa04:5"> 5. Monotonic Stack (next greater element to the right)
+<sub>📅 <a href="../plan/month-2/week-06.html">W06</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">int[] nextGreater(int[] a) {
+    int n = a.length;
+    int[] res = new int[n];
+    Arrays.fill(res, -1);
+    Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();   // indices, values decreasing
+    for (int i = 0; i &lt; n; i++) {
+        while (!stack.isEmpty() &amp;&amp; a[stack.peek()] &lt; a[i]) {
+            res[stack.pop()] = a[i];
+        }
+        stack.push(i);
+    }
+    return res;
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t6"><input type="checkbox" class="chk" data-id="u:dsa04:6"> 6. Monotonic Deque (sliding window maximum)
+<sub>📅 <a href="../plan/month-2/week-06.html">W06</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">int[] maxSlidingWindow(int[] a, int k) {
+    int[] res = new int[a.length - k + 1];
+    Deque&lt;Integer&gt; dq = new ArrayDeque&lt;&gt;();      // indices, values decreasing
+    for (int i = 0; i &lt; a.length; i++) {
+        if (!dq.isEmpty() &amp;&amp; dq.peekFirst() &lt;= i - k) dq.pollFirst();
+        while (!dq.isEmpty() &amp;&amp; a[dq.peekLast()] &lt;= a[i]) dq.pollLast();
+        dq.offerLast(i);
+        if (i &gt;= k - 1) res[i - k + 1] = a[dq.peekFirst()];
+    }
+    return res;
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t55"><input type="checkbox" class="chk" data-id="u:dsa04:55"> 55. Circular Queue / Ring Buffer — reject when full
+<sub>📅 <a href="../plan/month-2/week-06.html">W06</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">class RingBuffer&lt;T&gt; {
+    private final Object[] elements;
+    private int head, tail, size;
+
+    RingBuffer(int capacity) {
+        if (capacity &lt;= 0) throw new IllegalArgumentException(&quot;capacity must be positive&quot;);
+        elements = new Object[capacity];
+    }
+    boolean offer(T value) {
+        if (size == elements.length) return false;      // contract: reject, never overwrite
+        elements[tail] = value;
+        tail = (tail + 1) % elements.length;
+        size++;
+        return true;
+    }
+    @SuppressWarnings(&quot;unchecked&quot;)
+    T poll() {
+        if (size == 0) throw new NoSuchElementException();
+        T value = (T) elements[head];
+        elements[head] = null;
+        head = (head + 1) % elements.length;
+        size--;
+        return value;
+    }
+    int size() { return size; }
+    boolean isEmpty() { return size == 0; }
+    boolean isFull() { return size == elements.length; }
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t62"><input type="checkbox" class="chk" data-id="u:dsa04:62"> 62. Min Stack (LC <a class="lcref d2" data-lc="155" href="https://leetcode.com/problems/min-stack/" target="_blank" rel="noopener" title="Min Stack · Medium">155</a>) and Queue via Two Stacks (LC <a class="lcref d1" data-lc="232" href="https://leetcode.com/problems/implement-queue-using-stacks/" target="_blank" rel="noopener" title="Implement Queue using Stacks · Easy">232</a>)
+<sub>📅 <a href="../plan/month-2/week-06.html">W06</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">class MinStack {                                        // every operation O(1)
+    private final Deque&lt;int[]&gt; st = new ArrayDeque&lt;&gt;(); // {value, minimum of this element and everything below}
+    void push(int x) { st.push(new int[]{x, st.isEmpty() ? x : Math.min(x, st.peek()[1])}); }
+    void pop() { st.pop(); }                            // throws NoSuchElementException when empty
+    int top() { return st.element()[0]; }
+    int getMin() { return st.element()[1]; }
+}
+class MyQueue {                                         // amortized O(1): each element moves in → out once
+    private final Deque&lt;Integer&gt; in = new ArrayDeque&lt;&gt;(), out = new ArrayDeque&lt;&gt;();
+    void push(int x) { in.push(x); }
+    int pop() { shift(); return out.pop(); }
+    int peek() { shift(); return out.element(); }
+    boolean empty() { return in.isEmpty() &amp;&amp; out.isEmpty(); }
+    private void shift() { if (out.isEmpty()) while (!in.isEmpty()) out.push(in.pop()); }
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t78"><input type="checkbox" class="chk" data-id="u:dsa04:78"> 78. Two-Stack Sliding Aggregation — FIFO queue with O(1) amortized max
+<sub>📅 <a href="../plan/month-2/week-06.html">W06</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">class MaxQueue {                                        // works for any associative op (max, min, gcd, matrix product)
+    private final Deque&lt;long[]&gt; in = new ArrayDeque&lt;&gt;(), out = new ArrayDeque&lt;&gt;(); // {value, aggregate of its stack}
+
+    void push(long v) { in.push(new long[]{v, in.isEmpty() ? v : Math.max(in.peek()[1], v)}); }
+    long pop() {
+        if (out.isEmpty())
+            while (!in.isEmpty()) {
+                long v = in.pop()[0];
+                out.push(new long[]{v, out.isEmpty() ? v : Math.max(v, out.peek()[1])});
+            }
+        if (out.isEmpty()) throw new NoSuchElementException();
+        return out.pop()[0];
+    }
+    long max() {
+        if (in.isEmpty() &amp;&amp; out.isEmpty()) throw new NoSuchElementException();
+        if (in.isEmpty()) return out.peek()[1];
+        if (out.isEmpty()) return in.peek()[1];
+        return Math.max(out.peek()[1], in.peek()[1]);   // non-commutative ops: combine as out ⊕ in
+    }
+}
+// Monotonic deques handle only max/min; this needs just associativity — no inverse (unlike prefix sums).
+</code></pre>
+</details>
+<h2 id="senior-coding-questions">Senior coding questions</h2>
+<p>Code each in Java, then answer the senior follow-ups aloud.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Core DSA</th>
+<th>Senior follow-ups</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16</td>
+<td>Hit counter / logger (LC <a class="lcref d2" data-lc="362" href="https://leetcode.com/problems/design-hit-counter/" target="_blank" rel="noopener" title="Design Hit Counter · Medium · Premium">362</a> P, <a class="lcref d1" data-lc="359" href="https://leetcode.com/problems/logger-rate-limiter/" target="_blank" rel="noopener" title="Logger Rate Limiter · Easy · Premium">359</a> P)</td>
+<td>Circular buffer</td>
+<td>High concurrency, multi-host aggregation</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="extra-practice-sets-classic-24-week-list">Extra practice sets (classic 24-week list)</h2>
+<details><summary>🗓️ Week 6: Stack, Monotonic Stack, Queue/Deque</summary>
+<p><strong>Week 6: Stack, Monotonic Stack, Queue/Deque</strong></p>
+<ul>
+<li class="plist"><span class="plabel">Stack</span> <span class="lcs"><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:20" aria-label="Solved LeetCode 20: Valid Parentheses"><a href="https://leetcode.com/problems/valid-parentheses/" target="_blank" rel="noopener" data-lc="20" title="Valid Parentheses · Easy"><b>20</b> Valid Parentheses</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:155" aria-label="Solved LeetCode 155: Min Stack"><a href="https://leetcode.com/problems/min-stack/" target="_blank" rel="noopener" data-lc="155" title="Min Stack · Medium"><b>155</b> Min Stack</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:150" aria-label="Solved LeetCode 150: Evaluate Reverse Polish Notation"><a href="https://leetcode.com/problems/evaluate-reverse-polish-notation/" target="_blank" rel="noopener" data-lc="150" title="Evaluate Reverse Polish Notation · Medium"><b>150</b> Evaluate Reverse Polish Notation</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:394" aria-label="Solved LeetCode 394: Decode String"><a href="https://leetcode.com/problems/decode-string/" target="_blank" rel="noopener" data-lc="394" title="Decode String · Medium"><b>394</b> Decode String</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:71" aria-label="Solved LeetCode 71: Simplify Path"><a href="https://leetcode.com/problems/simplify-path/" target="_blank" rel="noopener" data-lc="71" title="Simplify Path · Medium"><b>71</b> Simplify Path</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1249" aria-label="Solved LeetCode 1249: Minimum Remove to Make Valid Parentheses"><a href="https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/" target="_blank" rel="noopener" data-lc="1249" title="Minimum Remove to Make Valid Parentheses · Medium"><b>1249</b> Minimum Remove to Make Valid Parentheses</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:735" aria-label="Solved LeetCode 735: Asteroid Collision"><a href="https://leetcode.com/problems/asteroid-collision/" target="_blank" rel="noopener" data-lc="735" title="Asteroid Collision · Medium"><b>735</b> Asteroid Collision</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:224" aria-label="Solved LeetCode 224: Basic Calculator"><a href="https://leetcode.com/problems/basic-calculator/" target="_blank" rel="noopener" data-lc="224" title="Basic Calculator · Hard"><b>224</b> Basic Calculator</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:227" aria-label="Solved LeetCode 227: Basic Calculator II"><a href="https://leetcode.com/problems/basic-calculator-ii/" target="_blank" rel="noopener" data-lc="227" title="Basic Calculator II · Medium"><b>227</b> Basic Calculator II</a></span></span></li>
+<li class="plist"><span class="plabel">Monotonic stack</span> <span class="lcs"><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:496" aria-label="Solved LeetCode 496: Next Greater Element I"><a href="https://leetcode.com/problems/next-greater-element-i/" target="_blank" rel="noopener" data-lc="496" title="Next Greater Element I · Easy"><b>496</b> Next Greater Element I</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:739" aria-label="Solved LeetCode 739: Daily Temperatures"><a href="https://leetcode.com/problems/daily-temperatures/" target="_blank" rel="noopener" data-lc="739" title="Daily Temperatures · Medium"><b>739</b> Daily Temperatures</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:503" aria-label="Solved LeetCode 503: Next Greater Element II"><a href="https://leetcode.com/problems/next-greater-element-ii/" target="_blank" rel="noopener" data-lc="503" title="Next Greater Element II · Medium"><b>503</b> Next Greater Element II</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:901" aria-label="Solved LeetCode 901: Online Stock Span"><a href="https://leetcode.com/problems/online-stock-span/" target="_blank" rel="noopener" data-lc="901" title="Online Stock Span · Medium"><b>901</b> Online Stock Span</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:853" aria-label="Solved LeetCode 853: Car Fleet"><a href="https://leetcode.com/problems/car-fleet/" target="_blank" rel="noopener" data-lc="853" title="Car Fleet · Medium"><b>853</b> Car Fleet</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:84" aria-label="Solved LeetCode 84: Largest Rectangle in Histogram"><a href="https://leetcode.com/problems/largest-rectangle-in-histogram/" target="_blank" rel="noopener" data-lc="84" title="Largest Rectangle in Histogram · Hard"><b>84</b> Largest Rectangle in Histogram</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:85" aria-label="Solved LeetCode 85: Maximal Rectangle"><a href="https://leetcode.com/problems/maximal-rectangle/" target="_blank" rel="noopener" data-lc="85" title="Maximal Rectangle · Hard"><b>85</b> Maximal Rectangle</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:907" aria-label="Solved LeetCode 907: Sum of Subarray Minimums"><a href="https://leetcode.com/problems/sum-of-subarray-minimums/" target="_blank" rel="noopener" data-lc="907" title="Sum of Subarray Minimums · Medium"><b>907</b> Sum of Subarray Minimums</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:402" aria-label="Solved LeetCode 402: Remove K Digits"><a href="https://leetcode.com/problems/remove-k-digits/" target="_blank" rel="noopener" data-lc="402" title="Remove K Digits · Medium"><b>402</b> Remove K Digits</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:316" aria-label="Solved LeetCode 316: Remove Duplicate Letters"><a href="https://leetcode.com/problems/remove-duplicate-letters/" target="_blank" rel="noopener" data-lc="316" title="Remove Duplicate Letters · Medium"><b>316</b> Remove Duplicate Letters</a></span></span></li>
+<li class="plist"><span class="plabel">Deque</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:622" aria-label="Solved LeetCode 622: Design Circular Queue"><a href="https://leetcode.com/problems/design-circular-queue/" target="_blank" rel="noopener" data-lc="622" title="Design Circular Queue · Medium"><b>622</b> Design Circular Queue</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:239" aria-label="Solved LeetCode 239: Sliding Window Maximum"><a href="https://leetcode.com/problems/sliding-window-maximum/" target="_blank" rel="noopener" data-lc="239" title="Sliding Window Maximum · Hard"><b>239</b> Sliding Window Maximum</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:862" aria-label="Solved LeetCode 862: Shortest Subarray with Sum at Least K"><a href="https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/" target="_blank" rel="noopener" data-lc="862" title="Shortest Subarray with Sum at Least K · Hard"><b>862</b> Shortest Subarray with Sum at Least K</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1438" aria-label="Solved LeetCode 1438: Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit"><a href="https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/" target="_blank" rel="noopener" data-lc="1438" title="Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit · Medium"><b>1438</b> Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit</a></span></span></li>
+<li class="task"><input type="checkbox" class="chk"> Implement a bounded circular ring buffer; explain full/empty, wraparound and reject/block/overwrite policies</li>
+<li class="plist"><span class="plabel">Parsing / FSM</span> <span class="lcs"><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:65" aria-label="Solved LeetCode 65: Valid Number"><a href="https://leetcode.com/problems/valid-number/" target="_blank" rel="noopener" data-lc="65" title="Valid Number · Hard"><b>65</b> Valid Number</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:394" aria-label="Solved LeetCode 394: Decode String"><a href="https://leetcode.com/problems/decode-string/" target="_blank" rel="noopener" data-lc="394" title="Decode String · Medium"><b>394</b> Decode String</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:726" aria-label="Solved LeetCode 726: Number of Atoms"><a href="https://leetcode.com/problems/number-of-atoms/" target="_blank" rel="noopener" data-lc="726" title="Number of Atoms · Hard"><b>726</b> Number of Atoms</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1106" aria-label="Solved LeetCode 1106: Parsing A Boolean Expression"><a href="https://leetcode.com/problems/parsing-a-boolean-expression/" target="_blank" rel="noopener" data-lc="1106" title="Parsing A Boolean Expression · Hard"><b>1106</b> Parsing A Boolean Expression</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:385" aria-label="Solved LeetCode 385: Mini Parser"><a href="https://leetcode.com/problems/mini-parser/" target="_blank" rel="noopener" data-lc="385" title="Mini Parser · Medium"><b>385</b> Mini Parser</a></span></span></li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Phase 1 Checkpoint mock</strong>: 2 random Mediums from Phase 1 in 45 min.</li>
+</ul>
+</details>
+<h2 id="self-check-before-moving-on">✅ Self-check before moving on</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Bracket matching, basic calculator and min-stack from memory</li>
+<li class="task"><input type="checkbox" class="chk"> Monotonic stack: know when increasing vs decreasing</li>
+<li class="task"><input type="checkbox" class="chk"> Sliding-window maximum with a deque and a ring-buffer queue from memory</li>
+</ul>
+</article>
+<nav class="pn"><a href="02-linked-lists.html">← Linked Lists</a><a href="04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#topics-on-this-page">🧭 Topics on this page</a></li><li class="l2"><a href="#topics">Topics</a></li><li class="l3"><a href="#b9-stack">B9. Stack 🔴</a></li><li class="l3"><a href="#b10-monotonic-stack">B10. Monotonic Stack 🔴</a></li><li class="l3"><a href="#b11-queue--deque">B11. Queue &amp; Deque 🔴</a></li><li class="l2"><a href="#java-templates">Java templates</a></li><li class="l2"><a href="#senior-coding-questions">Senior coding questions</a></li><li class="l2"><a href="#extra-practice-sets-classic-24-week-list">Extra practice sets (classic 24-week list)</a></li><li class="l2"><a href="#self-check-before-moving-on">✅ Self-check before moving on</a></li></ul></aside>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/items.js"></script>
+<script src="../assets/pages.js"></script>
+<script src="../assets/app.js"></script>
+</body></html>

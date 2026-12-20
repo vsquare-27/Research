@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practical Code Quality, Debugging, Security &amp; Performance Drills · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for Practical Code Quality, Debugging, Security &amp; Performance Drills.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html" data-root="../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html" class="active">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../index.html">Home</a> › Interview Depth &amp; Specialist Tracks</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><h1 id="practical-code-quality-debugging-security--performance-drills">Practical Code Quality, Debugging, Security &amp; Performance Drills</h1>
+<blockquote>
+<p>A practice workbook for code-review, debugging, performance, testing, refactoring, take-home and specialist interview rounds. Use fictional or sanitized systems only. Security exercises are defensive: identify risk, choose controls and verify them without developing exploit payloads or targeting real systems.</p>
+</blockquote>
+<hr />
+<h2 id="1-how-to-use-this-page">1. How to Use This Page</h2>
+<p>Practice each scenario in three passes:</p>
+<ol>
+<li><strong>Timed pass:</strong> narrate the work as if an interviewer were present. Produce a decision, not a perfect inventory.</li>
+<li><strong>Evidence pass:</strong> revisit every claim. Mark it as observed fact, inference, assumption or unanswered question.</li>
+<li><strong>Review pass:</strong> score with the rubric, then repeat only the weakest phase.</li>
+</ol>
+<h3 id="universal-answer-loop">Universal answer loop</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Restate the requested outcome and constraints.</li>
+<li class="task"><input type="checkbox" class="chk"> Identify contracts, invariants, trust boundaries and failure modes.</li>
+<li class="task"><input type="checkbox" class="chk"> Prioritize by impact, likelihood, reversibility and evidence—not familiarity.</li>
+<li class="task"><input type="checkbox" class="chk"> Say what is known versus hypothesized.</li>
+<li class="task"><input type="checkbox" class="chk"> Choose the smallest experiment or change that reduces uncertainty.</li>
+<li class="task"><input type="checkbox" class="chk"> Preserve user data, production safety and rollback.</li>
+<li class="task"><input type="checkbox" class="chk"> Verify the result against an explicit oracle or metric.</li>
+<li class="task"><input type="checkbox" class="chk"> Summarize decision, evidence, confidence and remaining risk.</li>
+</ul>
+<h3 id="cross-round-scoring-scale">Cross-round scoring scale</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:right">Score</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td>Misses the concern or proposes an unsafe action</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td>Names it but cannot connect it to impact or verification</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>Gives a sound procedure and reasonable evidence</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>Prioritizes well, handles trade-offs and uncertainty, and includes safe rollout/rollback</td>
+</tr>
+</tbody>
+</table></div>
+<p>A good mock interviewer scores the process independently from whether the candidate happens to guess the planted issue.</p>
+<hr />
+<h2 id="2-code-review-drill-tenant-aware-report-export">2. Code Review Drill: Tenant-Aware Report Export</h2>
+<h3 id="scenario">Scenario</h3>
+<p>A service adds <code>POST /projects/{projectId}/exports</code>. The change:</p>
+<ul>
+<li>accepts <code>reportId</code>, output format and an optional callback URL;</li>
+<li>loads the project after a route-level membership check;</li>
+<li>loads the report by <code>reportId</code> alone;</li>
+<li>builds a database filter from a free-form sort field;</li>
+<li>sends the completed export to the callback using a general HTTP client;</li>
+<li>writes request details and the callback URL to an info log;</li>
+<li>retries the export job up to five times;</li>
+<li>stores generated files under a directory derived from project and report names;</li>
+<li>adds one happy-path unit test with all dependencies mocked;</li>
+<li>deploys the schema and application in the same release.</li>
+</ul>
+<p>No exploit demonstration is required. Review the design and diff defensively.</p>
+<h3 id="45-minute-procedure">45-minute procedure</h3>
+<h4 id="05-minutes-establish-intent-and-risk">0–5 minutes: establish intent and risk</h4>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Restate who may export which report.</li>
+<li class="task"><input type="checkbox" class="chk"> Identify sensitive data in source reports, generated files, logs and callbacks.</li>
+<li class="task"><input type="checkbox" class="chk"> Mark boundaries: client → API, API → database, worker → filesystem/object store, worker → outbound network.</li>
+<li class="task"><input type="checkbox" class="chk"> Ask about old/new worker coexistence, file retention and retry/idempotency semantics.</li>
+<li class="task"><input type="checkbox" class="chk"> Rank unauthorized disclosure, duplicate delivery, path escape and migration failure above style.</li>
+</ul>
+<h4 id="510-minutes-map-the-change">5–10 minutes: map the change</h4>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Read public contracts and data model before helpers.</li>
+<li class="task"><input type="checkbox" class="chk"> Locate every place externally controlled data changes an identifier, query, path, destination or log.</li>
+<li class="task"><input type="checkbox" class="chk"> Trace success, authorization denial, timeout, retry, cancellation and partial-write paths.</li>
+<li class="task"><input type="checkbox" class="chk"> Note components not visible in the diff whose contracts matter.</li>
+</ul>
+<h4 id="1030-minutes-make-findings">10–30 minutes: make findings</h4>
+<p>For each finding, write:</p>
+<pre><code class="language-text">[Severity, confidence] Observation
+Consequence: affected actor/data/service and failure mode
+Evidence: exact path or missing guarantee
+Action: smallest acceptable outcome, plus a verification test
+</code></pre>
+<p>Candidate findings to evaluate include:</p>
+<ul>
+<li>object-level authorization binds both <code>projectId</code> and <code>reportId</code> to the current actor/tenant;</li>
+<li>dynamic query options are mapped through an allowlist or structured API;</li>
+<li>callback destinations use a constrained policy, restricted schemes, redirect controls, DNS/IP revalidation, egress policy, timeouts and response-size bounds;</li>
+<li>names are canonicalized before containment checks, with an explicit symlink and collision policy—or replaced by server-generated storage keys;</li>
+<li>retries are safe through idempotency/deduplication and do not emit repeated callbacks or partial files;</li>
+<li>logs exclude credentials, signed URLs, report contents and unnecessary PII;</li>
+<li>schema rollout supports mixed application versions and has a rollback/forward-repair path;</li>
+<li>tests exercise cross-tenant denial, malformed options, callback policy, duplicate execution and cleanup after partial failure.</li>
+</ul>
+<h4 id="3040-minutes-tests-and-operations">30–40 minutes: tests and operations</h4>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Ask what proves authorization rather than merely executing the guard.</li>
+<li class="task"><input type="checkbox" class="chk"> Check observability without exposing report data or creating high-cardinality labels.</li>
+<li class="task"><input type="checkbox" class="chk"> Define queue depth, age, completion/failure and duplicate-suppression metrics.</li>
+<li class="task"><input type="checkbox" class="chk"> Ask for canary scope, kill switch, cleanup of orphaned artifacts and rollback behavior.</li>
+<li class="task"><input type="checkbox" class="chk"> Identify a safe launch order for schema, writers, readers and workers.</li>
+</ul>
+<h4 id="4045-minutes-concise-disposition">40–45 minutes: concise disposition</h4>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Group comments by root cause; do not repeat one issue on every line.</li>
+<li class="task"><input type="checkbox" class="chk"> Separate blockers/majors from follow-ups and nits.</li>
+<li class="task"><input type="checkbox" class="chk"> State whether to approve, comment or request changes.</li>
+<li class="task"><input type="checkbox" class="chk"> Name evidence that would lower a severity or resolve a question.</li>
+<li class="task"><input type="checkbox" class="chk"> Acknowledge one sound decision in the change.</li>
+</ul>
+<h3 id="comment-quality-exercise">Comment-quality exercise</h3>
+<p>Rewrite these weak comments:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Weak comment</th>
+<th>Better direction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“This is insecure.”</td>
+<td>Name the missing guarantee, affected asset, plausible consequence and required defensive property.</td>
+</tr>
+<tr>
+<td>“Use my helper.”</td>
+<td>Explain the outcome the current code fails to provide; offer the helper as one option.</td>
+</tr>
+<tr>
+<td>“Could be slow.”</td>
+<td>State workload assumptions and ask for a profile/query plan/benchmark tied to a budget.</td>
+</tr>
+<tr>
+<td>“Needs tests.”</td>
+<td>Name a behavior, oracle and failure that the missing test should distinguish.</td>
+</tr>
+<tr>
+<td>“Nit” on a data-loss path</td>
+<td>Correct the severity based on impact and likelihood.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="rubric-15-points">Rubric (15 points)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prioritization</td>
+<td>Starts with style</td>
+<td>Finds risks but does not rank</td>
+<td>Covers highest impact first</td>
+<td>Uses impact, likelihood, confidence and reversibility explicitly</td>
+</tr>
+<tr>
+<td>Correctness/reliability</td>
+<td>Misses partial failure</td>
+<td>Names retries/timeouts</td>
+<td>Connects idempotency and cleanup</td>
+<td>Covers concurrency, mixed versions, rollback and observability</td>
+</tr>
+<tr>
+<td>Security/privacy</td>
+<td>Generic “validate input”</td>
+<td>Finds one class</td>
+<td>Covers object auth and major trust boundaries</td>
+<td>Connects each control to an asset and verification evidence</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Vague or prescriptive</td>
+<td>Explains some impact</td>
+<td>Actionable and scoped</td>
+<td>Calibrated severity, confidence, alternatives and tests</td>
+</tr>
+<tr>
+<td>Decision</td>
+<td>No disposition</td>
+<td>Unqualified approve/reject</td>
+<td>Clear merge gate</td>
+<td>Concise decision with residual risk and evidence needed</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Strong pass:</strong> 11+ with no zero in security/privacy or decision.</p>
+<hr />
+<h2 id="3-debugging-drill-duplicate-charges-after-timeouts">3. Debugging Drill: Duplicate Charges After Timeouts</h2>
+<h3 id="scenario-2">Scenario</h3>
+<p>After a client library release, a small percentage of payment requests produce two ledger entries. Dashboards show a rise in upstream timeouts but no matching rise in API 5xx. The service retries network timeouts. A recent database change moved idempotency records to a separate table. You have logs, traces, metrics, release metadata and a sanitized local replay fixture.</p>
+<p>The goal is to explain a disciplined investigation. Do not issue real transactions or alter production data.</p>
+<h3 id="step-1-define-the-symptom">Step 1: define the symptom</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Define “duplicate”: same user intent, idempotency key, amount/currency and operation type—not merely two log lines.</li>
+<li class="task"><input type="checkbox" class="chk"> Choose a success criterion: one committed effect and one stable response per idempotency key.</li>
+<li class="task"><input type="checkbox" class="chk"> Establish onset, frequency, affected client/server versions, regions and dependency states.</li>
+<li class="task"><input type="checkbox" class="chk"> Confirm whether the duplicate is in the authoritative ledger, a read model or telemetry only.</li>
+<li class="task"><input type="checkbox" class="chk"> Record first-known-good and first-known-bad evidence.</li>
+</ul>
+<h3 id="step-2-preserve-and-reproduce">Step 2: preserve and reproduce</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Capture trace/request IDs, version/config, sanitized request shape, timing and resulting ledger IDs.</li>
+<li class="task"><input type="checkbox" class="chk"> Use a non-production fixture and stubbed payment boundary.</li>
+<li class="task"><input type="checkbox" class="chk"> Reproduce the timeout at a controlled point: before commit, during commit acknowledgement or after commit.</li>
+<li class="task"><input type="checkbox" class="chk"> Freeze clock/randomness and run with one worker before adding concurrency.</li>
+<li class="task"><input type="checkbox" class="chk"> Keep an untouched copy of the original evidence.</li>
+</ul>
+<h3 id="step-3-minimize">Step 3: minimize</h3>
+<p>Try removing one factor at a time:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> client-library change;</li>
+<li class="task"><input type="checkbox" class="chk"> network timeout;</li>
+<li class="task"><input type="checkbox" class="chk"> concurrent duplicate request;</li>
+<li class="task"><input type="checkbox" class="chk"> separate idempotency transaction;</li>
+<li class="task"><input type="checkbox" class="chk"> asynchronous event publication;</li>
+<li class="task"><input type="checkbox" class="chk"> read-model delay.</li>
+</ul>
+<p>The minimal case should preserve the same violated invariant, not merely produce a similar error message.</p>
+<h3 id="step-4-rank-hypotheses-and-design-discriminating-experiments">Step 4: rank hypotheses and design discriminating experiments</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Hypothesis</th>
+<th>Prediction if true</th>
+<th>Discriminating experiment or evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Commit succeeds but acknowledgement times out; retry misses the record</td>
+<td>Same key has two committed effects around one timeout</td>
+<td>Correlate transaction/ledger IDs and trace timing; replay with timeout immediately after the stubbed commit</td>
+</tr>
+<tr>
+<td>Idempotency record and effect commit separately</td>
+<td>Crash/failure window exists between the two commits</td>
+<td>Inspect transaction boundaries; inject a controlled failure at the boundary in an isolated test</td>
+</tr>
+<tr>
+<td>Client sends a different key on retry</td>
+<td>Duplicates correlate with changed client and have different keys</td>
+<td>Compare sanitized key metadata by client version</td>
+</tr>
+<tr>
+<td>Read model duplicates one authoritative entry</td>
+<td>Source ledger has one record while projection has two</td>
+<td>Compare source-of-truth history with projection offsets</td>
+</tr>
+<tr>
+<td>Worker processes one message twice</td>
+<td>Duplicate delivery exists, but correct atomic dedupe should suppress effect</td>
+<td>Replay the same message ID concurrently under controlled scheduling</td>
+</tr>
+</tbody>
+</table></div>
+<p>For every experiment, narrate: <strong>expected result under A, expected result under B, actual result, confidence update</strong>.</p>
+<h3 id="step-5-fix-and-verify">Step 5: fix and verify</h3>
+<p>A strong plan will usually require an atomic guarantee around idempotency and the side effect, or a domain-appropriate state machine that safely resumes after uncertainty. The exact implementation depends on the storage and external-payment contract.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Add a regression test that fails before the fix for the right reason.</li>
+<li class="task"><input type="checkbox" class="chk"> Test same-key concurrent requests and same-key retry after an ambiguous timeout.</li>
+<li class="task"><input type="checkbox" class="chk"> Test mismatched payload under a reused key according to the API contract.</li>
+<li class="task"><input type="checkbox" class="chk"> Verify no duplicate event/callback is emitted.</li>
+<li class="task"><input type="checkbox" class="chk"> Confirm error responses are stable and contain no sensitive payment data.</li>
+<li class="task"><input type="checkbox" class="chk"> Plan migration for in-flight operations and mixed software versions.</li>
+<li class="task"><input type="checkbox" class="chk"> Canary with duplicate-suppression and invariant-violation metrics.</li>
+<li class="task"><input type="checkbox" class="chk"> Define rollback; do not roll back to a version that misreads the new state.</li>
+</ul>
+<h3 id="debugging-rubric-18-points">Debugging rubric (18 points)</h3>
+<p>Score 0–3 on each:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Separates observed facts from interpretations.</li>
+<li class="task"><input type="checkbox" class="chk"> Produces a faithful, safe reproduction.</li>
+<li class="task"><input type="checkbox" class="chk"> Minimizes while preserving the violated invariant.</li>
+<li class="task"><input type="checkbox" class="chk"> Keeps multiple ranked hypotheses.</li>
+<li class="task"><input type="checkbox" class="chk"> Uses experiments that distinguish hypotheses rather than merely gather more logs.</li>
+<li class="task"><input type="checkbox" class="chk"> Verifies root cause, regression protection, migration and rollback.</li>
+</ul>
+<p><strong>Red flags:</strong> random edits; global verbose logging; production replays; cache clearing/restarts before evidence capture; claiming causality from temporal correlation; or a fix that only lowers the retry count.</p>
+<hr />
+<h2 id="4-diagnostic-artifact-drill-memory-growth-and-stalls">4. Diagnostic-Artifact Drill: Memory Growth and Stalls</h2>
+<h3 id="scenario-3">Scenario</h3>
+<p>A JVM service’s resident memory grows over six hours and p99 latency spikes during garbage collection. It handles account profiles. A teammate proposes downloading a heap dump to a laptop and restarting every pod.</p>
+<h3 id="safety-gate">Safety gate</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Confirm incident authority and approved diagnostic environment.</li>
+<li class="task"><input type="checkbox" class="chk"> Treat heap, core and thread dumps as sensitive: they may contain tokens, PII and request bodies.</li>
+<li class="task"><input type="checkbox" class="chk"> Start with existing metrics, GC logs and a low-overhead profile.</li>
+<li class="task"><input type="checkbox" class="chk"> Estimate capture pause, disk use, network use and node impact.</li>
+<li class="task"><input type="checkbox" class="chk"> Capture the minimum number/scope of artifacts from a canary or one instance.</li>
+<li class="task"><input type="checkbox" class="chk"> Encrypt transfer/storage, restrict access, record provenance and set deletion/retention.</li>
+<li class="task"><input type="checkbox" class="chk"> Use approved redaction/tokenization where supported.</li>
+<li class="task"><input type="checkbox" class="chk"> Preserve at least one instance/evidence source before restart.</li>
+<li class="task"><input type="checkbox" class="chk"> Define stop conditions if latency, disk or memory pressure worsens.</li>
+</ul>
+<h3 id="analysis-procedure">Analysis procedure</h3>
+<ol>
+<li>Compare heap usage <strong>after</strong> full collections, allocation rate, GC pause distribution, native memory and container RSS. This distinguishes retained heap from allocation pressure or off-heap growth.</li>
+<li>Verify dump/profile timestamp, process/build ID, symbols and configuration.</li>
+<li>Start broad: dominant classes, dominator/retained-size patterns, thread states and repeated stack frames.</li>
+<li>Compare two safe snapshots over time if policy permits; one snapshot cannot establish growth.</li>
+<li>Map retainers to ownership/lifecycle and produce a testable mechanism.</li>
+<li>Confirm with narrower instrumentation or a bounded reproducer before changing code.</li>
+<li>Re-measure after the fix and check throughput, pauses and correctness—not only heap size.</li>
+</ol>
+<h3 id="candidate-hypotheses">Candidate hypotheses</h3>
+<ul>
+<li>unbounded cache with keys tied to user cardinality;</li>
+<li>listener/task lifecycle that retains request context;</li>
+<li>high allocation churn without long-lived retention;</li>
+<li>direct-buffer/native memory growth;</li>
+<li>blocked downstream calls causing queued work to retain payloads.</li>
+</ul>
+<p>For each, state the metric/profile signature that would make it more or less likely.</p>
+<h3 id="rubric-12-points">Rubric (12 points)</h3>
+<ul>
+<li><strong>0–3 privacy/safety:</strong> from uncontrolled dump handling to minimal, authorized, protected collection.</li>
+<li><strong>0–3 evidence:</strong> from “memory is high” to separating heap retention, churn, native memory and queues.</li>
+<li><strong>0–3 causality:</strong> from top-class guessing to retainer/lifecycle mechanism confirmed by another signal.</li>
+<li><strong>0–3 remediation:</strong> from restart-only to bounded fix, regression workload, canary and rollback.</li>
+</ul>
+<hr />
+<h2 id="5-performance-drill-search-endpoint-tail-latency">5. Performance Drill: Search Endpoint Tail Latency</h2>
+<h3 id="scenario-4">Scenario</h3>
+<p>A search endpoint meets its 150 ms p95 target at 20 requests/second in a developer benchmark, but production p99 reaches 1.8 seconds at 400 requests/second. CPU averages 45%. The endpoint queries a database, fetches metadata from another service and ranks results locally.</p>
+<h3 id="measurement-plan">Measurement plan</h3>
+<h4 id="define-the-claim">Define the claim</h4>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Name the SLO percentile/window and error semantics.</li>
+<li class="task"><input type="checkbox" class="chk"> Specify request mix, result sizes, dataset/cardinality and tenant distribution.</li>
+<li class="task"><input type="checkbox" class="chk"> Record concurrency, arrival pattern and connection-pool limits.</li>
+<li class="task"><input type="checkbox" class="chk"> Include end-to-end and per-stage latency, throughput, errors and resource saturation.</li>
+<li class="task"><input type="checkbox" class="chk"> Establish baseline, target and practical significance in absolute units.</li>
+</ul>
+<h4 id="build-a-representative-benchmark">Build a representative benchmark</h4>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Use release/optimized builds and pinned versions/configuration.</li>
+<li class="task"><input type="checkbox" class="chk"> Record hardware, topology and dependency mode.</li>
+<li class="task"><input type="checkbox" class="chk"> Warm runtime, connection pools and intended caches; also measure cold behavior when relevant.</li>
+<li class="task"><input type="checkbox" class="chk"> Use production-like skew, not only uniform tiny inputs.</li>
+<li class="task"><input type="checkbox" class="chk"> Generate load from a client that is not itself saturated.</li>
+<li class="task"><input type="checkbox" class="chk"> Bound queues and report rejected/failed work rather than hiding it.</li>
+<li class="task"><input type="checkbox" class="chk"> Run enough repetitions; report distributions and uncertainty.</li>
+<li class="task"><input type="checkbox" class="chk"> Keep correctness checks active so faster wrong answers do not win.</li>
+</ul>
+<h4 id="profile-by-resource">Profile by resource</h4>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Distributed trace: where is wall time spent and where is queueing?</li>
+<li class="task"><input type="checkbox" class="chk"> Database: query plan, rows scanned/returned, locks, pool wait and index selectivity.</li>
+<li class="task"><input type="checkbox" class="chk"> CPU: sampled stacks and ranker complexity.</li>
+<li class="task"><input type="checkbox" class="chk"> Allocation/GC: allocation rate, pauses and retained memory.</li>
+<li class="task"><input type="checkbox" class="chk"> Concurrency: lock contention, executor/connection saturation and head-of-line blocking.</li>
+<li class="task"><input type="checkbox" class="chk"> Network/downstream: timeouts, retries, payload size and fan-out tails.</li>
+</ul>
+<p>Low average CPU does not prove spare capacity; one serialized resource, partition, pool or downstream can be saturated.</p>
+<h3 id="controlled-experiment-table">Controlled experiment table</h3>
+<p>Fill this before optimization:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Candidate entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Observation</td>
+<td>p99 rises sharply above a concurrency threshold; database pool wait rises</td>
+</tr>
+<tr>
+<td>Hypothesis</td>
+<td>requests hold database connections while waiting for metadata fan-out</td>
+</tr>
+<tr>
+<td>Prediction</td>
+<td>releasing/reordering that boundary lowers pool wait and p99 without changing database execution time</td>
+</tr>
+<tr>
+<td>Experiment</td>
+<td>reproduce with representative concurrency and instrument connection hold duration</td>
+</tr>
+<tr>
+<td>Correctness guard</td>
+<td>same ranked result set and error contract</td>
+</tr>
+<tr>
+<td>Secondary metrics</td>
+<td>downstream concurrency, timeouts, CPU and rejected work</td>
+</tr>
+<tr>
+<td>Stop/rollback</td>
+<td>disable candidate path if errors or downstream saturation rise</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="benchmark-pitfall-audit">Benchmark pitfall audit</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Was setup, logging, fixture generation or network startup included accidentally?</li>
+<li class="task"><input type="checkbox" class="chk"> Could dead-code elimination, constant folding or memoization remove the work?</li>
+<li class="task"><input type="checkbox" class="chk"> Is the measured operation too short for the clock/harness?</li>
+<li class="task"><input type="checkbox" class="chk"> Were warm-up, runtime compilation and multiple process forks handled?</li>
+<li class="task"><input type="checkbox" class="chk"> Does the load generator model coordinated omission and realistic arrivals?</li>
+<li class="task"><input type="checkbox" class="chk"> Are cache state and dataset fit representative?</li>
+<li class="task"><input type="checkbox" class="chk"> Are noisy neighbors, power/frequency scaling and background jobs controlled or reported?</li>
+<li class="task"><input type="checkbox" class="chk"> Is the client/load generator saturated?</li>
+<li class="task"><input type="checkbox" class="chk"> Are means hiding tail latency or bimodal results?</li>
+<li class="task"><input type="checkbox" class="chk"> Did semantics, output quality or durability change?</li>
+<li class="task"><input type="checkbox" class="chk"> Are percentage improvements accompanied by absolute values and uncertainty?</li>
+</ul>
+<h3 id="performance-rubric-15-points">Performance rubric (15 points)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Metric/workload</td>
+<td>“Make it fast”</td>
+<td>One average metric</td>
+<td>Tail + representative workload</td>
+<td>User SLO, resource metrics and absolute target</td>
+</tr>
+<tr>
+<td>Baseline rigor</td>
+<td>None</td>
+<td>Single noisy run</td>
+<td>Repeatable baseline</td>
+<td>Environment, variance and correctness controlled</td>
+</tr>
+<tr>
+<td>Profiling</td>
+<td>Guesses</td>
+<td>Uses one favorite tool</td>
+<td>Profiles relevant resource</td>
+<td>Correlates cross-layer evidence and queueing</td>
+</tr>
+<tr>
+<td>Experiment</td>
+<td>Multiple changes</td>
+<td>Before/after only</td>
+<td>One-factor comparison</td>
+<td>Prediction, uncertainty, secondary metrics</td>
+</tr>
+<tr>
+<td>Production plan</td>
+<td>Immediate rollout</td>
+<td>Generic canary</td>
+<td>Scoped rollout/rollback</td>
+<td>Capacity, guardrails and range of validity</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6-defensive-secure-code-review-cards">6. Defensive Secure-Code Review Cards</h2>
+<p>Use these cards to review trust boundaries. They are not instructions for exploiting systems.</p>
+<h3 id="61-injection">6.1 Injection</h3>
+<p><strong>Look for:</strong> externally influenced text crossing into SQL/NoSQL queries, shell/process invocation, templates, LDAP, logs or other interpreters.</p>
+<p><strong>Prefer:</strong> parameterized APIs and structured builders. For process execution, select a fixed/allowlisted executable, invoke it directly with an argument array (no shell such as <code>sh -c</code>), and validate each option and argument against the command's own grammar and allowed values—an argument array prevents shell parsing but does not make dangerous program options safe. Use allowlisted identifiers when parameters cannot represent identifiers, least-privileged execution, and output encoding for the destination context.</p>
+<p><strong>Verify:</strong> tests with representative metacharacters as inert data, static analysis where useful, and inspection that no later layer reconstructs executable text. Generic input escaping is not a universal control.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Data and instructions remain structurally separate.</li>
+<li class="task"><input type="checkbox" class="chk"> Dynamic identifiers map to known constants.</li>
+<li class="task"><input type="checkbox" class="chk"> Errors do not reveal query internals or sensitive data.</li>
+</ul>
+<h3 id="62-broken-object-level-authorization-bolaidor">6.2 Broken Object-Level Authorization (BOLA/IDOR)</h3>
+<p><strong>Look for:</strong> authorization only at route/resource-type level; loading an object by caller-supplied ID and checking permission too late or not at all; batch/filter endpoints that bypass per-object policy.</p>
+<p><strong>Prefer:</strong> queries or policy decisions scoped by actor/tenant and object; deny by default; consistent policy across reads, writes, exports and indirect references.</p>
+<p><strong>Verify:</strong> cross-tenant/cross-owner denial tests, including nested IDs, bulk actions, caches and async workers. Authentication does not imply authorization.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Actor, action and object are all bound in the decision.</li>
+<li class="task"><input type="checkbox" class="chk"> Existence/error behavior follows the privacy policy.</li>
+<li class="task"><input type="checkbox" class="chk"> Background jobs carry a constrained identity/context.</li>
+</ul>
+<h3 id="63-canonicalization-and-path-traversal">6.3 Canonicalization and Path Traversal</h3>
+<p><strong>Look for:</strong> user-controlled names joined to paths; validation before decoding/normalization; prefix-string containment checks; archive extraction; symlink races; platform-specific separators/case.</p>
+<p><strong>Prefer:</strong> server-generated storage IDs; one well-defined decoding and normalization step; path-aware containment under a fixed root; handle-relative/sandboxed APIs; allowlisted extensions if meaningful; explicit symlink, overwrite and archive-entry policy.</p>
+<p><strong>Verify:</strong> table-driven tests for valid nested names and defensive rejection of absolute, parent-relative, encoded, mixed-separator and symlink-mediated escapes—without interacting with sensitive host paths.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Normalize before policy, once.</li>
+<li class="task"><input type="checkbox" class="chk"> Check containment using path semantics.</li>
+<li class="task"><input type="checkbox" class="chk"> Limit file count, size, depth and decompressed total.</li>
+<li class="task"><input type="checkbox" class="chk"> Create/write atomically with safe permissions.</li>
+</ul>
+<h3 id="64-server-side-request-forgery-ssrf">6.4 Server-Side Request Forgery (SSRF)</h3>
+<p><strong>Look for:</strong> arbitrary URLs in callbacks, importers, image fetchers or proxy endpoints; redirect following; DNS changes between validation and connection; access to local/link-local/private/control-plane networks; unbounded response reads.</p>
+<p><strong>Prefer:</strong> destination identifiers mapped to configured endpoints; otherwise strict scheme/port/host allowlists, normalized parsing, redirect revalidation or disabling, resolver/connect-time IP policy, network egress controls, timeouts and size limits.</p>
+<p><strong>Verify:</strong> policy-unit tests and isolated integration tests against owned fixtures representing allowed and denied destination classes. Application validation and network controls should be layered.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Credentials are not forwarded to unrelated origins.</li>
+<li class="task"><input type="checkbox" class="chk"> Every redirect is governed by policy.</li>
+<li class="task"><input type="checkbox" class="chk"> DNS resolution and connected address are checked consistently.</li>
+<li class="task"><input type="checkbox" class="chk"> Response time and bytes are bounded.</li>
+</ul>
+<h3 id="65-unsafe-deserialization">6.5 Unsafe Deserialization</h3>
+<p><strong>Look for:</strong> native object graphs, constructors/hooks or polymorphic type metadata from untrusted bytes; broad class allowlists; decompression before limits.</p>
+<p><strong>Prefer:</strong> data-only formats with explicit schema/version; strict field/type validation; size, nesting and collection limits; no automatic code-bearing type construction; isolated parsing for high-risk legacy formats.</p>
+<p><strong>Verify:</strong> malformed/truncated/oversized corpus, schema compatibility tests and resource bounds. Signing data proves origin/integrity, not that unsafe object construction is safe.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Parser cannot instantiate arbitrary application types.</li>
+<li class="task"><input type="checkbox" class="chk"> Unknown fields/type tags follow an explicit policy.</li>
+<li class="task"><input type="checkbox" class="chk"> CPU, memory, depth and decompression are bounded.</li>
+</ul>
+<h3 id="66-toctou-and-atomicity">6.6 TOCTOU and Atomicity</h3>
+<p><strong>Look for:</strong> “check then use” across permissions, filesystem names, uniqueness, quotas, balances or distributed leases; decisions that can become stale before the action.</p>
+<p><strong>Prefer:</strong> atomic conditional writes, transactions with suitable isolation, unique constraints, version/CAS tokens, handle-based file operations and idempotent state machines.</p>
+<p><strong>Verify:</strong> controlled concurrent tests with barriers, conflict injection and invariant checks; do not rely on sleeps.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> The invariant is enforced at the authoritative state transition.</li>
+<li class="task"><input type="checkbox" class="chk"> Conflicts produce a defined retry/error.</li>
+<li class="task"><input type="checkbox" class="chk"> Retry cannot duplicate the side effect.</li>
+</ul>
+<h3 id="67-secrets-and-pii">6.7 Secrets and PII</h3>
+<p><strong>Look for:</strong> credentials in source/config defaults, URLs, logs, traces, metrics labels, exceptions, test fixtures, dumps and analytics; overly broad retention/access.</p>
+<p><strong>Prefer:</strong> secret manager/workload identity, short-lived credentials, rotation/revocation, structured redaction, data minimization, access audit and explicit retention.</p>
+<p><strong>Verify:</strong> secret scanning, log/trace review, representative redaction tests and incident-ready rotation. Hashing low-entropy identifiers may still permit linkage and does not automatically anonymize data.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> No secret or raw sensitive field is required for routine diagnostics.</li>
+<li class="task"><input type="checkbox" class="chk"> Redaction happens before export to logs/traces.</li>
+<li class="task"><input type="checkbox" class="chk"> Access and retention match data classification.</li>
+<li class="task"><input type="checkbox" class="chk"> Rotation does not require code changes.</li>
+</ul>
+<h3 id="68-cryptographic-misuse">6.8 Cryptographic Misuse</h3>
+<p><strong>Look for:</strong> home-grown algorithms/protocols, obsolete primitives, encryption without integrity, nonce/IV reuse, static keys, insecure random generation, accepting invalid certificates/signatures or non-constant-time comparison for authenticators.</p>
+<p><strong>Prefer:</strong> approved maintained libraries and high-level protocols; authenticated encryption where applicable; secure random generation; documented key purpose/version/rotation; standard password hashing/KDF settings; platform certificate verification.</p>
+<p><strong>Verify:</strong> architecture/security review, known-answer/library tests, negative verification cases and operational key-rotation rehearsal. Do not ask candidates to invent cryptography.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Threat and required property are named: confidentiality, integrity, authenticity or password verification.</li>
+<li class="task"><input type="checkbox" class="chk"> Keys are separated by purpose and protected outside source.</li>
+<li class="task"><input type="checkbox" class="chk"> Nonce generation/uniqueness follows the chosen library’s contract.</li>
+<li class="task"><input type="checkbox" class="chk"> Failure is closed and does not leak sensitive comparison detail.</li>
+</ul>
+<h3 id="69-authentication-sessions-and-tokens">6.9 Authentication, Sessions and Tokens</h3>
+<p><strong>Look for:</strong> home-grown login or password storage; JWTs accepted without pinned algorithm/signature verification (<code>alg: none</code>, HMAC/RSA key confusion); missing <code>iss</code>/<code>aud</code>/<code>exp</code>/<code>nbf</code> checks; authorization decided from unverified or client-supplied claims; ID tokens used as API access tokens; long-lived bearer tokens with no revocation path; tokens in URLs, logs or <code>localStorage</code>; session ID not rotated at login (fixation); static shared API keys between services; no rate limit or back-off on credential endpoints.</p>
+<p><strong>Prefer:</strong> standard protocols and maintained libraries.</p>
+<ul>
+<li>User-facing apps: OAuth 2.x authorization-code flow with PKCE. OIDC adds an ID token for <strong>authentication</strong>; the access token is for <strong>API authorization</strong>.</li>
+<li>Service-to-service: client-credentials or workload identity / mTLS.</li>
+<li>Token validation: verify the signature against JWKS with a pinned algorithm, then <code>iss</code>, <code>aud</code>, <code>exp</code>/<code>nbf</code> within bounded clock skew, then scope/roles.</li>
+<li>Short-lived access tokens; rotating refresh tokens with reuse detection. Use opaque tokens + introspection when immediate revocation matters.</li>
+<li>Session cookies: <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>, rotated on privilege change.</li>
+<li>Passwords: Argon2id/bcrypt/scrypt with per-user salt.</li>
+<li>MFA for privileged actions.</li>
+</ul>
+<p><strong>Verify:</strong> negative tests for expired, not-yet-valid, wrong-issuer, wrong-audience, tampered, unsigned and algorithm-switched tokens; logout/revocation tests; refresh-token replay detection; brute-force throttling; no tokens in logs/traces.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Authentication (who) and authorization (may they, on this object) are separate decisions (see 6.2 and <code>11</code> §11).</li>
+<li class="task"><input type="checkbox" class="chk"> You can explain why OAuth is delegated authorization, OIDC is identity, and JWT is only a token format.</li>
+<li class="task"><input type="checkbox" class="chk"> The trade-off is stated: self-contained JWTs scale without a lookup but revoke late; opaque/introspected tokens revoke fast but add a dependency.</li>
+<li class="task"><input type="checkbox" class="chk"> Every service validates tokens itself or sits behind a gateway whose trust boundary is explicit.</li>
+</ul>
+<h3 id="610-browser-facing-controls-xss-csrf-cors-clickjacking">6.10 Browser-Facing Controls: XSS, CSRF, CORS, Clickjacking</h3>
+<p><strong>Look for:</strong> user content rendered into HTML/JS/attribute/URL contexts without context-aware encoding; <code>innerHTML</code>/raw-HTML escape hatches; cookie-authenticated state changes without CSRF defense (including state-changing <code>GET</code>); CORS that reflects any <code>Origin</code> with <code>Access-Control-Allow-Credentials: true</code>; missing <code>frame-ancestors</code>; open redirects.</p>
+<p><strong>Prefer:</strong> templating with automatic contextual escaping, plus a vetted sanitizer for rich HTML. Use a nonce/hash-based Content-Security-Policy without <code>unsafe-inline</code>. For CSRF, use <code>SameSite</code> cookies plus a synchronizer/double-submit token, or require a non-simple header for JSON APIs. CORS needs an explicit origin allowlist. HSTS; <code>frame-ancestors</code> / <code>X-Frame-Options</code>; allowlisted redirect targets.</p>
+<p><strong>Verify:</strong> encoding tests per output context; CSRF tests for cross-site form posts; CORS preflight tests for allowed and denied origins with and without credentials; security-header checks in CI.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> CORS is understood as a browser read-permission relaxation, <strong>not</strong> an authorization control.</li>
+<li class="task"><input type="checkbox" class="chk"> CSRF defense applies wherever the browser attaches credentials automatically.</li>
+<li class="task"><input type="checkbox" class="chk"> XSS defense is output encoding by context; input validation alone is insufficient.</li>
+</ul>
+<h3 id="owasp-mapping-state-the-edition-you-cite-category-numbering-changed-between-the-2021-and-2025-lists">OWASP mapping (state the edition you cite; category numbering changed between the 2021 and 2025 lists)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>OWASP Top 10 category</th>
+<th>Card(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Broken Access Control (incl. IDOR/BOLA; SSRF in newer edition)</td>
+<td>6.2, 6.3, 6.4</td>
+</tr>
+<tr>
+<td>Cryptographic Failures</td>
+<td>6.7, 6.8</td>
+</tr>
+<tr>
+<td>Injection (incl. XSS)</td>
+<td>6.1, 6.10</td>
+</tr>
+<tr>
+<td>Insecure Design</td>
+<td>Composite scenario / threat model</td>
+</tr>
+<tr>
+<td>Security Misconfiguration</td>
+<td>6.10 headers/CORS, exposed admin/actuator endpoints, default credentials</td>
+</tr>
+<tr>
+<td>Vulnerable/Outdated Components; Software Supply Chain</td>
+<td>SCA, SBOM, pinned and signed dependencies/images</td>
+</tr>
+<tr>
+<td>Identification &amp; Authentication Failures</td>
+<td>6.9</td>
+</tr>
+<tr>
+<td>Software &amp; Data Integrity Failures</td>
+<td>6.5, CI/CD artifact signing and provenance</td>
+</tr>
+<tr>
+<td>Security Logging &amp; Monitoring/Alerting Failures</td>
+<td>6.7 redaction + audit/alerting on auth and authorization failures</td>
+</tr>
+<tr>
+<td>Mishandling of exceptional conditions (newer edition)</td>
+<td>6.6, fail-closed error paths</td>
+</tr>
+</tbody>
+</table></div>
+<p>For APIs, also know the OWASP <strong>API Security</strong> Top 10, where object-level authorization (BOLA) is the leading risk.</p>
+<h3 id="composite-security-scenario">Composite security scenario</h3>
+<p>A document-import feature accepts an archive, manifest and optional metadata-enrichment URL, then deserializes metadata and stores files for later download. Review it by drawing the data flow and applying all ten cards.</p>
+<p>Expected defensive outcomes:</p>
+<ul>
+<li>bounded archive extraction into isolated storage with canonical path/entry policy;</li>
+<li>schema-based, resource-bounded metadata parsing;</li>
+<li>controlled outbound destination and egress policy;</li>
+<li>tenant/object authorization on import status and download;</li>
+<li>atomic publication only after validation/scanning completes;</li>
+<li>no secrets or document content in logs/dumps;</li>
+<li>approved integrity/encryption mechanisms and key lifecycle;</li>
+<li>concurrency tests for duplicate import, overwrite and publish/check races.</li>
+</ul>
+<h3 id="security-review-rubric-30-points">Security review rubric (30 points)</h3>
+<p>Score 0–3 for each card. A strong answer does more than name a vulnerability class: it identifies the asset and trust boundary, explains the missing guarantee, proposes layered controls, and gives a safe verification method. Any proposal to probe a real system without authorization scores 0 for judgment.</p>
+<hr />
+<h2 id="7-testing-strategy-lab-reservation-ledger">7. Testing Strategy Lab: Reservation Ledger</h2>
+<h3 id="scenario-5">Scenario</h3>
+<p>A component reserves inventory, expires reservations, confirms orders and releases stock. Commands may be retried; events can arrive late or duplicated; operations for the same SKU may race. The clock is injectable.</p>
+<h3 id="build-the-strategy">Build the strategy</h3>
+<h4 id="1-define-contracts-and-invariants">1. Define contracts and invariants</h4>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Available, reserved and committed quantities never become negative.</li>
+<li class="task"><input type="checkbox" class="chk"> Conservation holds across authoritative state transitions, except explicit stock adjustment.</li>
+<li class="task"><input type="checkbox" class="chk"> Repeating the same command ID has one logical effect.</li>
+<li class="task"><input type="checkbox" class="chk"> Confirmed reservations do not later expire.</li>
+<li class="task"><input type="checkbox" class="chk"> Expiry at the boundary follows one documented inclusive/exclusive rule.</li>
+<li class="task"><input type="checkbox" class="chk"> Unauthorized tenants cannot observe or mutate another tenant’s reservations.</li>
+</ul>
+<h4 id="2-choose-test-oracles">2. Choose test oracles</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Test level</th>
+<th>Oracle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pure state transition</td>
+<td>Explicit expected state for a small example</td>
+</tr>
+<tr>
+<td>Generated command sequence</td>
+<td>Simple reference model plus invariants</td>
+</tr>
+<tr>
+<td>Persistence integration</td>
+<td>Read authoritative records and emitted outbox within transaction contract</td>
+</tr>
+<tr>
+<td>End-to-end</td>
+<td>Public API response plus externally visible state/event</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Correctness checks plus latency/throughput/resource budgets</td>
+</tr>
+</tbody>
+</table></div>
+<p>Avoid recreating the production algorithm inside assertions; correlated bugs create false confidence.</p>
+<h4 id="3-example-and-boundary-tests">3. Example and boundary tests</h4>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> zero/one/max allowed quantity;</li>
+<li class="task"><input type="checkbox" class="chk"> insufficient stock;</li>
+<li class="task"><input type="checkbox" class="chk"> duplicate command with same and conflicting payload;</li>
+<li class="task"><input type="checkbox" class="chk"> expiration just before, at and just after the boundary;</li>
+<li class="task"><input type="checkbox" class="chk"> confirm racing with expiry/release;</li>
+<li class="task"><input type="checkbox" class="chk"> restart after state commit but before event publication;</li>
+<li class="task"><input type="checkbox" class="chk"> malformed/versioned event;</li>
+<li class="task"><input type="checkbox" class="chk"> clock moves or timezone changes if wall time is exposed.</li>
+</ul>
+<h4 id="4-property-based-tests">4. Property-based tests</h4>
+<p>Generate bounded command sequences with a recorded seed. Check conservation, non-negativity, idempotency and valid state transitions after every command. Shrink failures to the shortest meaningful sequence and retain that case as a regression.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Generators include invalid and boundary cases, not only convenient valid data.</li>
+<li class="task"><input type="checkbox" class="chk"> Shrinking preserves identifiers and preconditions needed to reproduce.</li>
+<li class="task"><input type="checkbox" class="chk"> Failure output includes seed and minimal sequence.</li>
+<li class="task"><input type="checkbox" class="chk"> Test count/time budget is deterministic in CI.</li>
+</ul>
+<h4 id="5-metamorphic-tests">5. Metamorphic tests</h4>
+<p>When a full expected state is cumbersome, assert relations:</p>
+<ul>
+<li>commands on independent SKUs/tenants can be reordered without changing each SKU’s final state;</li>
+<li>duplicating an already completed command does not change state;</li>
+<li>splitting an allowed stock adjustment into two adjacent adjustments yields the same final total, subject to the same validation contract;</li>
+<li>serializing then deserializing a supported version preserves the public state.</li>
+</ul>
+<p>State the preconditions. Metamorphic relations are only valid where operations are truly independent.</p>
+<h4 id="6-mutation-testing">6. Mutation testing</h4>
+<p>Seed or use a tool to introduce small changes such as reversing the expiry boundary, removing a dedupe check or omitting an emitted event. Surviving mutations indicate weak execution or assertions.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Inspect important survivors; do not optimize blindly for 100%.</li>
+<li class="task"><input type="checkbox" class="chk"> Exclude equivalent mutations with justification.</li>
+<li class="task"><input type="checkbox" class="chk"> Add behavior-focused tests rather than assertions on private methods.</li>
+</ul>
+<h4 id="7-fuzzing">7. Fuzzing</h4>
+<p>Fuzz the command/event parser and bounded state-machine sequences in an isolated harness.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Cap bytes, depth, steps, CPU and memory.</li>
+<li class="task"><input type="checkbox" class="chk"> Treat hangs, crashes, excessive allocation and invariant violations as failures.</li>
+<li class="task"><input type="checkbox" class="chk"> Keep a minimized regression corpus.</li>
+<li class="task"><input type="checkbox" class="chk"> Remove/redact sensitive data from corpus and crash output.</li>
+<li class="task"><input type="checkbox" class="chk"> Run only against authorized local/test targets.</li>
+</ul>
+<h4 id="8-concurrency-testing">8. Concurrency testing</h4>
+<p>Use barriers/latches or a deterministic scheduler to force operations to overlap around the authoritative check/state transition.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Check invariant/history, not thread timing.</li>
+<li class="task"><input type="checkbox" class="chk"> Repeat with captured seeds/schedules.</li>
+<li class="task"><input type="checkbox" class="chk"> Include cancellation, timeout, duplicate delivery and restart boundaries.</li>
+<li class="task"><input type="checkbox" class="chk"> Avoid <code>sleep</code> as coordination.</li>
+<li class="task"><input type="checkbox" class="chk"> Run stress tests separately from deterministic correctness tests.</li>
+<li class="task"><input type="checkbox" class="chk"> Use race detectors/model checking where supported, while recognizing they do not prove absence of races.</li>
+</ul>
+<h4 id="9-service-level-portfolio">9. Service-level portfolio</h4>
+<p>Explain the balance by risk, not by a slogan.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Shape: many fast unit tests on pure domain logic; fewer integration tests on real adapters (DB, broker, cache); a few end-to-end journeys for critical paths. Justify any &quot;trophy&quot;/integration-heavy shape by where defects actually escape.</li>
+<li class="task"><input type="checkbox" class="chk"> Test-double vocabulary: dummy, stub (canned answers), fake (working lightweight implementation such as an in-memory repository), spy, mock (verifies interactions). Over-mocking couples tests to implementation and hides contract drift.</li>
+<li class="task"><input type="checkbox" class="chk"> Real dependencies: run the actual database/broker in containers (Testcontainers-style) instead of an in-memory substitute with different SQL, locking or transaction semantics. Assert after <strong>commit</strong>, not inside a rolled-back test transaction.</li>
+<li class="task"><input type="checkbox" class="chk"> Downstream faults: HTTP stubs (WireMock-style) for timeouts, slow bodies, 429/5xx, malformed payloads and retries. Verify that deadlines and idempotency keys propagate.</li>
+<li class="task"><input type="checkbox" class="chk"> Contracts between services: consumer-driven contract tests (Pact-style) or schema-compatibility gates verified in the provider's CI <strong>before</strong> deploy; event schemas checked for backward/forward compatibility (<code>11</code> §6.4).</li>
+<li class="task"><input type="checkbox" class="chk"> Non-functional: load/soak/spike with production-like data (<code>06</code>), fault injection in staging, SAST/SCA/DAST and secret scanning in CI.</li>
+<li class="task"><input type="checkbox" class="chk"> In production, with guardrails: canary analysis, shadow traffic with side effects suppressed, synthetic probes, flag-gated dark launches, automated rollback criteria.</li>
+<li class="task"><input type="checkbox" class="chk"> CI health: deterministic suites, a runtime budget, flaky-test quarantine with owner and expiry, coverage used as a signal for untested risk rather than a target.</li>
+</ul>
+<h3 id="testing-rubric-24-points">Testing rubric (24 points)</h3>
+<p>Score 0–3 on contracts/invariants, oracle independence, boundary selection, properties/metamorphic relations, mutation/fuzz discipline, concurrency control, failure reproducibility and service-level portfolio balance. A strong pass is 18+ with no zero for oracle or concurrency safety.</p>
+<hr />
+<h2 id="8-safe-refactoring-drill-notification-dispatcher">8. Safe Refactoring Drill: Notification Dispatcher</h2>
+<h3 id="scenario-6">Scenario</h3>
+<p>A 600-line function validates notification requests, renders templates, chooses channels, sends messages, writes audit records and retries failures. You must add a new channel during a 50-minute pairing round. Existing tests are slow and cover only email success.</p>
+<h3 id="procedure">Procedure</h3>
+<h4 id="characterize-before-restructuring">Characterize before restructuring</h4>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> List observable contracts: accepted input, error precedence, audit order/content, retry behavior, channel selection and return type.</li>
+<li class="task"><input type="checkbox" class="chk"> Identify effects: clock, randomness, template store, network clients and audit database.</li>
+<li class="task"><input type="checkbox" class="chk"> Run the existing focused test and record baseline behavior.</li>
+<li class="task"><input type="checkbox" class="chk"> Add the smallest characterization tests for the branch that must change and a damaging failure path.</li>
+<li class="task"><input type="checkbox" class="chk"> State which odd behavior must be preserved temporarily versus intentionally corrected.</li>
+</ul>
+<h4 id="create-a-seam-safely">Create a seam safely</h4>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Separate pure decision/rendering logic from effects without changing behavior.</li>
+<li class="task"><input type="checkbox" class="chk"> Extract or introduce an adapter in one small step.</li>
+<li class="task"><input type="checkbox" class="chk"> Keep the old public API and route existing channels through the seam.</li>
+<li class="task"><input type="checkbox" class="chk"> Run focused tests after each transformation.</li>
+<li class="task"><input type="checkbox" class="chk"> Add the new channel behind the same contract.</li>
+<li class="task"><input type="checkbox" class="chk"> Avoid unrelated renames/format churn in the behavior change.</li>
+</ul>
+<h4 id="validate-and-roll-out">Validate and roll out</h4>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Compare old/new outputs for representative traffic in an isolated test or shadow mode.</li>
+<li class="task"><input type="checkbox" class="chk"> Confirm retries and audits still occur exactly as contracted.</li>
+<li class="task"><input type="checkbox" class="chk"> Add channel-level metrics without recipient/PII labels.</li>
+<li class="task"><input type="checkbox" class="chk"> Gate the new channel with configuration/feature flag if operationally appropriate.</li>
+<li class="task"><input type="checkbox" class="chk"> Define disable/rollback behavior and handling of in-flight messages.</li>
+<li class="task"><input type="checkbox" class="chk"> Leave cleanup as explicit follow-up rather than hiding it in the change.</li>
+</ul>
+<h3 id="expand-and-contract-prompts">Expand-and-contract prompts</h3>
+<p>Explain how you would safely refactor when:</p>
+<ol>
+<li>a public API field must be renamed while old clients remain;</li>
+<li>a database column changes representation across rolling deployment;</li>
+<li>an event schema gains a required concept;</li>
+<li>a synchronous call moves to an asynchronous queue.</li>
+</ol>
+<p>A complete answer covers additive expansion, mixed-version reads/writes, backfill/verification, cutover, observation window and contraction only after compatibility is proven.</p>
+<h3 id="refactoring-rubric-15-points">Refactoring rubric (15 points)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Behavioral baseline</td>
+<td>None</td>
+<td>Relies on intuition</td>
+<td>Focused characterization</td>
+<td>Explicit contracts and harmful edge cases</td>
+</tr>
+<tr>
+<td>Step size</td>
+<td>Rewrite</td>
+<td>Large coupled edits</td>
+<td>Small transformations</td>
+<td>Reversible steps with checkpoints</td>
+</tr>
+<tr>
+<td>Safety net</td>
+<td>“Run all tests later”</td>
+<td>One happy path</td>
+<td>Focused + broader checks</td>
+<td>Differential/shadow evidence where useful</td>
+</tr>
+<tr>
+<td>Compatibility</td>
+<td>Breaks callers</td>
+<td>Mentions versioning</td>
+<td>Adapter/expand-contract</td>
+<td>Mixed-version and data migration plan</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>Big bang</td>
+<td>Feature flag only</td>
+<td>Canary/rollback</td>
+<td>In-flight state, metrics and stop conditions</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="9-take-home-practice-bounded-event-aggregator">9. Take-Home Practice: Bounded Event Aggregator</h2>
+<h3 id="prompt">Prompt</h3>
+<p>Build a small service or CLI that ingests versioned events, rejects malformed records, deduplicates by event ID and reports per-account totals over a time window. Assume a four-hour time box. Prepare for a follow-up that adds event correction and asks how the design scales.</p>
+<h3 id="scope-plan">Scope plan</h3>
+<h4 id="must-have">Must have</h4>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> one complete ingest-to-query vertical slice;</li>
+<li class="task"><input type="checkbox" class="chk"> explicit schema/version and error behavior;</li>
+<li class="task"><input type="checkbox" class="chk"> deterministic deduplication and window boundary semantics;</li>
+<li class="task"><input type="checkbox" class="chk"> representative unit/integration tests;</li>
+<li class="task"><input type="checkbox" class="chk"> reproducible setup, run and test commands;</li>
+<li class="task"><input type="checkbox" class="chk"> no secrets, personal data or hidden machine dependencies.</li>
+</ul>
+<h4 id="reasonable-non-goals-for-the-time-box">Reasonable non-goals for the time box</h4>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> distributed deployment;</li>
+<li class="task"><input type="checkbox" class="chk"> elaborate UI;</li>
+<li class="task"><input type="checkbox" class="chk"> speculative plugin framework;</li>
+<li class="task"><input type="checkbox" class="chk"> production identity platform;</li>
+<li class="task"><input type="checkbox" class="chk"> custom persistence engine;</li>
+<li class="task"><input type="checkbox" class="chk"> broad infrastructure-as-code.</li>
+</ul>
+<p>Non-goals should be documented, not silently omitted.</p>
+<h3 id="reproducibility-checklist">Reproducibility checklist</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Supported runtime/tool versions are stated.</li>
+<li class="task"><input type="checkbox" class="chk"> Dependencies are pinned/locked appropriately.</li>
+<li class="task"><input type="checkbox" class="chk"> Setup works from a clean checkout or clean approved container.</li>
+<li class="task"><input type="checkbox" class="chk"> One command starts the program; one command runs tests.</li>
+<li class="task"><input type="checkbox" class="chk"> Sample configuration contains placeholders, never credentials.</li>
+<li class="task"><input type="checkbox" class="chk"> Fixtures and clocks/randomness are deterministic.</li>
+<li class="task"><input type="checkbox" class="chk"> Database/schema initialization is included and idempotent.</li>
+<li class="task"><input type="checkbox" class="chk"> Failure messages identify missing prerequisites.</li>
+<li class="task"><input type="checkbox" class="chk"> Repository/archive excludes build caches, editor state and unrelated files.</li>
+<li class="task"><input type="checkbox" class="chk"> Instructions match the actual submitted revision.</li>
+</ul>
+<h3 id="design-note-checklist">Design note checklist</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Restate assumptions and input/output contracts.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain data model and dedupe/window invariants.</li>
+<li class="task"><input type="checkbox" class="chk"> Record two alternatives and why they were not chosen.</li>
+<li class="task"><input type="checkbox" class="chk"> Name correctness, security/privacy and performance limits.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain behavior on crash/partial write.</li>
+<li class="task"><input type="checkbox" class="chk"> State what changes at 10× volume and what evidence would trigger that work.</li>
+<li class="task"><input type="checkbox" class="chk"> List known gaps honestly and prioritize next steps.</li>
+</ul>
+<h3 id="follow-up-defense-questions">Follow-up defense questions</h3>
+<ol>
+<li>Why is the dedupe boundary placed there? What is authoritative?</li>
+<li>What happens if the process fails after storing the event but before replying?</li>
+<li>How do old and new event versions coexist?</li>
+<li>How would you correct an event without silently changing historical meaning?</li>
+<li>Which metric would reveal that the current data structure no longer fits?</li>
+<li>What user data appears in logs, tests or diagnostic artifacts?</li>
+<li>How would two writers race, and where is the invariant enforced?</li>
+<li>Which choice would you change first after learning a new constraint?</li>
+</ol>
+<h3 id="take-home-rubric-18-points">Take-home rubric (18 points)</h3>
+<p>Score 0–3 on correctness/completeness, scope discipline, reproducibility, test quality, design/trade-off clarity and defense/extension ability.</p>
+<p><strong>Strong submission:</strong> 14+ and another engineer can run it from the written instructions. More code is not automatically better.</p>
+<hr />
+<h2 id="10-specialist-routing-drills">10. Specialist Routing Drills</h2>
+<p>Start by asking: <strong>Which invariant can fail, at which layer, and what observation distinguishes that layer from its neighbors?</strong> Route preparation based on the role rather than attempting equal depth everywhere.</p>
+<h3 id="101-storage--database-engine">10.1 Storage / Database Engine</h3>
+<p><strong>Scenario:</strong> after a crash during compaction, startup recovery is slow and one replica reports a checksum mismatch.</p>
+<p><strong>Procedure</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> State durability, atomicity and recovery invariants.</li>
+<li class="task"><input type="checkbox" class="chk"> Draw write path: client acknowledgment, WAL, memtable/page cache, flush, manifest/metadata and replication.</li>
+<li class="task"><input type="checkbox" class="chk"> Separate logical inconsistency, torn/partial write, stale metadata and physical corruption.</li>
+<li class="task"><input type="checkbox" class="chk"> Preserve evidence; avoid destructive repair on the only copy.</li>
+<li class="task"><input type="checkbox" class="chk"> Use checksums, sequence numbers and logs to identify the last trusted boundary.</li>
+<li class="task"><input type="checkbox" class="chk"> Reproduce with authorized fault injection at explicit crash points.</li>
+<li class="task"><input type="checkbox" class="chk"> Verify recovery is idempotent and repair does not discard acknowledged data.</li>
+<li class="task"><input type="checkbox" class="chk"> Plan replica isolation, restore/rebuild, canary and integrity verification.</li>
+</ul>
+<p><strong>Depth prompts:</strong> WAL ordering; page vs record checksum; B-tree versus LSM write/read/compaction trade-offs; MVCC visibility; isolation anomaly; replication lag; snapshot/restore.</p>
+<h3 id="102-compiler--language-tooling">10.2 Compiler / Language Tooling</h3>
+<p><strong>Scenario:</strong> a new optimization produces a wrong result only with nested conditionals and debug source locations are shifted.</p>
+<p><strong>Procedure</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Minimize source while preserving the semantic mismatch.</li>
+<li class="task"><input type="checkbox" class="chk"> Compare interpreter/unoptimized/optimized outputs or another trusted implementation.</li>
+<li class="task"><input type="checkbox" class="chk"> Identify first IR phase where good and bad paths diverge.</li>
+<li class="task"><input type="checkbox" class="chk"> State the transformation’s legality preconditions and violated invariant.</li>
+<li class="task"><input type="checkbox" class="chk"> Add a focused regression plus generated/differential/metamorphic coverage.</li>
+<li class="task"><input type="checkbox" class="chk"> Check diagnostics, source mapping and incremental-cache invalidation.</li>
+<li class="task"><input type="checkbox" class="chk"> Prefer disabling the narrow optimization safely over speculative global changes.</li>
+</ul>
+<p><strong>Depth prompts:</strong> parser recovery and useful spans; AST vs typed IR vs lowered IR; dominance/SSA; alias/effect assumptions; constant folding legality; deterministic builds.</p>
+<h3 id="103-jvm--managed-runtime">10.3 JVM / Managed Runtime</h3>
+<p><strong>Scenario:</strong> throughput improves after warm-up, but latency regresses after a release and occasional deoptimization appears in profiles.</p>
+<p><strong>Procedure</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Separate application wall time, allocation/GC, JIT/deoptimization, lock contention and downstream wait.</li>
+<li class="task"><input type="checkbox" class="chk"> Record JVM/build/flags, heap/container limits, warm-up and workload.</li>
+<li class="task"><input type="checkbox" class="chk"> Use sampling/profiling and GC/JIT logs appropriate to policy and overhead budget.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain happens-before for shared state; do not infer safety from “it usually works.”</li>
+<li class="task"><input type="checkbox" class="chk"> Benchmark with warm-up, multiple forks, result consumption and realistic data.</li>
+<li class="task"><input type="checkbox" class="chk"> Correlate runtime evidence with user-visible latency before recommending flags/code changes.</li>
+</ul>
+<p><strong>Depth prompts:</strong> heap leak versus allocation pressure; safe publication; class loading; stop-the-world versus concurrent work; inlining/deoptimization; off-heap/native memory.</p>
+<h3 id="104-network--protocol">10.4 Network / Protocol</h3>
+<p><strong>Scenario:</strong> clients in one region see intermittent handshake and long-tail request delays, while server CPU remains low.</p>
+<p><strong>Procedure</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Walk DNS → route/load balancer → connection → TLS → protocol framing → application/dependency.</li>
+<li class="task"><input type="checkbox" class="chk"> Align timestamps and identifiers across client, edge and server telemetry.</li>
+<li class="task"><input type="checkbox" class="chk"> Separate name resolution, connect, handshake, first-byte and body transfer timing.</li>
+<li class="task"><input type="checkbox" class="chk"> Check loss/retransmission, MTU/path differences, connection-pool/queue behavior and timeout budget.</li>
+<li class="task"><input type="checkbox" class="chk"> Treat captures as sensitive; minimize, authorize, restrict and expire them.</li>
+<li class="task"><input type="checkbox" class="chk"> Use a controlled owned endpoint/path for comparison; do not probe unrelated infrastructure.</li>
+<li class="task"><input type="checkbox" class="chk"> Make parsers incremental and bounded; handle partial reads and malformed frames defensively.</li>
+</ul>
+<p><strong>Depth prompts:</strong> TCP flow/congestion control; QUIC differences; TLS identity and resumption; HTTP/2 multiplexing/head-of-line concerns; backpressure; idempotent retries.</p>
+<h3 id="105-distributed-infrastructure--sre">10.5 Distributed Infrastructure / SRE</h3>
+<p><strong>Scenario:</strong> a regional dependency slows, queues grow, autoscaling adds workers and the dependency becomes more saturated. Retries increase traffic.</p>
+<p><strong>Procedure</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Build a timeline from SLO, queue age/depth, saturation, errors, deploy/config and dependency signals.</li>
+<li class="task"><input type="checkbox" class="chk"> Identify positive feedback: retries, autoscaling, fan-out or unbounded queues.</li>
+<li class="task"><input type="checkbox" class="chk"> Protect the system with bounded concurrency, retry budgets/backoff/jitter, load shedding and admission control as appropriate.</li>
+<li class="task"><input type="checkbox" class="chk"> Preserve idempotency under duplicate delivery and ambiguous outcomes.</li>
+<li class="task"><input type="checkbox" class="chk"> Define degradation priority and user-visible behavior.</li>
+<li class="task"><input type="checkbox" class="chk"> Change one scoped control through canary; set blast radius, stop conditions and rollback.</li>
+<li class="task"><input type="checkbox" class="chk"> After stabilization, test the causal model with authorized fault injection.</li>
+</ul>
+<p><strong>Depth prompts:</strong> lease/clock assumptions; consensus safety/liveness; at-least-once delivery; consistency choices; SLO burn-rate alerts; regional failover and split-brain prevention.</p>
+<h3 id="specialist-rubric-15-points-per-route">Specialist rubric (15 points per route)</h3>
+<p>Score 0–3 on:</p>
+<ol>
+<li>domain invariants and failure model;</li>
+<li>layer isolation and discriminating evidence;</li>
+<li>domain-specific correctness depth;</li>
+<li>safe diagnosis/repair/rollout;</li>
+<li>communication of uncertainty and escalation boundary.</li>
+</ol>
+<p>A specialist answer should be deep in the routed domain while still recognizing adjacent ownership. “The database is slow” is not routing; query shape, pool queueing, network delay, runtime pause and storage saturation predict different evidence.</p>
+<hr />
+<h2 id="11-full-mock-round-scorecard">11. Full Mock-Round Scorecard</h2>
+<p>Use this after any 45–60 minute practice session.</p>
+<h3 id="framing-and-prioritization">Framing and prioritization</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Restated outcome, constraints and success criterion.</li>
+<li class="task"><input type="checkbox" class="chk"> Named invariants, trust boundaries and highest-impact failure modes.</li>
+<li class="task"><input type="checkbox" class="chk"> Allocated time explicitly.</li>
+<li class="task"><input type="checkbox" class="chk"> Deferred low-value polish.</li>
+</ul>
+<h3 id="evidence-and-reasoning">Evidence and reasoning</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Distinguished observations, inferences and assumptions.</li>
+<li class="task"><input type="checkbox" class="chk"> Reproduced or established a baseline.</li>
+<li class="task"><input type="checkbox" class="chk"> Minimized the failing case/workload.</li>
+<li class="task"><input type="checkbox" class="chk"> Ranked at least two plausible hypotheses.</li>
+<li class="task"><input type="checkbox" class="chk"> Chose an experiment with different predicted outcomes.</li>
+<li class="task"><input type="checkbox" class="chk"> Updated confidence from the result.</li>
+</ul>
+<h3 id="engineering-quality">Engineering quality</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Used a valid test oracle.</li>
+<li class="task"><input type="checkbox" class="chk"> Covered errors, boundaries, retries and concurrency where relevant.</li>
+<li class="task"><input type="checkbox" class="chk"> Preserved contracts during refactoring/migration.</li>
+<li class="task"><input type="checkbox" class="chk"> Measured performance rather than guessing.</li>
+<li class="task"><input type="checkbox" class="chk"> Kept comments/findings actionable and severity-calibrated.</li>
+</ul>
+<h3 id="security-privacy-and-production-judgment">Security, privacy and production judgment</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Checked object authorization and interpreter/path/network trust boundaries.</li>
+<li class="task"><input type="checkbox" class="chk"> Protected secrets, PII and diagnostic artifacts.</li>
+<li class="task"><input type="checkbox" class="chk"> Avoided unsafe deserialization and check/use races.</li>
+<li class="task"><input type="checkbox" class="chk"> Used standard cryptographic libraries/protocols rather than custom designs.</li>
+<li class="task"><input type="checkbox" class="chk"> Defined blast radius, canary, stop condition and rollback.</li>
+<li class="task"><input type="checkbox" class="chk"> Did not propose exploit development or unauthorized probing.</li>
+</ul>
+<h3 id="closing-communication">Closing communication</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Gave a concise causal or review summary.</li>
+<li class="task"><input type="checkbox" class="chk"> Cited evidence and confidence.</li>
+<li class="task"><input type="checkbox" class="chk"> Named residual risks and missing information.</li>
+<li class="task"><input type="checkbox" class="chk"> Proposed the next smallest step.</li>
+<li class="task"><input type="checkbox" class="chk"> Made a clear ship/hold/escalate decision.</li>
+</ul>
+<h3 id="suggested-interpretation">Suggested interpretation</h3>
+<ul>
+<li><strong>34–40 checked:</strong> strong senior/staff practical-round performance; increase ambiguity or shorten the time box.</li>
+<li><strong>27–33 checked:</strong> solid foundation; drill unchecked phases deliberately.</li>
+<li><strong>20–26 checked:</strong> process is inconsistent; repeat one scenario using the universal answer loop.</li>
+<li><strong>Below 20:</strong> slow down and practice framing, evidence and safe verification before adding domain breadth.</li>
+</ul>
+<p>The target is not a memorized checklist recital. The target is a repeatable way to make high-quality decisions under limited time and incomplete information.</p>
+</article>
+<nav class="pn"><a href="13-computer-systems-fundamentals.html">← Computer Systems Fundamentals — Causal Interview Depth</a><a href="../sources/index.html">About these copies →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#1-how-to-use-this-page">1. How to Use This Page</a></li><li class="l3"><a href="#universal-answer-loop">Universal answer loop</a></li><li class="l3"><a href="#cross-round-scoring-scale">Cross-round scoring scale</a></li><li class="l2"><a href="#2-code-review-drill-tenant-aware-report-export">2. Code Review Drill: Tenant-Aware Report Export</a></li><li class="l3"><a href="#scenario">Scenario</a></li><li class="l3"><a href="#45-minute-procedure">45-minute procedure</a></li><li class="l3"><a href="#comment-quality-exercise">Comment-quality exercise</a></li><li class="l3"><a href="#rubric-15-points">Rubric (15 points)</a></li><li class="l2"><a href="#3-debugging-drill-duplicate-charges-after-timeouts">3. Debugging Drill: Duplicate Charges After Timeouts</a></li><li class="l3"><a href="#scenario-2">Scenario</a></li><li class="l3"><a href="#step-1-define-the-symptom">Step 1: define the symptom</a></li><li class="l3"><a href="#step-2-preserve-and-reproduce">Step 2: preserve and reproduce</a></li><li class="l3"><a href="#step-3-minimize">Step 3: minimize</a></li><li class="l3"><a href="#step-4-rank-hypotheses-and-design-discriminating-experiments">Step 4: rank hypotheses and design discriminating experiments</a></li><li class="l3"><a href="#step-5-fix-and-verify">Step 5: fix and verify</a></li><li class="l3"><a href="#debugging-rubric-18-points">Debugging rubric (18 points)</a></li><li class="l2"><a href="#4-diagnostic-artifact-drill-memory-growth-and-stalls">4. Diagnostic-Artifact Drill: Memory Growth and Stalls</a></li><li class="l3"><a href="#scenario-3">Scenario</a></li><li class="l3"><a href="#safety-gate">Safety gate</a></li><li class="l3"><a href="#analysis-procedure">Analysis procedure</a></li><li class="l3"><a href="#candidate-hypotheses">Candidate hypotheses</a></li><li class="l3"><a href="#rubric-12-points">Rubric (12 points)</a></li><li class="l2"><a href="#5-performance-drill-search-endpoint-tail-latency">5. Performance Drill: Search Endpoint Tail Latency</a></li><li class="l3"><a href="#scenario-4">Scenario</a></li><li class="l3"><a href="#measurement-plan">Measurement plan</a></li><li class="l3"><a href="#controlled-experiment-table">Controlled experiment table</a></li><li class="l3"><a href="#benchmark-pitfall-audit">Benchmark pitfall audit</a></li><li class="l3"><a href="#performance-rubric-15-points">Performance rubric (15 points)</a></li><li class="l2"><a href="#6-defensive-secure-code-review-cards">6. Defensive Secure-Code Review Cards</a></li><li class="l3"><a href="#61-injection">6.1 Injection</a></li><li class="l3"><a href="#62-broken-object-level-authorization-bolaidor">6.2 Broken Object-Level Authorization (BOLA/IDOR)</a></li><li class="l3"><a href="#63-canonicalization-and-path-traversal">6.3 Canonicalization and Path Traversal</a></li><li class="l3"><a href="#64-server-side-request-forgery-ssrf">6.4 Server-Side Request Forgery (SSRF)</a></li><li class="l3"><a href="#65-unsafe-deserialization">6.5 Unsafe Deserialization</a></li><li class="l3"><a href="#66-toctou-and-atomicity">6.6 TOCTOU and Atomicity</a></li><li class="l3"><a href="#67-secrets-and-pii">6.7 Secrets and PII</a></li><li class="l3"><a href="#68-cryptographic-misuse">6.8 Cryptographic Misuse</a></li><li class="l3"><a href="#69-authentication-sessions-and-tokens">6.9 Authentication, Sessions and Tokens</a></li><li class="l3"><a href="#610-browser-facing-controls-xss-csrf-cors-clickjacking">6.10 Browser-Facing Controls: XSS, CSRF, CORS, Clickjacking</a></li><li class="l3"><a href="#owasp-mapping-state-the-edition-you-cite-category-numbering-changed-between-the-2021-and-2025-lists">OWASP mapping (state the edition you cite; category numbering changed between th</a></li><li class="l3"><a href="#composite-security-scenario">Composite security scenario</a></li><li class="l3"><a href="#security-review-rubric-30-points">Security review rubric (30 points)</a></li><li class="l2"><a href="#7-testing-strategy-lab-reservation-ledger">7. Testing Strategy Lab: Reservation Ledger</a></li><li class="l3"><a href="#scenario-5">Scenario</a></li><li class="l3"><a href="#build-the-strategy">Build the strategy</a></li><li class="l3"><a href="#testing-rubric-24-points">Testing rubric (24 points)</a></li><li class="l2"><a href="#8-safe-refactoring-drill-notification-dispatcher">8. Safe Refactoring Drill: Notification Dispatcher</a></li><li class="l3"><a href="#scenario-6">Scenario</a></li><li class="l3"><a href="#procedure">Procedure</a></li><li class="l3"><a href="#expand-and-contract-prompts">Expand-and-contract prompts</a></li><li class="l3"><a href="#refactoring-rubric-15-points">Refactoring rubric (15 points)</a></li><li class="l2"><a href="#9-take-home-practice-bounded-event-aggregator">9. Take-Home Practice: Bounded Event Aggregator</a></li><li class="l3"><a href="#prompt">Prompt</a></li><li class="l3"><a href="#scope-plan">Scope plan</a></li><li class="l3"><a href="#reproducibility-checklist">Reproducibility checklist</a></li><li class="l3"><a href="#design-note-checklist">Design note checklist</a></li><li class="l3"><a href="#follow-up-defense-questions">Follow-up defense questions</a></li><li class="l3"><a href="#take-home-rubric-18-points">Take-home rubric (18 points)</a></li><li class="l2"><a href="#10-specialist-routing-drills">10. Specialist Routing Drills</a></li><li class="l3"><a href="#101-storage--database-engine">10.1 Storage / Database Engine</a></li><li class="l3"><a href="#102-compiler--language-tooling">10.2 Compiler / Language Tooling</a></li><li class="l3"><a href="#103-jvm--managed-runtime">10.3 JVM / Managed Runtime</a></li><li class="l3"><a href="#104-network--protocol">10.4 Network / Protocol</a></li><li class="l3"><a href="#105-distributed-infrastructure--sre">10.5 Distributed Infrastructure / SRE</a></li><li class="l3"><a href="#specialist-rubric-15-points-per-route">Specialist rubric (15 points per route)</a></li><li class="l2"><a href="#11-full-mock-round-scorecard">11. Full Mock-Round Scorecard</a></li><li class="l3"><a href="#framing-and-prioritization">Framing and prioritization</a></li><li class="l3"><a href="#evidence-and-reasoning">Evidence and reasoning</a></li><li class="l3"><a href="#engineering-quality">Engineering quality</a></li><li class="l3"><a href="#security-privacy-and-production-judgment">Security, privacy and production judgment</a></li><li class="l3"><a href="#closing-communication">Closing communication</a></li><li class="l3"><a href="#suggested-interpretation">Suggested interpretation</a></li></ul></aside>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/items.js"></script>
+<script src="../assets/pages.js"></script>
+<script src="../assets/app.js"></script>
+</body></html>

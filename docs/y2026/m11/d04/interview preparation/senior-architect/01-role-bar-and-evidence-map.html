@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01 — Role Bar and Evidence Map · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for 01 — Role Bar and Evidence Map.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="senior-architect/01-role-bar-and-evidence-map.html" data-root="../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html" class="active">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../index.html">Home</a> › Senior Architect Curriculum</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><h1 id="01--role-bar-and-evidence-map">01 — Role Bar and Evidence Map</h1>
+<blockquote>
+<p>Architect readiness is demonstrated by repeated judgment at organization scale, not by title, tenure, vocabulary, or diagram size. Titles vary significantly; calibrate on scope, leverage, accountability, and durable outcomes. For general level comparisons, see <a href="../sources/sd/hld/04-interview-framework-estimation.html#4-what-each-level-must-demonstrate">HLD level expectations</a> and <a href="../sources/interview-guide/02-behavioral-and-leadership.html#3-question-bank-by-level">the behavioral question bank</a>.</p>
+</blockquote>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>By the end of this page, you should be able to:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Translate an ambiguous Architect role description into observable signals.</li>
+<li class="task"><input type="checkbox" class="chk"> Distinguish technical complexity from organizational scope and business consequence.</li>
+<li class="task"><input type="checkbox" class="chk"> Inventory evidence across strategy, systems, execution, risk, economics, and influence.</li>
+<li class="task"><input type="checkbox" class="chk"> Select case studies that prove breadth without sacrificing technical depth.</li>
+<li class="task"><input type="checkbox" class="chk"> Separate personal decisions and leverage from team accomplishments.</li>
+<li class="task"><input type="checkbox" class="chk"> Convert weak claims into evidence-backed narratives and artifacts.</li>
+<li class="task"><input type="checkbox" class="chk"> Anticipate adversarial probes and identify evidence gaps before a review or interview.</li>
+<li class="task"><input type="checkbox" class="chk"> Score readiness consistently on a 1–4 scale.</li>
+</ul>
+<h2 id="detailed-subtopics">Detailed subtopics</h2>
+<p>This page develops evidence across:</p>
+<ul>
+<li>Role calibration by business, technical, organizational, temporal, geographic, lifecycle, economic, and risk scope.</li>
+<li>Leverage through shared technology, decision mechanisms, delivery paths, organizational design, economics, and controls.</li>
+<li>Evidence quality, attribution, case-study selection, and coverage analysis.</li>
+<li>Business framing, architecture depth, portfolio judgment, migrations, operations, and integrated risk.</li>
+<li>Influence without authority, decision rights, dissent, adoption, and durable handoff.</li>
+<li>Outcome attribution, counterfactual reasoning, confidence, reversals, and learning.</li>
+<li>Narrative design for two-minute summaries and expert technical deep dives.</li>
+</ul>
+<h2 id="1-define-the-role-bar-before-preparing-stories">1. Define the role bar before preparing stories</h2>
+<p>Do not begin by polishing favorite projects. First define what the target scope requires.</p>
+<h3 id="11-scope-dimensions">1.1 Scope dimensions</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Questions</th>
+<th>Architect-level evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business</td>
+<td>Which customer or business capability changed?</td>
+<td>Material outcome, risk reduction, enabled market, or strategic option</td>
+</tr>
+<tr>
+<td>Technical</td>
+<td>How many domains, systems, data boundaries, and critical qualities were involved?</td>
+<td>Ecosystem-level decision with credible component-level depth</td>
+</tr>
+<tr>
+<td>Organizational</td>
+<td>How many independent teams and leaders had to act differently?</td>
+<td>Alignment across ownership boundaries without relying on direct authority</td>
+</tr>
+<tr>
+<td>Temporal</td>
+<td>Did the work span a release, program, or multi-year evolution?</td>
+<td>Direction that survived changing assumptions and leadership</td>
+</tr>
+<tr>
+<td>Geographic/regulatory</td>
+<td>Were regions, residency, legal entities, or operating models different?</td>
+<td>Explicit localization, sovereignty, and control decisions</td>
+</tr>
+<tr>
+<td>Lifecycle</td>
+<td>Did ownership include adoption, operations, migration, and retirement?</td>
+<td>Benefit realization and legacy decommissioning, not merely launch</td>
+</tr>
+<tr>
+<td>Economic</td>
+<td>What investment, run cost, opportunity cost, or vendor exposure changed?</td>
+<td>Comparable TCO and option-value reasoning</td>
+</tr>
+<tr>
+<td>Risk</td>
+<td>What customer, operational, security, privacy, or compliance exposure was owned?</td>
+<td>Residual-risk decision with accountable acceptance and evidence</td>
+</tr>
+</tbody>
+</table></div>
+<p>Complexity is not automatically scope. A technically difficult subsystem can be Staff-level; an apparently simple standard can be Architect-level when it changes incentives and behavior across an organization.</p>
+<h3 id="12-leverage-dimensions">1.2 Leverage dimensions</h3>
+<p>Architect leverage appears when one decision improves many future decisions.</p>
+<ul>
+<li><strong>Technical leverage:</strong> reusable interfaces, reference architectures, platform capabilities, automated fitness functions.</li>
+<li><strong>Decision leverage:</strong> principles, scorecards, ADR practices, clear decision rights, escalation paths.</li>
+<li><strong>Delivery leverage:</strong> golden paths, templates, self-service, migration tooling, cohort playbooks.</li>
+<li><strong>Organizational leverage:</strong> ownership boundaries, forums with accountable decisions, communities of practice.</li>
+<li><strong>Economic leverage:</strong> shared capacity, avoided duplicate spend, improved unit economics, reduced vendor concentration.</li>
+<li><strong>Risk leverage:</strong> controls implemented once and inherited safely by many teams.</li>
+</ul>
+<p>Track both adoption and exceptions. “We published a standard” is activity; “80% of eligible services adopted it, lead time fell, and two justified exceptions improved the standard” is evidence.</p>
+<h2 id="2-architect-evidence-model-scope">2. Architect evidence model: SCOPE</h2>
+<p>Use <strong>SCOPE</strong> to evaluate every claim.</p>
+<ol>
+<li><strong>S — Situation and stakes:</strong> What capability, scale, urgency, and consequence existed?</li>
+<li><strong>C — Choice and judgment:</strong> What did you decide, reject, sequence, or stop? Which assumptions mattered?</li>
+<li><strong>O — Operating through others:</strong> How did independent teams, leaders, and partners change behavior?</li>
+<li><strong>P — Proof:</strong> What metrics, artifacts, incidents, financial results, or adoption data show the outcome?</li>
+<li><strong>E — Endurance and evolution:</strong> Did the decision survive, adapt, transfer ownership, and retire the old state?</li>
+</ol>
+<p>A story missing <strong>Choice</strong> is often project management. A story missing <strong>Operating through others</strong> may be senior individual execution. A story missing <strong>Proof</strong> is an assertion. A story missing <strong>Endurance</strong> may be a launch rather than architecture ownership.</p>
+<h3 id="evidence-quality-ladder">Evidence quality ladder</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:right">Strength</th>
+<th>Evidence type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>Opinion or role label</td>
+<td>“I was the architect for the program.”</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>Activity</td>
+<td>“I created the target architecture and chaired reviews.”</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>Observable result</td>
+<td>“Six teams adopted the contract; change-failure rate fell from baseline to target.”</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>Causal and durable proof</td>
+<td>“The contract plus automated compatibility checks caused adoption; exceptions were tracked; the old interface was retired; results held for four quarters.”</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-build-the-evidence-map">3. Build the evidence map</h2>
+<h3 id="31-required-evidence-domains">3.1 Required evidence domains</h3>
+<p>For each domain, prepare one primary case and one backup fragment.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Strong questions to answer</th>
+<th>Candidate evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strategy</td>
+<td>How did you diagnose and choose a direction?</td>
+<td>Strategy memo, investment thesis, principles, non-bets</td>
+</tr>
+<tr>
+<td>Portfolio</td>
+<td>How did you allocate scarce teams or budget?</td>
+<td>Prioritization model, sequencing, stopped work</td>
+</tr>
+<tr>
+<td>Architecture depth</td>
+<td>Which hard technical trade-off did you own?</td>
+<td>ADR, model, benchmark, failure analysis</td>
+</tr>
+<tr>
+<td>Evolution</td>
+<td>How did the current state move safely toward the target?</td>
+<td>Transition architectures, compatibility plan, control gates</td>
+</tr>
+<tr>
+<td>Reliability/operations</td>
+<td>How did service health or operability improve?</td>
+<td>SLOs, incident trends, on-call or recovery evidence</td>
+</tr>
+<tr>
+<td>Security/privacy/compliance</td>
+<td>How was risk built into the design?</td>
+<td>Threat model, data-flow map, control evidence, residual acceptance</td>
+</tr>
+<tr>
+<td>Economics</td>
+<td>How did cost, capacity, or vendor exposure influence the choice?</td>
+<td>TCO, unit-cost trend, contract/exit analysis</td>
+</tr>
+<tr>
+<td>Influence</td>
+<td>How did you align parties with competing incentives?</td>
+<td>Stakeholder map, dissent record, changed decision</td>
+</tr>
+<tr>
+<td>Talent and culture</td>
+<td>How did capability outlast your direct involvement?</td>
+<td>Mentoring, delegated decision rights, review quality trends</td>
+</tr>
+<tr>
+<td>Learning</td>
+<td>Which decision was wrong or reversed?</td>
+<td>Trigger, correction, cost, institutional change</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32-evidence-inventory-worksheet">3.2 Evidence inventory worksheet</h3>
+<p>Use checkboxes to mark evidence you can actually produce or describe.</p>
+<pre><code class="language-markdown"># Evidence inventory
+
+Case: &lt;short name&gt;
+Period: &lt;dates&gt;
+Business capability: &lt;capability&gt;
+My formal mandate: &lt;scope and limits&gt;
+
+## SCOPE
+- [ ] Situation and stakes quantified:
+- [ ] Choices and rejected options documented:
+- [ ] Operating model and influenced groups named:
+- [ ] Proof includes baseline and result:
+- [ ] Endurance, handoff, or retirement shown:
+
+## Evidence
+- [ ] Context or capability map
+- [ ] ADR / RFC / decision matrix
+- [ ] Roadmap or transition-state plan
+- [ ] SLO / incident / risk trend
+- [ ] Cost or capacity model
+- [ ] Adoption and exception metrics
+- [ ] Migration verification and rollback evidence
+- [ ] Decommission or ownership-transfer record
+
+## Attribution
+My decisions:
+- &lt;decision&gt;
+
+My direct work:
+- &lt;artifact/action&gt;
+
+Work led through others:
+- &lt;team/action and how I enabled it&gt;
+
+Team outcome:
+- &lt;result without overclaiming&gt;
+</code></pre>
+<h3 id="33-coverage-heat-map">3.3 Coverage heat map</h3>
+<p>Score each case 0–3 for evidence coverage: 0 none, 1 mentioned, 2 concrete, 3 primary proof.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th style="text-align:right">Strategy</th>
+<th style="text-align:right">Technical depth</th>
+<th style="text-align:right">Portfolio</th>
+<th style="text-align:right">Migration</th>
+<th style="text-align:right">Risk</th>
+<th style="text-align:right">Economics</th>
+<th style="text-align:right">Influence</th>
+<th style="text-align:right">Durable result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Case A</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>Case B</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>Case C</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+</tbody>
+</table></div>
+<p>Selection guidance:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Across three cases, every domain has at least one <code>3</code>.</li>
+<li class="task"><input type="checkbox" class="chk"> No case tries to prove everything equally.</li>
+<li class="task"><input type="checkbox" class="chk"> At least one case includes a consequential reversal or failure.</li>
+<li class="task"><input type="checkbox" class="chk"> At least one case includes decommissioning or measurable simplification.</li>
+<li class="task"><input type="checkbox" class="chk"> At least one case can support a 15-minute technical deep dive.</li>
+<li class="task"><input type="checkbox" class="chk"> Sensitive details can be anonymized without making the story empty.</li>
+</ul>
+<h2 id="4-turn-evidence-into-a-case-study">4. Turn evidence into a case study</h2>
+<p>Use the architecture deep-dive flow in <a href="../sources/interview-guide/02-behavioral-and-leadership.html#5-staff-specific-architecture-deep-dive--present-your-system">the behavioral guide</a>, extended with portfolio and lifecycle evidence.</p>
+<h3 id="41-six-layer-narrative">4.1 Six-layer narrative</h3>
+<ol>
+<li><strong>Business context:</strong> outcome, baseline, stakeholders, urgency, and consequences.</li>
+<li><strong>Current-state diagnosis:</strong> system landscape, constraints, failure history, economics, and organizational ownership.</li>
+<li><strong>Decision:</strong> options, criteria, selected direction, dissent, uncertainty, and reversibility.</li>
+<li><strong>Execution system:</strong> roadmap, teams, governance, migration, controls, and adaptation.</li>
+<li><strong>Results:</strong> customer, technical, operational, economic, risk, adoption, and retirement outcomes.</li>
+<li><strong>Reflection:</strong> incorrect assumptions, corrections, remaining debt, and what endured.</li>
+</ol>
+<h3 id="42-precision-rules">4.2 Precision rules</h3>
+<p>Replace vague statements:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Weak</th>
+<th>Stronger structure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“We improved scalability.”</td>
+<td>“Peak demand was X, the bottleneck was Y, the chosen option raised tested headroom to Z, at cost C.”</td>
+</tr>
+<tr>
+<td>“I aligned stakeholders.”</td>
+<td>“A and B disagreed because of incentives X and Y; I introduced evidence Z; we changed decision D and recorded exception E.”</td>
+</tr>
+<tr>
+<td>“We modernized the platform.”</td>
+<td>“We moved capability X through states A→B→C; verified parity with method Y; retired systems Z.”</td>
+</tr>
+<tr>
+<td>“Security approved it.”</td>
+<td>“Threats T1–T3 drove controls C1–C3; residual risk R was accepted by owner O until date D.”</td>
+</tr>
+<tr>
+<td>“It saved money.”</td>
+<td>“Unit cost changed from baseline to result, including migration and dual-run costs; payback was measured over horizon H.”</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="43-technical-depth-anchors">4.3 Technical depth anchors</h3>
+<p>For each case, preselect three boxes an expert may probe:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Data model, consistency, transactions, and source of truth.</li>
+<li class="task"><input type="checkbox" class="chk"> Capacity, latency, throughput, saturation, and cost assumptions.</li>
+<li class="task"><input type="checkbox" class="chk"> Failure modes, blast radius, backpressure, and recovery.</li>
+<li class="task"><input type="checkbox" class="chk"> API/schema compatibility and versioning.</li>
+<li class="task"><input type="checkbox" class="chk"> Security boundaries, identities, secrets, and authorization.</li>
+<li class="task"><input type="checkbox" class="chk"> Privacy data flow, minimization, retention, deletion, and residency.</li>
+<li class="task"><input type="checkbox" class="chk"> Deployment, observability, SLOs, and operational ownership.</li>
+<li class="task"><input type="checkbox" class="chk"> Migration mechanics, reconciliation, rollback, and retirement.</li>
+</ul>
+<p>Refresh relevant mechanics in <a href="../sources/sd/hld/02-core-concepts-and-tradeoffs.html">HLD core trade-offs</a> and <a href="../sources/dsa/07-sse-lead-architect-syllabus.html#part-n--algorithms-inside-real-systems-lead--architect-level">Part N systems algorithms</a>.</p>
+<h2 id="5-staff-vs-architect-signal-comparisons">5. Staff-vs-Architect signal comparisons</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Strong Staff answer</th>
+<th>Architect-level answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scope</td>
+<td>“I led the architecture for three services and two teams.”</td>
+<td>“I changed how a business capability was owned across domains and sequenced the transition.”</td>
+</tr>
+<tr>
+<td>Trade-offs</td>
+<td>Compares implementation and operational options</td>
+<td>Includes portfolio opportunity cost, organization shape, vendor strategy, and reversibility</td>
+</tr>
+<tr>
+<td>Standards</td>
+<td>Authors a technically sound standard</td>
+<td>Establishes eligibility, adoption path, exception policy, metrics, and retirement of predecessors</td>
+</tr>
+<tr>
+<td>Influence</td>
+<td>Wins support for a proposal</td>
+<td>Makes conflicts and decision rights explicit; creates a mechanism for future decisions</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>Unblocks and drives a high-risk program</td>
+<td>Rebalances multiple programs as evidence and constraints change</td>
+</tr>
+<tr>
+<td>Risk</td>
+<td>Designs resilience and mitigations</td>
+<td>Integrates customer harm, business continuity, security/privacy, compliance, and accountable residual risk</td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>Reports launch and system metrics</td>
+<td>Shows benefit realization, adoption, simplification, and durability after handoff</td>
+</tr>
+<tr>
+<td>Reflection</td>
+<td>Describes technical lessons</td>
+<td>Shows how the organization changed its assumptions, incentives, or governance</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="signals-that-do-not-establish-architect-level-by-themselves">Signals that do not establish Architect level by themselves</h3>
+<ul>
+<li>Number of years in the industry.</li>
+<li>Number of technologies used.</li>
+<li>Owning the title “architect.”</li>
+<li>Presenting to executives.</li>
+<li>Being consulted on many designs.</li>
+<li>Writing a target-state diagram.</li>
+<li>Leading a large team through direct authority.</li>
+<li>A project with large traffic but narrow decision scope.</li>
+</ul>
+<h2 id="6-scenario-questions-and-adversarial-follow-ups">6. Scenario questions and adversarial follow-ups</h2>
+<h3 id="scenario-a--calibration-disagreement">Scenario A — calibration disagreement</h3>
+<blockquote>
+<p>You are told your strongest project demonstrates Staff scope, not Architect scope. Defend or accept the calibration using evidence.</p>
+</blockquote>
+<p>Cover: business capability, alternatives, portfolio consequences, cross-boundary decisions, long-term evolution, measurable outcomes, and what persisted.</p>
+<p><strong>Adversarial follow-ups</strong></p>
+<ol>
+<li>Which decision could only you make, and which decisions did you deliberately delegate?</li>
+<li>If the teams would have delivered anyway, what leverage did you add?</li>
+<li>What did you stop or deprioritize to fund this work?</li>
+<li>Which metric moved because of your architecture rather than market growth or staffing?</li>
+<li>Who disagreed, and what part of their objection was correct?</li>
+<li>Show one technical decision in enough depth to expose a failure mode.</li>
+<li>What remained incomplete after the public success narrative?</li>
+<li>Did the approach still work a year after you moved on?</li>
+</ol>
+<h3 id="scenario-b--evidence-with-weak-metrics">Scenario B — evidence with weak metrics</h3>
+<blockquote>
+<p>A strategic platform you led had no clean baseline and business results were confounded by several initiatives. Build an honest evidence case.</p>
+</blockquote>
+<p>A good answer triangulates rather than inventing precision: incident data, adoption cohorts, delivery lead time, support volume, cost allocation, counterfactual comparison, qualitative user evidence, and confidence ranges.</p>
+<p><strong>Adversarial follow-ups</strong></p>
+<ul>
+<li>Why did you start without a baseline?</li>
+<li>Which evidence would falsify your claimed impact?</li>
+<li>What result can you attribute directly, and what is only correlated?</li>
+<li>How would you instrument the program differently now?</li>
+<li>If adoption was mandated, is adoption itself evidence of value?</li>
+</ul>
+<h3 id="scenario-c--influence-without-authority">Scenario C — influence without authority</h3>
+<blockquote>
+<p>Two domain leaders reject a shared event standard because their local roadmaps are at risk.</p>
+</blockquote>
+<p><strong>Adversarial follow-ups</strong></p>
+<ul>
+<li>Why is standardization necessary at all?</li>
+<li>What is the cost of one more exception?</li>
+<li>Who has final decision rights?</li>
+<li>What migration support or funding changes the economics?</li>
+<li>How will you determine that the standard, not the teams, is the problem?</li>
+</ul>
+<h2 id="7-artifact-templates-and-examples">7. Artifact templates and examples</h2>
+<h3 id="71-evidence-card">7.1 Evidence card</h3>
+<pre><code class="language-markdown"># Evidence card: &lt;case&gt;
+
+## Claim
+I demonstrated &lt;capability&gt; by &lt;decision/action&gt;, producing &lt;durable outcome&gt;.
+
+## Context
+- Business outcome and baseline:
+- Scale and constraints:
+- Teams/domains/regions:
+- My mandate and decision rights:
+
+## Decision
+- Options considered:
+- Criteria and weights:
+- Choice and trade-offs:
+- Dissent and changed assumptions:
+
+## Execution through others
+- Ownership model:
+- Mechanisms created:
+- Adoption/migration strategy:
+- My intervention vs delegated work:
+
+## Results
+| Dimension | Baseline | Target | Result | Confidence/source |
+|---|---:|---:|---:|---|
+| Customer/business | | | | |
+| Reliability/operability | | | | |
+| Cost/capacity | | | | |
+| Risk/compliance | | | | |
+| Adoption/decommission | | | | |
+
+## Reflection
+- Wrong assumption:
+- Correction:
+- Residual issue:
+- What endured after handoff:
+</code></pre>
+<h3 id="72-probe-map">7.2 Probe map</h3>
+<pre><code class="language-markdown"># Probe map: &lt;case&gt;
+
+| Probe | 30-second answer | Evidence | Deep-dive path |
+|---|---|---|---|
+| Why now? | | | |
+| Why this option? | | | |
+| Why not buy? | | | |
+| What fails? | | | |
+| How migrate? | | | |
+| What did it cost? | | | |
+| Who objected? | | | |
+| What was your role? | | | |
+| What changed later? | | | |
+</code></pre>
+<h3 id="73-example-claim-decomposition">7.3 Example claim decomposition</h3>
+<p><strong>Claim:</strong> “I established an API lifecycle standard.”</p>
+<ul>
+<li><strong>Evidence needed:</strong> baseline incompatibility incidents; affected APIs and teams; alternatives; linting/review/deprecation mechanisms; adoption and exception counts; consumer lead-time or incident trend; retirement of legacy versions.</li>
+<li><strong>Architect signal:</strong> not the style guide itself, but choosing where consistency mattered, funding migration, creating automated guardrails, resolving exceptions, and measuring consumer outcomes.</li>
+<li><strong>Failure risk:</strong> mandatory review becomes a central queue. Mitigate with automated checks, self-service guidance, delegated approvers, and service-level targets for exceptions.</li>
+</ul>
+<p>For API lifecycle mechanics, use <a href="../sources/sd/hld/01-topics-and-subtopics.html#part-c-api-design">HLD API design and governance</a>.</p>
+<h2 id="8-timed-exercises">8. Timed exercises</h2>
+<h3 id="exercise-1--30-minute-evidence-extraction">Exercise 1 — 30-minute evidence extraction</h3>
+<p>Choose one project without reading old notes.</p>
+<ul>
+<li><strong>0–5 min:</strong> Write situation, stakes, scale, and mandate.</li>
+<li><strong>5–10 min:</strong> List five consequential decisions; cross out pure implementation tasks.</li>
+<li><strong>10–15 min:</strong> Identify affected teams, changed behavior, dissent, and decision rights.</li>
+<li><strong>15–20 min:</strong> List metrics and artifacts; label direct, correlated, or anecdotal.</li>
+<li><strong>20–25 min:</strong> Identify endurance, handoff, decommissioning, and remaining debt.</li>
+<li><strong>25–30 min:</strong> Write one evidence-backed Architect claim and one honest limitation.</li>
+</ul>
+<p>Completion checks:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> At least one rejected option is credible.</li>
+<li class="task"><input type="checkbox" class="chk"> At least one metric has a baseline or explicit proxy.</li>
+<li class="task"><input type="checkbox" class="chk"> Personal attribution uses “I” without erasing the team.</li>
+<li class="task"><input type="checkbox" class="chk"> One gap becomes a concrete follow-up action.</li>
+</ul>
+<h3 id="exercise-2--20-minute-level-calibration">Exercise 2 — 20-minute level calibration</h3>
+<p>Present the same case twice:</p>
+<ol>
+<li><strong>Eight minutes as a Staff case:</strong> technical problem, design, delivery, result.</li>
+<li><strong>Eight minutes as an Architect case:</strong> business diagnosis, portfolio choice, operating model, evolution, durable result.</li>
+<li><strong>Four minutes:</strong> compare which evidence was missing, not merely which words changed.</li>
+</ol>
+<h3 id="exercise-3--15-minute-adversarial-defense">Exercise 3 — 15-minute adversarial defense</h3>
+<p>Ask a peer to choose any five:</p>
+<ul>
+<li>“That was the director’s decision, not yours.”</li>
+<li>“You had more headcount; why credit architecture?”</li>
+<li>“The standard reduced autonomy.”</li>
+<li>“The migration never fully finished.”</li>
+<li>“Your cost model omitted dual-run cost.”</li>
+<li>“A managed product would have been faster.”</li>
+<li>“The result disappeared after you left.”</li>
+</ul>
+<p>Respond in no more than 90 seconds per probe: acknowledge valid premise, state evidence, bound the claim, and explain the decision.</p>
+<h2 id="9-self-review-checklist">9. Self-review checklist</h2>
+<h3 id="scope-and-leverage">Scope and leverage</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> The case changes a business capability, portfolio, or organization-wide mechanism.</li>
+<li class="task"><input type="checkbox" class="chk"> I explain what became easier for other teams and future decisions.</li>
+<li class="task"><input type="checkbox" class="chk"> I identify work stopped, not only work started.</li>
+<li class="task"><input type="checkbox" class="chk"> I show scope without inflating team contributions into personal ownership.</li>
+</ul>
+<h3 id="judgment-and-depth">Judgment and depth</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> At least two alternatives were genuinely viable.</li>
+<li class="task"><input type="checkbox" class="chk"> Criteria include technical, operational, economic, organizational, and risk concerns.</li>
+<li class="task"><input type="checkbox" class="chk"> I can explain one hard technical trade-off to expert depth.</li>
+<li class="task"><input type="checkbox" class="chk"> I state uncertainty, confidence, and reversal triggers.</li>
+</ul>
+<h3 id="influence-and-execution">Influence and execution</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Stakeholders’ incentives and objections are represented fairly.</li>
+<li class="task"><input type="checkbox" class="chk"> Decision rights and escalation are clear.</li>
+<li class="task"><input type="checkbox" class="chk"> Adoption support is designed, not demanded.</li>
+<li class="task"><input type="checkbox" class="chk"> The mechanism continues without my constant intervention.</li>
+</ul>
+<h3 id="proof-and-reflection">Proof and reflection</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Results include baseline, horizon, source, and attribution limits.</li>
+<li class="task"><input type="checkbox" class="chk"> Launch, adoption, outcome, and retirement are distinguished.</li>
+<li class="task"><input type="checkbox" class="chk"> I name a mistake with consequence and correction.</li>
+<li class="task"><input type="checkbox" class="chk"> The case includes evidence of handoff or enduring operation.</li>
+</ul>
+<h2 id="10-14-scoring-rubric">10. 1–4 scoring rubric</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:right">Score</th>
+<th>Role-bar evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right"><strong>1 — Asserted</strong></td>
+<td>Relies on title, activities, and broad “we” claims; little decision evidence or measurable outcome.</td>
+</tr>
+<tr>
+<td style="text-align:right"><strong>2 — Staff-strong</strong></td>
+<td>Shows technical leadership and multi-team delivery with concrete results, but limited portfolio choice, operating-model leverage, or endurance.</td>
+</tr>
+<tr>
+<td style="text-align:right"><strong>3 — Architect-ready</strong></td>
+<td>Proves organization-scale judgment, viable alternatives, cross-boundary influence, technical depth, measurable outcomes, and lifecycle ownership.</td>
+</tr>
+<tr>
+<td style="text-align:right"><strong>4 — Principal leverage</strong></td>
+<td>Shows repeated Architect evidence across cases, changes decision systems and incentives, quantifies attribution and uncertainty, and leaves durable capability after handoff.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dimension scoring:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scope</td>
+<td>Component</td>
+<td>Multi-team system</td>
+<td>Business capability/ecosystem</td>
+<td>Portfolio or enterprise leverage</td>
+</tr>
+<tr>
+<td>Judgment</td>
+<td>One preferred design</td>
+<td>Trade-offs stated</td>
+<td>Comparable choices and reversal logic</td>
+<td>Reframes choices and preserves strategic options</td>
+</tr>
+<tr>
+<td>Influence</td>
+<td>Participation</td>
+<td>Persuasion</td>
+<td>Cross-boundary alignment and decision rights</td>
+<td>Durable mechanism changes incentives</td>
+</tr>
+<tr>
+<td>Depth</td>
+<td>Vocabulary</td>
+<td>Sound design</td>
+<td>Survives expert probes</td>
+<td>Connects details to portfolio consequences</td>
+</tr>
+<tr>
+<td>Proof</td>
+<td>Activity</td>
+<td>Result</td>
+<td>Baseline, causal evidence, durability</td>
+<td>Triangulated evidence and honest counterfactual</td>
+</tr>
+<tr>
+<td>Learning</td>
+<td>Generic lesson</td>
+<td>Personal correction</td>
+<td>Consequential reversal and systemic fix</td>
+<td>Organization learned and future decisions improved</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pass condition:</strong> three selected cases average at least 3, no required evidence domain is below 2, and every major claim has an artifact or observable result.</p>
+<h2 id="11-failure-modes">11. Failure modes</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Failure mode</th>
+<th>Diagnostic</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Title substitution</td>
+<td>“I was the principal architect” carries the claim</td>
+<td>Describe mandate, decision, affected boundaries, and result</td>
+</tr>
+<tr>
+<td>Scale theater</td>
+<td>Quotes large traffic without decision consequence</td>
+<td>Explain which design, cost, or risk choice the scale forced</td>
+</tr>
+<tr>
+<td>Strategy theater</td>
+<td>Uses “north star” and “alignment” without choices</td>
+<td>Name non-bets, stopped work, and allocation changes</td>
+</tr>
+<tr>
+<td>Hero narrative</td>
+<td>Architect solves every issue personally</td>
+<td>Show delegation, mechanisms, and credit to implementers</td>
+</tr>
+<tr>
+<td>Team narrative</td>
+<td>“We” hides personal judgment</td>
+<td>Separate your decision, artifact, intervention, and team delivery</td>
+</tr>
+<tr>
+<td>Metric laundering</td>
+<td>Claims business impact with no attribution</td>
+<td>Bound confidence and triangulate direct and indirect evidence</td>
+</tr>
+<tr>
+<td>Only successes</td>
+<td>Suggests low self-awareness or low stakes</td>
+<td>Prepare a reversal/failure with concrete consequence</td>
+</tr>
+<tr>
+<td>Breadth without depth</td>
+<td>Cannot explain data or failure mechanics</td>
+<td>Preselect technical anchors and rehearse expert probes</td>
+</tr>
+<tr>
+<td>Depth without scope</td>
+<td>Describes an elegant subsystem only</td>
+<td>Add portfolio, ownership, adoption, economics, and lifecycle</td>
+</tr>
+<tr>
+<td>Launch bias</td>
+<td>No proof of adoption or retirement</td>
+<td>Track value realization and legacy removal</td>
+</tr>
+<tr>
+<td>Confidentiality excuse</td>
+<td>Story becomes unverifiable</td>
+<td>Normalize numbers, anonymize names, preserve ratios and decisions</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="12-exit-criteria">12. Exit criteria</h2>
+<p>You are ready to move to <a href="02-portfolio-strategy-and-multi-year-ownership.html">portfolio strategy</a> when:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> You have an evidence inventory covering all ten required domains.</li>
+<li class="task"><input type="checkbox" class="chk"> Three cases collectively cover strategy, migration, integrated risk, economics, influence, and learning.</li>
+<li class="task"><input type="checkbox" class="chk"> Each case has one context artifact, one decision artifact, and one outcome artifact.</li>
+<li class="task"><input type="checkbox" class="chk"> Each case identifies your mandate, decisions, direct work, work led through others, and team result.</li>
+<li class="task"><input type="checkbox" class="chk"> Each case can be delivered in 2, 10, and 20 minutes.</li>
+<li class="task"><input type="checkbox" class="chk"> Each case has three preselected technical depth anchors.</li>
+<li class="task"><input type="checkbox" class="chk"> At least one case includes a wrong decision or reversal with real consequences.</li>
+<li class="task"><input type="checkbox" class="chk"> At least one case proves decommissioning, simplification, or durable ownership transfer.</li>
+<li class="task"><input type="checkbox" class="chk"> A peer scores every dimension at 3 or above on two cases.</li>
+<li class="task"><input type="checkbox" class="chk"> You can answer “Why is this Architect scope rather than strong Staff scope?” in 60 seconds without referring to title.</li>
+</ul>
+<h2 id="related-source-material">Related source material</h2>
+<ul>
+<li><a href="index.html">Track overview and integrated readiness rubric</a></li>
+<li><a href="../sources/sd/hld/01-topics-and-subtopics.html">HLD topics: role-depth legend and Architect topics</a></li>
+<li><a href="../sources/sd/hld/04-interview-framework-estimation.html">HLD level expectations and design-document template</a></li>
+<li><a href="../sources/interview-guide/02-behavioral-and-leadership.html">Behavioral STAR(+L), story bank, and architecture deep dive</a></li>
+<li><a href="../sources/interview-guide/03-practical-and-specialized-rounds.html#2-code-review-round">Practical code-review priority model</a></li>
+<li><a href="../sources/dsa/07-sse-lead-architect-syllabus.html#8-readiness-checklist-by-role">Architect readiness checklist for systems depth</a></li>
+</ul>
+</article>
+<nav class="pn"><a href="index.html">← Senior Architect Curriculum — Big-Tech Role Preparation</a><a href="02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#learning-objectives">Learning objectives</a></li><li class="l2"><a href="#detailed-subtopics">Detailed subtopics</a></li><li class="l2"><a href="#1-define-the-role-bar-before-preparing-stories">1. Define the role bar before preparing stories</a></li><li class="l3"><a href="#11-scope-dimensions">1.1 Scope dimensions</a></li><li class="l3"><a href="#12-leverage-dimensions">1.2 Leverage dimensions</a></li><li class="l2"><a href="#2-architect-evidence-model-scope">2. Architect evidence model: SCOPE</a></li><li class="l3"><a href="#evidence-quality-ladder">Evidence quality ladder</a></li><li class="l2"><a href="#3-build-the-evidence-map">3. Build the evidence map</a></li><li class="l3"><a href="#31-required-evidence-domains">3.1 Required evidence domains</a></li><li class="l3"><a href="#32-evidence-inventory-worksheet">3.2 Evidence inventory worksheet</a></li><li class="l3"><a href="#33-coverage-heat-map">3.3 Coverage heat map</a></li><li class="l2"><a href="#4-turn-evidence-into-a-case-study">4. Turn evidence into a case study</a></li><li class="l3"><a href="#41-six-layer-narrative">4.1 Six-layer narrative</a></li><li class="l3"><a href="#42-precision-rules">4.2 Precision rules</a></li><li class="l3"><a href="#43-technical-depth-anchors">4.3 Technical depth anchors</a></li><li class="l2"><a href="#5-staff-vs-architect-signal-comparisons">5. Staff-vs-Architect signal comparisons</a></li><li class="l3"><a href="#signals-that-do-not-establish-architect-level-by-themselves">Signals that do not establish Architect level by themselves</a></li><li class="l2"><a href="#6-scenario-questions-and-adversarial-follow-ups">6. Scenario questions and adversarial follow-ups</a></li><li class="l3"><a href="#scenario-a--calibration-disagreement">Scenario A — calibration disagreement</a></li><li class="l3"><a href="#scenario-b--evidence-with-weak-metrics">Scenario B — evidence with weak metrics</a></li><li class="l3"><a href="#scenario-c--influence-without-authority">Scenario C — influence without authority</a></li><li class="l2"><a href="#7-artifact-templates-and-examples">7. Artifact templates and examples</a></li><li class="l3"><a href="#71-evidence-card">7.1 Evidence card</a></li><li class="l3"><a href="#72-probe-map">7.2 Probe map</a></li><li class="l3"><a href="#73-example-claim-decomposition">7.3 Example claim decomposition</a></li><li class="l2"><a href="#8-timed-exercises">8. Timed exercises</a></li><li class="l3"><a href="#exercise-1--30-minute-evidence-extraction">Exercise 1 — 30-minute evidence extraction</a></li><li class="l3"><a href="#exercise-2--20-minute-level-calibration">Exercise 2 — 20-minute level calibration</a></li><li class="l3"><a href="#exercise-3--15-minute-adversarial-defense">Exercise 3 — 15-minute adversarial defense</a></li><li class="l2"><a href="#9-self-review-checklist">9. Self-review checklist</a></li><li class="l3"><a href="#scope-and-leverage">Scope and leverage</a></li><li class="l3"><a href="#judgment-and-depth">Judgment and depth</a></li><li class="l3"><a href="#influence-and-execution">Influence and execution</a></li><li class="l3"><a href="#proof-and-reflection">Proof and reflection</a></li><li class="l2"><a href="#10-14-scoring-rubric">10. 1–4 scoring rubric</a></li><li class="l2"><a href="#11-failure-modes">11. Failure modes</a></li><li class="l2"><a href="#12-exit-criteria">12. Exit criteria</a></li><li class="l2"><a href="#related-source-material">Related source material</a></li></ul></aside>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/items.js"></script>
+<script src="../assets/pages.js"></script>
+<script src="../assets/app.js"></script>
+</body></html>

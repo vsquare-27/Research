@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graphs: Representation, Traversal, Union-Find &amp; Algorithms · Tech Interview Mastery</title>
+<meta name="description" content="Complete graph curriculum in one place: fundamentals, cycles, DAGs, DSU, shortest paths, MST, SCC, low-link, Eulerian/Hamiltonian paths, flow and matching.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="data-structures/07-graph-representation-union-find.html" data-root="../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>Data Structures</summary><ul>
+<li><a href="index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html" class="active">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Data Structures</a></div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><h1 id="graphs-representation-traversal-union-find--algorithms">Graphs: Representation, Traversal, Union-Find &amp; Algorithms</h1>
+<p>Complete graph curriculum in one place: fundamentals, cycles, DAGs, DSU, shortest paths, MST, SCC, low-link, Eulerian/Hamiltonian paths, flow and matching.</p>
+<p>🔗 <strong>Related pages:</strong> <a href="../algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide</a></p>
+<h2 id="topics-on-this-page">🧭 Topics on this page</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">✓</th>
+<th>Topic</th>
+<th style="text-align:center">Priority</th>
+<th style="text-align:center">Subtopics</th>
+<th style="text-align:center">Problems</th>
+<th>Planner weeks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="u:dsa01:F1"></td>
+<td><a href="#f1-graph-representation--traversal">F1. Graph Representation &amp; Traversal</a></td>
+<td style="text-align:center">🔴</td>
+<td style="text-align:center">14</td>
+<td style="text-align:center">34</td>
+<td>📅 <a href="../plan/month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="u:dsa01:F2"></td>
+<td><a href="#f2-cycle-detection--bipartite">F2. Cycle Detection &amp; Bipartite</a></td>
+<td style="text-align:center">🔴</td>
+<td style="text-align:center">6</td>
+<td style="text-align:center">13</td>
+<td>📅 <a href="../plan/month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="u:dsa01:F3"></td>
+<td><a href="#f3-topological-sort">F3. Topological Sort</a></td>
+<td style="text-align:center">🔴</td>
+<td style="text-align:center">6</td>
+<td style="text-align:center">15</td>
+<td>📅 <a href="../plan/month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="u:dsa01:F4"></td>
+<td><a href="#f4-union-find-disjoint-set-union">F4. Union-Find (Disjoint Set Union)</a></td>
+<td style="text-align:center">🔴</td>
+<td style="text-align:center">9</td>
+<td style="text-align:center">29</td>
+<td>📅 <a href="../plan/month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="u:dsa01:F5"></td>
+<td><a href="#f5-shortest-paths">F5. Shortest Paths</a></td>
+<td style="text-align:center">🔴</td>
+<td style="text-align:center">11</td>
+<td style="text-align:center">24</td>
+<td>📅 <a href="../plan/month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="u:dsa01:F6"></td>
+<td><a href="#f6-minimum-spanning-tree">F6. Minimum Spanning Tree</a></td>
+<td style="text-align:center">🟡</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">4</td>
+<td>📅 <a href="../plan/month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="u:dsa01:F7"></td>
+<td><a href="#f7-advanced-graphs">F7. Advanced Graphs</a></td>
+<td style="text-align:center">🟢</td>
+<td style="text-align:center">14</td>
+<td style="text-align:center">15</td>
+<td>📅 <a href="../plan/month-4/week-16.html">W16</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How to study this page:</strong> read each topic’s subtopics → tick what you can explain <em>and</em> implement → solve the listed problems → write the templates from memory → answer the senior questions aloud. Re-solve misses on day 1 / 3 / 7 / 21.</p>
+<p class="legend"><b>Legend</b> 🔴 must-know (asked very often) · 🟡 should-know · 🟢 advanced / differentiator · 📅 planner week · LeetCode: <span class="dot d1"></span>Easy <span class="dot d2"></span>Medium <span class="dot d3"></span>Hard · 🔒 Premium · tick a problem once and it is ticked everywhere</p>
+<h2 id="topics">Topics</h2>
+<h3 id="f1-graph-representation--traversal">F1. Graph Representation &amp; Traversal 🔴</h3>
+<p><sub>🔴 14 subtopics · 📅 <a href="../plan/month-4/week-14.html">W14</a></sub></p>
+<div class="scard" data-card="dsa01:F1">
+<div class="sc-idea"><span class="sc-k">💡 Key idea</span> Model the problem as nodes and edges (often implicit: grid cells, states, words), store sparse graphs as adjacency lists, then use BFS for unweighted shortest paths and DFS for reachability, components and structure.</div>
+<div class="sc-grid">
+<div><div class="sc-h">🔎 Recognise it when</div><ul><li>fewest steps in an unweighted graph or grid → BFS, mark visited when enqueuing</li><li>spread from many starting points (rotting oranges, nearest 0) → multi-source BFS</li><li>huge state space with known start and target (word ladder) → bidirectional BFS</li><li>count islands or components → DFS/BFS flood fill, or DSU</li><li>small dense graph with frequent edge tests → adjacency matrix</li></ul></div>
+<div><div class="sc-h">⚠️ Pitfalls</div><ul><li>Marking visited on dequeue instead of enqueue, letting nodes enter the queue many times.</li><li>Recursive DFS on a 10⁶-cell grid overflowing the stack.</li><li>Starting from one node only and missing disconnected components.</li><li>Cloning a graph without an old→new HashMap, looping forever on cycles.</li></ul></div>
+</div>
+<div class="sc-cx"><span class="sc-k">⏱ Remember</span> BFS/DFS O(V+E); adjacency list Θ(V+E) memory; matrix Θ(V²) memory with O(1) edge test; grid BFS O(R·C).</div>
+<pre class="diagram" aria-label="Diagram"> multi-source BFS (S = source, # = wall,
+                  digit = distance to nearest S)
+   S 1 2 3     queue starts with ALL sources
+   1 2 # 2     at distance 0, then expands
+   2 # 2 1     level by level; first visit
+   3 2 1 S     is the shortest distance</pre>
+<details class="quiz"><summary>🧠 Quiz me — answer aloud, then reveal</summary><ol><li><details><summary>Why does BFS give shortest paths in unweighted graphs while DFS does not?</summary><p>BFS dequeues nodes in nondecreasing distance order: every node at distance d is processed before any at d+1, so the first discovery is optimal. DFS may reach a node via a long path first.</p></details></li><li><details><summary>When is bidirectional BFS a big win?</summary><p>When the branching factor b is large and both endpoints are known: two searches of depth d/2 visit about 2·b^(d/2) nodes instead of b^d. Expand the smaller frontier each round and stop when they meet.</p></details></li><li><details><summary>Follow-up: adjacency list or matrix for a social graph with 10⁸ users?</summary><p>Adjacency list: memory is Θ(V+E) for a sparse graph, whereas a matrix needs 10^16 cells. Use a matrix only when V is small or the graph is dense and O(1) edge tests dominate.</p></details></li></ol></details>
+</div>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Adjacency list / matrix / edge list; directed vs undirected; weighted; implicit graphs (states, words, grids) </li>
+<li class="task"><input type="checkbox" class="chk"> Representation costs: adjacency list <code>Θ(V+E)</code> storage and <code>Θ(deg(v))</code> neighbor scan; matrix <code>Θ(V²)</code> storage and O(1) edge test/update; edge list favors edge scans/sorting; hash-set neighbors trade memory for expected O(1) edge tests</li>
+<li class="task"><input type="checkbox" class="chk"> CSR/CSC compressed sparse representation for static large graphs (compact sequential scans, expensive structural updates) 🟢</li>
+<li class="task"><input type="checkbox" class="chk"> In/out degree problems (town judge LC <a class="lcref d1" data-lc="997" href="https://leetcode.com/problems/find-the-town-judge/" target="_blank" rel="noopener" title="Find the Town Judge · Easy">997</a>, network rank LC <a class="lcref d2" data-lc="1615" href="https://leetcode.com/problems/maximal-network-rank/" target="_blank" rel="noopener" title="Maximal Network Rank · Medium">1615</a>, min vertices to reach all LC <a class="lcref d2" data-lc="1557" href="https://leetcode.com/problems/minimum-number-of-vertices-to-reach-all-nodes/" target="_blank" rel="noopener" title="Minimum Number of Vertices to Reach All Nodes · Medium">1557</a>)</li>
+<li class="task"><input type="checkbox" class="chk"> Graph cloning / deep copy with cycles, self-loops and disconnected components — LC <a class="lcref d2" data-lc="133" href="https://leetcode.com/problems/clone-graph/" target="_blank" rel="noopener" title="Clone Graph · Medium">133</a></li>
+<li class="task"><input type="checkbox" class="chk"> BFS (level-by-level, shortest path in unweighted graph)</li>
+<li class="task"><input type="checkbox" class="chk"> DFS (recursive &amp; iterative), visited states (white/gray/black)</li>
+<li class="task"><input type="checkbox" class="chk"> Connected components; grid as graph (4/8 directions)</li>
+<li class="task"><input type="checkbox" class="chk"> Multi-source BFS</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Bidirectional BFS</strong> 🟡 (word ladder, open the lock)</li>
+<li class="task"><input type="checkbox" class="chk"> Iterative deepening DFS (concept) </li>
+<li class="task"><input type="checkbox" class="chk"> Java representations: <code>List&lt;List&lt;Integer&gt;&gt;</code>, <code>List&lt;int[]&gt;[]</code>, <code>Map&lt;Integer, List&lt;Integer&gt;&gt;</code> for sparse/unknown ids, label → id interning before arrays, forward-star arrays (<code>head</code>/<code>next</code>/<code>to</code>) for speed, edge-id adjacency for multi-edges and edge deletion</li>
+<li class="task"><input type="checkbox" class="chk"> Graph vocabulary: simple vs multigraph vs self-loops, DAG / tree / forest, complete, sparse (E ≈ V) vs dense (E ≈ V²), weakly vs strongly connected, handshake lemma; incidence matrix and hypergraphs (concept)</li>
+<li class="task"><input type="checkbox" class="chk"> Transpose (reverse) graph for Kosaraju and reverse reachability; dynamic graphs with hash-set adjacency for O(1) expected edge insert/delete </li>
+<li class="plist"><span class="plabel">Core practice</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:200" aria-label="Solved LeetCode 200: Number of Islands"><a href="https://leetcode.com/problems/number-of-islands/" target="_blank" rel="noopener" data-lc="200" title="Number of Islands · Medium"><b>200</b> Number of Islands</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:695" aria-label="Solved LeetCode 695: Max Area of Island"><a href="https://leetcode.com/problems/max-area-of-island/" target="_blank" rel="noopener" data-lc="695" title="Max Area of Island · Medium"><b>695</b> Max Area of Island</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:463" aria-label="Solved LeetCode 463: Island Perimeter"><a href="https://leetcode.com/problems/island-perimeter/" target="_blank" rel="noopener" data-lc="463" title="Island Perimeter · Easy"><b>463</b> Island Perimeter</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:733" aria-label="Solved LeetCode 733: Flood Fill"><a href="https://leetcode.com/problems/flood-fill/" target="_blank" rel="noopener" data-lc="733" title="Flood Fill · Easy"><b>733</b> Flood Fill</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:133" aria-label="Solved LeetCode 133: Clone Graph"><a href="https://leetcode.com/problems/clone-graph/" target="_blank" rel="noopener" data-lc="133" title="Clone Graph · Medium"><b>133</b> Clone Graph</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:547" aria-label="Solved LeetCode 547: Number of Provinces"><a href="https://leetcode.com/problems/number-of-provinces/" target="_blank" rel="noopener" data-lc="547" title="Number of Provinces · Medium"><b>547</b> Number of Provinces</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:994" aria-label="Solved LeetCode 994: Rotting Oranges"><a href="https://leetcode.com/problems/rotting-oranges/" target="_blank" rel="noopener" data-lc="994" title="Rotting Oranges · Medium"><b>994</b> Rotting Oranges</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:542" aria-label="Solved LeetCode 542: 01 Matrix"><a href="https://leetcode.com/problems/01-matrix/" target="_blank" rel="noopener" data-lc="542" title="01 Matrix · Medium"><b>542</b> 01 Matrix</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:286" aria-label="Solved LeetCode 286: Walls and Gates"><a href="https://leetcode.com/problems/walls-and-gates/" target="_blank" rel="noopener" data-lc="286" title="Walls and Gates · Medium · Premium"><b>286</b> Walls and Gates 🔒</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:417" aria-label="Solved LeetCode 417: Pacific Atlantic Water Flow"><a href="https://leetcode.com/problems/pacific-atlantic-water-flow/" target="_blank" rel="noopener" data-lc="417" title="Pacific Atlantic Water Flow · Medium"><b>417</b> Pacific Atlantic Water Flow</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:130" aria-label="Solved LeetCode 130: Surrounded Regions"><a href="https://leetcode.com/problems/surrounded-regions/" target="_blank" rel="noopener" data-lc="130" title="Surrounded Regions · Medium"><b>130</b> Surrounded Regions</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1020" aria-label="Solved LeetCode 1020: Number of Enclaves"><a href="https://leetcode.com/problems/number-of-enclaves/" target="_blank" rel="noopener" data-lc="1020" title="Number of Enclaves · Medium"><b>1020</b> Number of Enclaves</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1254" aria-label="Solved LeetCode 1254: Number of Closed Islands"><a href="https://leetcode.com/problems/number-of-closed-islands/" target="_blank" rel="noopener" data-lc="1254" title="Number of Closed Islands · Medium"><b>1254</b> Number of Closed Islands</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:841" aria-label="Solved LeetCode 841: Keys and Rooms"><a href="https://leetcode.com/problems/keys-and-rooms/" target="_blank" rel="noopener" data-lc="841" title="Keys and Rooms · Medium"><b>841</b> Keys and Rooms</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1091" aria-label="Solved LeetCode 1091: Shortest Path in Binary Matrix"><a href="https://leetcode.com/problems/shortest-path-in-binary-matrix/" target="_blank" rel="noopener" data-lc="1091" title="Shortest Path in Binary Matrix · Medium"><b>1091</b> Shortest Path in Binary Matrix</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:127" aria-label="Solved LeetCode 127: Word Ladder"><a href="https://leetcode.com/problems/word-ladder/" target="_blank" rel="noopener" data-lc="127" title="Word Ladder · Hard"><b>127</b> Word Ladder</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:752" aria-label="Solved LeetCode 752: Open the Lock"><a href="https://leetcode.com/problems/open-the-lock/" target="_blank" rel="noopener" data-lc="752" title="Open the Lock · Medium"><b>752</b> Open the Lock</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:773" aria-label="Solved LeetCode 773: Sliding Puzzle"><a href="https://leetcode.com/problems/sliding-puzzle/" target="_blank" rel="noopener" data-lc="773" title="Sliding Puzzle · Hard"><b>773</b> Sliding Puzzle</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:997" aria-label="Solved LeetCode 997: Find the Town Judge"><a href="https://leetcode.com/problems/find-the-town-judge/" target="_blank" rel="noopener" data-lc="997" title="Find the Town Judge · Easy"><b>997</b> Find the Town Judge</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1615" aria-label="Solved LeetCode 1615: Maximal Network Rank"><a href="https://leetcode.com/problems/maximal-network-rank/" target="_blank" rel="noopener" data-lc="1615" title="Maximal Network Rank · Medium"><b>1615</b> Maximal Network Rank</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1129" aria-label="Solved LeetCode 1129: Shortest Path with Alternating Colors"><a href="https://leetcode.com/problems/shortest-path-with-alternating-colors/" target="_blank" rel="noopener" data-lc="1129" title="Shortest Path with Alternating Colors · Medium"><b>1129</b> Shortest Path with Alternating Colors</a></span></span></li>
+<li class="plist"><span class="plabel">More practice</span> <span class="lcs"><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:1971" aria-label="Solved LeetCode 1971: Find if Path Exists in Graph"><a href="https://leetcode.com/problems/find-if-path-exists-in-graph/" target="_blank" rel="noopener" data-lc="1971" title="Find if Path Exists in Graph · Easy"><b>1971</b> Find if Path Exists in Graph</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:797" aria-label="Solved LeetCode 797: All Paths From Source to Target"><a href="https://leetcode.com/problems/all-paths-from-source-to-target/" target="_blank" rel="noopener" data-lc="797" title="All Paths From Source to Target · Medium"><b>797</b> All Paths From Source to Target</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1466" aria-label="Solved LeetCode 1466: Reorder Routes to Make All Paths Lead to the City Zero"><a href="https://leetcode.com/problems/reorder-routes-to-make-all-paths-lead-to-the-city-zero/" target="_blank" rel="noopener" data-lc="1466" title="Reorder Routes to Make All Paths Lead to the City Zero · Medium"><b>1466</b> Reorder Routes to Make All Paths Lead to the City Zero</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1162" aria-label="Solved LeetCode 1162: As Far from Land as Possible"><a href="https://leetcode.com/problems/as-far-from-land-as-possible/" target="_blank" rel="noopener" data-lc="1162" title="As Far from Land as Possible · Medium"><b>1162</b> As Far from Land as Possible</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:934" aria-label="Solved LeetCode 934: Shortest Bridge"><a href="https://leetcode.com/problems/shortest-bridge/" target="_blank" rel="noopener" data-lc="934" title="Shortest Bridge · Medium"><b>934</b> Shortest Bridge</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1926" aria-label="Solved LeetCode 1926: Nearest Exit from Entrance in Maze"><a href="https://leetcode.com/problems/nearest-exit-from-entrance-in-maze/" target="_blank" rel="noopener" data-lc="1926" title="Nearest Exit from Entrance in Maze · Medium"><b>1926</b> Nearest Exit from Entrance in Maze</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:433" aria-label="Solved LeetCode 433: Minimum Genetic Mutation"><a href="https://leetcode.com/problems/minimum-genetic-mutation/" target="_blank" rel="noopener" data-lc="433" title="Minimum Genetic Mutation · Medium"><b>433</b> Minimum Genetic Mutation</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:126" aria-label="Solved LeetCode 126: Word Ladder II"><a href="https://leetcode.com/problems/word-ladder-ii/" target="_blank" rel="noopener" data-lc="126" title="Word Ladder II · Hard"><b>126</b> Word Ladder II</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:2492" aria-label="Solved LeetCode 2492: Minimum Score of a Path Between Two Cities"><a href="https://leetcode.com/problems/minimum-score-of-a-path-between-two-cities/" target="_blank" rel="noopener" data-lc="2492" title="Minimum Score of a Path Between Two Cities · Medium"><b>2492</b> Minimum Score of a Path Between Two Cities</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:2368" aria-label="Solved LeetCode 2368: Reachable Nodes With Restrictions"><a href="https://leetcode.com/problems/reachable-nodes-with-restrictions/" target="_blank" rel="noopener" data-lc="2368" title="Reachable Nodes With Restrictions · Medium"><b>2368</b> Reachable Nodes With Restrictions</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:2685" aria-label="Solved LeetCode 2685: Count the Number of Complete Components"><a href="https://leetcode.com/problems/count-the-number-of-complete-components/" target="_blank" rel="noopener" data-lc="2685" title="Count the Number of Complete Components · Medium"><b>2685</b> Count the Number of Complete Components</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:323" aria-label="Solved LeetCode 323: Number of Connected Components in an Undirected Graph"><a href="https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/" target="_blank" rel="noopener" data-lc="323" title="Number of Connected Components in an Undirected Graph · Medium · Premium"><b>323</b> Number of Connected Components in an Undirected Graph 🔒</a></span></span></li>
+</ul>
+<h3 id="f2-cycle-detection--bipartite">F2. Cycle Detection &amp; Bipartite 🔴</h3>
+<p><sub>🔴 6 subtopics · 📅 <a href="../plan/month-4/week-14.html">W14</a></sub></p>
+<div class="scard" data-card="dsa01:F2">
+<div class="sc-idea"><span class="sc-k">💡 Key idea</span> Undirected cycles show up as an edge to a visited non-parent, or a DSU union of already-connected nodes. Directed cycles show up as an edge to a node still on the DFS stack. Bipartite means no odd cycle.</div>
+<div class="sc-grid">
+<div><div class="sc-h">🔎 Recognise it when</div><ul><li>undirected cycle / redundant connection → DSU, a failed union means a cycle</li><li>directed cycle, course prerequisites → 3-color DFS or Kahn&#x27;s (processed &lt; V means cycle)</li><li>split into two groups with conflict edges → BFS/DFS 2-coloring</li><li>each node has exactly one outgoing edge → functional graph, walk with visit timestamps</li><li>shortest cycle in an undirected graph → BFS from every node, check non-tree edges</li></ul></div>
+<div><div class="sc-h">⚠️ Pitfalls</div><ul><li>Using a plain visited set on directed graphs; edges to finished nodes are not cycles.</li><li>Undirected DFS treating the edge back to the parent as a cycle, or mishandling parallel edges.</li><li>Running the bipartite check only from node 0 when the graph may be disconnected.</li><li>Applying Kahn&#x27;s algorithm to undirected graphs; it is defined for directed graphs.</li></ul></div>
+</div>
+<div class="sc-cx"><span class="sc-k">⏱ Remember</span> DFS/BFS O(V+E); DSU O(E·α(V)); shortest cycle via BFS from every node O(V·(V+E)).</div>
+<details class="quiz"><summary>🧠 Quiz me — answer aloud, then reveal</summary><ol><li><details><summary>Why does directed cycle detection need three colors instead of visited/unvisited?</summary><p>An edge to an already-visited node may be a cross or forward edge to a finished (black) node, which is not a cycle. Only an edge to a gray node, still on the current DFS path, closes a cycle.</p></details></li><li><details><summary>Why is a graph bipartite exactly when it has no odd cycle?</summary><p>A 2-coloring alternates along every path, so a cycle can return to its start consistently only if its length is even. Conversely, without odd cycles, BFS coloring by level parity never gives adjacent nodes the same color.</p></details></li><li><details><summary>Follow-up: how do you output the actual cycle, not just detect it?</summary><p>Keep parent pointers during DFS. On a back edge u → v with v gray, walk parents from u up to v and reverse. In undirected graphs, the edge to a visited non-parent node plays the same role.</p></details></li></ol></details>
+</div>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Undirected: DFS with parent / DSU</li>
+<li class="task"><input type="checkbox" class="chk"> Directed: DFS with recursion stack (3-color) / Kahn's algorithm</li>
+<li class="task"><input type="checkbox" class="chk"> Functional graphs (each node has one outgoing edge) 🟡 — LC <a class="lcref d3" data-lc="2360" href="https://leetcode.com/problems/longest-cycle-in-a-graph/" target="_blank" rel="noopener" title="Longest Cycle in a Graph · Hard">2360</a>, <a class="lcref d3" data-lc="2127" href="https://leetcode.com/problems/maximum-employees-to-be-invited-to-a-meeting/" target="_blank" rel="noopener" title="Maximum Employees to Be Invited to a Meeting · Hard">2127</a>, <a class="lcref d2" data-lc="457" href="https://leetcode.com/problems/circular-array-loop/" target="_blank" rel="noopener" title="Circular Array Loop · Medium">457</a></li>
+<li class="task"><input type="checkbox" class="chk"> Shortest cycle (BFS from each node) — LC <a class="lcref d3" data-lc="2608" href="https://leetcode.com/problems/shortest-cycle-in-a-graph/" target="_blank" rel="noopener" title="Shortest Cycle in a Graph · Hard">2608</a></li>
+<li class="task"><input type="checkbox" class="chk"> Bipartite check (BFS/DFS coloring); odd-cycle detection and witness reconstruction</li>
+<li class="task"><input type="checkbox" class="chk"> Cycle-witness reconstruction: keep parent pointers to print the cycle (directed back edge or undirected non-parent edge); grid cycle detection (LC <a class="lcref d2" data-lc="1559" href="https://leetcode.com/problems/detect-cycles-in-2d-grid/" target="_blank" rel="noopener" title="Detect Cycles in 2D Grid · Medium">1559</a>); functional-graph cycle lengths (LC <a class="lcref d3" data-lc="2876" href="https://leetcode.com/problems/count-visited-nodes-in-a-directed-graph/" target="_blank" rel="noopener" title="Count Visited Nodes in a Directed Graph · Hard">2876</a>) (template 66)</li>
+<li class="plist"><span class="plabel">Core practice</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:207" aria-label="Solved LeetCode 207: Course Schedule"><a href="https://leetcode.com/problems/course-schedule/" target="_blank" rel="noopener" data-lc="207" title="Course Schedule · Medium"><b>207</b> Course Schedule</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:802" aria-label="Solved LeetCode 802: Find Eventual Safe States"><a href="https://leetcode.com/problems/find-eventual-safe-states/" target="_blank" rel="noopener" data-lc="802" title="Find Eventual Safe States · Medium"><b>802</b> Find Eventual Safe States</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:684" aria-label="Solved LeetCode 684: Redundant Connection"><a href="https://leetcode.com/problems/redundant-connection/" target="_blank" rel="noopener" data-lc="684" title="Redundant Connection · Medium"><b>684</b> Redundant Connection</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:785" aria-label="Solved LeetCode 785: Is Graph Bipartite?"><a href="https://leetcode.com/problems/is-graph-bipartite/" target="_blank" rel="noopener" data-lc="785" title="Is Graph Bipartite? · Medium"><b>785</b> Is Graph Bipartite?</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:886" aria-label="Solved LeetCode 886: Possible Bipartition"><a href="https://leetcode.com/problems/possible-bipartition/" target="_blank" rel="noopener" data-lc="886" title="Possible Bipartition · Medium"><b>886</b> Possible Bipartition</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:261" aria-label="Solved LeetCode 261: Graph Valid Tree"><a href="https://leetcode.com/problems/graph-valid-tree/" target="_blank" rel="noopener" data-lc="261" title="Graph Valid Tree · Medium · Premium"><b>261</b> Graph Valid Tree 🔒</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2360" aria-label="Solved LeetCode 2360: Longest Cycle in a Graph"><a href="https://leetcode.com/problems/longest-cycle-in-a-graph/" target="_blank" rel="noopener" data-lc="2360" title="Longest Cycle in a Graph · Hard"><b>2360</b> Longest Cycle in a Graph</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2608" aria-label="Solved LeetCode 2608: Shortest Cycle in a Graph"><a href="https://leetcode.com/problems/shortest-cycle-in-a-graph/" target="_blank" rel="noopener" data-lc="2608" title="Shortest Cycle in a Graph · Hard"><b>2608</b> Shortest Cycle in a Graph</a></span></span></li>
+<li class="plist"><span class="plabel">More practice</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1559" aria-label="Solved LeetCode 1559: Detect Cycles in 2D Grid"><a href="https://leetcode.com/problems/detect-cycles-in-2d-grid/" target="_blank" rel="noopener" data-lc="1559" title="Detect Cycles in 2D Grid · Medium"><b>1559</b> Detect Cycles in 2D Grid</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2876" aria-label="Solved LeetCode 2876: Count Visited Nodes in a Directed Graph"><a href="https://leetcode.com/problems/count-visited-nodes-in-a-directed-graph/" target="_blank" rel="noopener" data-lc="2876" title="Count Visited Nodes in a Directed Graph · Hard"><b>2876</b> Count Visited Nodes in a Directed Graph</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:2192" aria-label="Solved LeetCode 2192: All Ancestors of a Node in a Directed Acyclic Graph"><a href="https://leetcode.com/problems/all-ancestors-of-a-node-in-a-directed-acyclic-graph/" target="_blank" rel="noopener" data-lc="2192" title="All Ancestors of a Node in a Directed Acyclic Graph · Medium"><b>2192</b> All Ancestors of a Node in a Directed Acyclic Graph</a></span></span></li>
+</ul>
+<h3 id="f3-topological-sort">F3. Topological Sort 🔴</h3>
+<p><sub>🔴 6 subtopics · 📅 <a href="../plan/month-4/week-15.html">W15</a></sub></p>
+<div class="scard" data-card="dsa01:F3">
+<div class="sc-idea"><span class="sc-k">💡 Key idea</span> A topological order lists DAG nodes so every edge points forward. Kahn&#x27;s algorithm repeatedly removes zero in-degree nodes; DFS emits reverse post-order. Both reveal a cycle when no complete order exists.</div>
+<div class="sc-grid">
+<div><div class="sc-h">🔎 Recognise it when</div><ul><li>prerequisites, build order, task dependencies → topological sort</li><li>infer letter order from sorted words (alien dictionary) → edge from first differing chars, then topo</li><li>lexicographically smallest valid order → Kahn&#x27;s with a min-heap instead of a queue</li><li>longest/shortest path or path counting in a DAG → DP in topological order</li><li>is the order unique? → Kahn&#x27;s queue never holds more than one node</li></ul></div>
+<div><div class="sc-h">⚠️ Pitfalls</div><ul><li>Alien dictionary: missing the invalid case where a word precedes its own prefix (&#x27;abc&#x27; before &#x27;ab&#x27;).</li><li>Reversing edge direction: [a, b] in course schedule means b must come before a.</li><li>Not checking processed count == V, silently returning a partial order when a cycle exists.</li><li>Forgetting to reverse the DFS post-order at the end.</li></ul></div>
+</div>
+<div class="sc-cx"><span class="sc-k">⏱ Remember</span> Kahn&#x27;s and DFS O(V+E); with a min-heap O(V log V + E); DAG shortest path O(V+E) even with negative weights.</div>
+<pre class="diagram" aria-label="Diagram"> Kahn&#x27;s algorithm
+   A → B → D        in-degree: A0 B1 C1 D2
+   A → C → D
+   queue [A]  → pop A: B=0, C=0 → [B, C]
+   pop B: D=1;  pop C: D=0 → [D];  pop D
+   order: A B C D   (4 processed == V → DAG)</pre>
+<details class="quiz"><summary>🧠 Quiz me — answer aloud, then reveal</summary><ol><li><details><summary>Why is reverse DFS post-order a valid topological order?</summary><p>A node finishes only after everything reachable from it has finished, so in post-order each node appears after all its successors. Reversing places every node before its successors, satisfying every edge.</p></details></li><li><details><summary>How do you find the longest path in a DAG?</summary><p>Process nodes in topological order and relax each outgoing edge with dist[v] = max(dist[v], dist[u] + w). Each edge is relaxed once, O(V+E). In general graphs, longest simple path is NP-hard.</p></details></li><li><details><summary>Follow-up: LC 2050 — courses with durations, unlimited parallelism. Minimum total time?</summary><p>It is the longest weighted path. In Kahn&#x27;s order set finish[v] = time[v] + max finish over its prerequisites (0 if none). The answer is the maximum finish over all nodes.</p></details></li></ol></details>
+</div>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Kahn's (BFS in-degree) and DFS post-order</li>
+<li class="task"><input type="checkbox" class="chk"> Lexicographically smallest topo order (PQ instead of queue) </li>
+<li class="task"><input type="checkbox" class="chk"> Course schedule, alien dictionary, build order</li>
+<li class="task"><input type="checkbox" class="chk"> Transitive closure / reachability queries (LC <a class="lcref d2" data-lc="1462" href="https://leetcode.com/problems/course-schedule-iv/" target="_blank" rel="noopener" title="Course Schedule IV · Medium">1462</a>)</li>
+<li class="task"><input type="checkbox" class="chk"> Longest path in DAG, DP on DAG, shortest path in DAG (relax in topo order) </li>
+<li class="task"><input type="checkbox" class="chk"> Order counting &amp; uniqueness: unique topological order ⇔ queue size stays 1 in Kahn's; enumerate all orders by backtracking; DP over topological order for path counts/colors (LC <a class="lcref d3" data-lc="1857" href="https://leetcode.com/problems/largest-color-value-in-a-directed-graph/" target="_blank" rel="noopener" title="Largest Color Value in a Directed Graph · Hard">1857</a>)</li>
+<li class="plist"><span class="plabel">Core practice</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:207" aria-label="Solved LeetCode 207: Course Schedule"><a href="https://leetcode.com/problems/course-schedule/" target="_blank" rel="noopener" data-lc="207" title="Course Schedule · Medium"><b>207</b> Course Schedule</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:210" aria-label="Solved LeetCode 210: Course Schedule II"><a href="https://leetcode.com/problems/course-schedule-ii/" target="_blank" rel="noopener" data-lc="210" title="Course Schedule II · Medium"><b>210</b> Course Schedule II</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:269" aria-label="Solved LeetCode 269: Alien Dictionary"><a href="https://leetcode.com/problems/alien-dictionary/" target="_blank" rel="noopener" data-lc="269" title="Alien Dictionary · Hard · Premium"><b>269</b> Alien Dictionary 🔒</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:310" aria-label="Solved LeetCode 310: Minimum Height Trees"><a href="https://leetcode.com/problems/minimum-height-trees/" target="_blank" rel="noopener" data-lc="310" title="Minimum Height Trees · Medium"><b>310</b> Minimum Height Trees</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1136" aria-label="Solved LeetCode 1136: Parallel Courses"><a href="https://leetcode.com/problems/parallel-courses/" target="_blank" rel="noopener" data-lc="1136" title="Parallel Courses · Medium · Premium"><b>1136</b> Parallel Courses 🔒</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:2115" aria-label="Solved LeetCode 2115: Find All Possible Recipes from Given Supplies"><a href="https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/" target="_blank" rel="noopener" data-lc="2115" title="Find All Possible Recipes from Given Supplies · Medium"><b>2115</b> Find All Possible Recipes from Given Supplies</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1203" aria-label="Solved LeetCode 1203: Sort Items by Groups Respecting Dependencies"><a href="https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/" target="_blank" rel="noopener" data-lc="1203" title="Sort Items by Groups Respecting Dependencies · Hard"><b>1203</b> Sort Items by Groups Respecting Dependencies</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:329" aria-label="Solved LeetCode 329: Longest Increasing Path in a Matrix"><a href="https://leetcode.com/problems/longest-increasing-path-in-a-matrix/" target="_blank" rel="noopener" data-lc="329" title="Longest Increasing Path in a Matrix · Hard"><b>329</b> Longest Increasing Path in a Matrix</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:444" aria-label="Solved LeetCode 444: Sequence Reconstruction"><a href="https://leetcode.com/problems/sequence-reconstruction/" target="_blank" rel="noopener" data-lc="444" title="Sequence Reconstruction · Medium · Premium"><b>444</b> Sequence Reconstruction 🔒</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2050" aria-label="Solved LeetCode 2050: Parallel Courses III"><a href="https://leetcode.com/problems/parallel-courses-iii/" target="_blank" rel="noopener" data-lc="2050" title="Parallel Courses III · Hard"><b>2050</b> Parallel Courses III</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1462" aria-label="Solved LeetCode 1462: Course Schedule IV"><a href="https://leetcode.com/problems/course-schedule-iv/" target="_blank" rel="noopener" data-lc="1462" title="Course Schedule IV · Medium"><b>1462</b> Course Schedule IV</a></span></span></li>
+<li class="plist"><span class="plabel">More practice</span> <span class="lcs"><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1857" aria-label="Solved LeetCode 1857: Largest Color Value in a Directed Graph"><a href="https://leetcode.com/problems/largest-color-value-in-a-directed-graph/" target="_blank" rel="noopener" data-lc="1857" title="Largest Color Value in a Directed Graph · Hard"><b>1857</b> Largest Color Value in a Directed Graph</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2392" aria-label="Solved LeetCode 2392: Build a Matrix With Conditions"><a href="https://leetcode.com/problems/build-a-matrix-with-conditions/" target="_blank" rel="noopener" data-lc="2392" title="Build a Matrix With Conditions · Hard"><b>2392</b> Build a Matrix With Conditions</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:851" aria-label="Solved LeetCode 851: Loud and Rich"><a href="https://leetcode.com/problems/loud-and-rich/" target="_blank" rel="noopener" data-lc="851" title="Loud and Rich · Medium"><b>851</b> Loud and Rich</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:2192" aria-label="Solved LeetCode 2192: All Ancestors of a Node in a Directed Acyclic Graph"><a href="https://leetcode.com/problems/all-ancestors-of-a-node-in-a-directed-acyclic-graph/" target="_blank" rel="noopener" data-lc="2192" title="All Ancestors of a Node in a Directed Acyclic Graph · Medium"><b>2192</b> All Ancestors of a Node in a Directed Acyclic Graph</a></span></span></li>
+</ul>
+<h3 id="f4-union-find-disjoint-set-union">F4. Union-Find (Disjoint Set Union) 🔴</h3>
+<p><sub>🔴 9 subtopics · 📅 <a href="../plan/month-4/week-15.html">W15</a></sub></p>
+<div class="scard" data-card="dsa01:F4">
+<div class="sc-idea"><span class="sc-k">💡 Key idea</span> Union-Find keeps disjoint sets as trees with a root representative. Union by size/rank keeps trees shallow and path compression flattens them on find, making both operations nearly constant amortized.</div>
+<div class="sc-grid">
+<div><div class="sc-h">🔎 Recognise it when</div><ul><li>connectivity or component count as edges arrive → DSU</li><li>redundant edge / undirected cycle → union returns false when roots already match</li><li>group items by shared attributes (accounts merge, common factors) → union items through attribute keys</li><li>offline threshold queries (LC 1697) → sort edges and queries, union as the limit grows</li><li>ratios or parity between nodes (evaluate division, bipartite) → weighted DSU</li></ul></div>
+<div><div class="sc-h">⚠️ Pitfalls</div><ul><li>Writing <code>parent[a] = b</code> instead of <code>parent[find(a)] = find(b)</code>.</li><li>Using only one optimization; union by rank plus path compression together give α(n).</li><li>Recursive find overflowing the stack on long chains; use iterative path halving.</li><li>Expecting DSU to support edge deletion; reverse time or use rollback DSU offline.</li></ul></div>
+</div>
+<div class="sc-cx"><span class="sc-k">⏱ Remember</span> find/union amortized O(α(n)) with both optimizations; O(log n) with union by rank/size alone; O(n) space.</div>
+<pre class="diagram" aria-label="Diagram"> find(4) with path compression
+  before: 4 → 3 → 2 → 1     after:     1
+  (arrows point to parent)          ┌──┼──┐
+                                    2  3  4
+ union by size: attach smaller root under larger</pre>
+<details class="quiz"><summary>🧠 Quiz me — answer aloud, then reveal</summary><ol><li><details><summary>Why combine union by rank and path compression?</summary><p>Union by rank alone bounds height to O(log n); path compression alone gives O(log n) amortized. Together, Tarjan&#x27;s analysis gives O(α(n)) amortized per operation, effectively constant for any realistic n.</p></details></li><li><details><summary>How do you solve Accounts Merge with DSU?</summary><p>Map each email to an id and union all emails within an account. Group emails by root, sort each group, and attach the owner name recorded for any email in it. Sorting dominates, roughly O(N log N).</p></details></li><li><details><summary>Follow-up: Evaluate Division (a/b = 2.0) with DSU?</summary><p>Use weighted DSU with weight[x] = x / parent[x]. Find compresses paths while multiplying weights; union sets the root-to-root ratio so the new equation holds. For a/c, if roots match return weight[a]/weight[c], else −1.</p></details></li></ol></details>
+</div>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Union by rank/size + path compression → ~O(α(n))</li>
+<li class="task"><input type="checkbox" class="chk"> Dynamic connectivity, number of components, redundant edge</li>
+<li class="task"><input type="checkbox" class="chk"> Accounts merge, equations satisfiability</li>
+<li class="task"><input type="checkbox" class="chk"> DSU with weights 🟢 (evaluate division)</li>
+<li class="task"><input type="checkbox" class="chk"> DSU + offline queries 🟢 (LC <a class="lcref d3" data-lc="1697" href="https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/" target="_blank" rel="noopener" title="Checking Existence of Edge Length Limited Paths · Hard">1697</a>, <a class="lcref d3" data-lc="1724" href="https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths-ii/" target="_blank" rel="noopener" title="Checking Existence of Edge Length Limited Paths II · Hard · Premium">1724</a> P)</li>
+<li class="task"><input type="checkbox" class="chk"> Rollback DSU + divide-and-conquer/segment tree over time for offline fully dynamic connectivity (concept) 🟢</li>
+<li class="task"><input type="checkbox" class="chk"> DSU on number factors (LC <a class="lcref d3" data-lc="952" href="https://leetcode.com/problems/largest-component-size-by-common-factor/" target="_blank" rel="noopener" title="Largest Component Size by Common Factor · Hard">952</a>, <a class="lcref d3" data-lc="1627" href="https://leetcode.com/problems/graph-connectivity-with-threshold/" target="_blank" rel="noopener" title="Graph Connectivity With Threshold · Hard">1627</a>)</li>
+<li class="task"><input type="checkbox" class="chk"> DSU variants: union by size vs rank, path halving / splitting, iterative <code>find</code> (no recursion depth), parity/bipartite DSU, per-component metadata (size, min, max, sum), <code>HashMap</code> parent for string or sparse keys, persistent DSU (concept)</li>
+<li class="task"><input type="checkbox" class="chk"> Grid and virtual-node tricks: index <code>r*n + c</code>, a sentinel node for border/roof cells (LC <a class="lcref d2" data-lc="130" href="https://leetcode.com/problems/surrounded-regions/" target="_blank" rel="noopener" title="Surrounded Regions · Medium">130</a>, <a class="lcref d3" data-lc="803" href="https://leetcode.com/problems/bricks-falling-when-hit/" target="_blank" rel="noopener" title="Bricks Falling When Hit · Hard">803</a>), reverse-time processing to turn deletions into unions (LC <a class="lcref d3" data-lc="803" href="https://leetcode.com/problems/bricks-falling-when-hit/" target="_blank" rel="noopener" title="Bricks Falling When Hit · Hard">803</a>, <a class="lcref d3" data-lc="1970" href="https://leetcode.com/problems/last-day-where-you-can-still-cross/" target="_blank" rel="noopener" title="Last Day Where You Can Still Cross · Hard">1970</a>)</li>
+<li class="plist"><span class="plabel">Core practice</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:547" aria-label="Solved LeetCode 547: Number of Provinces"><a href="https://leetcode.com/problems/number-of-provinces/" target="_blank" rel="noopener" data-lc="547" title="Number of Provinces · Medium"><b>547</b> Number of Provinces</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:323" aria-label="Solved LeetCode 323: Number of Connected Components in an Undirected Graph"><a href="https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/" target="_blank" rel="noopener" data-lc="323" title="Number of Connected Components in an Undirected Graph · Medium · Premium"><b>323</b> Number of Connected Components in an Undirected Graph 🔒</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:684" aria-label="Solved LeetCode 684: Redundant Connection"><a href="https://leetcode.com/problems/redundant-connection/" target="_blank" rel="noopener" data-lc="684" title="Redundant Connection · Medium"><b>684</b> Redundant Connection</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:685" aria-label="Solved LeetCode 685: Redundant Connection II"><a href="https://leetcode.com/problems/redundant-connection-ii/" target="_blank" rel="noopener" data-lc="685" title="Redundant Connection II · Hard"><b>685</b> Redundant Connection II</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:721" aria-label="Solved LeetCode 721: Accounts Merge"><a href="https://leetcode.com/problems/accounts-merge/" target="_blank" rel="noopener" data-lc="721" title="Accounts Merge · Medium"><b>721</b> Accounts Merge</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:990" aria-label="Solved LeetCode 990: Satisfiability of Equality Equations"><a href="https://leetcode.com/problems/satisfiability-of-equality-equations/" target="_blank" rel="noopener" data-lc="990" title="Satisfiability of Equality Equations · Medium"><b>990</b> Satisfiability of Equality Equations</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1319" aria-label="Solved LeetCode 1319: Number of Operations to Make Network Connected"><a href="https://leetcode.com/problems/number-of-operations-to-make-network-connected/" target="_blank" rel="noopener" data-lc="1319" title="Number of Operations to Make Network Connected · Medium"><b>1319</b> Number of Operations to Make Network Connected</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:305" aria-label="Solved LeetCode 305: Number of Islands II"><a href="https://leetcode.com/problems/number-of-islands-ii/" target="_blank" rel="noopener" data-lc="305" title="Number of Islands II · Hard · Premium"><b>305</b> Number of Islands II 🔒</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:399" aria-label="Solved LeetCode 399: Evaluate Division"><a href="https://leetcode.com/problems/evaluate-division/" target="_blank" rel="noopener" data-lc="399" title="Evaluate Division · Medium"><b>399</b> Evaluate Division</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:952" aria-label="Solved LeetCode 952: Largest Component Size by Common Factor"><a href="https://leetcode.com/problems/largest-component-size-by-common-factor/" target="_blank" rel="noopener" data-lc="952" title="Largest Component Size by Common Factor · Hard"><b>952</b> Largest Component Size by Common Factor</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1579" aria-label="Solved LeetCode 1579: Remove Max Number of Edges to Keep Graph Fully Traversable"><a href="https://leetcode.com/problems/remove-max-number-of-edges-to-keep-graph-fully-traversable/" target="_blank" rel="noopener" data-lc="1579" title="Remove Max Number of Edges to Keep Graph Fully Traversable · Hard"><b>1579</b> Remove Max Number of Edges to Keep Graph Fully Traversable</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:839" aria-label="Solved LeetCode 839: Similar String Groups"><a href="https://leetcode.com/problems/similar-string-groups/" target="_blank" rel="noopener" data-lc="839" title="Similar String Groups · Hard"><b>839</b> Similar String Groups</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:128" aria-label="Solved LeetCode 128: Longest Consecutive Sequence"><a href="https://leetcode.com/problems/longest-consecutive-sequence/" target="_blank" rel="noopener" data-lc="128" title="Longest Consecutive Sequence · Medium · DSU version"><b>128</b> Longest Consecutive Sequence</a> <i>DSU version</i></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2382" aria-label="Solved LeetCode 2382: Maximum Segment Sum After Removals"><a href="https://leetcode.com/problems/maximum-segment-sum-after-removals/" target="_blank" rel="noopener" data-lc="2382" title="Maximum Segment Sum After Removals · Hard"><b>2382</b> Maximum Segment Sum After Removals</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1697" aria-label="Solved LeetCode 1697: Checking Existence of Edge Length Limited Paths"><a href="https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/" target="_blank" rel="noopener" data-lc="1697" title="Checking Existence of Edge Length Limited Paths · Hard"><b>1697</b> Checking Existence of Edge Length Limited Paths</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1627" aria-label="Solved LeetCode 1627: Graph Connectivity With Threshold"><a href="https://leetcode.com/problems/graph-connectivity-with-threshold/" target="_blank" rel="noopener" data-lc="1627" title="Graph Connectivity With Threshold · Hard"><b>1627</b> Graph Connectivity With Threshold</a></span></span></li>
+<li class="plist"><span class="plabel">More practice</span> <span class="lcs"><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:827" aria-label="Solved LeetCode 827: Making A Large Island"><a href="https://leetcode.com/problems/making-a-large-island/" target="_blank" rel="noopener" data-lc="827" title="Making A Large Island · Hard"><b>827</b> Making A Large Island</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:959" aria-label="Solved LeetCode 959: Regions Cut By Slashes"><a href="https://leetcode.com/problems/regions-cut-by-slashes/" target="_blank" rel="noopener" data-lc="959" title="Regions Cut By Slashes · Medium"><b>959</b> Regions Cut By Slashes</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1061" aria-label="Solved LeetCode 1061: Lexicographically Smallest Equivalent String"><a href="https://leetcode.com/problems/lexicographically-smallest-equivalent-string/" target="_blank" rel="noopener" data-lc="1061" title="Lexicographically Smallest Equivalent String · Medium"><b>1061</b> Lexicographically Smallest Equivalent String</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1202" aria-label="Solved LeetCode 1202: Smallest String With Swaps"><a href="https://leetcode.com/problems/smallest-string-with-swaps/" target="_blank" rel="noopener" data-lc="1202" title="Smallest String With Swaps · Medium"><b>1202</b> Smallest String With Swaps</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:947" aria-label="Solved LeetCode 947: Most Stones Removed with Same Row or Column"><a href="https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/" target="_blank" rel="noopener" data-lc="947" title="Most Stones Removed with Same Row or Column · Medium"><b>947</b> Most Stones Removed with Same Row or Column</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2421" aria-label="Solved LeetCode 2421: Number of Good Paths"><a href="https://leetcode.com/problems/number-of-good-paths/" target="_blank" rel="noopener" data-lc="2421" title="Number of Good Paths · Hard"><b>2421</b> Number of Good Paths</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:2316" aria-label="Solved LeetCode 2316: Count Unreachable Pairs of Nodes in an Undirected Graph"><a href="https://leetcode.com/problems/count-unreachable-pairs-of-nodes-in-an-undirected-graph/" target="_blank" rel="noopener" data-lc="2316" title="Count Unreachable Pairs of Nodes in an Undirected Graph · Medium"><b>2316</b> Count Unreachable Pairs of Nodes in an Undirected Graph</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:803" aria-label="Solved LeetCode 803: Bricks Falling When Hit"><a href="https://leetcode.com/problems/bricks-falling-when-hit/" target="_blank" rel="noopener" data-lc="803" title="Bricks Falling When Hit · Hard"><b>803</b> Bricks Falling When Hit</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1970" aria-label="Solved LeetCode 1970: Last Day Where You Can Still Cross"><a href="https://leetcode.com/problems/last-day-where-you-can-still-cross/" target="_blank" rel="noopener" data-lc="1970" title="Last Day Where You Can Still Cross · Hard"><b>1970</b> Last Day Where You Can Still Cross</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2092" aria-label="Solved LeetCode 2092: Find All People With Secret"><a href="https://leetcode.com/problems/find-all-people-with-secret/" target="_blank" rel="noopener" data-lc="2092" title="Find All People With Secret · Hard"><b>2092</b> Find All People With Secret</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1101" aria-label="Solved LeetCode 1101: The Earliest Moment When Everyone Become Friends"><a href="https://leetcode.com/problems/the-earliest-moment-when-everyone-become-friends/" target="_blank" rel="noopener" data-lc="1101" title="The Earliest Moment When Everyone Become Friends · Medium · Premium"><b>1101</b> The Earliest Moment When Everyone Become Friends 🔒</a></span></span></li>
+</ul>
+<h3 id="f5-shortest-paths">F5. Shortest Paths 🔴</h3>
+<p><sub>🔴 11 subtopics · 📅 <a href="../plan/month-4/week-16.html">W16</a></sub></p>
+<div class="scard" data-card="dsa01:F5">
+<div class="sc-idea"><span class="sc-k">💡 Key idea</span> Choose by edge weights: BFS for unit weights, 0-1 BFS for 0/1 weights, Dijkstra for non-negative, Bellman-Ford for negative edges or edge-count limits, Floyd-Warshall for all pairs on small graphs.</div>
+<div class="sc-grid">
+<div><div class="sc-h">🔎 Recognise it when</div><ul><li>non-negative weights, single source → Dijkstra with a priority queue</li><li>weights only 0 or 1 (free moves vs paid moves) → 0-1 BFS with a deque</li><li>at most K edges, negative edges, or negative-cycle detection → Bellman-Ford</li><li>all pairs with n up to ~400 → Floyd-Warshall</li><li>cost depends on extra state (keys held, stops used, fuel) → Dijkstra/BFS over (node, state)</li></ul></div>
+<div><div class="sc-h">⚠️ Pitfalls</div><ul><li>Running Dijkstra with negative edges; finalized nodes may later have shorter paths.</li><li>Not skipping stale PQ entries (<code>if (d &gt; dist[u]) continue</code>), wasting work.</li><li>K-stops Bellman-Ford without copying the dist array per round, allowing paths with too many edges.</li><li>Overflow when adding to <code>Integer.MAX_VALUE</code> as infinity; use long or guard before adding.</li></ul></div>
+</div>
+<div class="sc-cx"><span class="sc-k">⏱ Remember</span> Dijkstra O((V+E) log V); 0-1 BFS O(V+E); Bellman-Ford O(V·E); Floyd-Warshall O(V³); A* efficiency depends on the heuristic.</div>
+<details class="quiz"><summary>🧠 Quiz me — answer aloud, then reveal</summary><ol><li><details><summary>Why does Dijkstra fail with negative edge weights?</summary><p>It finalizes a node when popped, assuming no later path can be cheaper because remaining edges only add cost. A negative edge found later can make a shorter path to an already-finalized node, which Dijkstra never revisits.</p></details></li><li><details><summary>Cheapest flights within K stops (LC 787): why not plain Dijkstra on node only?</summary><p>Dijkstra keeps only the cheapest cost per node, but that path may use too many stops while a pricier one stays within K. Use Bellman-Ford for K+1 rounds with a copied array, or Dijkstra over state (node, stops).</p></details></li><li><details><summary>Follow-up: what makes A* correct and faster than Dijkstra?</summary><p>A* orders by g + h, where h estimates remaining cost. With a consistent heuristic (h(u) ≤ w(u,v) + h(v), which implies admissible), the target&#x27;s cost is optimal when first popped. A tighter h prunes more; h = 0 reduces to Dijkstra.</p></details></li></ol></details>
+</div>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> BFS (unweighted), <strong>0-1 BFS</strong> (deque) 🟡</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Dijkstra</strong> (non-negative weights, PQ) 🔴 — and why it fails on negative edges</li>
+<li class="task"><input type="checkbox" class="chk"> Bellman-Ford (negative edges, K-edges limit, negative cycle detection) 🟡</li>
+<li class="task"><input type="checkbox" class="chk"> SPFA (concept), Johnson's algorithm (concept) 🟢</li>
+<li class="task"><input type="checkbox" class="chk"> Floyd-Warshall (all pairs, n ≤ 400) 🟡</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>A* search</strong> (heuristics, admissibility) 🟡 — LC <a class="lcref d3" data-lc="773" href="https://leetcode.com/problems/sliding-puzzle/" target="_blank" rel="noopener" title="Sliding Puzzle · Hard">773</a>, <a class="lcref d2" data-lc="1091" href="https://leetcode.com/problems/shortest-path-in-binary-matrix/" target="_blank" rel="noopener" title="Shortest Path in Binary Matrix · Medium">1091</a></li>
+<li class="task"><input type="checkbox" class="chk"> Dijkstra on grids / state graphs (state = (node, extra info))</li>
+<li class="task"><input type="checkbox" class="chk"> Count shortest paths; second shortest path (concept LC <a class="lcref d3" data-lc="2045" href="https://leetcode.com/problems/second-minimum-time-to-reach-destination/" target="_blank" rel="noopener" title="Second Minimum Time to Reach Destination · Hard">2045</a>) </li>
+<li class="task"><input type="checkbox" class="chk"> Multi-Dijkstra combos (LC <a class="lcref d3" data-lc="2203" href="https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths/" target="_blank" rel="noopener" title="Minimum Weighted Subgraph With the Required Paths · Hard">2203</a>)</li>
+<li class="task"><input type="checkbox" class="chk"> Path reconstruction with predecessor/parent arrays; distinguish distance-only, one shortest path and all shortest paths</li>
+<li class="task"><input type="checkbox" class="chk"> Bottleneck / widest paths: maximize the minimum edge with modified Dijkstra, binary search + BFS, or a max-spanning-tree/DSU sweep (LC <a class="lcref d2" data-lc="1102" href="https://leetcode.com/problems/path-with-maximum-minimum-value/" target="_blank" rel="noopener" title="Path With Maximum Minimum Value · Medium · Premium">1102</a> P, <a class="lcref d2" data-lc="1631" href="https://leetcode.com/problems/path-with-minimum-effort/" target="_blank" rel="noopener" title="Path With Minimum Effort · Medium">1631</a>, <a class="lcref d2" data-lc="2812" href="https://leetcode.com/problems/find-the-safest-path-in-a-grid/" target="_blank" rel="noopener" title="Find the Safest Path in a Grid · Medium">2812</a>); resource-constrained shortest paths as state graphs (LC <a class="lcref d3" data-lc="1928" href="https://leetcode.com/problems/minimum-cost-to-reach-destination-in-time/" target="_blank" rel="noopener" title="Minimum Cost to Reach Destination in Time · Hard">1928</a>)</li>
+<li class="plist"><span class="plabel">Core practice</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:743" aria-label="Solved LeetCode 743: Network Delay Time"><a href="https://leetcode.com/problems/network-delay-time/" target="_blank" rel="noopener" data-lc="743" title="Network Delay Time · Medium"><b>743</b> Network Delay Time</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:787" aria-label="Solved LeetCode 787: Cheapest Flights Within K Stops"><a href="https://leetcode.com/problems/cheapest-flights-within-k-stops/" target="_blank" rel="noopener" data-lc="787" title="Cheapest Flights Within K Stops · Medium"><b>787</b> Cheapest Flights Within K Stops</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1514" aria-label="Solved LeetCode 1514: Path with Maximum Probability"><a href="https://leetcode.com/problems/path-with-maximum-probability/" target="_blank" rel="noopener" data-lc="1514" title="Path with Maximum Probability · Medium"><b>1514</b> Path with Maximum Probability</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1631" aria-label="Solved LeetCode 1631: Path With Minimum Effort"><a href="https://leetcode.com/problems/path-with-minimum-effort/" target="_blank" rel="noopener" data-lc="1631" title="Path With Minimum Effort · Medium"><b>1631</b> Path With Minimum Effort</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:778" aria-label="Solved LeetCode 778: Swim in Rising Water"><a href="https://leetcode.com/problems/swim-in-rising-water/" target="_blank" rel="noopener" data-lc="778" title="Swim in Rising Water · Hard"><b>778</b> Swim in Rising Water</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1368" aria-label="Solved LeetCode 1368: Minimum Cost to Make at Least One Valid Path in a Grid"><a href="https://leetcode.com/problems/minimum-cost-to-make-at-least-one-valid-path-in-a-grid/" target="_blank" rel="noopener" data-lc="1368" title="Minimum Cost to Make at Least One Valid Path in a Grid · Hard"><b>1368</b> Minimum Cost to Make at Least One Valid Path in a Grid</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1293" aria-label="Solved LeetCode 1293: Shortest Path in a Grid with Obstacles Elimination"><a href="https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/" target="_blank" rel="noopener" data-lc="1293" title="Shortest Path in a Grid with Obstacles Elimination · Hard"><b>1293</b> Shortest Path in a Grid with Obstacles Elimination</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1976" aria-label="Solved LeetCode 1976: Number of Ways to Arrive at Destination"><a href="https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/" target="_blank" rel="noopener" data-lc="1976" title="Number of Ways to Arrive at Destination · Medium"><b>1976</b> Number of Ways to Arrive at Destination</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1334" aria-label="Solved LeetCode 1334: Find the City With the Smallest Number of Neighbors at a Threshold Distance"><a href="https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/" target="_blank" rel="noopener" data-lc="1334" title="Find the City With the Smallest Number of Neighbors at a Threshold Distance · Medium"><b>1334</b> Find the City With the Smallest Number of Neighbors at a Threshold Distance</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:882" aria-label="Solved LeetCode 882: Reachable Nodes In Subdivided Graph"><a href="https://leetcode.com/problems/reachable-nodes-in-subdivided-graph/" target="_blank" rel="noopener" data-lc="882" title="Reachable Nodes In Subdivided Graph · Hard"><b>882</b> Reachable Nodes In Subdivided Graph</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2290" aria-label="Solved LeetCode 2290: Minimum Obstacle Removal to Reach Corner"><a href="https://leetcode.com/problems/minimum-obstacle-removal-to-reach-corner/" target="_blank" rel="noopener" data-lc="2290" title="Minimum Obstacle Removal to Reach Corner · Hard"><b>2290</b> Minimum Obstacle Removal to Reach Corner</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:864" aria-label="Solved LeetCode 864: Shortest Path to Get All Keys"><a href="https://leetcode.com/problems/shortest-path-to-get-all-keys/" target="_blank" rel="noopener" data-lc="864" title="Shortest Path to Get All Keys · Hard"><b>864</b> Shortest Path to Get All Keys</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:847" aria-label="Solved LeetCode 847: Shortest Path Visiting All Nodes"><a href="https://leetcode.com/problems/shortest-path-visiting-all-nodes/" target="_blank" rel="noopener" data-lc="847" title="Shortest Path Visiting All Nodes · Hard"><b>847</b> Shortest Path Visiting All Nodes</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:505" aria-label="Solved LeetCode 505: The Maze II"><a href="https://leetcode.com/problems/the-maze-ii/" target="_blank" rel="noopener" data-lc="505" title="The Maze II · Medium · Premium"><b>505</b> The Maze II 🔒</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:499" aria-label="Solved LeetCode 499: The Maze III"><a href="https://leetcode.com/problems/the-maze-iii/" target="_blank" rel="noopener" data-lc="499" title="The Maze III · Hard · Premium"><b>499</b> The Maze III 🔒</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2203" aria-label="Solved LeetCode 2203: Minimum Weighted Subgraph With the Required Paths"><a href="https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths/" target="_blank" rel="noopener" data-lc="2203" title="Minimum Weighted Subgraph With the Required Paths · Hard"><b>2203</b> Minimum Weighted Subgraph With the Required Paths</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2642" aria-label="Solved LeetCode 2642: Design Graph With Shortest Path Calculator"><a href="https://leetcode.com/problems/design-graph-with-shortest-path-calculator/" target="_blank" rel="noopener" data-lc="2642" title="Design Graph With Shortest Path Calculator · Hard"><b>2642</b> Design Graph With Shortest Path Calculator</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2045" aria-label="Solved LeetCode 2045: Second Minimum Time to Reach Destination"><a href="https://leetcode.com/problems/second-minimum-time-to-reach-destination/" target="_blank" rel="noopener" data-lc="2045" title="Second Minimum Time to Reach Destination · Hard"><b>2045</b> Second Minimum Time to Reach Destination</a></span></span></li>
+<li class="plist"><span class="plabel">More practice</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1786" aria-label="Solved LeetCode 1786: Number of Restricted Paths From First to Last Node"><a href="https://leetcode.com/problems/number-of-restricted-paths-from-first-to-last-node/" target="_blank" rel="noopener" data-lc="1786" title="Number of Restricted Paths From First to Last Node · Medium"><b>1786</b> Number of Restricted Paths From First to Last Node</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1928" aria-label="Solved LeetCode 1928: Minimum Cost to Reach Destination in Time"><a href="https://leetcode.com/problems/minimum-cost-to-reach-destination-in-time/" target="_blank" rel="noopener" data-lc="1928" title="Minimum Cost to Reach Destination in Time · Hard"><b>1928</b> Minimum Cost to Reach Destination in Time</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:2812" aria-label="Solved LeetCode 2812: Find the Safest Path in a Grid"><a href="https://leetcode.com/problems/find-the-safest-path-in-a-grid/" target="_blank" rel="noopener" data-lc="2812" title="Find the Safest Path in a Grid · Medium"><b>2812</b> Find the Safest Path in a Grid</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1102" aria-label="Solved LeetCode 1102: Path With Maximum Minimum Value"><a href="https://leetcode.com/problems/path-with-maximum-minimum-value/" target="_blank" rel="noopener" data-lc="1102" title="Path With Maximum Minimum Value · Medium · Premium"><b>1102</b> Path With Maximum Minimum Value 🔒</a></span></span></li>
+</ul>
+<h3 id="f6-minimum-spanning-tree">F6. Minimum Spanning Tree 🟡</h3>
+<p><sub>🟡 3 subtopics · 📅 <a href="../plan/month-4/week-16.html">W16</a></sub></p>
+<div class="scard" data-card="dsa01:F6">
+<div class="sc-idea"><span class="sc-k">💡 Key idea</span> An MST connects all vertices with minimum total weight. The cut property says the lightest edge crossing any cut is safe: Kruskal adds edges in sorted order with DSU, Prim grows one tree using a priority queue.</div>
+<div class="sc-grid">
+<div><div class="sc-h">🔎 Recognise it when</div><ul><li>connect all points or cities at minimum total cost → MST</li><li>sparse graph or edge list given → Kruskal (sort + DSU)</li><li>complete graph of points (LC 1584) → Prim with an array, O(V²)</li><li>per-node &#x27;build a well&#x27; cost (LC 1168) → virtual node with edges of that cost</li><li>minimize the maximum edge on a path → paths in the MST are minimax (bottleneck) paths</li></ul></div>
+<div><div class="sc-h">⚠️ Pitfalls</div><ul><li>Not checking the MST has V−1 edges; the graph may be disconnected.</li><li>Using dist[u] + w as Prim&#x27;s key (that is Dijkstra); Prim&#x27;s key is the edge weight w.</li><li>Assuming the MST is unique when equal edge weights exist.</li><li>Using MST paths as shortest paths; MST minimizes total weight, not pairwise distances.</li></ul></div>
+</div>
+<div class="sc-cx"><span class="sc-k">⏱ Remember</span> Kruskal O(E log E); Prim with binary heap O(E log V); Prim with array O(V²) for dense graphs.</div>
+<details class="quiz"><summary>🧠 Quiz me — answer aloud, then reveal</summary><ol><li><details><summary>State the cut property and why Kruskal relies on it.</summary><p>For any partition of the vertices, a minimum-weight edge crossing it belongs to some MST. When Kruskal takes the lightest edge joining two DSU components, it is the lightest edge across the cut separating one component from the rest, so it is safe.</p></details></li><li><details><summary>Kruskal or Prim for 1,000 points with all-pairs distances?</summary><p>The graph is complete with about 500k edges. Kruskal must build and sort them all, O(E log E). Array-based Prim is O(V²) ≈ 10^6 with no heap or edge list, so it is simpler and faster for dense graphs.</p></details></li><li><details><summary>Follow-up: find critical and pseudo-critical MST edges (LC 1489).</summary><p>Compute the MST weight W. An edge is critical if excluding it raises the weight or disconnects the graph. Otherwise it is pseudo-critical if forcing it in first still yields weight W. One sort, then a Kruskal run per edge: O(E²·α(V)).</p></details></li></ol></details>
+</div>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Kruskal (sort edges + DSU), Prim (PQ); cut property &amp; cycle property </li>
+<li class="task"><input type="checkbox" class="chk"> Critical / pseudo-critical edges</li>
+<li class="task"><input type="checkbox" class="chk"> MST properties: uniqueness when weights are distinct, maximum spanning tree by reversing order, MST as bottleneck-path structure, Steiner tree (NP-hard, concept)</li>
+<li class="plist"><span class="plabel">Core practice</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1584" aria-label="Solved LeetCode 1584: Min Cost to Connect All Points"><a href="https://leetcode.com/problems/min-cost-to-connect-all-points/" target="_blank" rel="noopener" data-lc="1584" title="Min Cost to Connect All Points · Medium"><b>1584</b> Min Cost to Connect All Points</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1135" aria-label="Solved LeetCode 1135: Connecting Cities With Minimum Cost"><a href="https://leetcode.com/problems/connecting-cities-with-minimum-cost/" target="_blank" rel="noopener" data-lc="1135" title="Connecting Cities With Minimum Cost · Medium · Premium"><b>1135</b> Connecting Cities With Minimum Cost 🔒</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1168" aria-label="Solved LeetCode 1168: Optimize Water Distribution in a Village"><a href="https://leetcode.com/problems/optimize-water-distribution-in-a-village/" target="_blank" rel="noopener" data-lc="1168" title="Optimize Water Distribution in a Village · Hard · Premium"><b>1168</b> Optimize Water Distribution in a Village 🔒</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1489" aria-label="Solved LeetCode 1489: Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree"><a href="https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/" target="_blank" rel="noopener" data-lc="1489" title="Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree · Hard"><b>1489</b> Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree</a></span></span></li>
+</ul>
+<h3 id="f7-advanced-graphs">F7. Advanced Graphs 🟢</h3>
+<p><sub>🟢 14 subtopics · 📅 <a href="../plan/month-4/week-16.html">W16</a></sub></p>
+<div class="scard" data-card="dsa01:F7">
+<div class="sc-idea"><span class="sc-k">💡 Key idea</span> Tarjan&#x27;s low-link DFS finds bridges, articulation points and SCCs in linear time; Hierholzer builds Euler paths; max flow equals min cut and models matching and assignment. The skill is recognizing the reduction.</div>
+<div class="sc-grid">
+<div><div class="sc-h">🔎 Recognise it when</div><ul><li>connection whose removal disconnects the network → bridges via low-link (LC 1192)</li><li>mutually reachable groups, or 2-SAT → SCCs (Tarjan/Kosaraju) and the condensation DAG</li><li>use every edge exactly once (itinerary, de Bruijn sequence) → Hierholzer</li><li>assign workers to jobs, disjoint paths, min cut → max flow or bipartite matching</li><li>visit all nodes with n ≤ ~12 → BFS/DP over (node, visitedMask)</li></ul></div>
+<div><div class="sc-h">⚠️ Pitfalls</div><ul><li>Bridge test is <code>low[v] &gt; tin[u]</code>; articulation is <code>low[v] &gt;= tin[u]</code> plus the DFS root special case.</li><li>Skipping every edge to the parent instead of only the same edge id breaks with parallel edges.</li><li>Euler path without checking degree conditions or connectivity first.</li><li>Max flow without reverse residual edges, so earlier bad augmentations cannot be undone.</li></ul></div>
+</div>
+<div class="sc-cx"><span class="sc-k">⏱ Remember</span> Tarjan bridges/SCC O(V+E); Hierholzer O(E); Edmonds-Karp O(V·E²); Dinic O(V²·E); Hopcroft-Karp O(E·√V).</div>
+<details class="quiz"><summary>🧠 Quiz me — answer aloud, then reveal</summary><ol><li><details><summary>Why does max flow need reverse residual edges?</summary><p>Greedy augmenting paths can route flow badly. A reverse edge with capacity equal to the current flow lets a later path cancel an earlier choice, which is what allows Ford-Fulkerson to reach the true maximum.</p></details></li><li><details><summary>What are the Euler path conditions for undirected versus directed graphs?</summary><p>Undirected: edges connected, and 0 odd-degree vertices (circuit) or exactly 2 (path from one odd vertex). Directed: at most one node with out−in = 1 (start), one with in−out = 1 (end), all others balanced, and edges connected.</p></details></li><li><details><summary>Follow-up: how does 2-SAT use SCCs?</summary><p>Each clause (a ∨ b) adds implications ¬a → b and ¬b → a. The formula is unsatisfiable iff some x and ¬x share an SCC. Otherwise set x true when comp(x) comes after comp(¬x) in topological order of the condensation.</p></details></li></ol></details>
+</div>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Bridges, articulation points and vertex/edge-biconnected components (Tarjan low-link); block-cut tree — LC <a class="lcref d3" data-lc="1192" href="https://leetcode.com/problems/critical-connections-in-a-network/" target="_blank" rel="noopener" title="Critical Connections in a Network · Hard">1192</a></li>
+<li class="task"><input type="checkbox" class="chk"> Strongly Connected Components (Kosaraju / Tarjan); condensation DAG </li>
+<li class="task"><input type="checkbox" class="chk"> Eulerian path/circuit (Hierholzer) — LC <a class="lcref d3" data-lc="332" href="https://leetcode.com/problems/reconstruct-itinerary/" target="_blank" rel="noopener" title="Reconstruct Itinerary · Hard">332</a>, <a class="lcref d3" data-lc="753" href="https://leetcode.com/problems/cracking-the-safe/" target="_blank" rel="noopener" title="Cracking the Safe · Hard">753</a>, <a class="lcref d3" data-lc="2097" href="https://leetcode.com/problems/valid-arrangement-of-pairs/" target="_blank" rel="noopener" title="Valid Arrangement of Pairs · Hard">2097</a></li>
+<li class="task"><input type="checkbox" class="chk"> LCA and binary lifting on trees viewed as graphs; Euler-tour + RMQ alternative — LC <a class="lcref d3" data-lc="1483" href="https://leetcode.com/problems/kth-ancestor-of-a-tree-node/" target="_blank" rel="noopener" title="Kth Ancestor of a Tree Node · Hard">1483</a>, <a class="lcref d2" data-lc="236" href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/" target="_blank" rel="noopener" title="Lowest Common Ancestor of a Binary Tree · Medium">236</a>, <a class="lcref d3" data-lc="2846" href="https://leetcode.com/problems/minimum-edge-weight-equilibrium-queries-in-a-tree/" target="_blank" rel="noopener" title="Minimum Edge Weight Equilibrium Queries in a Tree · Hard">2846</a></li>
+<li class="task"><input type="checkbox" class="chk"> Bitmask BFS (state compression) — LC <a class="lcref d3" data-lc="847" href="https://leetcode.com/problems/shortest-path-visiting-all-nodes/" target="_blank" rel="noopener" title="Shortest Path Visiting All Nodes · Hard">847</a>, <a class="lcref d3" data-lc="864" href="https://leetcode.com/problems/shortest-path-to-get-all-keys/" target="_blank" rel="noopener" title="Shortest Path to Get All Keys · Hard">864</a></li>
+<li class="task"><input type="checkbox" class="chk"> Graph coloring: greedy coloring (LC <a class="lcref d2" data-lc="1042" href="https://leetcode.com/problems/flower-planting-with-no-adjacent/" target="_blank" rel="noopener" title="Flower Planting With No Adjacent · Medium">1042</a>), chromatic number (concept, NP-hard)</li>
+<li class="task"><input type="checkbox" class="chk"> Hamiltonian path (via bitmask DP — LC <a class="lcref d3" data-lc="943" href="https://leetcode.com/problems/find-the-shortest-superstring/" target="_blank" rel="noopener" title="Find the Shortest Superstring · Hard">943</a>, <a class="lcref d3" data-lc="980" href="https://leetcode.com/problems/unique-paths-iii/" target="_blank" rel="noopener" title="Unique Paths III · Hard">980</a>)</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Max flow</strong>: residual graph/reverse edges, Ford–Fulkerson, Edmonds–Karp, Dinic; max-flow min-cut theorem and integral-flow property</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Min-cost flow</strong>: residual costs (reverse edge has negated cost), successive shortest augmenting paths, Bellman–Ford or potentials/reduced costs + Dijkstra, negative-cycle awareness</li>
+<li class="task"><input type="checkbox" class="chk"> Min-cost-flow contracts: required flow vs max feasible flow, infeasibility, capacities/cost signs; use wide integers for <code>flow × cost</code>; complexity depends on augmentations and shortest-path method</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Bipartite matching</strong>: Hopcroft–Karp; assignment via Hungarian or min-cost flow — LC <a class="lcref d2" data-lc="1066" href="https://leetcode.com/problems/campus-bikes-ii/" target="_blank" rel="noopener" title="Campus Bikes II · Medium · Premium">1066</a>(P) / <a class="lcref d2" data-lc="1947" href="https://leetcode.com/problems/maximum-compatibility-score-sum/" target="_blank" rel="noopener" title="Maximum Compatibility Score Sum · Medium">1947</a> via bitmask</li>
+<li class="task"><input type="checkbox" class="chk"> Global minimum cut (Karger/Karger–Stein randomized; Stoer–Wagner weighted undirected) and directed minimum arborescence (Chu–Liu/Edmonds) — graph-specialist concepts 🟢</li>
+<li class="task"><input type="checkbox" class="chk"> 2-SAT (concept, via SCC) </li>
+<li class="task"><input type="checkbox" class="chk"> Tree / graph isomorphism, subtree counting by diameter (LC <a class="lcref d3" data-lc="1617" href="https://leetcode.com/problems/count-subtrees-with-max-distance-between-cities/" target="_blank" rel="noopener" title="Count Subtrees With Max Distance Between Cities · Hard">1617</a>) </li>
+</ul>
+<h2 id="named-algorithms-catalog">Named algorithms (catalog)</h2>
+<h4 id="34-graph-traversal--structure">3.4 Graph Traversal &amp; Structure</h4>
+<p><sub>📅 <a href="../plan/month-4/week-14.html">W14</a></sub></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Complexity</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BFS (single, multi-source, level order)</td>
+<td>O(V + E)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>DFS (recursive / iterative, 3-color)</td>
+<td>O(V + E)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Bidirectional BFS</td>
+<td>O(b^(d/2))</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Iterative deepening DFS</td>
+<td>O(b^d)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Flood fill</td>
+<td>O(V)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Cycle detection (undirected / directed / functional)</td>
+<td>O(V + E)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Bipartite check</td>
+<td>O(V + E)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Topological sort (Kahn, DFS, lexicographic)</td>
+<td>O(V + E)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Connected components (DFS / DSU)</td>
+<td>O(V + E)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Kosaraju / Tarjan SCC</td>
+<td>O(V + E)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Tarjan bridges &amp; articulation points</td>
+<td>O(V + E)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Hierholzer (Euler path/circuit)</td>
+<td>O(E)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Tree diameter / center (2× BFS)</td>
+<td>O(V)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>LCA: binary lifting / Euler + RMQ</td>
+<td>O(log n) / O(1) query</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Graph coloring (greedy, Welsh–Powell)</td>
+<td>O(V + E)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Transitive closure / reduction</td>
+<td>O(V³) or O(V·E)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Deadlock detection (wait-for graph cycle)</td>
+<td>O(V + E)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="35-shortest-paths">3.5 Shortest Paths</h4>
+<p><sub>📅 <a href="../plan/month-4/week-16.html">W16</a></sub></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Complexity</th>
+<th>Constraint</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BFS</td>
+<td>O(V + E)</td>
+<td>Unweighted</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>0-1 BFS</td>
+<td>O(V + E)</td>
+<td>Weights 0/1</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Dijkstra (binary heap)</td>
+<td>O((V + E) log V)</td>
+<td>Non-negative</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Bellman–Ford</td>
+<td>O(VE)</td>
+<td>Negative edges, K-hop limit, cycle detection</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>SPFA</td>
+<td>O(VE) worst</td>
+<td>Negative edges (faster avg)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Floyd–Warshall</td>
+<td>O(V³)</td>
+<td>All pairs, small V</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Johnson's</td>
+<td>O(V E log V)</td>
+<td>All pairs, sparse, negative edges</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>DAG shortest/longest path</td>
+<td>O(V + E)</td>
+<td>DAG</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>A*</td>
+<td>depends on heuristic</td>
+<td>Good admissible heuristic</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Yen's K shortest paths</td>
+<td>O(K·V·(E + V log V))</td>
+<td>Alternatives (routing)</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Contraction hierarchies / ALT</td>
+<td>fast queries after preprocessing</td>
+<td>Road networks (maps)</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="36-minimum-spanning-tree--flow--matching">3.6 Minimum Spanning Tree &amp; Flow &amp; Matching</h4>
+<p><sub>📅 <a href="../plan/month-4/week-16.html">W16</a></sub></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Complexity</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kruskal (sort + DSU)</td>
+<td>O(E log E)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Prim (heap)</td>
+<td>O(E log V)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Borůvka</td>
+<td>O(E log V)</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">— (parallel MST)</td>
+</tr>
+<tr>
+<td>Ford–Fulkerson / Edmonds–Karp</td>
+<td>O(V E²)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Dinic</td>
+<td>O(V² E)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Min-cost flow (successive shortest augmenting paths + potentials)</td>
+<td>augmentation-dependent</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Max-flow min-cut theorem</td>
+<td>—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Global min-cut (Karger/Karger–Stein, Stoer–Wagner)</td>
+<td>algorithm-dependent</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Directed minimum arborescence (Chu–Liu/Edmonds)</td>
+<td>O(VE) basic</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Hopcroft–Karp (bipartite matching)</td>
+<td>O(E √V)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Hungarian (assignment)</td>
+<td>O(n³)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Stable marriage (Gale–Shapley)</td>
+<td>O(n²)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>2-SAT via SCC</td>
+<td>O(V + E)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="java-templates">Java templates</h2>
+<ul>
+<li class="task" id="t11"><input type="checkbox" class="chk" data-id="u:dsa04:11"> 11. BFS (grid, shortest path, multi-source ready)
+<sub>📅 <a href="../plan/month-4/week-14.html">W14</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">int[][] DIRS = {{1,0},{-1,0},{0,1},{0,-1}};
+int bfs(int[][] grid, int sr, int sc, int tr, int tc) {
+    int m = grid.length, n = grid[0].length;
+    boolean[][] seen = new boolean[m][n];
+    Deque&lt;int[]&gt; q = new ArrayDeque&lt;&gt;();
+    q.offer(new int[]{sr, sc});
+    seen[sr][sc] = true;                         // mark on enqueue
+    for (int steps = 0; !q.isEmpty(); steps++) {
+        for (int size = q.size(); size &gt; 0; size--) {
+            int[] cur = q.poll();
+            if (cur[0] == tr &amp;&amp; cur[1] == tc) return steps;
+            for (int[] d : DIRS) {
+                int r = cur[0] + d[0], c = cur[1] + d[1];
+                if (r &lt; 0 || c &lt; 0 || r &gt;= m || c &gt;= n || seen[r][c] || grid[r][c] == 1) continue;
+                seen[r][c] = true;
+                q.offer(new int[]{r, c});
+            }
+        }
+    }
+    return -1;
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t12"><input type="checkbox" class="chk" data-id="u:dsa04:12"> 12. Topological Sort (Kahn's)
+<sub>📅 <a href="../plan/month-4/week-15.html">W15</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">int[] topoSort(int n, int[][] edges) {          // edge: u -&gt; v
+    List&lt;List&lt;Integer&gt;&gt; g = new ArrayList&lt;&gt;();
+    for (int i = 0; i &lt; n; i++) g.add(new ArrayList&lt;&gt;());
+    int[] indeg = new int[n];
+    for (int[] e : edges) { g.get(e[0]).add(e[1]); indeg[e[1]]++; }
+    Deque&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();
+    for (int i = 0; i &lt; n; i++) if (indeg[i] == 0) q.offer(i);
+    int[] order = new int[n];
+    int idx = 0;
+    while (!q.isEmpty()) {
+        int u = q.poll();
+        order[idx++] = u;
+        for (int v : g.get(u)) if (--indeg[v] == 0) q.offer(v);
+    }
+    return idx == n ? order : new int[0];       // empty → cycle
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t13"><input type="checkbox" class="chk" data-id="u:dsa04:13"> 13. Union-Find
+<sub>📅 <a href="../plan/month-4/week-15.html">W15</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">class DSU {
+    int[] parent, size;
+    int components;
+    DSU(int n) {
+        parent = new int[n]; size = new int[n]; components = n;
+        for (int i = 0; i &lt; n; i++) { parent[i] = i; size[i] = 1; }
+    }
+    int find(int x) {
+        while (parent[x] != x) { parent[x] = parent[parent[x]]; x = parent[x]; }
+        return x;
+    }
+    boolean union(int a, int b) {
+        int ra = find(a), rb = find(b);
+        if (ra == rb) return false;
+        if (size[ra] &lt; size[rb]) { int t = ra; ra = rb; rb = t; }
+        parent[rb] = ra; size[ra] += size[rb]; components--;
+        return true;
+    }
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t14"><input type="checkbox" class="chk" data-id="u:dsa04:14"> 14. Dijkstra
+<sub>📅 <a href="../plan/month-4/week-16.html">W16</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">long[] dijkstra(int n, List&lt;List&lt;int[]&gt;&gt; g, int src) {   // g.get(u) = {v, w}
+    long[] dist = new long[n];
+    Arrays.fill(dist, Long.MAX_VALUE);
+    dist[src] = 0;
+    PriorityQueue&lt;long[]&gt; pq = new PriorityQueue&lt;&gt;(Comparator.comparingLong(x -&gt; x[1]));
+    pq.offer(new long[]{src, 0});
+    while (!pq.isEmpty()) {
+        long[] cur = pq.poll();
+        int u = (int) cur[0];
+        if (cur[1] &gt; dist[u]) continue;           // stale entry
+        for (int[] e : g.get(u)) {
+            long nd = dist[u] + e[1];
+            if (nd &lt; dist[e[0]]) { dist[e[0]] = nd; pq.offer(new long[]{e[0], nd}); }
+        }
+    }
+    return dist;
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t26"><input type="checkbox" class="chk" data-id="u:dsa04:26"> 26. 0-1 BFS
+<sub>📅 <a href="../plan/month-4/week-16.html">W16</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">int[] zeroOneBfs(int n, List&lt;List&lt;int[]&gt;&gt; g, int src) {   // g.get(u) = {v, w}, w ∈ {0,1}
+    int[] dist = new int[n];
+    Arrays.fill(dist, Integer.MAX_VALUE);
+    dist[src] = 0;
+    Deque&lt;Integer&gt; dq = new ArrayDeque&lt;&gt;();
+    dq.offer(src);
+    while (!dq.isEmpty()) {
+        int u = dq.pollFirst();
+        for (int[] e : g.get(u)) {
+            int v = e[0], w = e[1];
+            if (dist[u] + w &lt; dist[v]) {
+                dist[v] = dist[u] + w;
+                if (w == 0) dq.offerFirst(v); else dq.offerLast(v);
+            }
+        }
+    }
+    return dist;
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t27"><input type="checkbox" class="chk" data-id="u:dsa04:27"> 27. Topological Sort via DFS + cycle detection (3-color)
+<sub>📅 <a href="../plan/month-4/week-15.html">W15</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">// state: 0 = unvisited, 1 = visiting (on stack), 2 = done
+boolean topoDfs(int u, List&lt;List&lt;Integer&gt;&gt; g, int[] state, Deque&lt;Integer&gt; order) {
+    state[u] = 1;
+    for (int v : g.get(u)) {
+        if (state[v] == 1) return false;                         // back edge → cycle
+        if (state[v] == 0 &amp;&amp; !topoDfs(v, g, state, order)) return false;
+    }
+    state[u] = 2;
+    order.push(u);                                               // reverse post-order
+    return true;
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t28"><input type="checkbox" class="chk" data-id="u:dsa04:28"> 28. Bellman-Ford (at most K edges) / negative cycle detection
+<sub>📅 <a href="../plan/month-4/week-16.html">W16</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">long bellmanFord(int n, int[][] edges, int src, int dst, int maxEdges) {   // edge {u, v, w}
+    long[] dist = new long[n];
+    Arrays.fill(dist, Long.MAX_VALUE);
+    dist[src] = 0;
+    for (int round = 0; round &lt; maxEdges; round++) {
+        long[] next = dist.clone();                    // relax only from previous round
+        for (int[] e : edges)
+            if (dist[e[0]] != Long.MAX_VALUE &amp;&amp; dist[e[0]] + (long) e[2] &lt; next[e[1]])
+                next[e[1]] = dist[e[0]] + (long) e[2];
+        dist = next;
+    }
+    return dist[dst] == Long.MAX_VALUE ? -1 : dist[dst];
+}
+// Negative cycle: run n-1 rounds in place; if round n still relaxes an edge → cycle.
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t29"><input type="checkbox" class="chk" data-id="u:dsa04:29"> 29. Floyd-Warshall
+<sub>📅 <a href="../plan/month-4/week-16.html">W16</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">static final long INF = Long.MAX_VALUE / 4;
+void floydWarshall(long[][] d) {                     // d[i][j] = weight or INF, d[i][i] = 0
+    int n = d.length;
+    for (int k = 0; k &lt; n; k++)
+        for (int i = 0; i &lt; n; i++) {
+            if (d[i][k] == INF) continue;
+            for (int j = 0; j &lt; n; j++) {
+                if (d[k][j] == INF) continue;
+                d[i][j] = Math.min(d[i][j], d[i][k] + d[k][j]);
+            }
+        }
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t30"><input type="checkbox" class="chk" data-id="u:dsa04:30"> 30. Kruskal &amp; Prim (MST)
+<sub>📅 <a href="../plan/month-4/week-16.html">W16</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">long kruskal(int n, int[][] edges) {                 // edge {u, v, w}; uses DSU (template 13)
+    Arrays.sort(edges, Comparator.comparingInt(e -&gt; e[2]));
+    DSU dsu = new DSU(n);
+    long total = 0;
+    int used = 0;
+    for (int[] e : edges)
+        if (dsu.union(e[0], e[1])) { total += e[2]; if (++used == n - 1) break; }
+    return used == n - 1 ? total : -1;               // -1 → graph disconnected
+}
+
+long prim(int n, List&lt;List&lt;int[]&gt;&gt; g) {              // g.get(u) = {v, w}
+    boolean[] inTree = new boolean[n];
+    PriorityQueue&lt;int[]&gt; pq = new PriorityQueue&lt;&gt;(Comparator.comparingInt(x -&gt; x[1]));
+    pq.offer(new int[]{0, 0});
+    long total = 0;
+    int count = 0;
+    while (!pq.isEmpty() &amp;&amp; count &lt; n) {
+        int[] cur = pq.poll();
+        if (inTree[cur[0]]) continue;
+        inTree[cur[0]] = true;
+        total += cur[1];
+        count++;
+        for (int[] e : g.get(cur[0])) if (!inTree[e[0]]) pq.offer(new int[]{e[0], e[1]});
+    }
+    return count == n ? total : -1;
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t31"><input type="checkbox" class="chk" data-id="u:dsa04:31"> 31. Tarjan — Bridges (critical connections, LC <a class="lcref d3" data-lc="1192" href="https://leetcode.com/problems/critical-connections-in-a-network/" target="_blank" rel="noopener" title="Critical Connections in a Network · Hard">1192</a>)
+<sub>📅 <a href="../plan/month-4/week-16.html">W16</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">int timer = 0;
+int[] tin, low;                                      // tin[v] == 0 → unvisited
+List&lt;List&lt;Integer&gt;&gt; bridges = new ArrayList&lt;&gt;();
+
+void bridgeDfs(int u, int parent, List&lt;List&lt;Integer&gt;&gt; g) {
+    tin[u] = low[u] = ++timer;
+    for (int v : g.get(u)) {
+        if (v == parent) continue;                   // with multi-edges, skip by edge id instead
+        if (tin[v] != 0) low[u] = Math.min(low[u], tin[v]);          // back edge
+        else {
+            bridgeDfs(v, u, g);
+            low[u] = Math.min(low[u], low[v]);
+            if (low[v] &gt; tin[u]) bridges.add(List.of(u, v));         // articulation: low[v] &gt;= tin[u]
+        }
+    }
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t32"><input type="checkbox" class="chk" data-id="u:dsa04:32"> 32. A* Search (grid, Manhattan heuristic)
+<sub>📅 <a href="../plan/month-4/week-14.html">W14</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">int aStar(int[][] grid, int[] s, int[] t) {          // uses DIRS from template 11
+    int m = grid.length, n = grid[0].length;
+    int[][] g = new int[m][n];
+    for (int[] row : g) Arrays.fill(row, Integer.MAX_VALUE);
+    g[s[0]][s[1]] = 0;
+    PriorityQueue&lt;int[]&gt; pq = new PriorityQueue&lt;&gt;(Comparator.comparingInt(x -&gt; x[0])); // {f, r, c}
+    pq.offer(new int[]{h(s[0], s[1], t), s[0], s[1]});
+    while (!pq.isEmpty()) {
+        int[] cur = pq.poll();
+        int r = cur[1], c = cur[2];
+        if (r == t[0] &amp;&amp; c == t[1]) return g[r][c];
+        if (cur[0] &gt; g[r][c] + h(r, c, t)) continue;                 // stale entry
+        for (int[] d : DIRS) {
+            int nr = r + d[0], nc = c + d[1];
+            if (nr &lt; 0 || nc &lt; 0 || nr &gt;= m || nc &gt;= n || grid[nr][nc] == 1) continue;
+            int ng = g[r][c] + 1;
+            if (ng &lt; g[nr][nc]) { g[nr][nc] = ng; pq.offer(new int[]{ng + h(nr, nc, t), nr, nc}); }
+        }
+    }
+    return -1;
+}
+int h(int r, int c, int[] t) { return Math.abs(r - t[0]) + Math.abs(c - t[1]); }
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t65"><input type="checkbox" class="chk" data-id="u:dsa04:65"> 65. Tarjan — Strongly Connected Components
+<sub>📅 <a href="../plan/month-4/week-16.html">W16</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">class TarjanSCC {                                       // O(V + E); recursive — convert to an explicit stack for deep graphs
+    private final List&lt;List&lt;Integer&gt;&gt; g;
+    private final int[] index, low, comp;
+    private final boolean[] onStack;
+    private final Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+    private int timer, count;
+
+    TarjanSCC(List&lt;List&lt;Integer&gt;&gt; g) {
+        this.g = g;
+        int n = g.size();
+        index = new int[n]; low = new int[n]; comp = new int[n]; onStack = new boolean[n];
+        Arrays.fill(index, -1);
+        for (int v = 0; v &lt; n; v++) if (index[v] == -1) dfs(v);
+    }
+    private void dfs(int u) {
+        index[u] = low[u] = timer++;
+        stack.push(u); onStack[u] = true;
+        for (int v : g.get(u)) {
+            if (index[v] == -1) { dfs(v); low[u] = Math.min(low[u], low[v]); }
+            else if (onStack[v]) low[u] = Math.min(low[u], index[v]); // edge back into the open SCC
+        }
+        if (low[u] == index[u]) {                       // u roots an SCC: pop it off
+            int v;
+            do { v = stack.pop(); onStack[v] = false; comp[v] = count; } while (v != u);
+            count++;
+        }
+    }
+    int components() { return count; }
+    int componentOf(int v) { return comp[v]; }          // ids are a reverse topological order of the condensation DAG
+}
+// Kosaraju alternative: DFS finish order on G, then DFS on the transpose graph in reverse finish order.
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t66"><input type="checkbox" class="chk" data-id="u:dsa04:66"> 66. Bipartite Check — BFS 2-coloring over every component
+<sub>📅 <a href="../plan/month-4/week-14.html">W14</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">int[] bipartiteColors(List&lt;List&lt;Integer&gt;&gt; g) {          // undirected; colors 0/1, or null if an odd cycle exists
+    int n = g.size();
+    int[] color = new int[n];
+    Arrays.fill(color, -1);
+    Deque&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();
+    for (int s = 0; s &lt; n; s++) {
+        if (color[s] != -1) continue;                   // start every component, not just node 0
+        color[s] = 0;
+        q.offer(s);
+        while (!q.isEmpty()) {
+            int u = q.poll();
+            for (int v : g.get(u)) {
+                if (color[v] == -1) { color[v] = color[u] ^ 1; q.offer(v); }
+                else if (color[v] == color[u]) return null; // same-color edge → odd cycle
+            }
+        }
+    }
+    return color;
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t67"><input type="checkbox" class="chk" data-id="u:dsa04:67"> 67. Hierholzer — Eulerian Path in a Directed Graph
+<sub>📅 <a href="../plan/month-4/week-16.html">W16</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">List&lt;Integer&gt; eulerPath(int n, int[][] edges) {        // returns the vertex sequence, or an empty list if none exists
+    List&lt;Deque&lt;Integer&gt;&gt; g = new ArrayList&lt;&gt;();
+    for (int i = 0; i &lt; n; i++) g.add(new ArrayDeque&lt;&gt;());
+    int[] out = new int[n], in = new int[n];
+    for (int[] e : edges) { g.get(e[0]).add(e[1]); out[e[0]]++; in[e[1]]++; }
+    int start = -1, plus = 0, minus = 0;
+    for (int v = 0; v &lt; n; v++) {
+        int d = out[v] - in[v];
+        if (d == 1) { plus++; start = v; }
+        else if (d == -1) minus++;
+        else if (d != 0) return List.of();
+    }
+    if (!(plus == 0 &amp;&amp; minus == 0 || plus == 1 &amp;&amp; minus == 1)) return List.of();
+    if (start == -1) for (int v = 0; v &lt; n; v++) if (out[v] &gt; 0) { start = v; break; }
+    if (start == -1) return List.of();                  // no edges: define the empty-path contract separately
+    LinkedList&lt;Integer&gt; path = new LinkedList&lt;&gt;();
+    Deque&lt;Integer&gt; st = new ArrayDeque&lt;&gt;();
+    st.push(start);
+    while (!st.isEmpty()) {
+        int u = st.peek();
+        if (!g.get(u).isEmpty()) st.push(g.get(u).poll()); // follow an unused edge
+        else path.addFirst(st.pop());                       // dead end → prepend to the answer
+    }
+    return path.size() == edges.length + 1 ? path : List.of(); // shorter → some edges unreachable
+}
+// LC 332 (lexicographic itinerary): keep neighbors in a PriorityQueue. Undirected graphs: mark edge ids as used.
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t68"><input type="checkbox" class="chk" data-id="u:dsa04:68"> 68. Dinic — Maximum Flow / Minimum Cut
+<sub>📅 <a href="../plan/month-4/week-16.html">W16</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">class Dinic {
+    private final int n;
+    private final List&lt;List&lt;int[]&gt;&gt; g = new ArrayList&lt;&gt;(); // edge = {to, index of reverse edge, residual capacity}
+    private int[] level, it;
+
+    Dinic(int n) { this.n = n; for (int i = 0; i &lt; n; i++) g.add(new ArrayList&lt;&gt;()); }
+    void addEdge(int u, int v, int cap) {
+        if (u == v) return;                             // self-loops never carry s→t flow
+        g.get(u).add(new int[]{v, g.get(v).size(), cap});
+        g.get(v).add(new int[]{u, g.get(u).size() - 1, 0}); // residual reverse edge
+    }
+    long maxFlow(int s, int t) {
+        long flow = 0;
+        while (bfs(s, t)) {                             // level graph
+            it = new int[n];
+            for (int f; (f = dfs(s, t, Integer.MAX_VALUE)) &gt; 0; ) flow += f; // blocking flow
+        }
+        return flow;                                    // after return: level[v] &gt;= 0 ⇔ v is on the source side of a min cut
+    }
+    private boolean bfs(int s, int t) {
+        level = new int[n];
+        Arrays.fill(level, -1);
+        level[s] = 0;
+        Deque&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();
+        q.offer(s);
+        while (!q.isEmpty()) {
+            int u = q.poll();
+            for (int[] e : g.get(u))
+                if (e[2] &gt; 0 &amp;&amp; level[e[0]] &lt; 0) { level[e[0]] = level[u] + 1; q.offer(e[0]); }
+        }
+        return level[t] &gt;= 0;
+    }
+    private int dfs(int u, int t, int f) {
+        if (u == t) return f;
+        for (; it[u] &lt; g.get(u).size(); it[u]++) {      // it[] skips dead edges: current-arc optimization
+            int[] e = g.get(u).get(it[u]);
+            if (e[2] &gt; 0 &amp;&amp; level[e[0]] == level[u] + 1) {
+                int d = dfs(e[0], t, Math.min(f, e[2]));
+                if (d &gt; 0) { e[2] -= d; g.get(e[0]).get(e[1])[2] += d; return d; }
+            }
+        }
+        return 0;
+    }
+}
+// O(V²E) general, O(E√V) on unit-capacity bipartite graphs (matching). Use long capacities if sums can exceed int.
+</code></pre>
+</details>
+<h2 id="senior-coding-questions">Senior coding questions</h2>
+<p>Code each in Java, then answer the senior follow-ups aloud.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Core DSA</th>
+<th>Senior follow-ups</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>Web crawler (LC <a class="lcref d2" data-lc="1242" href="https://leetcode.com/problems/web-crawler-multithreaded/" target="_blank" rel="noopener" title="Web Crawler Multithreaded · Medium · Premium">1242</a> P)</td>
+<td>BFS + visited set</td>
+<td>Multithreaded, politeness, dedup with Bloom, distributed frontier</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Task scheduler / job DAG executor (LC <a class="lcref d2" data-lc="207" href="https://leetcode.com/problems/course-schedule/" target="_blank" rel="noopener" title="Course Schedule · Medium">207</a>, <a class="lcref d2" data-lc="210" href="https://leetcode.com/problems/course-schedule-ii/" target="_blank" rel="noopener" title="Course Schedule II · Medium">210</a>, <a class="lcref d2" data-lc="621" href="https://leetcode.com/problems/task-scheduler/" target="_blank" rel="noopener" title="Task Scheduler · Medium">621</a>)</td>
+<td>Topological sort + heap</td>
+<td>Parallel execution, retries, failure handling, critical path</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Detect cycles in microservice dependencies</td>
+<td>DFS 3-color / Tarjan SCC</td>
+<td>Report all cycles, incremental updates</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="extra-practice-sets-classic-24-week-list">Extra practice sets (classic 24-week list)</h2>
+<details><summary>🗓️ Week 14: BFS/DFS, grids, components</summary>
+<p><strong>Week 14: BFS/DFS, grids, components</strong></p>
+<ul>
+<li class="plist"><span class="plabel">Practice</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:200" aria-label="Solved LeetCode 200: Number of Islands"><a href="https://leetcode.com/problems/number-of-islands/" target="_blank" rel="noopener" data-lc="200" title="Number of Islands · Medium"><b>200</b> Number of Islands</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:695" aria-label="Solved LeetCode 695: Max Area of Island"><a href="https://leetcode.com/problems/max-area-of-island/" target="_blank" rel="noopener" data-lc="695" title="Max Area of Island · Medium"><b>695</b> Max Area of Island</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:733" aria-label="Solved LeetCode 733: Flood Fill"><a href="https://leetcode.com/problems/flood-fill/" target="_blank" rel="noopener" data-lc="733" title="Flood Fill · Easy"><b>733</b> Flood Fill</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:133" aria-label="Solved LeetCode 133: Clone Graph"><a href="https://leetcode.com/problems/clone-graph/" target="_blank" rel="noopener" data-lc="133" title="Clone Graph · Medium"><b>133</b> Clone Graph</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:547" aria-label="Solved LeetCode 547: Number of Provinces"><a href="https://leetcode.com/problems/number-of-provinces/" target="_blank" rel="noopener" data-lc="547" title="Number of Provinces · Medium"><b>547</b> Number of Provinces</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:994" aria-label="Solved LeetCode 994: Rotting Oranges"><a href="https://leetcode.com/problems/rotting-oranges/" target="_blank" rel="noopener" data-lc="994" title="Rotting Oranges · Medium"><b>994</b> Rotting Oranges</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:542" aria-label="Solved LeetCode 542: 01 Matrix"><a href="https://leetcode.com/problems/01-matrix/" target="_blank" rel="noopener" data-lc="542" title="01 Matrix · Medium"><b>542</b> 01 Matrix</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:417" aria-label="Solved LeetCode 417: Pacific Atlantic Water Flow"><a href="https://leetcode.com/problems/pacific-atlantic-water-flow/" target="_blank" rel="noopener" data-lc="417" title="Pacific Atlantic Water Flow · Medium"><b>417</b> Pacific Atlantic Water Flow</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:130" aria-label="Solved LeetCode 130: Surrounded Regions"><a href="https://leetcode.com/problems/surrounded-regions/" target="_blank" rel="noopener" data-lc="130" title="Surrounded Regions · Medium"><b>130</b> Surrounded Regions</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1091" aria-label="Solved LeetCode 1091: Shortest Path in Binary Matrix"><a href="https://leetcode.com/problems/shortest-path-in-binary-matrix/" target="_blank" rel="noopener" data-lc="1091" title="Shortest Path in Binary Matrix · Medium"><b>1091</b> Shortest Path in Binary Matrix</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:127" aria-label="Solved LeetCode 127: Word Ladder"><a href="https://leetcode.com/problems/word-ladder/" target="_blank" rel="noopener" data-lc="127" title="Word Ladder · Hard"><b>127</b> Word Ladder</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:841" aria-label="Solved LeetCode 841: Keys and Rooms"><a href="https://leetcode.com/problems/keys-and-rooms/" target="_blank" rel="noopener" data-lc="841" title="Keys and Rooms · Medium"><b>841</b> Keys and Rooms</a></span></span></li>
+<li class="plist"><span class="plabel">Bipartite &amp; cycles</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:785" aria-label="Solved LeetCode 785: Is Graph Bipartite?"><a href="https://leetcode.com/problems/is-graph-bipartite/" target="_blank" rel="noopener" data-lc="785" title="Is Graph Bipartite? · Medium"><b>785</b> Is Graph Bipartite?</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:886" aria-label="Solved LeetCode 886: Possible Bipartition"><a href="https://leetcode.com/problems/possible-bipartition/" target="_blank" rel="noopener" data-lc="886" title="Possible Bipartition · Medium"><b>886</b> Possible Bipartition</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:207" aria-label="Solved LeetCode 207: Course Schedule"><a href="https://leetcode.com/problems/course-schedule/" target="_blank" rel="noopener" data-lc="207" title="Course Schedule · Medium"><b>207</b> Course Schedule</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:802" aria-label="Solved LeetCode 802: Find Eventual Safe States"><a href="https://leetcode.com/problems/find-eventual-safe-states/" target="_blank" rel="noopener" data-lc="802" title="Find Eventual Safe States · Medium"><b>802</b> Find Eventual Safe States</a></span></span></li>
+<li class="task"><input type="checkbox" class="chk"> Bidirectional BFS / A*: LC <a class="lcref d2" data-lc="752" href="https://leetcode.com/problems/open-the-lock/" target="_blank" rel="noopener" title="Open the Lock · Medium">752</a>, <a class="lcref d3" data-lc="773" href="https://leetcode.com/problems/sliding-puzzle/" target="_blank" rel="noopener" title="Sliding Puzzle · Hard">773</a> · Functional graphs: LC <a class="lcref d3" data-lc="2360" href="https://leetcode.com/problems/longest-cycle-in-a-graph/" target="_blank" rel="noopener" title="Longest Cycle in a Graph · Hard">2360</a>, <a class="lcref d3" data-lc="2127" href="https://leetcode.com/problems/maximum-employees-to-be-invited-to-a-meeting/" target="_blank" rel="noopener" title="Maximum Employees to Be Invited to a Meeting · Hard">2127</a></li>
+</ul>
+</details>
+<details><summary>🗓️ Week 15: Topo sort + Union-Find</summary>
+<p><strong>Week 15: Topo sort + Union-Find</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Implement DSU (rank + path compression) from scratch</li>
+<li class="plist"><span class="plabel">Topo</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:207" aria-label="Solved LeetCode 207: Course Schedule"><a href="https://leetcode.com/problems/course-schedule/" target="_blank" rel="noopener" data-lc="207" title="Course Schedule · Medium"><b>207</b> Course Schedule</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:210" aria-label="Solved LeetCode 210: Course Schedule II"><a href="https://leetcode.com/problems/course-schedule-ii/" target="_blank" rel="noopener" data-lc="210" title="Course Schedule II · Medium"><b>210</b> Course Schedule II</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:269" aria-label="Solved LeetCode 269: Alien Dictionary"><a href="https://leetcode.com/problems/alien-dictionary/" target="_blank" rel="noopener" data-lc="269" title="Alien Dictionary · Hard · Premium"><b>269</b> Alien Dictionary 🔒</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:310" aria-label="Solved LeetCode 310: Minimum Height Trees"><a href="https://leetcode.com/problems/minimum-height-trees/" target="_blank" rel="noopener" data-lc="310" title="Minimum Height Trees · Medium"><b>310</b> Minimum Height Trees</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:2115" aria-label="Solved LeetCode 2115: Find All Possible Recipes from Given Supplies"><a href="https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/" target="_blank" rel="noopener" data-lc="2115" title="Find All Possible Recipes from Given Supplies · Medium"><b>2115</b> Find All Possible Recipes from Given Supplies</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:329" aria-label="Solved LeetCode 329: Longest Increasing Path in a Matrix"><a href="https://leetcode.com/problems/longest-increasing-path-in-a-matrix/" target="_blank" rel="noopener" data-lc="329" title="Longest Increasing Path in a Matrix · Hard"><b>329</b> Longest Increasing Path in a Matrix</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1203" aria-label="Solved LeetCode 1203: Sort Items by Groups Respecting Dependencies"><a href="https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/" target="_blank" rel="noopener" data-lc="1203" title="Sort Items by Groups Respecting Dependencies · Hard"><b>1203</b> Sort Items by Groups Respecting Dependencies</a></span></span></li>
+<li class="plist"><span class="plabel">DSU</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:684" aria-label="Solved LeetCode 684: Redundant Connection"><a href="https://leetcode.com/problems/redundant-connection/" target="_blank" rel="noopener" data-lc="684" title="Redundant Connection · Medium"><b>684</b> Redundant Connection</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:721" aria-label="Solved LeetCode 721: Accounts Merge"><a href="https://leetcode.com/problems/accounts-merge/" target="_blank" rel="noopener" data-lc="721" title="Accounts Merge · Medium"><b>721</b> Accounts Merge</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:990" aria-label="Solved LeetCode 990: Satisfiability of Equality Equations"><a href="https://leetcode.com/problems/satisfiability-of-equality-equations/" target="_blank" rel="noopener" data-lc="990" title="Satisfiability of Equality Equations · Medium"><b>990</b> Satisfiability of Equality Equations</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1319" aria-label="Solved LeetCode 1319: Number of Operations to Make Network Connected"><a href="https://leetcode.com/problems/number-of-operations-to-make-network-connected/" target="_blank" rel="noopener" data-lc="1319" title="Number of Operations to Make Network Connected · Medium"><b>1319</b> Number of Operations to Make Network Connected</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:399" aria-label="Solved LeetCode 399: Evaluate Division"><a href="https://leetcode.com/problems/evaluate-division/" target="_blank" rel="noopener" data-lc="399" title="Evaluate Division · Medium"><b>399</b> Evaluate Division</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:952" aria-label="Solved LeetCode 952: Largest Component Size by Common Factor"><a href="https://leetcode.com/problems/largest-component-size-by-common-factor/" target="_blank" rel="noopener" data-lc="952" title="Largest Component Size by Common Factor · Hard"><b>952</b> Largest Component Size by Common Factor</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1579" aria-label="Solved LeetCode 1579: Remove Max Number of Edges to Keep Graph Fully Traversable"><a href="https://leetcode.com/problems/remove-max-number-of-edges-to-keep-graph-fully-traversable/" target="_blank" rel="noopener" data-lc="1579" title="Remove Max Number of Edges to Keep Graph Fully Traversable · Hard"><b>1579</b> Remove Max Number of Edges to Keep Graph Fully Traversable</a></span></span></li>
+</ul>
+</details>
+<details><summary>🗓️ Week 16: Shortest paths, MST, advanced</summary>
+<p><strong>Week 16: Shortest paths, MST, advanced</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Implement Dijkstra, Bellman-Ford, Floyd-Warshall, Kruskal, Prim</li>
+<li class="plist"><span class="plabel">Practice</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:743" aria-label="Solved LeetCode 743: Network Delay Time"><a href="https://leetcode.com/problems/network-delay-time/" target="_blank" rel="noopener" data-lc="743" title="Network Delay Time · Medium"><b>743</b> Network Delay Time</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:787" aria-label="Solved LeetCode 787: Cheapest Flights Within K Stops"><a href="https://leetcode.com/problems/cheapest-flights-within-k-stops/" target="_blank" rel="noopener" data-lc="787" title="Cheapest Flights Within K Stops · Medium"><b>787</b> Cheapest Flights Within K Stops</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1514" aria-label="Solved LeetCode 1514: Path with Maximum Probability"><a href="https://leetcode.com/problems/path-with-maximum-probability/" target="_blank" rel="noopener" data-lc="1514" title="Path with Maximum Probability · Medium"><b>1514</b> Path with Maximum Probability</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1631" aria-label="Solved LeetCode 1631: Path With Minimum Effort"><a href="https://leetcode.com/problems/path-with-minimum-effort/" target="_blank" rel="noopener" data-lc="1631" title="Path With Minimum Effort · Medium"><b>1631</b> Path With Minimum Effort</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:778" aria-label="Solved LeetCode 778: Swim in Rising Water"><a href="https://leetcode.com/problems/swim-in-rising-water/" target="_blank" rel="noopener" data-lc="778" title="Swim in Rising Water · Hard"><b>778</b> Swim in Rising Water</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1368" aria-label="Solved LeetCode 1368: Minimum Cost to Make at Least One Valid Path in a Grid"><a href="https://leetcode.com/problems/minimum-cost-to-make-at-least-one-valid-path-in-a-grid/" target="_blank" rel="noopener" data-lc="1368" title="Minimum Cost to Make at Least One Valid Path in a Grid · Hard"><b>1368</b> Minimum Cost to Make at Least One Valid Path in a Grid</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1293" aria-label="Solved LeetCode 1293: Shortest Path in a Grid with Obstacles Elimination"><a href="https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/" target="_blank" rel="noopener" data-lc="1293" title="Shortest Path in a Grid with Obstacles Elimination · Hard"><b>1293</b> Shortest Path in a Grid with Obstacles Elimination</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1976" aria-label="Solved LeetCode 1976: Number of Ways to Arrive at Destination"><a href="https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/" target="_blank" rel="noopener" data-lc="1976" title="Number of Ways to Arrive at Destination · Medium"><b>1976</b> Number of Ways to Arrive at Destination</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1334" aria-label="Solved LeetCode 1334: Find the City With the Smallest Number of Neighbors at a Threshold Distance"><a href="https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/" target="_blank" rel="noopener" data-lc="1334" title="Find the City With the Smallest Number of Neighbors at a Threshold Distance · Medium"><b>1334</b> Find the City With the Smallest Number of Neighbors at a Threshold Distance</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1584" aria-label="Solved LeetCode 1584: Min Cost to Connect All Points"><a href="https://leetcode.com/problems/min-cost-to-connect-all-points/" target="_blank" rel="noopener" data-lc="1584" title="Min Cost to Connect All Points · Medium"><b>1584</b> Min Cost to Connect All Points</a></span></span></li>
+<li class="plist"><span class="plabel">Advanced</span> <span class="lcs"><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1192" aria-label="Solved LeetCode 1192: Critical Connections in a Network"><a href="https://leetcode.com/problems/critical-connections-in-a-network/" target="_blank" rel="noopener" data-lc="1192" title="Critical Connections in a Network · Hard · bridges/articulation"><b>1192</b> Critical Connections in a Network</a> <i>bridges/articulation</i></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:332" aria-label="Solved LeetCode 332: Reconstruct Itinerary"><a href="https://leetcode.com/problems/reconstruct-itinerary/" target="_blank" rel="noopener" data-lc="332" title="Reconstruct Itinerary · Hard · Euler"><b>332</b> Reconstruct Itinerary</a> <i>Euler</i></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:847" aria-label="Solved LeetCode 847: Shortest Path Visiting All Nodes"><a href="https://leetcode.com/problems/shortest-path-visiting-all-nodes/" target="_blank" rel="noopener" data-lc="847" title="Shortest Path Visiting All Nodes · Hard · bitmask BFS"><b>847</b> Shortest Path Visiting All Nodes</a> <i>bitmask BFS</i></span></span></li>
+<li class="task"><input type="checkbox" class="chk"> Deliberate drill: SCC condensation (Kosaraju/Tarjan), Hopcroft–Karp or max-flow matching, one min-cut explanation, and path/witness reconstruction</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Phase 5 Checkpoint mock</strong>.</li>
+</ul>
+</details>
+<h2 id="self-check-before-moving-on">✅ Self-check before moving on</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Multi-source BFS, bipartite check, cycle detection</li>
+<li class="task"><input type="checkbox" class="chk"> Kahn + DFS topo; DSU with rank + path compression</li>
+<li class="task"><input type="checkbox" class="chk"> Dijkstra / Bellman-Ford / Floyd / Kruskal / Prim — when each</li>
+</ul>
+<h2 id="source-notes-reference">📎 Source notes (reference)</h2>
+<details><summary>From `dsa/01-topics-and-subtopics.md`</summary>
+<p><strong>PART F — GRAPHS</strong></p>
+</details>
+</article>
+<nav class="pn"><a href="06-tries-spatial-advanced-trees.html">← Tries, Spatial &amp; Advanced Tree Techniques</a><a href="08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#topics-on-this-page">🧭 Topics on this page</a></li><li class="l2"><a href="#topics">Topics</a></li><li class="l3"><a href="#f1-graph-representation--traversal">F1. Graph Representation &amp; Traversal 🔴</a></li><li class="l3"><a href="#f2-cycle-detection--bipartite">F2. Cycle Detection &amp; Bipartite 🔴</a></li><li class="l3"><a href="#f3-topological-sort">F3. Topological Sort 🔴</a></li><li class="l3"><a href="#f4-union-find-disjoint-set-union">F4. Union-Find (Disjoint Set Union) 🔴</a></li><li class="l3"><a href="#f5-shortest-paths">F5. Shortest Paths 🔴</a></li><li class="l3"><a href="#f6-minimum-spanning-tree">F6. Minimum Spanning Tree 🟡</a></li><li class="l3"><a href="#f7-advanced-graphs">F7. Advanced Graphs 🟢</a></li><li class="l2"><a href="#named-algorithms-catalog">Named algorithms (catalog)</a></li><li class="l2"><a href="#java-templates">Java templates</a></li><li class="l2"><a href="#senior-coding-questions">Senior coding questions</a></li><li class="l2"><a href="#extra-practice-sets-classic-24-week-list">Extra practice sets (classic 24-week list)</a></li><li class="l2"><a href="#self-check-before-moving-on">✅ Self-check before moving on</a></li><li class="l2"><a href="#source-notes-reference">📎 Source notes (reference)</a></li></ul></aside>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/items.js"></script>
+<script src="../assets/pages.js"></script>
+<script src="../assets/app.js"></script>
+</body></html>

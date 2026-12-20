@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agents Roadmap</title>
+<link rel="stylesheet" href="assets/roadmap.css">
+</head>
+<body>
+<script>
+const STAGES = [
+ { short:"Foundations", t:"Foundations", w:6, group:"core",
+   goal:"Production-quality Python, plus a clear understanding of how LLMs work inside.",
+   learn:["Async Python, typing, Pydantic v2","pytest, Git, CI, Docker","SQL / Postgres basics","Vectors, cosine similarity, softmax","Gradient descent (intuition)","PyTorch: tensors, autograd, training loop","Embeddings & self-attention","Transformer (decoder-only), RoPE","Tokenization (BPE)","Sampling: temperature, top-p","KV cache & context window","Pretrain → SFT → RLHF/DPO"],
+   use:["uv","pytest","httpx","tenacity","Docker","PyTorch","transformers","tiktoken"],
+   opt:["Jupyter","einops","W&B"],
+   skip:["TensorFlow / Keras","CNN / RNN deep dives","Math proofs"],
+   projects:[[1,"FastAPI + Postgres starter template","Dockerized, CI with lint/type/test. Reuse it for every later service."],[1,"Mini-GPT from scratch","Karpathy-style GPT with temperature/top-p sampling and a KV cache."],[0,"Semantic search engine","10k docs, bi-encoder + cross-encoder rerank, measured with recall@5."]] },
+
+ { short:"LLM APIs", t:"LLM APIs & Prompt Engineering", w:3, group:"core",
+   goal:"Reliable, structured, tool-using LLM calls without any framework.",
+   learn:["OpenAI Responses API","Anthropic Messages API","Streaming, retries, rate limits","Structured outputs (JSON schema)","Tool / function calling","Few-shot, XML tags, chain-of-thought","Prompt versioning","Context engineering & ordering","Prompt caching","Reasoning models & thinking budgets","Token & cost tracking","Local models with Ollama"],
+   use:["openai","anthropic","instructor","pydantic","Ollama"],
+   opt:["LiteLLM","google-genai"],
+   skip:["Assistants API (deprecated)","LangChain prompt templates","\"Magic prompt\" lists"],
+   projects:[[1,"Universal LLM client","One interface for OpenAI / Anthropic / Ollama with retries, fallback and cost logging. Reused everywhere."],[1,"Tool-calling assistant from scratch","5 tools, core loop ≤150 lines, 30-question eval set."],[0,"Structured extraction benchmark","Extract fields from 200 docs and compare 3 models on accuracy, cost and latency."]] },
+
+ { short:"RAG", t:"RAG: Retrieval-Augmented Generation", w:5, group:"core",
+   goal:"Build, diagnose and measurably improve retrieval systems.",
+   learn:["Document parsing","Structure-aware chunking","Embeddings & HNSW index","Metadata filtering","Hybrid search (BM25 + vector + RRF)","Reranking (cross-encoder)","Query rewriting, HyDE","Contextual retrieval","Agentic RAG & corrective RAG","Text-to-SQL","GraphRAG (Neo4j)","RAG evals: recall@k, faithfulness"],
+   use:["pgvector","sentence-transformers","rank_bm25","Docling","RAGAS"],
+   opt:["Qdrant","FAISS","Neo4j","LlamaIndex","Cohere Rerank"],
+   skip:["Learning many vector DBs","Framework retrievers before writing your own"],
+   projects:[[1,"RAG from scratch with citations","PDF → chunks → pgvector → cited answers, plus a 50-question golden set."],[1,"Advanced RAG ablation study","Add hybrid → rerank → rewrite → contextual one at a time, with a metrics table per step."],[0,"Agentic RAG over docs + SQL","Routing, multi-hop, re-retrieval when context is weak."],[0,"GraphRAG vs vector RAG","Compare on 20 relationship questions."]] },
+
+ { short:"Agents", t:"Agent Fundamentals (No Framework)", w:3, group:"core",
+   goal:"Build every agent pattern in plain Python, so you know what frameworks do for you.",
+   learn:["Workflows vs agents","Prompt chaining","Routing","Parallelization","Orchestrator-workers","Evaluator-optimizer","ReAct loop & stop conditions","Plan-and-execute","Reflection (Reflexion)","Tool design (ACI)","Failure modes: loops, bad args","When NOT to use an agent"],
+   use:["Your LLM client","httpx","Search API","JSONL tracing"],
+   opt:["smolagents (read the source)"],
+   skip:["AutoGPT / BabyAGI","Any framework (on purpose)"],
+   projects:[[1,"6 workflow patterns","Each pattern in plain Python, ≤100 lines, with a real use case."],[1,"ReAct research agent","Web search + fetch + notes, cited report, step tracing and a trace viewer."],[0,"Planning vs reflection study","Compare success, steps and cost on 20 tasks."]] },
+
+ { short:"Frameworks", t:"Agent Frameworks: LangGraph First", w:4, group:"core",
+   goal:"Expert in LangGraph, working knowledge of one vendor SDK.",
+   learn:["StateGraph & typed state","Reducers & conditional edges","Send API (parallel fan-out)","Subgraphs","Checkpointers (Postgres)","Interrupts / human-in-the-loop","Time-travel & replay","Streaming modes","Store (long-term memory)","OpenAI Agents SDK or Claude Agent SDK","PydanticAI (optional)","Survey: CrewAI, MS Agent Framework, ADK"],
+   use:["langgraph","langchain-core","LangGraph Studio"],
+   opt:["openai-agents","claude-agent-sdk","pydantic-ai","CrewAI"],
+   skip:["Legacy LangChain (LLMChain, AgentExecutor)","Framework-hopping"],
+   projects:[[1,"Research agent on LangGraph","Kill the process mid-run and it resumes from the checkpoint."],[1,"Human-approval workflow","Approve / edit / reject sensitive actions, plus replay from any checkpoint."],[0,"One agent, three frameworks","Compare LangGraph vs a vendor SDK vs PydanticAI."]] },
+
+ { short:"Multi-Agent", t:"Multi-Agent Systems", w:3, group:"core",
+   goal:"Design, build and justify (or reject) multi-agent architectures.",
+   learn:["When multi-agent helps vs hurts","Supervisor pattern","Hierarchical teams","Swarm / handoffs","Map-reduce parallel agents","Critic / debate","Context scoping per agent","Handoff payloads","Termination & budgets","Failure attribution"],
+   use:["LangGraph supervisor","LangGraph swarm","Send API"],
+   opt:["Agents SDK handoffs","CrewAI"],
+   skip:[">5 agents without evidence","Free-form agent chatter"],
+   projects:[[1,"Customer-support supervisor","Billing / tech / returns agents with human escalation, 50-ticket eval."],[1,"Deep-research system","Parallel sub-agents + synthesizer, compared with a single agent on quality and cost."],[0,"AI dev team","PM → coder → reviewer → tester agents produce a repo with passing tests."]] },
+
+ { short:"MCP & A2A", t:"Protocols: MCP & A2A", w:2, group:"core",
+   goal:"Expose any system to agents (MCP) and connect agents to each other (A2A).",
+   learn:["MCP host / client / server","stdio & Streamable HTTP","Tools, resources, prompts","Sampling & elicitation","OAuth & tool annotations","MCP security: tool poisoning","A2A Agent Cards","A2A tasks & artifacts","MCP vs A2A"],
+   use:["mcp (FastMCP)","MCP Inspector","langchain-mcp-adapters"],
+   opt:["a2a-sdk","TypeScript MCP SDK"],
+   skip:["Custom tool protocols","Old plugin specs"],
+   projects:[[1,"Production MCP server","Wrap Jira / GitHub / a DB: 5 tools, OAuth, tests, works in your IDE."],[0,"MCP-native agent","Discovers tools from 3 MCP servers at runtime."],[0,"A2A collaboration","Two agents in different frameworks working together."]] },
+
+ { short:"Memory", t:"Memory & Context Engineering", w:2, group:"adv",
+   goal:"Agents that remember the right things and stay sharp on long tasks.",
+   learn:["Semantic memory","Episodic memory","Procedural memory","Hot-path vs background writes","Dedup & conflict resolution","Recency / importance scoring","Compaction & summaries","Notes files & just-in-time retrieval","Sub-agent context isolation","Per-user isolation & forget"],
+   use:["LangGraph Store","pgvector"],
+   opt:["Mem0","Letta","Zep"],
+   skip:["Full history in context forever"],
+   projects:[[1,"Assistant with long-term memory","Edit/delete memory, 0 cross-user leaks, 90% fact recall."],[0,"Long-horizon agent","150+ steps, with vs without compaction."]] },
+
+ { short:"Action Agents", t:"Action Agents: Code, Browser, Sandbox", w:3, group:"adv",
+   goal:"Agents that safely write code, edit repos and operate browsers.",
+   learn:["Code-as-action (CodeAct)","REPL tools","Docker sandbox limits","No-network, non-root execution","Coding agents: search & edit tools","Run-tests feedback loop","Browser agents with Playwright","Accessibility tree vs screenshots","Computer-use APIs","Confirmations & kill switch"],
+   use:["Docker SDK","Playwright","browser-use"],
+   opt:["E2B","Modal","smolagents","OpenHands"],
+   skip:["Selenium","Running agent code on your host"],
+   projects:[[1,"Data analyst agent","Upload a CSV; the agent runs pandas in a sandbox and returns charts + insights."],[1,"Mini SWE-agent","Fixes GitHub issues; evaluated on SWE-bench Lite tasks."],[0,"Browser agent","Multi-step web tasks with human confirmation (test sites only)."]] },
+
+ { short:"Evals", t:"Evaluation & Observability", w:3, group:"adv",
+   goal:"Prove quality with numbers and catch regressions before users do.",
+   learn:["Error analysis from traces","Failure taxonomy","Golden & synthetic datasets","Code-based checks","LLM-as-judge (binary)","Judge calibration","Trajectory evaluation","pass@k vs pass^k","CI regression gates","OpenTelemetry tracing","Cost / latency dashboards"],
+   use:["pytest + own harness","Langfuse","RAGAS"],
+   opt:["LangSmith","Arize Phoenix","promptfoo","DeepEval"],
+   skip:["BLEU / ROUGE","Generic 1–10 scores"],
+   projects:[[1,"Eval harness library","Datasets, judges, parallel runner, version-diff reports."],[1,"CI eval gate","A GitHub Action blocks PRs that drop scores."],[0,"Judge calibration","LLM judge vs 100 human labels, ≥85% agreement."]] },
+
+ { short:"Production", t:"Production & LLMOps", w:5, group:"adv",
+   goal:"Ship agents as reliable, scalable, cost-controlled services that stay fresh.",
+   learn:["FastAPI async","SSE streaming of agent events","Queues & durable execution","Idempotency & retries","Fallbacks & model routing","Rate limits & budgets","Caching (prompt / semantic)","Auth & multi-tenancy","Docker & Kubernetes (WCNP)","Canary prompt rollouts","Ingestion pipelines & quality gates","Drift monitoring & feedback loop"],
+   use:["FastAPI","Redis","Postgres","Docker","Kubernetes","Prefect or Dagster"],
+   opt:["Temporal","ARQ / Celery","MLflow","Streamlit","React + Vercel AI SDK"],
+   skip:["Flask / Django","Serverless for long agents","Spark / Hadoop"],
+   projects:[[1,"Production agent API","Auth, streaming, rate limits, fallbacks, load-tested at 50 users."],[1,"K8s deployment + chat UI","Streaming UI with human-approval buttons, canary rollout."],[1,"Knowledge ingestion pipeline","Quality gates, incremental sync, drift alerts (mirrors AAI Assignment 1)."]] },
+
+ { short:"Security", t:"Safety, Security & Governance", w:2, group:"adv",
+   goal:"Threat-model, attack and harden agent systems.",
+   learn:["OWASP Top 10 for LLMs","Direct prompt injection","Indirect injection (docs, web, tools)","The lethal trifecta","Least-privilege tools","Approval policies","PII redaction","Output validation","Red teaming","NIST AI RMF & EU AI Act"],
+   use:["Presidio","Llama Guard","promptfoo"],
+   opt:["garak","NeMo Guardrails","PyRIT"],
+   skip:["System-prompt rules as \"security\""],
+   projects:[[1,"Red-team report","Attack your own agent: poisoned docs, exfiltration, cost attacks."],[1,"Guardrail middleware","Policy engine + PII + egress allowlist, with before/after attack-success rate."]] },
+
+ { short:"Fine-Tuning", t:"Fine-Tuning & Inference Optimization", w:5, group:"adv",
+   goal:"Adapt small models that beat big ones on narrow tasks, and serve them cheaply.",
+   learn:["Fine-tune vs RAG vs prompt","SFT with LoRA / QLoRA","Chat templates & synthetic data","DPO","GRPO / RL with verifiable rewards","Distillation from traces","KV cache & continuous batching","Quantization (GGUF, AWQ)","vLLM serving","Model routing for cost"],
+   use:["transformers","PEFT","TRL","Unsloth","vLLM"],
+   opt:["Axolotl","MLX-LM (Mac)","SGLang","W&B"],
+   skip:["Pretraining","Full fine-tune of huge models","CUDA kernels"],
+   projects:[[1,"QLoRA extraction model","Small model beats its base at 10x lower cost."],[1,"GRPO text-to-SQL","RL with a verifiable reward, plus reward curves."],[1,"vLLM + cost router","Benchmark throughput; route local vs frontier models."]] },
+
+ { short:"Multimodal", t:"Multimodal & Voice Agents", w:2, group:"adv",
+   goal:"Agents that see documents and talk in real time.",
+   learn:["Vision inputs","Document & chart understanding","Visual RAG (ColPali)","Voice pipeline: VAD → STT → LLM → TTS","Realtime speech APIs","Interruptions & turn-taking","Latency budget < 1s"],
+   use:["Whisper","Pipecat or LiveKit","Docling"],
+   opt:["OpenAI Realtime","ColPali","Deepgram"],
+   skip:["Training multimodal models","Building your own WebRTC stack"],
+   projects:[[1,"Visual document Q&A","Scanned invoices and charts: OCR vs visual retrieval."],[1,"Realtime voice agent","Support agent with tool calls and human handoff, p50 under 1s."]] },
+];
+
+const STACK = [
+ ["Language & tooling","Python 3.12, uv, ruff, pytest, Pydantic v2","TypeScript","pip/poetry/conda mix"],
+ ["Deep learning","PyTorch, HF Transformers","—","TensorFlow, Keras, JAX"],
+ ["LLM APIs","OpenAI Responses, Anthropic Messages","Gemini, LiteLLM","Assistants API"],
+ ["Local models","Ollama","llama.cpp, MLX","Unapproved models"],
+ ["Embeddings","OpenAI embeddings, sentence-transformers","Cohere","—"],
+ ["Vector DB","pgvector","Qdrant, FAISS","Learning every vector DB"],
+ ["Agent framework","LangGraph","OpenAI Agents SDK, Claude Agent SDK, PydanticAI","Legacy LangChain, AutoGPT"],
+ ["Protocols","MCP SDK (FastMCP)","A2A SDK","Custom tool protocols"],
+ ["Memory","LangGraph Store","Mem0, Letta","Full history in context"],
+ ["Action agents","Docker sandbox, Playwright","E2B, browser-use","Selenium"],
+ ["Evals & tracing","Own harness, Langfuse, RAGAS","LangSmith, Phoenix, promptfoo","BLEU / ROUGE"],
+ ["Serving","FastAPI, Redis, Docker, Kubernetes","Temporal, Celery","Flask, Django"],
+ ["Pipelines","Prefect or Dagster","Airflow, MLflow, Feast","Hadoop / Spark"],
+ ["Security","Presidio, Llama Guard, promptfoo","NeMo Guardrails, garak","Prompt-only security"],
+ ["Fine-tuning","PEFT, TRL, Unsloth","Axolotl, MLX-LM","Pretraining"],
+ ["Inference","vLLM","SGLang","CUDA kernels"],
+ ["Voice","Whisper, Pipecat / LiveKit","OpenAI Realtime","Own WebRTC stack"],
+];
+
+const RESOURCES = [
+ ["Course","Karpathy: Neural Networks: Zero to Hero","Foundations"],
+ ["Course","Hugging Face: LLM Course, Agents Course, smol course","LLM APIs, Agents, Fine-Tuning"],
+ ["Course","LangChain Academy: Intro to LangGraph","Frameworks"],
+ ["Course","DeepLearning.AI short courses (MCP, A2A, evals)","MCP, Evals"],
+ ["Book","Chip Huyen: AI Engineering (core book)","All stages"],
+ ["Book","Sebastian Raschka: Build an LLM From Scratch","Foundations, Fine-Tuning"],
+ ["Book","LLM Engineer's Handbook (Iusztin & Labonne)","Production"],
+ ["Article","Anthropic: Building Effective Agents","Agents"],
+ ["Article","Anthropic: Effective Context Engineering","Memory"],
+ ["Article","Hamel Husain: evals & LLM-judge posts","Evals"],
+ ["Docs","modelcontextprotocol.io · a2a-protocol.org","MCP & A2A"],
+ ["Docs","OWASP Top 10 for LLM Applications","Security"],
+];
+
+const CAPSTONE = {
+  req:["Multi-agent","MCP tools","Advanced RAG","Long-term memory","Human approval","Durable execution","100+ eval cases in CI","Tracing + cost dashboard","Guardrails + red-team","Deployed on Kubernetes"],
+  ideas:[["Engineering Copilot","Jira + GitHub + Confluence via MCP; triages incidents and drafts PRs with approval."],["L&D Planner Agent","Extends AAI Assignment 1: JDs → skill gaps → plans → progress → drift triggers."],["Retail Ops Analyst","Detects sales anomalies, finds root causes via SQL + docs, recommends actions."]]
+};
+
+window.ROADMAP = {
+  id: "agents", storageKey: "agentschool-done", title: "AI Agents", emoji: "🤖",
+  intro: `<p>A step-by-step path from Python developer to <b>expert Agentic AI engineer</b>.</p>
+          <p>Covers agent patterns, LangGraph, multi-agent systems, MCP/A2A, memory, action agents, evals, production, security and fine-tuning.</p>`,
+  prereq: "Python roadmap (stages 1–4, 7). The GenAI and RAG roadmaps help, and their essentials are also covered here.",
+  groups: { core: { label: "Core Stages", sub: "Months 1–6 · these make you a job-ready agent engineer." },
+            adv:  { label: "Advanced Stages", sub: "Months 7–12 · production, security, fine-tuning and mastery." } },
+  rules: [
+    ["Build from scratch first", "Write each concept in plain Python, then adopt the framework. You'll be able to debug anything."],
+    ["Evaluate everything", "Every project gets a test set and scores. If you can't measure it, you can't claim it improved."],
+    ["Master one stack", "Go deep on the \"Learn deeply\" column of the Tech Stack page before sampling others."],
+    ["Track cost and latency", "Record $/task and p95 latency for every project."],
+    ["Ship it", "README, Docker, results table and lessons learned for every must-build project."],
+  ],
+  stages: STAGES, stack: STACK, resources: RESOURCES,
+  capstone: { weeks: 4, req: CAPSTONE.req, ideas: CAPSTONE.ideas,
+    goal: "One flagship, production-grade agent system that proves mastery. It's your portfolio centerpiece.",
+    tracks: [["Agent Platform", "MCP gateways, multi-tenancy, policy engines, observability at scale"],
+             ["Coding Agents", "Repo context, edit tools, sandboxes, SWE-bench"],
+             ["Knowledge / RAG", "GraphRAG, enterprise ingestion, access-aware retrieval"],
+             ["Post-Training / RL", "GRPO, reward design, agent RL environments"],
+             ["Voice & Multimodal", "Realtime pipelines, latency, telephony"],
+             ["AI Security", "Injection defenses, red teaming, governance"]] },
+};
+</script>
+<script src="assets/roadmap.js"></script>
+</body>
+</html>

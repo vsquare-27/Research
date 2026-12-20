@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shell and Linux Interview Track · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for Shell and Linux Interview Track.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="interview-depth/04-shell-and-linux-track.html" data-root="../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html" class="active">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../index.html">Home</a> › Interview Depth &amp; Specialist Tracks</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><h1 id="shell-and-linux-interview-track">Shell and Linux Interview Track</h1>
+<p><a href="index.html">Depth index</a> · <a href="06-sre-production-engineering-track.html">SRE track</a> · <a href="../handbook/02-hld/10-observability-deployment-platform.html">Observability/platform</a></p>
+<h2 id="safety-contract">Safety contract</h2>
+<p>A strong shell answer is not merely short. It is observable, handles filenames and failures correctly, and avoids destructive surprises.</p>
+<p>Before a command that mutates data:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Identify host, user, working directory, and target scope.</li>
+<li class="task"><input type="checkbox" class="chk"> Preview selection with a read-only command.</li>
+<li class="task"><input type="checkbox" class="chk"> Quote expansions; use <code>--</code> where supported.</li>
+<li class="task"><input type="checkbox" class="chk"> Prefer null-delimited pipelines for arbitrary filenames.</li>
+<li class="task"><input type="checkbox" class="chk"> State rollback/backup or explain why the action is irreversible.</li>
+<li class="task"><input type="checkbox" class="chk"> Limit concurrency and blast radius.</li>
+<li class="task"><input type="checkbox" class="chk"> Never paste-run an untrusted command or secret.</li>
+</ul>
+<h2 id="level-0--shell-execution-model">Level 0 — shell execution model</h2>
+<h3 id="topics">Topics</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Process exit status; <code>&amp;&amp;</code>, <code>||</code>, <code>;</code>, pipelines</li>
+<li class="task"><input type="checkbox" class="chk"> Quoting: single, double, backslash; globbing; command substitution</li>
+<li class="task"><input type="checkbox" class="chk"> Variables versus environment; <code>export</code>; <code>PATH</code>; <code>IFS</code></li>
+<li class="task"><input type="checkbox" class="chk"> stdin/stdout/stderr; <code>&gt;</code>, <code>&gt;&gt;</code>, <code>&lt;</code>, <code>2&gt;</code>, <code>2&gt;&amp;1</code>, pipes</li>
+<li class="task"><input type="checkbox" class="chk"> Built-ins versus executables; <code>type</code>, <code>command -v</code></li>
+<li class="task"><input type="checkbox" class="chk"> Scripts, shebang, arguments (<code>$@</code>, <code>$#</code>), functions</li>
+<li class="task"><input type="checkbox" class="chk"> <code>set -euo pipefail</code> limitations; explicit error handling</li>
+</ul>
+<h3 id="exercises">Exercises</h3>
+<ol>
+<li class="task"><input type="checkbox" class="chk"> Explain why <code>for f in $(ls); do ...</code> breaks.</li>
+<li class="task"><input type="checkbox" class="chk"> Print each argument exactly, including spaces and empty strings.</li>
+<li class="task"><input type="checkbox" class="chk"> Capture stdout while preserving stderr and exit code.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain the difference between <code>&quot;$@&quot;</code> and <code>$*</code>.</li>
+<li class="task"><input type="checkbox" class="chk"> Write a script that requires two arguments and emits usage to stderr.</li>
+</ol>
+<pre><code class="language-bash">#!/usr/bin/env bash
+set -u
+if (( $# != 2 )); then
+  printf 'usage: %s SOURCE DESTINATION\n' &quot;$0&quot; &gt;&amp;2
+  exit 64
+fi
+source_path=$1
+destination=$2
+</code></pre>
+<p>Do not claim <code>set -e</code> makes arbitrary scripts safe: exceptions around conditions, subshells, and pipelines are easy to misunderstand. Check important commands explicitly.</p>
+<h2 id="level-1--files-permissions-and-robust-selection">Level 1 — files, permissions, and robust selection</h2>
+<h3 id="topics-2">Topics</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Paths, inodes, hard links, symlinks, mounts</li>
+<li class="task"><input type="checkbox" class="chk"> <code>stat</code>, <code>file</code>, <code>du</code>, <code>df</code>, <code>ls</code> (display, not parsing)</li>
+<li class="task"><input type="checkbox" class="chk"> Ownership, mode bits, umask, sticky/setuid/setgid concepts</li>
+<li class="task"><input type="checkbox" class="chk"> <code>find</code> predicates and action ordering</li>
+<li class="task"><input type="checkbox" class="chk"> <code>xargs -0</code>; null-delimited input</li>
+<li class="task"><input type="checkbox" class="chk"> Atomic rename, temporary files, traps</li>
+<li class="task"><input type="checkbox" class="chk"> Archives and checksums</li>
+</ul>
+<h3 id="exercises-2">Exercises</h3>
+<ol>
+<li class="task"><input type="checkbox" class="chk"> Find regular <code>.log</code> files older than seven days, preview them, then describe a safe deletion procedure.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain <code>df</code> showing free space while writes fail because inodes are exhausted.</li>
+<li class="task"><input type="checkbox" class="chk"> Find broken symbolic links.</li>
+<li class="task"><input type="checkbox" class="chk"> Copy a generated config atomically so readers never see a partial file.</li>
+<li class="task"><input type="checkbox" class="chk"> Compare permissions <code>0640</code>, <code>0755</code>, and the effect of <code>umask 027</code>.</li>
+</ol>
+<p><strong>Safe selection pattern</strong></p>
+<pre><code class="language-bash">find /var/app/log -type f -name '*.log' -mtime +7 -print0 |
+  while IFS= read -r -d '' path; do
+    printf '%q\n' &quot;$path&quot;
+  done
+</code></pre>
+<p>Only after review should a mutation be substituted. In an interview, state retention, open-file behavior, filesystem boundaries, and authorization.</p>
+<p><strong>Atomic file update sketch</strong></p>
+<pre><code class="language-bash">tmp=$(mktemp &quot;${target}.tmp.XXXXXX&quot;) || exit 1
+trap 'rm -f -- &quot;$tmp&quot;' EXIT
+render_config &gt;&quot;$tmp&quot; || exit 1
+chmod --reference=&quot;$target&quot; &quot;$tmp&quot; 2&gt;/dev/null || chmod 0640 &quot;$tmp&quot;
+mv -f -- &quot;$tmp&quot; &quot;$target&quot; || exit 1
+trap - EXIT
+</code></pre>
+<p>Clarify that atomicity requires rename within the same filesystem.</p>
+<h2 id="level-2--text-and-structured-data-processing">Level 2 — text and structured-data processing</h2>
+<h3 id="topics-3">Topics</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <code>grep</code>/regular expressions and fixed-string matching</li>
+<li class="task"><input type="checkbox" class="chk"> <code>cut</code>, <code>paste</code>, <code>sort</code>, <code>uniq</code>, <code>tr</code>, <code>wc</code></li>
+<li class="task"><input type="checkbox" class="chk"> <code>sed</code> for streams, <code>awk</code> for fields and aggregation</li>
+<li class="task"><input type="checkbox" class="chk"> <code>jq</code> for JSON; avoid regex-parsing structured formats</li>
+<li class="task"><input type="checkbox" class="chk"> Locale effects; numeric and lexical sorting</li>
+<li class="task"><input type="checkbox" class="chk"> Compression-aware reads (<code>zgrep</code>, <code>gzip -cd</code>)</li>
+</ul>
+<h3 id="exercises-3">Exercises</h3>
+<ol>
+<li class="task"><input type="checkbox" class="chk"> From access logs, show top 10 status codes and counts.</li>
+<li class="task"><input type="checkbox" class="chk"> Compute p50/p95 from a numeric latency column; explain memory implications.</li>
+<li class="task"><input type="checkbox" class="chk"> Extract failed deployment IDs from newline-delimited JSON with <code>jq</code>.</li>
+<li class="task"><input type="checkbox" class="chk"> Join two small delimited files by key after validating sort order.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain why <code>grep error file | wc -l</code> can hide <code>grep</code> failure without <code>pipefail</code>.</li>
+</ol>
+<pre><code class="language-bash">jq -r 'select(.status == &quot;failed&quot;) | .deployment_id' deployments.ndjson |
+  sort -u
+</code></pre>
+<p>For arbitrary JSON values, keep output as JSON unless raw text is explicitly required.</p>
+<h2 id="level-3--processes-signals-and-resource-diagnosis">Level 3 — processes, signals, and resource diagnosis</h2>
+<h3 id="topics-4">Topics</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> PID/PPID, sessions, process groups, jobs, daemons</li>
+<li class="task"><input type="checkbox" class="chk"> Signals; graceful <code>TERM</code> versus forceful <code>KILL</code></li>
+<li class="task"><input type="checkbox" class="chk"> <code>ps</code>, <code>top</code>, <code>pgrep</code>, <code>pkill</code> safety, <code>/proc</code> concepts</li>
+<li class="task"><input type="checkbox" class="chk"> File descriptors; <code>lsof</code>; deleted-open files</li>
+<li class="task"><input type="checkbox" class="chk"> CPU user/system/iowait/steal intuition</li>
+<li class="task"><input type="checkbox" class="chk"> Memory RSS/virtual/cache/swap; OOM behavior</li>
+<li class="task"><input type="checkbox" class="chk"> Load average and runnable/uninterruptible tasks</li>
+<li class="task"><input type="checkbox" class="chk"> <code>nice</code>, <code>ulimit</code>, cgroups concepts</li>
+</ul>
+<h3 id="scenario-service-is-using-all-cpu">Scenario: service is “using all CPU”</h3>
+<p>Ask and check:</p>
+<ul>
+<li>Is customer latency/errors affected?</li>
+<li>One process/thread or host-wide?</li>
+<li>User or kernel CPU? Recent deployment/input change?</li>
+<li>Is 100% one core or all cores?</li>
+<li>Is it useful work, spin, retry storm, GC, or profiling overhead?</li>
+</ul>
+<p>Commands vary by OS. A Linux investigation might use <code>uptime</code>, <code>ps</code>, <code>top -H</code>, <code>pidstat</code>, <code>perf</code> (with permission), application profiles, and deployment/event timelines. Do not jump directly to killing the process.</p>
+<h3 id="exercises-4">Exercises</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Explain a high load average with low CPU utilization.</li>
+<li class="task"><input type="checkbox" class="chk"> Diagnose disk space held by a deleted but open log.</li>
+<li class="task"><input type="checkbox" class="chk"> Send graceful termination, wait with a deadline, then decide whether to force stop.</li>
+<li class="task"><input type="checkbox" class="chk"> Identify which process listens on a port.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain zombie versus orphan process.</li>
+</ul>
+<h3 id="host-triage-toolkit--first-60-seconds">Host triage toolkit — first 60 seconds</h3>
+<p>Read-only first, broad before deep, and record timestamps. GNU/Linux names; <code>sysstat</code> may need installing.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Read it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uptime</code></td>
+<td>Load average trend (1/5/15 min); load counts runnable <strong>and</strong> uninterruptible (<code>D</code>) tasks</td>
+</tr>
+<tr>
+<td><code>dmesg -T | tail -50</code> / <code>journalctl -k --since -1h</code></td>
+<td>OOM-killer victims, I/O errors, NIC resets, hung-task warnings</td>
+</tr>
+<tr>
+<td><code>vmstat 1 5</code></td>
+<td><code>r</code> (run queue vs CPUs), <code>b</code> (blocked), <code>si/so</code> (swapping), <code>us/sy/wa/st</code>, <code>cs</code> (context switches)</td>
+</tr>
+<tr>
+<td><code>mpstat -P ALL 1 3</code></td>
+<td>One hot core (single-threaded bottleneck) vs all cores; <code>%steal</code> on VMs</td>
+</tr>
+<tr>
+<td><code>pidstat 1 3</code> / <code>pidstat -w 1</code></td>
+<td>Per-process CPU; voluntary vs involuntary context switches</td>
+</tr>
+<tr>
+<td><code>iostat -xz 1 3</code></td>
+<td>Per-device <code>r/s w/s</code>, <code>await</code>, queue size, <code>%util</code> (misleading on SSD/NVMe arrays)</td>
+</tr>
+<tr>
+<td><code>free -m</code></td>
+<td><code>available</code>, not <code>free</code>; page cache is reclaimable</td>
+</tr>
+<tr>
+<td><code>sar -n DEV 1 3</code> / <code>sar -n TCP,ETCP 1 3</code></td>
+<td>NIC throughput/errors; connection rate and retransmits</td>
+</tr>
+<tr>
+<td><code>top -H -p &lt;pid&gt;</code></td>
+<td>Hot threads inside one process (map TID to a runtime thread dump)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Then go deeper with intent:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <code>strace -f -tt -T -p &lt;pid&gt; -e trace=network,file</code>: syscall latency and errors (<code>EAGAIN</code>, <code>ETIMEDOUT</code>, <code>EMFILE</code>). It uses ptrace, which can slow the target dramatically, so keep it brief and approved, or prefer <code>perf trace</code> / eBPF tools.</li>
+<li class="task"><input type="checkbox" class="chk"> <code>perf top</code> / <code>perf record -g -p &lt;pid&gt;</code>: on-CPU hotspots, including kernel time. Runtimes need symbol maps for JIT frames.</li>
+<li class="task"><input type="checkbox" class="chk"> <code>/proc/&lt;pid&gt;/status|limits|fd|smaps_rollup</code>: RSS breakdown, open-FD count vs <code>Max open files</code>, thread count.</li>
+<li class="task"><input type="checkbox" class="chk"> <code>df -h</code> <strong>and</strong> <code>df -i</code>: a full disk vs inode exhaustion (millions of tiny files). <code>du -xh --max-depth=1 /var | sort -h</code> to locate growth. <code>df</code> full but <code>du</code> small → deleted-but-open file (<code>lsof +L1</code>).</li>
+<li class="task"><input type="checkbox" class="chk"> eBPF/bcc tools where approved (<code>execsnoop</code>, <code>opensnoop</code>, <code>biolatency</code>, <code>tcpretrans</code>, <code>runqlat</code>): low-overhead answers to &quot;who/how long&quot;.</li>
+</ul>
+<p><strong>Exercises</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <code>vmstat</code> shows <code>r</code> = 3× CPUs, <code>us</code> 20%, <code>sy</code> 70%. Name two hypotheses and the next command for each.</li>
+<li class="task"><input type="checkbox" class="chk"> A process died at 03:12 with no application log. Prove or rule out the OOM killer.</li>
+<li class="task"><input type="checkbox" class="chk"> Writes fail with &quot;No space left on device&quot; while <code>df -h</code> shows 40% used. Explain.</li>
+<li class="task"><input type="checkbox" class="chk"> A service logs &quot;Too many open files&quot;. Show the limit, the current count and the leaking FD type.</li>
+</ul>
+<h2 id="level-4--networking-and-services">Level 4 — networking and services</h2>
+<h3 id="topics-5">Topics</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> DNS resolution path, <code>/etc/hosts</code>, resolver configuration</li>
+<li class="task"><input type="checkbox" class="chk"> TCP state and sockets; ports; loopback versus wildcard bind</li>
+<li class="task"><input type="checkbox" class="chk"> <code>ss</code>, <code>ip</code>, <code>dig</code>, <code>curl</code>, <code>openssl s_client</code>, <code>traceroute</code> limits</li>
+<li class="task"><input type="checkbox" class="chk"> HTTP status, headers, TLS certificate/SNI, proxy variables</li>
+<li class="task"><input type="checkbox" class="chk"> Routing, firewall, NAT, connection tracking concepts</li>
+<li class="task"><input type="checkbox" class="chk"> systemd unit/status/journal basics</li>
+<li class="task"><input type="checkbox" class="chk"> Containers/namespaces/cgroups at diagnostic depth</li>
+<li class="task"><input type="checkbox" class="chk"> <code>ss -tanp</code> state counts (<code>ss -s</code>); <code>ss -ltn</code> Recv-Q on a <strong>listening</strong> socket = accept-queue backlog</li>
+<li class="task"><input type="checkbox" class="chk"> <code>curl -w '%{time_namelookup} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total}\n' -o /dev/null -s URL</code> to split DNS/TCP/TLS/server time</li>
+<li class="task"><input type="checkbox" class="chk"> <code>dig +trace</code>, <code>dig @resolver name</code>, <code>nc -vz host port</code>, <code>mtr</code> for per-hop loss</li>
+<li class="task"><input type="checkbox" class="chk"> <code>tcpdump -i any -nn 'host X and port 443' -c 200 -w cap.pcap</code>: authorized only; captures are sensitive; bound by count/size; read SYN retransmits, RSTs, zero windows</li>
+</ul>
+<h3 id="scenario-works-on-host-a-times-out-on-host-b">Scenario: “works on host A, times out on host B”</h3>
+<p>Use a layered tree:</p>
+<ol>
+<li class="task"><input type="checkbox" class="chk"> Same name resolution and IP family?</li>
+<li class="task"><input type="checkbox" class="chk"> Route to destination?</li>
+<li class="task"><input type="checkbox" class="chk"> TCP connect succeeds?</li>
+<li class="task"><input type="checkbox" class="chk"> TLS handshake/SNI succeeds?</li>
+<li class="task"><input type="checkbox" class="chk"> HTTP request and authentication succeed?</li>
+<li class="task"><input type="checkbox" class="chk"> Proxy, firewall, policy, or server-side logs differ?</li>
+</ol>
+<p>Avoid declaring “network issue” from one timeout.</p>
+<h3 id="exercises-5">Exercises</h3>
+<ol>
+<li class="task"><input type="checkbox" class="chk"> Distinguish DNS failure, connection refused, timeout, TLS failure, and HTTP 503.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain why a service bound to <code>127.0.0.1</code> is unreachable remotely.</li>
+<li class="task"><input type="checkbox" class="chk"> Inspect a certificate’s hostname and expiry without sending credentials.</li>
+<li class="task"><input type="checkbox" class="chk"> Determine whether many <code>TIME_WAIT</code> sockets are necessarily a fault.</li>
+<li class="task"><input type="checkbox" class="chk"> Compare container filesystem/process/network views with the host.</li>
+<li class="task"><input type="checkbox" class="chk"> Hundreds of sockets in <code>CLOSE_WAIT</code> to the database. Whose bug is it and what code path do you inspect?</li>
+<li class="task"><input type="checkbox" class="chk"> <code>curl -w</code> shows <code>time_connect</code> 3.0 s on some requests. What does an exact ~1 s/3 s step suggest (SYN retransmission), and where do you capture?</li>
+</ol>
+<h2 id="level-5--scripting-for-production">Level 5 — scripting for production</h2>
+<h3 id="topics-6">Topics</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Idempotency, retries with backoff/jitter, deadlines</li>
+<li class="task"><input type="checkbox" class="chk"> Locking and single-instance execution</li>
+<li class="task"><input type="checkbox" class="chk"> Parallelism limits and ordered/unordered output</li>
+<li class="task"><input type="checkbox" class="chk"> Logging with timestamps/correlation, metrics, exit codes</li>
+<li class="task"><input type="checkbox" class="chk"> Secret redaction; avoid command-line secret exposure</li>
+<li class="task"><input type="checkbox" class="chk"> Input validation and privilege boundaries</li>
+<li class="task"><input type="checkbox" class="chk"> Portability: POSIX <code>sh</code> versus Bash; GNU/BSD differences</li>
+<li class="task"><input type="checkbox" class="chk"> Static checks (<code>shellcheck</code>) and small automated tests</li>
+</ul>
+<h3 id="exercise-bounded-parallel-health-check">Exercise: bounded parallel health check</h3>
+<p>Design—not necessarily golf—a script that reads endpoints and outputs endpoint, latency, and status while:</p>
+<ul>
+<li>limiting concurrency to 8;</li>
+<li>applying connect and total timeouts;</li>
+<li>preserving endpoint text safely;</li>
+<li>not exposing tokens;</li>
+<li>returning nonzero if a configurable failure threshold is exceeded;</li>
+<li>cleaning temporary files on signals.</li>
+</ul>
+<p>Discuss why <code>curl | jq</code> requires separate treatment of transport failure and invalid JSON.</p>
+<h3 id="exercise-idempotent-cleanup-job">Exercise: idempotent cleanup job</h3>
+<p>Requirements:</p>
+<ul>
+<li>select only files under an approved root;</li>
+<li>skip files younger than retention;</li>
+<li>respect legal-hold marker;</li>
+<li>emit dry-run and deletion audit records;</li>
+<li>prevent overlapping runs;</li>
+<li>tolerate a file disappearing between check and action;</li>
+<li>cap deletions per run.</li>
+</ul>
+<p>The best answer focuses on race conditions and policy, not one clever <code>find -delete</code> command.</p>
+<h2 id="practical-command-review-rubric">Practical command-review rubric</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correctness</td>
+<td>Wrong</td>
+<td>Happy path</td>
+<td>Handles expected input</td>
+<td>Handles races/OS assumptions</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>Destructive/unscoped</td>
+<td>Warns only</td>
+<td>Preview, quoting, scope</td>
+<td>Rollback, privilege, blast radius</td>
+</tr>
+<tr>
+<td>Failure handling</td>
+<td>Ignores status</td>
+<td>Partial</td>
+<td>Meaningful exits/errors</td>
+<td>Deadline, retry, cleanup, observability</td>
+</tr>
+<tr>
+<td>Clarity</td>
+<td>Opaque one-liner</td>
+<td>Explainable with effort</td>
+<td>Readable pipeline/script</td>
+<td>Chooses maintainability over cleverness</td>
+</tr>
+<tr>
+<td>Diagnosis</td>
+<td>Random commands</td>
+<td>Layer partially</td>
+<td>Hypothesis-driven</td>
+<td>Uses evidence to narrow and stop</td>
+</tr>
+</tbody>
+</table></div>
+<p>A safety score below 2 is an automatic fail.</p>
+<h2 id="timed-scenarios">Timed scenarios</h2>
+<h3 id="20-minute-log-investigation">20-minute log investigation</h3>
+<p>“You receive 500 errors after a deployment. Logs are newline-delimited JSON and rotated/compressed.”</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Establish time window and deploy identifier.</li>
+<li class="task"><input type="checkbox" class="chk"> Preserve logs; avoid changing the host.</li>
+<li class="task"><input type="checkbox" class="chk"> Compare error rate/signatures before and after.</li>
+<li class="task"><input type="checkbox" class="chk"> Correlate by endpoint/version/instance.</li>
+<li class="task"><input type="checkbox" class="chk"> State when to roll back versus continue diagnosing.</li>
+</ul>
+<h3 id="25-minute-host-diagnosis">25-minute host diagnosis</h3>
+<p>“Disk is 98% full but the largest visible directory explains only half.”</p>
+<p>Expected branches: mount boundaries, permissions, sparse files, deleted-open files, inode exhaustion, reserved blocks, container layers, snapshots. Never delete before identifying ownership/retention.</p>
+<h2 id="exit-criteria">Exit criteria</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Explain quoting, expansion, pipeline status, and <code>&quot;$@&quot;</code> correctly.</li>
+<li class="task"><input type="checkbox" class="chk"> Process arbitrary filenames safely.</li>
+<li class="task"><input type="checkbox" class="chk"> Use structured parsers for JSON and state locale/dialect assumptions.</li>
+<li class="task"><input type="checkbox" class="chk"> Diagnose one CPU, memory, disk, and network scenario by hypothesis.</li>
+<li class="task"><input type="checkbox" class="chk"> Write an idempotent bounded script with cleanup and meaningful exits.</li>
+<li class="task"><input type="checkbox" class="chk"> Score at least 2 in every rubric dimension on two consecutive mocks.</li>
+</ul>
+</article>
+<nav class="pn"><a href="03-sql-interview-track.html">← SQL Interview Track</a><a href="05-frontend-system-design-track.html">Frontend System Design Track →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#safety-contract">Safety contract</a></li><li class="l2"><a href="#level-0--shell-execution-model">Level 0 — shell execution model</a></li><li class="l3"><a href="#topics">Topics</a></li><li class="l3"><a href="#exercises">Exercises</a></li><li class="l2"><a href="#level-1--files-permissions-and-robust-selection">Level 1 — files, permissions, and robust selection</a></li><li class="l3"><a href="#topics-2">Topics</a></li><li class="l3"><a href="#exercises-2">Exercises</a></li><li class="l2"><a href="#level-2--text-and-structured-data-processing">Level 2 — text and structured-data processing</a></li><li class="l3"><a href="#topics-3">Topics</a></li><li class="l3"><a href="#exercises-3">Exercises</a></li><li class="l2"><a href="#level-3--processes-signals-and-resource-diagnosis">Level 3 — processes, signals, and resource diagnosis</a></li><li class="l3"><a href="#topics-4">Topics</a></li><li class="l3"><a href="#scenario-service-is-using-all-cpu">Scenario: service is “using all CPU”</a></li><li class="l3"><a href="#exercises-4">Exercises</a></li><li class="l3"><a href="#host-triage-toolkit--first-60-seconds">Host triage toolkit — first 60 seconds</a></li><li class="l2"><a href="#level-4--networking-and-services">Level 4 — networking and services</a></li><li class="l3"><a href="#topics-5">Topics</a></li><li class="l3"><a href="#scenario-works-on-host-a-times-out-on-host-b">Scenario: “works on host A, times out on host B”</a></li><li class="l3"><a href="#exercises-5">Exercises</a></li><li class="l2"><a href="#level-5--scripting-for-production">Level 5 — scripting for production</a></li><li class="l3"><a href="#topics-6">Topics</a></li><li class="l3"><a href="#exercise-bounded-parallel-health-check">Exercise: bounded parallel health check</a></li><li class="l3"><a href="#exercise-idempotent-cleanup-job">Exercise: idempotent cleanup job</a></li><li class="l2"><a href="#practical-command-review-rubric">Practical command-review rubric</a></li><li class="l2"><a href="#timed-scenarios">Timed scenarios</a></li><li class="l3"><a href="#20-minute-log-investigation">20-minute log investigation</a></li><li class="l3"><a href="#25-minute-host-diagnosis">25-minute host diagnosis</a></li><li class="l2"><a href="#exit-criteria">Exit criteria</a></li></ul></aside>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/items.js"></script>
+<script src="../assets/pages.js"></script>
+<script src="../assets/app.js"></script>
+</body></html>

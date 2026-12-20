@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sd/lld/01-topics-and-subtopics.md · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for sd/lld/01-topics-and-subtopics.md.">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="sources/sd/lld/01-topics-and-subtopics.html" data-root="../../../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../../../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../../../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../../../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../../../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../../../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../../../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../../../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../../../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../../../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../../../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../../../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../../../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../../../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../../../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../../../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../../../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../../../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../../../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../../../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../../../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../../../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../../../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../../../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../../../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../../../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../../../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../../../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../../../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../../index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../../../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../../../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../../../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../../../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../../../index.html">Home</a> › Original sources</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><div class="refnote">📚 <b>Reference copy.</b> Study and tick progress on the main pages — <a href="../../../data-structures/index.html">Data Structures</a> · <a href="../../../algorithms/01-foundations.html">Algorithms</a> · <a href="../../../system-design/hld/01-framework-estimation-foundations.html">HLD</a> · <a href="../../../system-design/lld/01-oop-solid-uml.html">LLD</a> · <a href="../../../plan/index.html">6-Month Plan</a>. Ticks on this page are not counted in your totals.</div>
+<h1 id="lld-complete-topics--subtopics-sse--lead--architect">LLD: Complete Topics &amp; Subtopics (SSE → Lead → Architect)</h1>
+<p>Depth per role: <strong>K</strong> = know the basics · <strong>D</strong> = apply fluently in code and explain trade-offs · <strong>L</strong> = set standards, review others' designs, design frameworks
+Priority: 🔴 every LLD/machine-coding round · 🟡 frequent · 🟢 senior differentiator</p>
+<hr />
+<h2 id="part-a-object-oriented-fundamentals">PART A: Object-Oriented Fundamentals 🔴</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Subtopic</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classes, objects, state vs behavior</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Encapsulation</strong> (private state, invariants, no setters by default)</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Abstraction</strong> (interfaces hide implementation)</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Inheritance</strong> (is-a), method overriding, <code>super</code>, fragile base class problem</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Polymorphism</strong>: compile-time (overloading) vs runtime (overriding, dynamic dispatch)</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Interfaces vs abstract classes (Java 8+ default methods, when to use which)</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Composition vs inheritance</strong> (prefer composition; delegation)</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Relationships: association, aggregation, composition, dependency; multiplicity</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Cohesion &amp; coupling</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Immutability &amp; value objects; defensive copies</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Entities vs value objects (identity vs equality)</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Object contracts: preconditions, postconditions, invariants, ownership and aliasing</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Representation invariants; validation at construction and after every mutation</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><code>equals</code> / <code>hashCode</code> / <code>compareTo</code> contracts; identity, mutability and collection-key hazards</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+</tr>
+<tr>
+<td>Behavioral subtyping: history rule, strengthened invariants, exception and mutability compatibility</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Generics: bounded types, declaration/use-site variance, invariance, wildcards/PECS, capture and erasure</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+</tr>
+<tr>
+<td>Arrays vs generic variance; heap pollution, bridge methods and safe generic API design</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Enums with behavior (strategy-per-constant)</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+</tr>
+<tr>
+<td>Exceptions: checked vs unchecked, custom exceptions, exception hierarchy</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Object lifecycle, constructors, static vs instance, initialization order</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+</tr>
+<tr>
+<td>Dispatch rules: Java single dispatch; overload resolution at compile time (exact → widening → boxing → varargs); static-method/field hiding vs overriding; covariant returns; double dispatch via Visitor </td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+</tr>
+<tr>
+<td>Design for inheritance or prohibit it: final by default, no overridable calls from constructors, documented self-use, <code>protected</code> hooks are API </td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Access control &amp; nesting: package-private as a module boundary; static nested vs inner classes (hidden outer reference, leaks); anonymous/local classes vs lambdas </td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+</tr>
+<tr>
+<td><code>Object</code> methods beyond equals/hashCode: <code>toString</code> (no secrets/PII), <code>clone</code>/<code>Cloneable</code> pitfalls vs copy constructors / static copy factories </td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a1-object-contracts-and-valid-representations">A1. Object contracts and valid representations</h3>
+<ul>
+<li>State each type's <strong>representation invariant</strong> explicitly (for example, <code>available &gt;= 0</code>, non-overlapping reservations, canonical currency); make invalid states unrepresentable where practical.</li>
+<li>Define method <strong>preconditions</strong>, <strong>postconditions</strong>, frame conditions (what may change), failure atomicity and ownership of returned/accepted mutable values.</li>
+<li>Preserve invariants at every observable boundary: validate constructors/factories, perform multi-field changes atomically, do not leak mutable internals, and decide whether callbacks may observe intermediate state.</li>
+<li>Treat <code>equals</code> as an equivalence relation and keep it consistent with <code>hashCode</code>; ensure natural ordering is documented when inconsistent with equality. Never mutate fields participating in a hash key while stored in a hash-based collection.</li>
+<li>Distinguish object identity, database identity and business identity. Document whether equality works across proxies/subclasses and whether generated identifiers make transient entities unequal.</li>
+</ul>
+<h3 id="a2-subtyping-and-variance">A2. Subtyping and variance</h3>
+<ul>
+<li>Apply behavioral subtyping, not merely shape compatibility: subtypes do not strengthen preconditions, weaken postconditions, expose new failure modes unexpectedly, or violate temporal/history constraints of the supertype.</li>
+<li>Prefer capability-specific interfaces when a mutable subtype cannot safely honor a broad contract; a read-only view must not secretly permit mutation through aliases.</li>
+<li>Java generics are invariant (<code>List&lt;Dog&gt;</code> is not <code>List&lt;Animal&gt;</code>). Use <code>? extends T</code> for producers and <code>? super T</code> for consumers, while avoiding wildcard-heavy return types that transfer complexity to callers.</li>
+<li>Arrays are covariant and reified, so incompatible stores fail at runtime; generics are mostly erased and reject the analogous unsafe assignment at compile time. Explain raw types, unchecked warnings and heap pollution rather than suppressing them broadly.</li>
+</ul>
+<h2 id="part-b-design-principles">PART B: Design Principles 🔴</h2>
+<h3 id="b1-solid">B1. SOLID</h3>
+<ul>
+<li><strong>S</strong>ingle Responsibility: one reason to change (separate pricing, persistence, notification); define responsibility around an actor or policy, not class size.</li>
+<li><strong>O</strong>pen/Closed: extend via new classes (strategies, plugins), not by editing scattered <code>switch</code> statements; do not speculate about extension points without evidence.</li>
+<li><strong>L</strong>iskov Substitution: a subtype must preserve the base type's semantic contract—not strengthen preconditions, weaken postconditions, break invariants or alter supported operations/failure guarantees. Include mutability, thread-safety and performance promises when they are contractual.</li>
+<li><strong>I</strong>nterface Segregation: small role/capability interfaces (<code>Printable</code>, <code>Scannable</code>) over fat interfaces; design from client needs.</li>
+<li><strong>D</strong>ependency Inversion: high-level policy depends on stable abstractions owned near the policy; inject dependencies (usually constructor injection) and keep infrastructure details at adapters.</li>
+</ul>
+<h3 id="b2-other-core-principles">B2. Other core principles</h3>
+<ul>
+<li><strong>DRY</strong>, <strong>KISS</strong>, <strong>YAGNI</strong>; distinguish duplicated knowledge from coincidentally similar code.</li>
+<li><strong>Law of Demeter</strong> (talk to friends, not strangers; avoid <code>a.getB().getC().doX()</code>)</li>
+<li><strong>Composition over inheritance</strong>; <strong>program to an interface</strong></li>
+<li><strong>Tell, Don't Ask</strong>; <strong>Command–Query Separation (CQS)</strong></li>
+<li><strong>Separation of concerns</strong>; high cohesion / low coupling</li>
+<li><strong>Fail fast</strong>, validate at boundaries; <strong>principle of least astonishment</strong></li>
+<li><strong>Encapsulate what varies</strong></li>
+<li><strong>Hollywood principle</strong> (&quot;don't call us, we'll call you&quot;: inversion of control)</li>
+<li><strong>Connascence</strong> (name, type, meaning, position, algorithm, timing, identity) as a finer coupling vocabulary; refactor toward weaker, more local connascence 🟢</li>
+<li><strong>Component/package principles:</strong> REP/CCP/CRP (cohesion) and ADP/SDP/SAP (acyclic, stable dependencies, stable abstractions; instability I = Ce/(Ca+Ce)) 🟢</li>
+</ul>
+<h3 id="b3-grasp-responsibility-assignment">B3. GRASP (responsibility assignment) 🟡</h3>
+<ul>
+<li><strong>Information Expert:</strong> put behavior where the information needed to fulfill it already lives, unless doing so harms cohesion or layering.</li>
+<li><strong>Creator:</strong> let a type create objects it contains, records, closely uses or has initialization data for; use a factory when creation itself varies.</li>
+<li><strong>Controller:</strong> assign a use-case/system-event coordinator without turning it into a god service; delegate domain decisions to domain objects.</li>
+<li><strong>Low Coupling / High Cohesion:</strong> assess semantic and temporal coupling, change amplification, fan-in/fan-out and dependency direction—not just dependency count.</li>
+<li><strong>Polymorphism:</strong> assign varying behavior by type behind a contract rather than central type conditionals.</li>
+<li><strong>Pure Fabrication:</strong> introduce a non-domain service (repository, mapper, gateway) when it improves cohesion and keeps domain concepts focused.</li>
+<li><strong>Indirection:</strong> insert an adapter, mediator or event boundary to decouple participants, accepting the extra navigation and failure modes.</li>
+<li><strong>Protected Variations:</strong> identify unstable seams and place stable interfaces around them; validate an extension point against likely change scenarios.</li>
+<li>Use GRASP as a responsibility-assignment conversation: name the alternative owners, compare coupling/cohesion and explain why the selected owner preserves invariants.</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Depth</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SOLID, DRY/KISS/YAGNI, composition over inheritance</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>GRASP, Law of Demeter, CQS</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-c-modeling--uml">PART C: Modeling &amp; UML 🔴</h2>
+<ul>
+<li><strong>Requirements → model:</strong> noun/verb analysis (nouns → classes, verbs → methods), use cases, actors</li>
+<li><strong>Class diagrams:</strong> attributes, methods, visibility, relationships (inheritance, realization, association, aggregation ◇, composition ◆, dependency), multiplicity</li>
+<li><strong>Sequence diagrams:</strong> interactions over time for key flows (e.g., &quot;book a ticket&quot;)</li>
+<li><strong>State diagrams:</strong> lifecycle of entities (Order, Elevator, Vending machine, Payment)</li>
+<li><strong>Use case &amp; activity diagrams</strong> (lightweight)</li>
+<li><strong>ER diagrams</strong> for persistence mapping</li>
+<li>CRC cards (Class, Responsibilities, Collaborators)</li>
+<li>Choosing the <strong>right level of detail</strong> for a 45-min interview (core classes + key methods, not getters/setters)</li>
+<li><strong>Sequence-diagram notation:</strong> lifelines, activation bars, sync vs async messages, returns, create/destroy, <code>alt</code>/<code>opt</code>/<code>loop</code>/<code>par</code> combined fragments </li>
+<li><strong>Class-diagram precision:</strong> navigability, interface realization (dashed ◁), <code>«interface»</code>/<code>«abstract»</code> stereotypes, static (underlined) and abstract (italic) members, qualified associations; package/component diagrams for module boundaries; object diagrams for runtime snapshots </li>
+</ul>
+<h2 id="part-d-design-patterns--details-in-02-design-patterns-catalogmd-java-snippets-for-the-most-used-patterns">PART D: Design Patterns 🔴 (details in <code>02-design-patterns-catalog.md</code>; Java snippets for the most-used patterns)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Patterns</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Creational</strong></td>
+<td>Singleton, Factory Method, Abstract Factory, Builder, Prototype</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Structural</strong></td>
+<td>Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Behavioral</strong></td>
+<td>Strategy, Observer, Command, State, Template Method, Chain of Responsibility, Iterator, Mediator, Memento, Visitor, Interpreter</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Enterprise / app</strong></td>
+<td>Repository, Unit of Work, Service Layer, DTO, Specification, Dependency Injection, MVC/MVP/MVVM, Null Object, Object Pool, Registry, Plugin</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Concurrency</strong></td>
+<td>Producer–Consumer, Thread Pool, Future/Promise, Read–Write Lock, Monitor, Active Object, Double-Checked Locking (requires <code>volatile</code>; prefer holder/enum), Guarded Suspension, Balking, Two-Phase Termination, Immutable Object</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Resilience (in-code)</strong></td>
+<td>Retry, Circuit Breaker, Bulkhead, Timeout, Rate Limiter, Fallback</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Anti-patterns</strong></td>
+<td>God object, singleton abuse, anemic domain model, golden hammer, spaghetti code, lava flow, premature optimization, primitive obsession</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Distributed-in-code</strong> </td>
+<td>Saga (orchestration vs choreography) / Process Manager, Transactional Outbox + Inbox / Idempotent Consumer, CQRS, Event Sourcing</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Integration / structural extras</strong> </td>
+<td>Pipeline / Pipes-and-Filters, Interceptor / middleware, Double Dispatch, Type Object, Fluent Interface / step builder, Identity Map, Lazy Load, Gateway, Money</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Concurrency extras</strong> </td>
+<td>Thread-per-message, Worker Thread, Thread-Specific Storage, Reactor / event loop, Half-Sync/Half-Async, Leader/Followers, Copy-on-write snapshot, Single-flight (request coalescing)</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Anti-patterns (more)</strong> </td>
+<td>Service Locator, Big Ball of Mud, Poltergeist, copy-paste programming, magic numbers/strings, boolean-flag parameters, circular dependencies, sequential coupling, swallowed exceptions, pattern-itis / over-engineering</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-e-concurrency-in-lld--sse-must-handle-make-it-thread-safe">PART E: Concurrency in LLD 🟡 (SSE must handle &quot;make it thread-safe&quot;)</h2>
+<h3 id="e1-java-memory-model-and-publication">E1. Java Memory Model and publication</h3>
+<ul>
+<li>Separate <strong>atomicity, visibility and ordering</strong>. A race-free-looking compound action can still be non-atomic; visibility alone does not make <code>check-then-act</code> safe.</li>
+<li>Know happens-before edges: program order, an unlock of a monitor → a subsequent lock of <strong>that same monitor</strong>, volatile write → subsequent read of that variable, thread start/join, task handoff through specified concurrent utilities and transitivity.</li>
+<li>Understand data races, allowed reorderings and why <code>volatile</code> is suitable for visibility/ordering and single-variable publication but not arbitrary compound invariants.</li>
+<li><strong>Safe publication of an object reference and its non-final state:</strong> static initialization, publishing and reading under the same lock, volatile/atomic references, or documented concurrent-container handoff. Do not let <code>this</code> escape construction.</li>
+<li><strong>Final-field semantics are narrower:</strong> if construction completes without escape, a thread that does see the object gets the JMM initialization guarantees for its final fields (and construction-time state reached through them). This is not a general happens-before edge for arbitrary non-final fields or later mutations, and it does not freeze reachable mutable objects.</li>
+</ul>
+<h3 id="e2-synchronization-atomicity-and-correctness">E2. Synchronization, atomicity and correctness</h3>
+<ul>
+<li><code>synchronized</code> (intrinsic locks), <code>ReentrantLock</code>, <code>ReadWriteLock</code>, <code>StampedLock</code>, <code>Condition</code>; choose on measured need and document lock ownership, scope and ordering.</li>
+<li>Atomics (<code>AtomicInteger</code>, <code>AtomicReference</code>, <code>LongAdder</code>), CAS loops, ABA awareness, retry side effects and when a lock is simpler/correcter. <code>LongAdder.sum()</code> is a non-atomic, weakly consistent snapshot during concurrent updates: use it for scalable statistics, not an exact value that gates correctness.</li>
+<li>Concurrent collections: <code>ConcurrentHashMap</code> (including atomic <code>compute</code>/<code>merge</code> semantics), <code>CopyOnWriteArrayList</code>, <code>BlockingQueue</code>, <code>ConcurrentSkipListMap</code>; distinguish thread-safe individual methods from atomic multi-step workflows.</li>
+<li><strong>Fine- vs coarse-grained locking</strong>, lock striping/per-entity locks and safe lock lifecycle. Never call untrusted/slow external code while holding a lock without a deliberate reason.</li>
+<li>Deadlock (four Coffman conditions), global lock ordering, bounded acquisition and diagnostics; distinguish livelock and starvation.</li>
+<li>Optimistic domain concurrency with immutable snapshots/versioned CAS; retries must recompute from fresh state and avoid duplicating externally visible effects.</li>
+<li><strong>Synchronizers</strong>: <code>CountDownLatch</code> (one-shot), <code>CyclicBarrier</code> (reusable, barrier action), <code>Semaphore</code> (permits as bulkhead, fairness, release in <code>finally</code>), <code>Phaser</code>, <code>Exchanger</code> — choose by reuse and whether parties change</li>
+<li><strong>Guarded blocks</strong>: <code>wait</code>/<code>notify</code>/<code>notifyAll</code> and <code>Condition.await/signal</code> always in a <code>while</code> loop (spurious wakeups, lost notifications, <code>notify</code> vs <code>notifyAll</code>); prefer <code>BlockingQueue</code> and higher-level utilities</li>
+<li><strong>Thread confinement &amp; <code>ThreadLocal</code></strong>: leaks in pooled threads (always <code>remove()</code> in <code>finally</code>), <code>InheritableThreadLocal</code> pitfalls, footprint with millions of virtual threads; <code>ScopedValue</code> as the scoped alternative (final in JDK 25)</li>
+<li><code>ConcurrentHashMap.compute*/merge/computeIfAbsent</code> functions must be short, side-effect-free and must not touch the same map (bin lock, recursive-update <code>IllegalStateException</code>); never make remote calls inside them </li>
+</ul>
+<h3 id="e3-correctness-specifications-and-progress">E3. Correctness specifications and progress</h3>
+<ul>
+<li>Define the sequential contract before making it concurrent. Use <strong>linearizability</strong> for single-operation real-time semantics and identify the candidate linearization point; use serializability or weaker/eventual models when they better match multi-object workflows.</li>
+<li>Name compound operations that must be atomic (<code>reserve-if-available</code>, not separate <code>isAvailable</code>/<code>reserve</code>) and state whether reads are snapshots, weakly consistent or strongly consistent.</li>
+<li>Progress vocabulary: blocking vs non-blocking; obstruction-free, lock-free and wait-free. Avoid claiming “lock-free” merely because application code has no explicit lock.</li>
+<li>State fairness, starvation and backpressure expectations; throughput is not a correctness proof.</li>
+</ul>
+<h3 id="e4-task-execution-cancellation-and-structured-lifetimes">E4. Task execution, cancellation and structured lifetimes</h3>
+<ul>
+<li>Executors and pools: bounded queues, rejection/admission policy, CPU-bound vs blocking workloads, saturation metrics and shutdown protocol. Avoid unbounded queues and accidental use of shared pools for blocking work.</li>
+<li><code>CompletableFuture</code>: compose rather than block; choose execution context explicitly, propagate failures, timeouts and cancellation, and do not assume cancelling a stage interrupts all underlying work.</li>
+<li>Treat interruption as cooperative cancellation: restore interrupt status when not terminating, make loops/IO cancellation-aware, use deadlines rather than independent timeout budgets and clean up in <code>finally</code>/try-with-resources.</li>
+<li><strong>Virtual threads</strong> simplify thread-per-task blocking designs but do not remove shared-state races or external capacity limits. On JDK 21–23, entering long blocking work while holding a <code>synchronized</code> monitor can pin a carrier; JDK 24's JEP 491 removes nearly all monitor-based pinning, while native/foreign calls and runtime-specific constraints can still pin or limit scalability. State the JDK baseline, benchmark, and bound scarce downstream resources.</li>
+<li><strong>Structured concurrency</strong> ties child-task lifetime, cancellation and error aggregation to a lexical scope. API shape and preview/incubation status vary by Java release; describe the principle first and verify the target JDK before naming APIs.</li>
+<li><strong>Scheduling</strong>: <code>ScheduledExecutorService</code> vs <code>Timer</code> (single thread; one exception kills it); fixed-rate vs fixed-delay; an uncaught exception silently cancels a periodic task; <code>DelayQueue</code> for hold/TTL expiry</li>
+<li><strong>ForkJoinPool common pool</strong>: shared by parallel streams and default-async <code>CompletableFuture</code> stages — never block in it; work stealing suits divide-and-conquer; exceptions in <code>submit</code>-ed tasks vanish unless the <code>Future</code> is inspected</li>
+</ul>
+<h3 id="e5-reactive-and-asynchronous-design">E5. Reactive and asynchronous design</h3>
+<ul>
+<li>Reactive Streams semantics: asynchronous <code>Publisher</code>/<code>Subscriber</code>/<code>Subscription</code>, demand signaled by <code>request(n)</code>, serialized terminal protocol, cancellation and non-positive-demand handling.</li>
+<li><strong>Backpressure</strong> is an end-to-end capacity contract. Choose bounded buffering, batching, dropping/coalescing, sampling, admission rejection or producer slowing deliberately; never hide overload in an unbounded queue.</li>
+<li>Preserve context explicitly across async boundaries (request/correlation/security context); avoid thread-local assumptions unless the runtime/framework defines propagation.</li>
+<li>Distinguish cold vs hot publishers, unicast vs multicast, ordering, retry/resubscription effects and idempotency. A retry may repeat side effects and a slow subscriber may affect all subscribers depending on topology.</li>
+<li>Use blocking bridges only at controlled boundaries and isolate them from event-loop/non-blocking workers.</li>
+</ul>
+<h3 id="e6-verification-and-operations">E6. Verification and operations</h3>
+<ul>
+<li>Test concurrency with controlled barriers/latches and repeated stress; avoid sleep-based assertions. Use model/invariant checks and tools such as jcstress where appropriate.</li>
+<li>Diagnose from thread dumps, lock/park states, queue depth, executor saturation and latency distributions; preserve evidence before restarting.</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Depth</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>synchronized, locks, concurrent collections, executors, deadlock</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>JMM, safe publication, linearizability, cancellation, progress guarantees</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>virtual threads, structured concurrency, reactive demand/backpressure</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-f-state-machines--workflow-modeling">PART F: State Machines &amp; Workflow Modeling 🔴</h2>
+<ul>
+<li>Model <strong>states, events, transitions, guards and actions</strong>; distinguish an event (“payment authorized”) from a command (“authorize payment”) and a state from an incidental boolean flag.</li>
+<li>Use statecharts for non-trivial lifecycles: hierarchical/composite states, orthogonal regions, entry/exit actions, internal transitions, deferred events, history states, timers and final states. Add these features only when they reduce state explosion or clarify semantics.</li>
+<li>Define run-to-completion semantics, event ordering, guard exclusivity/priority and what happens when no transition accepts an event; avoid hidden re-entrant transitions from callbacks.</li>
+<li>Implement with <code>enum</code> + exhaustive transition table, State pattern, or a workflow/state-machine engine. Keep transition policy separate from side-effect execution when retries are possible.</li>
+<li>State <strong>transition invariants</strong> and illegal-transition behavior. Make duplicate commands/events idempotent where delivery can repeat; record command/event IDs when natural idempotency is unavailable.</li>
+<li>Persist current state with a version, transition/audit history and causation metadata. Use optimistic concurrency to prevent two valid transitions from both committing against the same prior state.</li>
+<li>Plan failure semantics: atomic state/action transaction where possible; otherwise use an outbox, compensation or resumable step model. A persisted state must not falsely claim an external side effect completed.</li>
+<li>Test transition tables systematically: every state/event pair, guards at boundaries, terminal states, retries, timeout events and concurrent transitions. Model-based tests are useful for larger charts.</li>
+<li>Classic examples: Order (CREATED → PAID → SHIPPED → DELIVERED / CANCELLED / RETURNED), Payment, Elevator, Vending machine, ATM, Traffic light, Ticket booking (AVAILABLE → HELD → BOOKED).</li>
+</ul>
+<h2 id="part-g-api--interface-design-in-code">PART G: API / Interface Design in Code 🔴</h2>
+<ul>
+<li>Design a minimal, intention-revealing public surface that is difficult to misuse; separate stable contracts from implementation and experimental APIs.</li>
+<li>Method contracts cover input domains, nullability, ownership/aliasing, units, ordering, thread-safety, blocking behavior, idempotency, failure modes and resource lifetime—not just parameter/return types.</li>
+<li>Prefer parameter objects over long lists and distinct methods/types over boolean flags; choose return types that do not expose mutable internals or unnecessarily commit the implementation.</li>
+<li><strong>Builder</strong> for complex construction; <strong>static factory methods</strong> (<code>of</code>, <code>from</code>, <code>valueOf</code>) for named creation, caching or subtype selection.</li>
+<li>Immutability by default; snapshots vs live unmodifiable views; defensive copies at both ingress and egress.</li>
+<li>Use <code>Optional</code> mainly for possibly absent return values; avoid <code>Optional</code> fields/parameters unless a framework or explicit contract justifies them. Never return <code>null</code> from an <code>Optional</code>-returning method.</li>
+<li>Choose a consistent error model (exceptions, result types or domain rejections); define exception taxonomy, retryability and failure atomicity. Preserve causes and never silently swallow failures.</li>
+<li>Validate at trust boundaries and enforce domain invariants inside domain types; nullness annotations/static analysis can augment, not replace, runtime boundary checks.</li>
+<li>Fluent APIs, SPIs and hooks require termination/lifecycle rules, ordering guarantees, re-entrancy/thread-safety policy and exception isolation.</li>
+</ul>
+<h3 id="g1-compatibility-and-evolution">G1. Compatibility and evolution</h3>
+<ul>
+<li>Distinguish <strong>source compatibility, binary compatibility, behavioral compatibility, serialization compatibility and data compatibility</strong>. A change may compile and still break callers through semantics, timing, exceptions, reflection or serialized form.</li>
+<li>Adding an interface method is source/binary sensitive unless a suitable default is used; a default method can still introduce diamond conflicts or behavioral incompatibility. Adding overloads can make existing calls ambiguous or change overload selection after recompilation.</li>
+<li>Avoid exposing implementation classes, mutable collections, concrete async/runtime types and subclass hooks unless willing to support them. Treat public constants, generic bounds, annotations, exception behavior and service-provider contracts as API.</li>
+<li>Deprecate with replacement, rationale, migration example and realistic removal policy; monitor usage before removal. Semantic versioning communicates intent but does not prove compatibility.</li>
+<li>Verify compatibility with API/binary diff tools, consumer/contract tests and representative downstream builds. Version-dependent language/runtime behavior must be checked against the supported Java and framework matrix.</li>
+</ul>
+<h3 id="g2-resource-and-component-lifecycle">G2. Resource and component lifecycle</h3>
+<ul>
+<li>Define ownership and lifecycle explicitly: who starts, stops and closes; whether close is idempotent; behavior before start/after close; shutdown ordering, draining and timeout semantics.</li>
+<li><code>AutoCloseable</code> plus try-with-resources gives lexical ownership, but shared executors, clients and pools often need application-scoped owners rather than per-call closing.</li>
+<li>Prevent listener/callback leaks with registration handles and unsubscribe/close operations; account for partial construction/startup failure and reverse-order cleanup.</li>
+<li><strong>Exception design across layers</strong>: translate low-level exceptions to domain/application exceptions at boundaries (keep the cause); no exceptions for normal control flow; no log-and-rethrow; avoid <code>return</code>/<code>throw</code> in <code>finally</code> masking the original failure</li>
+<li><strong>Exceptions in functional/async code</strong>: checked exceptions vs <code>Function</code>/streams; <code>CompletionException</code>/<code>ExecutionException</code> wrapping and unwrapping; uncaught-exception handlers for executor and virtual threads</li>
+</ul>
+<h2 id="part-h-clean-code--refactoring">PART H: Clean Code &amp; Refactoring 🟡</h2>
+<ul>
+<li>Naming, small functions, one level of abstraction and explicit side effects; optimize for change comprehension rather than arbitrary line-count rules.</li>
+<li><strong>Code smells:</strong> long method, large/god class, long parameter list, primitive obsession, feature envy, data clumps, type switches, shotgun surgery, divergent change, duplicated knowledge, speculative generality and message chains.</li>
+<li><strong>Refactorings:</strong> extract/move method or class, replace conditional with polymorphism, introduce parameter object, replace magic values with types/constants/enums, encapsulate field and replace inheritance with delegation.</li>
+<li>Comments explain intent, constraints and surprising trade-offs; remove comments that merely paraphrase stale code. Keep formatting and package/module structure consistent and dependency direction visible.</li>
+<li>Refactoring changes internal structure while preserving externally observable behavior. First define the observation boundary: outputs, state, exceptions, timing/order, concurrency, persistence, protocols and resource use may all be contractual.</li>
+<li>Build a safety net using characterization tests, production examples, static analysis and observability. Separate a behavior change from structural moves so review and rollback remain clear.</li>
+<li>Make small, compilable steps; use compiler/IDE-supported transformations; keep commits reversible; compare behavior at seams; avoid mixing broad renames, formatting and logic changes.</li>
+<li>For risky migrations use branch by abstraction, parallel implementations, shadow reads/writes, expand–migrate–contract for schemas/protocols and feature flags with owners and removal dates.</li>
+<li>Preserve transactional and concurrency semantics: lock scope/order, publication, callback timing, retries and query count are easy to alter accidentally while “cleaning up.”</li>
+<li>Delete the old path only after equivalence evidence, rollout health and rollback needs are satisfied; document deliberately accepted behavior differences.</li>
+<li>More smells: refused bequest, inappropriate intimacy, middle man, lazy class, temporary field, dead code, flag arguments, parallel inheritance hierarchies, null-check sprawl, comments as deodorant</li>
+<li><strong>Refactoring to patterns</strong>: replace type code with State/Strategy/subclasses, replace null checks with Null Object / Special Case, replace constructor with factory/builder, extract interface, pull up / push down, inline class</li>
+<li><strong>Legacy-code techniques (Feathers)</strong>: sprout/wrap method and class, extract-and-override, dependency-breaking to get code under test; class-level strangler</li>
+<li><strong>Metrics &amp; tooling</strong>: cyclomatic vs cognitive complexity, LCOM/coupling metrics; SpotBugs, Error Prone, PMD, Checkstyle, Sonar and ArchUnit fitness tests as review gates (signals, not targets)</li>
+</ul>
+<h2 id="part-i-testing--testability">PART I: Testing &amp; Testability 🟡</h2>
+<ul>
+<li>Select test scope by feedback and confidence needs: unit, component/module, integration, contract and end-to-end; use a portfolio rather than treating the test pyramid as a fixed quota.</li>
+<li>Design for controllability and observability: dependency injection at nondeterministic/external boundaries, pure domain functions, and abstractions for clock, scheduler, IDs and randomness. Do not introduce interfaces solely to mock every class.</li>
+<li>Test doubles: dummy, stub, fake, spy and mock; prefer state/result assertions and realistic fakes where interaction assertions would couple tests to implementation.</li>
+<li>TDD (red–green–refactor) is useful for contract discovery and small steps, but does not replace architecture, exploratory tests or integration evidence.</li>
+<li>Partition input domains; test boundary values, invalid inputs, exceptional paths, invariants and metamorphic relations. Avoid duplicating implementation logic in expected values.</li>
+<li><strong>Property-based testing:</strong> generate broad examples from constrained domains, shrink failures and assert algebraic/domain properties such as round trips, monotonicity, idempotence and conservation.</li>
+<li><strong>Model-based/stateful testing:</strong> compare commands and observed state against a simpler reference model; valuable for state machines, caches and concurrent data structures.</li>
+<li><strong>Mutation testing:</strong> assess whether tests detect plausible code faults; inspect surviving mutants rather than chasing a universal score.</li>
+<li><strong>Contract/compatibility testing:</strong> run the same behavioral suite against all implementations/providers and maintain consumer/provider expectations for evolving boundaries.</li>
+<li><strong>Concurrency testing:</strong> coordinate starts with barriers/latches, repeat under varied schedules, assert invariants and use stress/model-checking tools; <code>sleep</code> is not synchronization.</li>
+<li><strong>Persistence testing:</strong> use representative database semantics for transaction/isolation/query behavior; detect N+1 and query-count regressions; rollbacks in test harnesses can hide commit-time failures.</li>
+<li><strong>Async/reactive testing:</strong> virtual/control schedulers and time, verify demand/cancellation/terminal signals, avoid blocking event loops, and test overload policy.</li>
+<li>Track flaky tests as defects; capture seed/schedule/environment, quarantine only with an owner and deadline, and keep hermetic tests independent of order, wall clock and shared mutable fixtures.</li>
+<li><strong>Test structure</strong>: Arrange–Act–Assert / Given–When–Then, one behavior per test, intention-revealing names, FIRST (fast, isolated, repeatable, self-validating, timely)</li>
+<li><strong>Test data</strong>: test data builders / object mothers, deterministic IDs and <code>Clock</code>, no shared mutable fixtures</li>
+<li><strong>Mocking discipline (Mockito)</strong>: don't mock types you don't own (wrap behind an adapter and integration-test it), don't mock value objects, avoid over-specified <code>verify</code>, strict stubs, argument captors</li>
+<li><strong>Real-dependency tests</strong>: Testcontainers (DB, Kafka, Redis); Spring test slices (<code>@WebMvcTest</code>, <code>@DataJpaTest</code>) vs full context; context-caching cost</li>
+<li><strong>Coverage metrics</strong>: line vs branch vs mutation score; use coverage to find gaps, not as a quality target</li>
+</ul>
+<h2 id="part-j-domain-driven-design-tactical--strategic">PART J: Domain-Driven Design (tactical + strategic) 🟡</h2>
+<h3 id="j1-tactical-modeling-and-aggregate-correctness">J1. Tactical modeling and aggregate correctness</h3>
+<ul>
+<li>Build a <strong>ubiquitous language</strong> with domain experts; reflect distinctions, constraints and lifecycle terms in code and tests rather than translating everything into generic CRUD vocabulary.</li>
+<li><strong>Entities</strong> have continuity/identity; <strong>Value Objects</strong> are immutable, validated and equal by value (<code>Money</code>, <code>Address</code>, <code>DateRange</code>). Define business identity separately from storage identifiers.</li>
+<li>An <strong>aggregate</strong> is a transactional consistency boundary, not an object graph to load eagerly. Only the root is referenced across aggregates; root methods enforce invariants and emit facts after valid transitions.</li>
+<li>Design aggregates from true immediate invariants and contention needs. Keep cross-aggregate rules eventually consistent where business permits, using reservations, sagas/process managers or compensating actions rather than oversized transactions.</li>
+<li>Make commands atomic and intention-revealing; include expected version/idempotency key where concurrent duplication matters. Protect against stale decisions with optimistic version checks.</li>
+<li>Domain events express past-tense facts. Decide event identity, ordering, schema evolution and publication point; use an outbox/transactional handoff when database state and message publication must not diverge.</li>
+<li>Domain services contain stateless domain policy that belongs to no entity/value object; application services orchestrate use cases, authorization, transaction boundaries and ports without absorbing domain rules.</li>
+<li>Repositories expose aggregate-oriented operations and domain terminology, not an unrestricted query DSL; factories establish valid aggregates when construction is non-trivial.</li>
+<li>Use Specification for composable domain predicates only when it clarifies language/reuse; do not force infrastructure query concerns into every domain rule.</li>
+<li><strong>Event sourcing in code</strong> 🟢: rebuild aggregate state by folding events; separate command handling from <code>apply</code>; snapshots; event upcasting/versioning; projections; when not to use it</li>
+<li><strong>CQRS at class level</strong>: command model guarding invariants vs denormalized read models/projections; CQS → CQRS progression; eventual consistency of the read side</li>
+</ul>
+<h3 id="j2-strategic-ddd-and-context-maps">J2. Strategic DDD and context maps</h3>
+<ul>
+<li>Identify <strong>bounded contexts</strong> by language/model boundaries and business capability, not by table or UI screen. The same word may deliberately have different models in different contexts.</li>
+<li>Classify subdomains as core, supporting or generic to guide investment and buy/build choices.</li>
+<li>Build a <strong>context map</strong> that names upstream/downstream direction and integration relationship: partnership, shared kernel, customer–supplier, conformist, anti-corruption layer, open-host service/published language and separate ways.</li>
+<li>An anti-corruption layer translates semantics and failure models; it is not merely a field mapper. Avoid a canonical enterprise model that couples independent contexts.</li>
+<li>Align team ownership and deployment boundaries where useful, but do not assume every bounded context requires a microservice. Start with explicit modules when distributed-system costs are unjustified.</li>
+<li>Evaluate model evolution across context boundaries: compatibility, event/API versioning, replay, migration ownership and how upstream changes reach downstream consumers.</li>
+<li>Discovery techniques: Event Storming (big-picture → process → design level) and domain storytelling to find aggregates, commands, policies and context boundaries</li>
+</ul>
+<h2 id="part-k-persistence--data-modeling-in-lld">PART K: Persistence &amp; Data Modeling in LLD 🟡</h2>
+<ul>
+<li>Map domain needs to relational structures: keys and constraints, 1:1/1:N/M:N join tables, value-object columns and inheritance choices (single table, joined, table-per-class). Treat database constraints as a final integrity boundary, not a substitute for domain validation.</li>
+<li>A JPA <strong>persistence context</strong> is an identity map/unit of work: one managed instance per entity identity in a context, lifecycle states (new/transient, managed, detached, removed), dirty checking and write-behind until flush.</li>
+<li>Distinguish <code>persist</code>, <code>merge</code> (returns/manages a copied state; the argument remains detached), remove, detach/clear and refresh. Understand cascades separately from database cascade rules; use orphan removal only when child ownership is exclusive.</li>
+<li>Flush synchronizes pending changes but is not a commit; it may occur before queries or at transaction completion. Constraint failures can therefore surface earlier or later than the repository call that changed state.</li>
+<li>Lazy relationships often use proxies/collection wrappers and require an open context to initialize. Do not solve <code>LazyInitializationException</code> with blanket eager loading or by leaking persistence entities through API layers.</li>
+<li>Prevent N+1 with use-case-specific fetch joins/entity graphs, projections or batching; measure generated SQL, cardinality explosion and pagination behavior. <code>JOIN FETCH</code> is not universally correct.</li>
+<li>Define transaction boundaries around application use cases. Understand propagation, rollback rules, read-only hints and the self-invocation/proxy limitations of declarative transaction frameworks.</li>
+<li>Know isolation anomalies relevant to the invariant: lost update, dirty/non-repeatable reads, phantoms and write skew. Database/JPA/provider behavior varies; test the actual supported stack.</li>
+<li>Use optimistic locking (<code>@Version</code>) for conflict detection and deliberate retry/merge policy; pessimistic locking for justified contention with lock order, scope and timeout. A retry must not duplicate non-transactional side effects.</li>
+<li>Entity equality/hash design must handle generated IDs, proxies and mutable lifecycle. Avoid mutable associations and generated identifiers in hash keys; document equality scope.</li>
+<li>Bulk JPQL/SQL updates bypass managed-object state and callbacks; clear/refresh or isolate the context to avoid stale entities. Native queries and database triggers similarly require explicit synchronization assumptions.</li>
+<li>Repositories operate on aggregate roots; use DTO/projection query models for reporting rather than loading and traversing huge aggregates. Provide in-memory implementations only when their semantics match the contract being tested.</li>
+<li>Index for actual predicates, joins, ordering and selectivity; inspect plans. Use a transactional outbox/CDC when committed domain changes must reliably reach messaging infrastructure.</li>
+<li>Schema evolution uses backward-compatible expand–migrate–contract steps across mixed application versions; account for defaults, backfills, locking and rollback.</li>
+<li>Never hold a DB transaction (and its pooled connection) across remote calls or user think-time; split into short transactions + outbox/saga; size connection pools against database limits </li>
+<li><strong>ID strategies</strong>: sequence vs identity (Hibernate IDENTITY disables JDBC insert batching), UUIDv4 vs UUIDv7 index locality, natural vs surrogate keys</li>
+<li><strong>Pagination in repository APIs</strong>: offset vs keyset/seek, stable unique sort keys, <code>Page</code> (count query) vs <code>Slice</code></li>
+<li><strong>Soft delete &amp; auditing</strong>: <code>deleted_at</code> vs unique constraints and queries; audit fields / Envers; temporal / effective-dated tables</li>
+</ul>
+<h2 id="part-l-application-architecture-in-code">PART L: Application Architecture in Code 🟡</h2>
+<ul>
+<li><strong>Layered:</strong> controller → service → repository → DB</li>
+<li><strong>Hexagonal (ports &amp; adapters)</strong> / <strong>Clean architecture</strong>: domain at the center, dependency rule</li>
+<li>DTOs vs domain models vs persistence entities; mappers</li>
+<li><strong>Dependency injection</strong> (constructor injection, Spring IoC), avoiding service locator</li>
+<li>Package structure: by feature/module; module boundaries (Java modules, Gradle modules)</li>
+<li>Configuration management in code; profiles</li>
+<li>Event-driven in-process design (event bus / observer)</li>
+<li>Cross-cutting concerns: logging, metrics, tracing, auth (AOP / decorators / filters)</li>
+<li><strong>Spring IoC specifics</strong>: bean scopes (singleton/prototype/request) and injecting a narrower scope into a wider one; lifecycle callbacks; JDK vs CGLIB proxies and what proxy-based AOP cannot intercept (self-calls, private/final methods); circular dependencies as a smell</li>
+<li><strong>Web layer in code</strong>: thin controllers, request-DTO validation (Bean Validation), centralized exception → error mapping (<code>@ControllerAdvice</code>, RFC 9457 Problem Details)</li>
+<li><strong>Modular monolith</strong>: enforce boundaries with package-private APIs, JPMS/Gradle modules, ArchUnit or Spring Modulith; vertical-slice vs layer-first packaging</li>
+</ul>
+<h2 id="part-m-extensibility--configurability--the-main-thing-lld-interviewers-probe">PART M: Extensibility &amp; Configurability 🔴 (the main thing LLD interviewers probe)</h2>
+<ul>
+<li>Identify <strong>axes of change</strong> in requirements (pricing rules, payment methods, notification channels, eviction policies, vehicle types)</li>
+<li>Strategy / plugin / rule engine to add new behavior without modifying existing code</li>
+<li>Factory + registry for runtime selection</li>
+<li>Config-driven behavior; feature flags in code</li>
+<li>Hooks / template methods for frameworks</li>
+<li>Versioning domain rules (effective dates)</li>
+<li>Answering follow-ups like &quot;add a new vehicle type&quot;, &quot;support a new payment method&quot;, &quot;make the eviction policy pluggable&quot;</li>
+<li>Multi-tenant / multi-market variation in code: tenant or market context, per-tenant strategy and config resolution, data-access isolation (e.g. Walmart US/MX/CA, Sam's Club)</li>
+</ul>
+<h2 id="part-n-machine-coding-round-skills--common-at-indianus-product-companies-walmart-uber-flipkart-swiggy-atlassian">PART N: Machine-Coding Round Skills 🔴 (common at Indian/US product companies, Walmart, Uber, Flipkart, Swiggy, Atlassian)</h2>
+<ul>
+<li>90–120 min: <strong>working, runnable, modular code</strong> with in-memory storage</li>
+<li>Time plan: requirements (10) → models/interfaces (15) → core flow (45) → extensions + tests/demo (20) → buffer (10)</li>
+<li>Driver/<code>main</code> demo or tests showing flows; meaningful console output</li>
+<li>Handle invalid inputs &amp; edge cases; custom exceptions</li>
+<li>Clean package structure (<code>model</code>, <code>service</code>, <code>repository</code>, <code>strategy</code>, <code>exception</code>)</li>
+<li>Prioritize: correctness → extensibility → concurrency → polish</li>
+<li>Explain the design while coding; be ready for live extension requests</li>
+<li>Input-driven harness: parse commands from stdin/file into Command objects (Flipkart/Swiggy style); exact output format; reject bad commands without crashing the run</li>
+<li>Ruthless scoping: list MVP vs stretch features up front; keep code compiling at every step; checkpoint commits; stub external services with in-memory fakes; JDK only unless frameworks are allowed</li>
+<li>Progressive multi-level rounds (CodeSignal style): pick data structures that survive later levels — see <code>interview-guide/03</code> §1</li>
+</ul>
+<h2 id="part-o-java-specific-knowledge-for-lld">PART O: Java-Specific Knowledge for LLD 🟡</h2>
+<h3 id="o1-language-and-core-libraries">O1. Language and core libraries</h3>
+<ul>
+<li>Records (immutable data-carrier semantics, shallow immutability), sealed hierarchies and pattern matching; exact availability and preview/final status depend on the target JDK—state the baseline instead of saying “modern Java.”</li>
+<li>Enums with fields/behavior; <code>EnumMap</code>/<code>EnumSet</code>; interfaces with default/static/private methods; functional interfaces, lambdas and method references.</li>
+<li>Streams: laziness, non-interference, encounter order, collector characteristics, parallel-stream hazards and when a loop is clearer.</li>
+<li>Collections choice and complexity; immutable snapshots vs unmodifiable views; <code>Comparable</code> vs <code>Comparator</code>; equality/hashing with records and inheritance.</li>
+<li>Exceptions, suppressed exceptions and try-with-resources; <code>AutoCloseable</code> ownership; <code>java.time</code> (<code>Instant</code>, local types, zones, <code>Duration</code>, <code>Clock</code>) for booking/scheduling correctness.</li>
+<li>Generics/type erasure, bridge methods, reflection limits, heap pollution and varargs safety; concurrency utilities from Part E.</li>
+<li><strong>Money</strong>: <code>BigDecimal</code> (construct via String/<code>valueOf</code>; scale-sensitive <code>equals</code> vs <code>compareTo</code>; explicit <code>RoundingMode</code>, HALF_EVEN), <code>long</code> minor units, currency in a value object, allocating remainders across splits</li>
+<li><strong>Boxing &amp; equality pitfalls</strong>: <code>Integer</code> cache (−128..127) and <code>==</code>, NPE on unboxing, <code>Map&lt;Long,…&gt;.get(intKey)</code> miss, <code>String ==</code> vs <code>equals</code></li>
+<li><strong>Serialization</strong>: <code>Serializable</code> hazards (<code>serialVersionUID</code>, <code>readResolve</code> for singletons, gadget-chain security); prefer explicit DTOs and Jackson with records / immutable deserialization</li>
+</ul>
+<h3 id="o2-jvm-execution-and-optimization">O2. JVM execution and optimization</h3>
+<ul>
+<li>Source → bytecode/class files → class loading/linking (verification, preparation, resolution) → initialization → interpretation/JIT compilation. Know class-loader identity, parent delegation and metaspace implications.</li>
+<li>HotSpot and other JVMs may tier compilation, inline, devirtualize, scalar-replace and eliminate allocations/locks when semantics permit. These are implementation-dependent optimizations, not language guarantees.</li>
+<li>Understand warm-up, profiling/speculation, uncommon traps and deoptimization. Avoid reasoning from one microbenchmark or assuming source-level allocation equals heap allocation.</li>
+<li>Reflection, method handles, dynamic proxies, generated bytecode and native images have different startup/throughput/compatibility trade-offs; feature details vary by JDK/runtime.</li>
+</ul>
+<h3 id="o3-memory-and-garbage-collection">O3. Memory and garbage collection</h3>
+<ul>
+<li>Reason about heap generations/regions, thread stacks, metaspace, code cache, direct/native buffers and mapped memory. “Heap looks fine” does not rule out native-memory exhaustion.</li>
+<li>GC correctness is automatic reclamation of unreachable managed objects, not automatic resource management. Strong/soft/weak/phantom references and finalization/cleaner behavior require careful lifecycle design.</li>
+<li>Compare collectors by supported JDK/runtime, latency, throughput, footprint, allocation rate, live-set size and pause goals; do not present one collector as universally best.</li>
+<li>Recognize allocation pressure, promotion, humongous/large objects, remembered-set/card costs and memory leaks caused by reachable caches, listeners, thread-locals, class loaders or queues.</li>
+</ul>
+<h3 id="o4-diagnosis-and-measurement">O4. Diagnosis and measurement</h3>
+<ul>
+<li>Start from symptoms and preserve evidence: application/GC logs, metrics, JFR or equivalent recordings, thread dumps, heap histograms/dumps, class-loader statistics, native memory tracking and OS/container signals.</li>
+<li>CPU: profile samples and allocation together; distinguish hot code, lock contention, safepoints and GC CPU. Latency: use percentiles and coordinated-overload-aware load generation, not averages alone.</li>
+<li>Hangs: inspect multiple thread dumps for deadlock, parked threads, pool starvation and blocked external calls. Memory: separate leak, high allocation rate, undersized heap and native growth before tuning.</li>
+<li>Benchmark with a harness such as JMH to control warm-up, dead-code elimination, constant folding and forks. Production-like workload evidence outranks intuition.</li>
+</ul>
+<h2 id="part-p-senior--lead--architect-lld-topics">PART P: Senior / Lead / Architect LLD Topics 🟢</h2>
+<h3 id="p1-libraries-frameworks-and-evolution">P1. Libraries, frameworks and evolution</h3>
+<ul>
+<li>Design libraries/SDKs with the smallest stable API, explicit compatibility policy and automated source/binary/API checks. Consider behavioral, serialization, wire and data compatibility—not semantic version numbers alone.</li>
+<li>Frameworks need inversion of control, constrained extension points (SPI/<code>ServiceLoader</code>, templates/plugins), deterministic discovery/order and a lifecycle contract for initialize/start/stop/close, partial failure and hot reload/unload if promised.</li>
+<li>Evolve with deprecation telemetry, adapters, branch by abstraction and staged migrations. Version domain rules by effective time when old/new behavior must coexist; make rollback and stored-data compatibility explicit.</li>
+<li>Modularize by coherent capability and stable dependency direction; detect cycles and accidental API exposure. Distinguish compile-time modules/packages from deployable and team ownership boundaries.</li>
+</ul>
+<h3 id="p2-resources-resilience-and-operability">P2. Resources, resilience and operability</h3>
+<ul>
+<li>Model ownership and budgets for threads, connections, file descriptors, sockets, direct memory, queues and caches. Use bounded concurrency/queues, admission control and deterministic cleanup; graceful shutdown stops intake, drains bounded work and then cancels.</li>
+<li>Resilience patterns (timeouts/deadlines, retries with jitter, circuit breakers, bulkheads, rate limits and fallbacks) compose into a policy; calculate retry amplification and keep idempotency boundaries explicit.</li>
+<li>Observability is part of the contract: structured logs without secrets, correlation/trace context, metrics with controlled cardinality, traces around meaningful boundaries and diagnostics for rejected/cancelled work.</li>
+</ul>
+<h3 id="p3-security-and-privacy-by-design">P3. Security and privacy by design</h3>
+<ul>
+<li>Define trust boundaries and threat model; validate syntax and domain authorization separately. Enforce authorization at the operation/resource boundary, prevent confused-deputy behavior and default to least privilege.</li>
+<li>Avoid injection through parameterized APIs and context-appropriate output encoding; handle deserialization, path traversal, SSRF and archive/resource limits according to exposed inputs.</li>
+<li>Keep secrets out of code/logs, use managed rotation and short-lived credentials where available; classify/minimize sensitive data, set retention/deletion rules and avoid leaking it through exceptions, metrics or traces.</li>
+<li>Treat dependencies/plugins as supply-chain and code-execution boundaries: pin/verify artifacts, minimize permissions, sandbox only where the platform genuinely enforces it and maintain an upgrade response path.</li>
+</ul>
+<h3 id="p4-performance-and-capacity">P4. Performance and capacity</h3>
+<ul>
+<li>Start with SLO/workload and measurement. Model latency distributions, throughput, concurrency, queueing, contention, allocation, I/O and downstream limits before choosing caches, pools or parallelism.</li>
+<li>Prefer algorithm/data-access improvements, batching and reduced round trips; caches need ownership, bounds, eviction, freshness, stampede control and failure policy. Object pooling is usually justified only for measured expensive/scarce resources.</li>
+<li>Apply backpressure and load shedding before saturation; capacity tests include steady load, bursts, skew, failure/recovery and resource leakage over time.</li>
+</ul>
+<h3 id="p5-design-review-and-governance">P5. Design review and governance</h3>
+<ul>
+<li>Review contracts, invariants, failure/concurrency semantics, dependency direction, lifecycle/resources, security, test evidence, operability and change scenarios—not pattern count.</li>
+<li>Use architecture rules/static analysis where they encode meaningful boundaries; exceptions need rationale and expiry. Track design debt and migration state as owned work.</li>
+<li>For Staff+ critique, identify coupling and missing abstractions, but also accidental complexity, oversized extension points, concurrency hazards, data/query implications and an incremental path from current to target design.</li>
+</ul>
+<hr />
+<h2 id="topic-summary-by-role">Topic Summary by Role</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Area</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A–C</td>
+<td>OOP, principles, UML</td>
+<td style="text-align:center">✅✅✅</td>
+<td style="text-align:center">✅✅✅</td>
+<td style="text-align:center">✅✅</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Design patterns</td>
+<td style="text-align:center">✅✅✅</td>
+<td style="text-align:center">✅✅✅</td>
+<td style="text-align:center">✅✅✅</td>
+</tr>
+<tr>
+<td>E–F</td>
+<td>Concurrency, state machines</td>
+<td style="text-align:center">✅✅</td>
+<td style="text-align:center">✅✅✅</td>
+<td style="text-align:center">✅✅</td>
+</tr>
+<tr>
+<td>G–I</td>
+<td>API design, clean code, testing</td>
+<td style="text-align:center">✅✅</td>
+<td style="text-align:center">✅✅✅</td>
+<td style="text-align:center">✅✅✅</td>
+</tr>
+<tr>
+<td>J–L</td>
+<td>DDD, persistence, app architecture</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅✅</td>
+<td style="text-align:center">✅✅✅</td>
+</tr>
+<tr>
+<td>M–N</td>
+<td>Extensibility, machine coding</td>
+<td style="text-align:center">✅✅✅</td>
+<td style="text-align:center">✅✅</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Java specifics</td>
+<td style="text-align:center">✅✅</td>
+<td style="text-align:center">✅✅</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Libraries, frameworks, reviews</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">✅✅</td>
+<td style="text-align:center">✅✅✅</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+<nav class="pn"><span></span><span></span></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#part-a-object-oriented-fundamentals">PART A: Object-Oriented Fundamentals 🔴</a></li><li class="l3"><a href="#a1-object-contracts-and-valid-representations">A1. Object contracts and valid representations</a></li><li class="l3"><a href="#a2-subtyping-and-variance">A2. Subtyping and variance</a></li><li class="l2"><a href="#part-b-design-principles">PART B: Design Principles 🔴</a></li><li class="l3"><a href="#b1-solid">B1. SOLID</a></li><li class="l3"><a href="#b2-other-core-principles">B2. Other core principles</a></li><li class="l3"><a href="#b3-grasp-responsibility-assignment">B3. GRASP (responsibility assignment) 🟡</a></li><li class="l2"><a href="#part-c-modeling--uml">PART C: Modeling &amp; UML 🔴</a></li><li class="l2"><a href="#part-d-design-patterns--details-in-02-design-patterns-catalogmd-java-snippets-for-the-most-used-patterns">PART D: Design Patterns 🔴 (details in 02-design-patterns-catalog.md; Java snippe</a></li><li class="l2"><a href="#part-e-concurrency-in-lld--sse-must-handle-make-it-thread-safe">PART E: Concurrency in LLD 🟡 (SSE must handle &quot;make it thread-safe&quot;)</a></li><li class="l3"><a href="#e1-java-memory-model-and-publication">E1. Java Memory Model and publication</a></li><li class="l3"><a href="#e2-synchronization-atomicity-and-correctness">E2. Synchronization, atomicity and correctness</a></li><li class="l3"><a href="#e3-correctness-specifications-and-progress">E3. Correctness specifications and progress</a></li><li class="l3"><a href="#e4-task-execution-cancellation-and-structured-lifetimes">E4. Task execution, cancellation and structured lifetimes</a></li><li class="l3"><a href="#e5-reactive-and-asynchronous-design">E5. Reactive and asynchronous design</a></li><li class="l3"><a href="#e6-verification-and-operations">E6. Verification and operations</a></li><li class="l2"><a href="#part-f-state-machines--workflow-modeling">PART F: State Machines &amp; Workflow Modeling 🔴</a></li><li class="l2"><a href="#part-g-api--interface-design-in-code">PART G: API / Interface Design in Code 🔴</a></li><li class="l3"><a href="#g1-compatibility-and-evolution">G1. Compatibility and evolution</a></li><li class="l3"><a href="#g2-resource-and-component-lifecycle">G2. Resource and component lifecycle</a></li><li class="l2"><a href="#part-h-clean-code--refactoring">PART H: Clean Code &amp; Refactoring 🟡</a></li><li class="l2"><a href="#part-i-testing--testability">PART I: Testing &amp; Testability 🟡</a></li><li class="l2"><a href="#part-j-domain-driven-design-tactical--strategic">PART J: Domain-Driven Design (tactical + strategic) 🟡</a></li><li class="l3"><a href="#j1-tactical-modeling-and-aggregate-correctness">J1. Tactical modeling and aggregate correctness</a></li><li class="l3"><a href="#j2-strategic-ddd-and-context-maps">J2. Strategic DDD and context maps</a></li><li class="l2"><a href="#part-k-persistence--data-modeling-in-lld">PART K: Persistence &amp; Data Modeling in LLD 🟡</a></li><li class="l2"><a href="#part-l-application-architecture-in-code">PART L: Application Architecture in Code 🟡</a></li><li class="l2"><a href="#part-m-extensibility--configurability--the-main-thing-lld-interviewers-probe">PART M: Extensibility &amp; Configurability 🔴 (the main thing LLD interviewers p</a></li><li class="l2"><a href="#part-n-machine-coding-round-skills--common-at-indianus-product-companies-walmart-uber-flipkart-swiggy-atlassian">PART N: Machine-Coding Round Skills 🔴 (common at Indian/US product companies, Wa</a></li><li class="l2"><a href="#part-o-java-specific-knowledge-for-lld">PART O: Java-Specific Knowledge for LLD 🟡</a></li><li class="l3"><a href="#o1-language-and-core-libraries">O1. Language and core libraries</a></li><li class="l3"><a href="#o2-jvm-execution-and-optimization">O2. JVM execution and optimization</a></li><li class="l3"><a href="#o3-memory-and-garbage-collection">O3. Memory and garbage collection</a></li><li class="l3"><a href="#o4-diagnosis-and-measurement">O4. Diagnosis and measurement</a></li><li class="l2"><a href="#part-p-senior--lead--architect-lld-topics">PART P: Senior / Lead / Architect LLD Topics 🟢</a></li><li class="l3"><a href="#p1-libraries-frameworks-and-evolution">P1. Libraries, frameworks and evolution</a></li><li class="l3"><a href="#p2-resources-resilience-and-operability">P2. Resources, resilience and operability</a></li><li class="l3"><a href="#p3-security-and-privacy-by-design">P3. Security and privacy by design</a></li><li class="l3"><a href="#p4-performance-and-capacity">P4. Performance and capacity</a></li><li class="l3"><a href="#p5-design-review-and-governance">P5. Design review and governance</a></li><li class="l2"><a href="#topic-summary-by-role">Topic Summary by Role</a></li></ul></aside>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/items.js"></script>
+<script src="../../../assets/pages.js"></script>
+<script src="../../../assets/app.js"></script>
+</body></html>

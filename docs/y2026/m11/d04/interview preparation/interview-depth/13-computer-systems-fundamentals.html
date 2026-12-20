@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computer Systems Fundamentals — Causal Interview Depth · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for Computer Systems Fundamentals — Causal Interview Depth.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="interview-depth/13-computer-systems-fundamentals.html" data-root="../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html" class="active">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../index.html">Home</a> › Interview Depth &amp; Specialist Tracks</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><h1 id="computer-systems-fundamentals--causal-interview-depth">Computer Systems Fundamentals — Causal Interview Depth</h1>
+<p><a href="index.html">Depth index</a> · <a href="03-sql-interview-track.html">SQL interview track</a> · <a href="04-shell-and-linux-track.html">Shell and Linux track</a> · <a href="../handbook/02-hld/02-networking-and-api-design.html">HLD networking</a> · <a href="../handbook/02-hld/03-storage-and-databases.html">HLD storage</a> · <a href="12-java-concurrency-and-software-design-depth.html">Java concurrency and software-design depth</a> · <a href="../sources/dsa/04-java-templates.html">Java coding templates</a></p>
+<h2 id="outcome-and-answer-standard">Outcome and answer standard</h2>
+<p>This page is about <strong>causal chains</strong>, not vocabulary. A strong systems answer crosses boundaries:</p>
+<blockquote>
+<p>source code → runtime → CPU and memory → kernel → network or storage → remote service → evidence</p>
+</blockquote>
+<p>For every mechanism, be able to answer:</p>
+<ol>
+<li><strong>What state exists, and who owns it?</strong> Process, kernel, filesystem, database, runtime, or remote peer?</li>
+<li><strong>What event causes a transition?</strong> Instruction, syscall, interrupt, page fault, packet, log flush, lock release?</li>
+<li><strong>What can block, queue, copy, cache, or persist?</strong></li>
+<li><strong>What remains true after a thread, process, machine, or network failure?</strong></li>
+<li><strong>What measurement would distinguish competing explanations?</strong></li>
+</ol>
+<p>Use Linux and a conventional relational database as concrete models, but label implementation-dependent details. POSIX is an interface family, not a guarantee that every Unix, filesystem, CPU, JVM, or database behaves identically.</p>
+<h3 id="tracked-objectives">Tracked objectives</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Explain a request from an application call through kernel, network, database, and durable storage.</li>
+<li class="task"><input type="checkbox" class="chk"> Distinguish execution time from runnable wait, blocked wait, page-fault time, network time, and storage time.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain caches by naming the cached object, lookup key, invalidation rule, miss path, and owner.</li>
+<li class="task"><input type="checkbox" class="chk"> Separate visibility, atomicity, ordering, and durability instead of treating them as synonyms.</li>
+<li class="task"><input type="checkbox" class="chk"> Diagnose with a hypothesis tree and correlated evidence rather than a command list.</li>
+<li class="task"><input type="checkbox" class="chk"> State which claims are Linux-, architecture-, filesystem-, database-, or runtime-specific.</li>
+</ul>
+<hr />
+<h2 id="1-cpu-privilege-kernel-entry-and-execution-units">1. CPU privilege, kernel entry, and execution units</h2>
+<h3 id="11-user-mode-and-kernel-mode-are-protection-states">1.1 User mode and kernel mode are protection states</h3>
+<p>Application code normally executes in <strong>user mode</strong>: it can compute on mapped memory but cannot directly program devices, install page tables, or access arbitrary physical memory. The kernel executes privileged instructions in <strong>kernel mode</strong> and mediates shared resources.</p>
+<p>The important consequence is not merely “two modes.” It is this chain:</p>
+<ol>
+<li>Application needs an operation it cannot perform directly, such as reading a socket.</li>
+<li>It places a syscall number and arguments according to the platform ABI.</li>
+<li>A syscall instruction transfers control through a predefined kernel entry point and changes privilege.</li>
+<li>The kernel validates pointers, permissions, and object state; it may complete immediately or block the thread.</li>
+<li>The kernel returns a value or error and restores user execution state.</li>
+</ol>
+<p>A <strong>mode switch</strong> changes privilege; a <strong>context switch</strong> changes the running thread or process. A syscall can enter and leave the kernel without switching to another thread. Conversely, scheduling can switch between tasks while kernel code is running. Do not use the terms interchangeably.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Explain why a function call to a language library is not necessarily a syscall.</li>
+<li class="task"><input type="checkbox" class="chk"> Give one syscall that usually completes without blocking and one that may sleep.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain why batching I/O can help even when raw syscall overhead is not the largest cost.</li>
+</ul>
+<h3 id="12-syscalls-interrupts-traps-and-faults">1.2 Syscalls, interrupts, traps, and faults</h3>
+<p>Terminology varies by architecture and textbook, so classify by <strong>source</strong> and <strong>timing</strong>:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Relative to current instruction</th>
+<th>Typical source</th>
+<th>Example</th>
+<th>Kernel response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System call</td>
+<td>Synchronous, intentional</td>
+<td>Running program</td>
+<td><code>read</code>, <code>mmap</code>, <code>futex</code></td>
+<td>Validate and perform a requested service</td>
+</tr>
+<tr>
+<td>Exception / trap</td>
+<td>Synchronous</td>
+<td>Current instruction</td>
+<td>breakpoint, invalid opcode</td>
+<td>Debug, signal, emulate, or terminate</td>
+</tr>
+<tr>
+<td>Fault</td>
+<td>Synchronous and potentially recoverable</td>
+<td>Current memory access</td>
+<td>not-present or write-protection page fault</td>
+<td>Resolve and retry instruction, or signal failure</td>
+</tr>
+<tr>
+<td>Hardware interrupt</td>
+<td>Asynchronous</td>
+<td>Device or timer</td>
+<td>NIC completion, timer tick</td>
+<td>Acknowledge device, record work, wake tasks</td>
+</tr>
+</tbody>
+</table></div>
+<p>“Trap” is overloaded: some sources use it for all synchronous exceptions, others for a specific exception class. Define your usage. A page fault does not imply disk I/O: it may allocate a zero-filled page, establish a mapping to an already cached file page, or perform copy-on-write.</p>
+<p>Interrupt handling is split so urgent work is short; deferred kernel work processes packets or completions later. An interrupt may make a blocked thread runnable, but the scheduler still decides when that thread runs.</p>
+<h3 id="13-processes-threads-and-scheduling">1.3 Processes, threads, and scheduling</h3>
+<p>A <strong>process</strong> is a resource and protection container: virtual address space, credentials, signal dispositions, and a descriptor table. A <strong>thread</strong> is a schedulable execution stream with its own registers, stack, instruction pointer, and scheduling state; threads in one process usually share address space and descriptors.</p>
+<p>A useful thread-state chain is:</p>
+<pre><code class="language-text">running --preempt/yield--&gt; runnable --dispatch--&gt; running
+running --wait for I/O/lock/page--&gt; sleeping --event--&gt; runnable
+</code></pre>
+<p>Latency can grow while a thread is:</p>
+<ul>
+<li><strong>running</strong>: CPU instructions, kernel work, serialization, encryption;</li>
+<li><strong>runnable but not running</strong>: CPU contention, quota throttling, priority effects;</li>
+<li><strong>sleeping interruptibly</strong>: socket data, timer, mutex/futex, queue condition;</li>
+<li><strong>waiting in uninterruptible kernel work</strong> on Linux: commonly some I/O paths;</li>
+<li><strong>paused by a runtime</strong>: garbage collection or safepoint, even if the OS itself is healthy.</li>
+</ul>
+<p>Schedulers balance fairness, priority, affinity, cache locality, and throughput. More runnable threads than effective CPUs creates queueing and context switches. More threads can still help I/O-bound work, but cannot create CPU capacity. Container CPU quotas can produce throttling even when host-wide CPU appears available.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Given low CPU utilization and high latency, ask whether the thread is sleeping or runnable before saying “not CPU.”</li>
+<li class="task"><input type="checkbox" class="chk"> Explain why p99 can rise when average CPU remains stable.</li>
+<li class="task"><input type="checkbox" class="chk"> Distinguish process isolation from thread isolation after a bad pointer or memory corruption.</li>
+</ul>
+<h3 id="14-cpu-cache-hierarchy-coherence-and-hardware-ordering">1.4 CPU cache hierarchy, coherence, and hardware ordering</h3>
+<p>A typical core searches registers, private L1 caches, a larger L2, a last-level cache that may be shared, and finally memory; topology, inclusivity and ownership vary by CPU. Data moves in <strong>cache-line</strong> units, so access pattern matters even when the algorithmic operation count is unchanged:</p>
+<pre><code class="language-text">load/store -&gt; L1 lookup -&gt; lower cache(s) -&gt; coherence/interconnect -&gt; memory
+                         \-&gt; miss handling can overlap with other independent work
+</code></pre>
+<ul>
+<li><strong>Temporal and spatial locality</strong> make recently used and nearby bytes cheaper to access. Pointer chasing, large working sets and unpredictable access defeat prefetching and increase miss latency.</li>
+<li>Stores commonly acquire a line in an exclusive/modified coherence state and become visible to other cores through coherence traffic; exact write-back/write-through and allocation policies are implementation-specific.</li>
+<li>A MESI-like <strong>cache coherence</strong> protocol keeps cores from indefinitely using incompatible cached values for one location. Coherence is per location/cache line; it does not make a multi-location invariant atomic, impose the language-level order a program needs, or replace synchronization.</li>
+<li><strong>False sharing</strong> occurs when threads update independent variables on the same line. Ownership repeatedly moves between cores, causing invalidations and stalls even though there is no logical data sharing. Confirm it with line-level contention/coherence counters or a controlled layout experiment before padding; padding can waste cache and change object layout.</li>
+<li>CPUs can execute loads/stores out of order, speculate, and buffer stores while preserving their architectural memory model. Different ISAs permit different observations. Compilers also reorder where the language model permits, so source order alone is not an inter-thread guarantee.</li>
+<li><strong>Acquire/release operations and fences</strong> constrain classes of reordering and visibility; a fence does not by itself make several accesses one atomic transaction. Use the language/runtime synchronization primitive whose contract supplies the needed edge instead of guessing instruction sequences.</li>
+<li>An atomic <strong>read-modify-write</strong> such as compare-and-swap performs one indivisible update to its target and participates in a specified memory order. It may retry or contend on the cache line, does not automatically protect adjacent state, and can still suffer ABA or starvation.</li>
+</ul>
+<p>For Java, <code>volatile</code>, atomics and monitor operations map JMM guarantees onto compiler barriers and architecture-specific instructions; for C/C++, the selected atomic memory order defines the contract. In either case, reason first in the language memory model, then inspect generated instructions and hardware counters only when the target architecture and performance question require it.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Trace a cache hit, private-cache miss satisfied by another core, and DRAM miss as different latency paths.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain why coherence for one location does not make <code>if (ready) read(data)</code> safe without a language-level ordering edge.</li>
+<li class="task"><input type="checkbox" class="chk"> Distinguish true sharing from false sharing and name evidence that would support the diagnosis.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain what an atomic RMW guarantees, what a fence orders, and what neither makes atomic.</li>
+</ul>
+<h3 id="15-file-descriptors-are-handles-not-files">1.5 File descriptors are handles, not files</h3>
+<p>On Unix-like systems, a file descriptor (FD) is a small process-local integer indexing a descriptor table entry. That entry refers to a kernel <strong>open file description</strong>, which holds state such as current offset and status flags, which in turn refers to an underlying object such as an inode, pipe, terminal, or socket.</p>
+<pre><code class="language-text">process FD 7 ──&gt; descriptor entry ──&gt; open file description ──&gt; inode/socket/pipe
+</code></pre>
+<p>Consequences:</p>
+<ul>
+<li><code>dup()</code> creates another descriptor referring to the same open file description, so offsets and some flags are shared.</li>
+<li>After <code>fork()</code>, parent and child descriptors commonly refer to the same inherited open file descriptions.</li>
+<li>Two independent <code>open()</code> calls can refer to the same inode but have independent offsets.</li>
+<li><code>close(fd)</code> releases one reference; the underlying object survives while another descriptor or mapping references it.</li>
+<li>A pathname can be unlinked while an open file remains readable and consumes space until its last reference closes.</li>
+<li><code>FD_CLOEXEC</code> controls descriptor inheritance across <code>exec</code>; missing it can leak capabilities and delay EOF.</li>
+<li>Readiness APIs such as <code>select</code>, <code>poll</code>, <code>epoll</code>, or <code>kqueue</code> report that an operation is likely not to block; they do not promise the entire application transaction will complete.</li>
+</ul>
+<p>Cross-practice: use the <a href="04-shell-and-linux-track.html">Shell and Linux track</a> to investigate processes, descriptors, sockets, and deleted-open files safely.</p>
+<h4 id="os-checkpoint">OS checkpoint</h4>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Draw syscall entry and return without claiming every syscall context-switches.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain how an interrupt can wake a thread without immediately running it.</li>
+<li class="task"><input type="checkbox" class="chk"> Draw process → FD table → open file description → kernel object.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain CPU saturation using runnable queueing, not only utilization.</li>
+<li class="task"><input type="checkbox" class="chk"> Connect cache hierarchy, coherence, false sharing, hardware ordering, fences and atomic RMW to a concrete shared-memory access.</li>
+</ul>
+<hr />
+<h2 id="2-virtual-memory-from-a-load-instruction-to-bytes">2. Virtual memory: from a load instruction to bytes</h2>
+<h3 id="21-translation-and-protection">2.1 Translation and protection</h3>
+<p>A process issues <strong>virtual addresses</strong>. The memory-management unit translates a virtual page number through page tables to a physical frame and combines it with the page offset. Page-table entries also encode permissions and state such as present, writable, executable, accessed, and dirty; exact bits are architecture-specific.</p>
+<p>Walking multi-level page tables for every access would be expensive, so CPUs cache recent translations in a <strong>translation lookaside buffer (TLB)</strong>. The causal paths are:</p>
+<pre><code class="language-text">TLB hit  -&gt; permission check -&gt; cache/memory access
+TLB miss -&gt; hardware/software page-table walk -&gt; fill TLB -&gt; access
+not-present/protection result -&gt; synchronous page fault -&gt; kernel decision
+</code></pre>
+<p>A TLB miss is not a page fault. It can be satisfied by a page-table walk while the page is resident. Changing mappings or migrating pages may require invalidating TLB entries on multiple cores, so mapping-heavy workloads and cross-core “TLB shootdowns” can be costly.</p>
+<h3 id="22-page-faults-are-a-dispatch-point-not-a-diagnosis">2.2 Page faults are a dispatch point, not a diagnosis</h3>
+<p>On a fault, the kernel inspects the virtual memory area and access type:</p>
+<ul>
+<li><strong>Anonymous first touch:</strong> allocate a physical page, usually logically zero-filled, update the page table, retry.</li>
+<li><strong>Minor file-backed fault:</strong> map a file page already resident in page cache; no storage read is required.</li>
+<li><strong>Major file-backed fault:</strong> arrange storage I/O, sleep, then map the page when data arrives.</li>
+<li><strong>Copy-on-write fault:</strong> allocate a private frame, copy old contents, remap writable, retry.</li>
+<li><strong>Invalid address or permission:</strong> deliver a signal/exception such as <code>SIGSEGV</code>; the access cannot be resolved.</li>
+</ul>
+<p>“Minor” and “major” are OS accounting categories; do not convert counts directly into latency without confirming the platform and workload.</p>
+<h3 id="23-copy-on-write-fork-and-memory-pressure">2.3 Copy-on-write, <code>fork</code>, and memory pressure</h3>
+<p><code>fork()</code> commonly lets parent and child initially share physical frames. Writable <strong>private</strong> mappings (anonymous memory and <code>MAP_PRIVATE</code> file mappings) are marked so that a write by either process faults, allocates a private frame, copies the old page, and remaps only that process; read-only pages can simply remain shared. A shared mapping such as <code>MAP_SHARED</code> remains a shared view rather than becoming private through fork-time COW. This makes process creation cheap <strong>until private pages are written</strong>, while page-table copying, TLB effects, and later COW faults still have costs.</p>
+<p>COW connects layers:</p>
+<ul>
+<li>a runtime with a large, frequently written heap can destroy expected sharing quickly;</li>
+<li>a database forking for a snapshot may incur latency if background writes dirty many pages;</li>
+<li>transparent huge pages can increase the unit of work or trigger splitting, depending on implementation;</li>
+<li>memory pressure may force reclamation or swap, turning later accesses into expensive faults.</li>
+</ul>
+<h3 id="24-mmap-and-the-page-cache">2.4 <code>mmap</code> and the page cache</h3>
+<p><code>mmap()</code> creates virtual mappings; it does not necessarily read all content immediately. Access faults pages in on demand.</p>
+<ul>
+<li><code>MAP_PRIVATE</code> modifications are private COW changes and are not file updates.</li>
+<li><code>MAP_SHARED</code> modifications can dirty file-backed cache pages and may later be written to the file.</li>
+<li><code>msync</code>, <code>fsync</code>, filesystem behavior, and hardware guarantees determine persistence; visibility in memory is not durability.</li>
+<li>Truncating or replacing a mapped file can create application-specific hazards; mapping lifetimes and file-update protocols must agree.</li>
+</ul>
+<p>Buffered file I/O usually copies between user buffers and kernel page-cache pages. Memory-mapped I/O lets the application access those cache-backed pages through mappings, replacing explicit <code>read</code> calls with faults and memory accesses. It is not “zero cost” or automatically faster: fault handling, random access, dirty-page writeback, address-space pressure, and error handling matter.</p>
+<p>The page cache explains several observations:</p>
+<ul>
+<li>a second read can be fast without the application caching anything;</li>
+<li>free memory being low is not automatically a leak if reclaimable cache is high;</li>
+<li>application cache + database buffer pool + OS page cache can duplicate data;</li>
+<li>a write can return before stable storage because it only dirtied cache pages;</li>
+<li>direct I/O can avoid some page-cache effects but introduces alignment and application-buffer-management obligations.</li>
+</ul>
+<h3 id="25-numa-changes-the-meaning-of-memory-is-available">2.5 NUMA changes the meaning of “memory is available”</h3>
+<p>On non-uniform memory access systems, each CPU socket or node has nearer and farther memory. Remote access usually costs more bandwidth and latency. Placement depends on OS policy and often first touch: the CPU that first writes a page influences where it is allocated.</p>
+<p>A process can therefore have enough total memory yet perform poorly because:</p>
+<ul>
+<li>threads run on one node while their pages reside on another;</li>
+<li>interrupt handling, network queues, worker affinity, and memory are misaligned;</li>
+<li>a local node is pressured while remote nodes have capacity;</li>
+<li>migrations improve balance but disturb caches and TLBs.</li>
+</ul>
+<p>Do not prescribe pinning blindly. Measure CPU affinity, per-node allocation, remote-access counters, and workload mobility; then test a placement policy.</p>
+<h4 id="virtual-memory-checkpoint">Virtual-memory checkpoint</h4>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Trace TLB hit, TLB miss, minor fault, major fault, and COW fault as different paths.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain why high RSS, high virtual size, and high page-cache use mean different things.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain why <code>mmap</code> changes the programming and fault model but does not bypass persistence rules.</li>
+<li class="task"><input type="checkbox" class="chk"> Describe a NUMA hypothesis and the evidence that would falsify it.</li>
+</ul>
+<hr />
+<h2 id="3-filesystems-names-objects-ordering-and-durability">3. Filesystems: names, objects, ordering, and durability</h2>
+<h3 id="31-path-lookup-and-inodes">3.1 Path lookup and inodes</h3>
+<p>A directory maps a <strong>name</strong> to an inode-like filesystem object. The inode stores metadata and pointers/extents for file content; the filename is held in a directory entry, not intrinsically in the inode. A pathname walk resolves each directory component subject to mount points, permissions, symlinks, and caches.</p>
+<p>This model explains:</p>
+<ul>
+<li>hard links: multiple directory entries name the same inode;</li>
+<li>symlinks: a distinct object stores another path to resolve;</li>
+<li>unlink: remove one directory entry and decrement link count;</li>
+<li>deleted-open file: link count can reach zero while an open reference keeps the inode and blocks alive;</li>
+<li>rename: modify directory mappings, not copy file bytes when source and target are on the same filesystem.</li>
+</ul>
+<h3 id="32-atomic-rename-is-not-the-same-as-durable-replacement">3.2 Atomic rename is not the same as durable replacement</h3>
+<p>A robust same-filesystem replacement often follows:</p>
+<ol>
+<li>Create a temporary file in the target directory.</li>
+<li>Write complete content and verify application invariants.</li>
+<li>Preserve or set required ownership, mode, and metadata.</li>
+<li><code>fsync</code> the temporary file if the content must survive a crash.</li>
+<li><code>rename</code> the temporary pathname over the destination; readers see old or new name binding, not a partially copied file.</li>
+<li><code>fsync</code> the containing directory when crash durability of the directory update is required.</li>
+</ol>
+<p>Important qualifications:</p>
+<ul>
+<li>atomic rename generally requires one filesystem and the filesystem’s rename guarantees;</li>
+<li>atomic visibility does not by itself guarantee persistence after power loss;</li>
+<li>replacing a pathname does not change already-open descriptors, which still refer to the old inode;</li>
+<li>multi-file updates are not made atomic by individually renaming each file;</li>
+<li>network and userspace filesystems may differ, so verify documented semantics.</li>
+</ul>
+<h3 id="33-fsync-writeback-and-the-storage-stack">3.3 <code>fsync</code>, writeback, and the storage stack</h3>
+<p>A successful <code>write()</code> usually means bytes were accepted by the kernel, not that they reached stable media. Dirty pages may be flushed later. A simplified durability chain is:</p>
+<pre><code class="language-text">application buffer
+  -&gt; syscall / mapped dirty page
+  -&gt; page cache
+  -&gt; filesystem allocation and metadata
+  -&gt; block layer / device queue
+  -&gt; controller or device cache
+  -&gt; stable medium
+</code></pre>
+<p><code>fsync(fd)</code> asks the system to flush required file data and metadata according to the OS/filesystem contract and report errors. It cannot repair an application protocol that wrote records in the wrong order, and its guarantee ultimately depends on correct device flush behavior. <code>fdatasync</code> may omit metadata not needed to retrieve file data; exact differences are platform-specific.</p>
+<p>Group commit amortizes flush latency across multiple transactions. That improves throughput but creates a queueing trade-off: waiting briefly can form a larger batch, while waiting too long increases individual latency.</p>
+<h3 id="34-journaling-protects-filesystem-structure-not-arbitrary-intent">3.4 Journaling protects filesystem structure, not arbitrary intent</h3>
+<p>A journal records selected filesystem changes before applying them to home locations, enabling replay or rollback of incomplete metadata updates after a crash. Modes vary: metadata-only journaling is common; data journaling or ordered data modes differ.</p>
+<p>Journaling does <strong>not</strong> automatically mean:</p>
+<ul>
+<li>the latest application write is durable;</li>
+<li>a set of application files is transactionally consistent;</li>
+<li>an application-level record is complete or checksummed;</li>
+<li>the database can omit its WAL.</li>
+</ul>
+<p>The filesystem journal preserves filesystem invariants. A database WAL preserves database invariants and transaction ordering. They solve related but different recovery problems.</p>
+<h4 id="filesystem-checkpoint">Filesystem checkpoint</h4>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Explain why deleting a large log may not reclaim space immediately.</li>
+<li class="task"><input type="checkbox" class="chk"> State the distinction among atomic visibility, ordered writes, and crash durability.</li>
+<li class="task"><input type="checkbox" class="chk"> Give the complete temporary-file + file <code>fsync</code> + rename + directory <code>fsync</code> protocol and its assumptions.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain why “the filesystem is journaled” is insufficient evidence for database durability.</li>
+</ul>
+<p>Cross-practice: <a href="04-shell-and-linux-track.html">Shell and Linux</a> covers safe file inspection and atomic updates; <a href="../handbook/02-hld/03-storage-and-databases.html">HLD storage</a> extends the model to block, file, object, and distributed storage.</p>
+<hr />
+<h2 id="4-one-outbound-request-dns--socket--tcp--tls--http">4. One outbound request: DNS → socket → TCP → TLS → HTTP</h2>
+<p>Assume an application calls <code>https://api.example.com/orders</code>. State whether a proxy, service mesh, load balancer, CDN, IPv6, connection pool, or HTTP version is in scope; each can change the path.</p>
+<h3 id="41-name-resolution">4.1 Name resolution</h3>
+<ol>
+<li>The client parses scheme, host, and port; URL parsing errors occur before DNS.</li>
+<li>A runtime or OS stub resolver checks applicable caches and local policy such as hosts files.</li>
+<li>A recursive resolver is queried according to system configuration. The resolver may answer from cache or perform iterative queries from root to TLD to authoritative servers, following CNAMEs as needed.</li>
+<li>A/AAAA answers, TTLs, negative caching, search domains, split-horizon DNS, and address-family policy influence the result.</li>
+<li>DNS commonly uses UDP or TCP on port 53, while DNS-over-TLS/HTTPS and local caching daemons alter the transport. Large or truncated responses may use TCP.</li>
+</ol>
+<p>An answer is an address candidate, not proof that the service is reachable. Client address-selection and fallback behavior affect latency; an unreachable IPv6 path can delay use of a working IPv4 address if fallback is poor.</p>
+<h3 id="42-socket-creation-and-route-selection">4.2 Socket creation and route selection</h3>
+<p>The application obtains a socket FD and calls <code>connect</code>. The kernel selects a source address and ephemeral port, consults routing and policy tables, resolves the next-hop link-layer address where applicable (ARP for IPv4 or neighbor discovery for IPv6), and passes packets through local firewall, namespace, cgroup, NAT, and interface logic.</p>
+<p><code>connect</code> can block, return in-progress for nonblocking I/O, fail immediately due to local state, or time out after retransmissions. “The port is open” is not established until the peer responds appropriately.</p>
+<h3 id="43-tcp-establishment-and-data-transfer">4.3 TCP establishment and data transfer</h3>
+<p>The usual establishment is SYN → SYN-ACK → ACK. During it, peers negotiate options such as maximum segment size, window scaling, and selective acknowledgments. After establishment:</p>
+<ul>
+<li>TCP provides an ordered byte stream, not message boundaries.</li>
+<li>Sequence numbers, acknowledgments, retransmission, congestion control, and receiver flow control shape throughput and latency.</li>
+<li>Packet loss can stall delivery of later bytes to the application even if those packets arrived, because the stream is ordered.</li>
+<li><code>write()</code> success means local acceptance, not peer application processing.</li>
+<li>Connection pooling avoids repeated handshakes but adds pool queueing, stale-connection handling, and per-connection limits.</li>
+</ul>
+<p>A refusal often means a reachable host actively rejected the destination port. A timeout can arise from drops, an unreachable path, overloaded stateful devices, retransmission, or a peer that does not answer; it does not identify which one.</p>
+<h3 id="44-tls-authentication-and-key-establishment">4.4 TLS authentication and key establishment</h3>
+<p>For a full fresh TLS 1.3 handshake, the client sends a <code>ClientHello</code> with capabilities, random material, SNI and normally an ephemeral key share. The server's <code>ServerHello</code> selects the version/cipher suite/key-exchange parameters and supplies its key share. Both sides can then compute the shared secret and derive <strong>handshake traffic keys</strong>; the server's encrypted handshake messages include negotiated extensions, its certificate, proof of private-key possession (<code>CertificateVerify</code>) and <code>Finished</code>. The client validates the chain, hostname/policy and transcript signature before accepting the server identity, verifies <code>Finished</code>, and returns its own <code>Finished</code> (and client-authentication messages when required). The authenticated transcript and key schedule yield application traffic keys. Resumption, 0-RTT, HelloRetryRequest and client authentication change the path and security properties, so do not reuse this full-handshake order blindly.</p>
+<p>Certificate validation requires more than encryption:</p>
+<ul>
+<li>hostname must match the certificate identity;</li>
+<li>chain must terminate at a trusted root under policy;</li>
+<li>validity period depends on usable clocks;</li>
+<li>signature algorithms and key usage must be acceptable;</li>
+<li>revocation behavior depends on client and deployment;</li>
+<li>SNI must route to the intended virtual host;</li>
+<li>ALPN can choose HTTP/1.1 versus HTTP/2.</li>
+</ul>
+<p>TLS success proves properties about the authenticated channel under its trust assumptions; it does not prove the HTTP application is healthy or authorized.</p>
+<h3 id="45-http-exchange">4.5 HTTP exchange</h3>
+<p>The client serializes method, target, headers, and optional body over the selected protocol. A reverse proxy or load balancer may terminate TLS, authenticate, retry, buffer, decompress, route, and open another connection upstream.</p>
+<ul>
+<li>HTTP/1.1 commonly reuses ordered connections but has per-connection sequencing constraints.</li>
+<li>HTTP/2 multiplexes streams on one TCP connection; it removes HTTP/1.1 application-layer head-of-line between streams, but packet loss can still hold up the shared TCP byte stream.</li>
+<li>HTTP/3 uses QUIC over UDP and provides stream-level loss independence, while still requiring congestion control and cryptographic setup.</li>
+<li>A status such as 503 proves an HTTP-speaking component responded; identify which hop generated it.</li>
+<li>A client timeout is a budget expiration, not a root cause. It can include pool wait, DNS, connect, TLS, request upload, server queue/work, response transfer, and retry backoff.</li>
+</ul>
+<h3 id="46-diagnose-by-the-last-proven-boundary">4.6 Diagnose by the last proven boundary</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Last boundary proven</th>
+<th>Likely next hypotheses</th>
+<th>Discriminating evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name not found / resolver timeout</td>
+<td>URL parsed; resolution failed</td>
+<td>bad name, search suffix, resolver path, negative cache</td>
+<td>resolver trace, configured server, exact queried name, cache/TTL</td>
+</tr>
+<tr>
+<td>No route / local address error</td>
+<td>Resolution may have succeeded</td>
+<td>route, interface, namespace, family selection</td>
+<td>chosen IP, route lookup, interface and namespace state</td>
+</tr>
+<tr>
+<td>Connection refused</td>
+<td>IP path reached a rejecting endpoint</td>
+<td>no listener, wrong bind, policy reject</td>
+<td>destination tuple, listener state, firewall response, server logs</td>
+</tr>
+<tr>
+<td>Connect timeout</td>
+<td>No successful TCP handshake</td>
+<td>packet drop, path, stateful firewall/NAT, overloaded listener</td>
+<td>SYN/SYN-ACK capture at both ends, retransmits, device counters</td>
+</tr>
+<tr>
+<td>TLS alert / certificate error</td>
+<td>TCP works</td>
+<td>SNI, trust, hostname, time, protocol/cipher, mTLS</td>
+<td>handshake transcript, peer certificate, clocks, proxy path</td>
+</tr>
+<tr>
+<td>HTTP 401/403</td>
+<td>HTTP service responded</td>
+<td>identity or authorization</td>
+<td>sanitized request identity, policy decision, response source</td>
+</tr>
+<tr>
+<td>HTTP 503</td>
+<td>Some HTTP hop responded</td>
+<td>proxy health, overload, no upstream, dependency failure</td>
+<td><code>Server</code>/trace metadata, proxy and upstream metrics/logs</td>
+</tr>
+<tr>
+<td>Response starts then stalls</td>
+<td>Request path partly works</td>
+<td>flow control, loss, slow producer, blocked client, proxy buffering</td>
+<td>per-phase timing, TCP retransmits/windows, stream spans</td>
+</tr>
+</tbody>
+</table></div>
+<p>Safe investigation is covered in <a href="04-shell-and-linux-track.html">Shell and Linux networking</a>; architecture choices are covered in <a href="../handbook/02-hld/02-networking-and-api-design.html">HLD networking and API design</a>.</p>
+<h3 id="47-connection-lifecycle-kernel-queues-and-io-models">4.7 Connection lifecycle, kernel queues, and I/O models</h3>
+<p><strong>Server-side queues.</strong> <code>listen(backlog)</code> creates a SYN queue (half-open) and an accept queue (handshake complete, waiting for <code>accept()</code>). If the application accepts too slowly, the accept queue overflows: the final ACK is dropped, clients retransmit and see connect latency or timeouts, and server CPU can look idle. Evidence: <code>ss -ltn</code> Recv-Q vs Send-Q on the listener, listen-overflow counters. <code>somaxconn</code> caps the backlog. SYN cookies defend against SYN floods.</p>
+<p><strong>Teardown states.</strong></p>
+<ul>
+<li>The active closer enters <code>TIME_WAIT</code> for 2×MSL (60 s on Linux) so delayed segments cannot corrupt a new connection with the same 4-tuple. Many short client connections to one destination can exhaust ephemeral ports. Fix with pooling/keep-alive or more source addresses, not by disabling <code>TIME_WAIT</code> (<code>tcp_tw_recycle</code> was removed from Linux).</li>
+<li><code>CLOSE_WAIT</code> piling up means the peer closed and <strong>this</strong> application never called <code>close()</code>. It is an application leak, not a network fault.</li>
+</ul>
+<p><strong>Resets and idle timeouts.</strong> &quot;Connection reset by peer&quot; on a pooled connection is commonly an idle-timeout mismatch: a NAT, load balancer or server dropped the idle flow before the client pool evicted it. Rule: client pool idle/max-lifetime &lt; every intermediary's idle timeout, plus validation or retry for idempotent requests. HTTP keep-alive (connection reuse) is different from TCP keepalive (idle probes, Linux default first probe after 2 h).</p>
+<p><strong>Small-write latency.</strong> Nagle's algorithm (coalesce small writes while data is unacknowledged) interacting with delayed ACK can add ~40 ms stalls on write–write–read patterns. <code>TCP_NODELAY</code> disables Nagle; batching writes is often better.</p>
+<p><strong>Congestion control.</strong> A new connection starts in slow start (initial window ≈ 10 segments; cwnd roughly doubles per RTT) and then enters congestion avoidance; loss shrinks the window. Linux defaults to CUBIC (loss-based); BBR models bottleneck bandwidth and RTT. Single-flow throughput is bounded by window ÷ RTT, so the bandwidth-delay product and window scaling matter on long paths. Cold connections are slow, which is another reason pooling and HTTP/2 multiplexing help.</p>
+<p><strong>I/O models.</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Mechanism</th>
+<th>Trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blocking, thread-per-connection</td>
+<td>Thread sleeps in <code>read</code>/<code>accept</code></td>
+<td>Simple; memory and context-switch cost per thread; pool size caps concurrency</td>
+</tr>
+<tr>
+<td>Non-blocking + readiness (<code>select</code>/<code>poll</code>/<code>epoll</code>/<code>kqueue</code>)</td>
+<td>Event loop asks &quot;which FDs are ready?&quot;</td>
+<td>Scales to many idle connections; <strong>one blocking call stalls every connection on that loop</strong> (Netty, nginx, Node.js)</td>
+</tr>
+<tr>
+<td>Level- vs edge-triggered <code>epoll</code></td>
+<td>LT re-notifies while ready; ET notifies on change</td>
+<td>ET requires draining until <code>EAGAIN</code> or events are lost</td>
+</tr>
+<tr>
+<td>Completion-based (<code>io_uring</code>, IOCP)</td>
+<td>Submit operation, receive completion</td>
+<td>Fewer syscalls; different programming model</td>
+</tr>
+<tr>
+<td>Virtual threads / green threads</td>
+<td>Blocking style mapped onto a non-blocking runtime</td>
+<td>Cheap waits; still bounded by pools, locks and downstream limits (<code>12</code> §8.3)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Context switches.</strong> Voluntary switches happen when a thread blocks on I/O or a lock; involuntary switches happen on preemption or quota expiry. The direct cost is microseconds; the indirect cost is cache and TLB pollution. Evidence: <code>vmstat</code> <code>cs</code>, <code>pidstat -w</code>, <code>/proc/&lt;pid&gt;/status</code> (<code>voluntary_ctxt_switches</code>). High involuntary switches with throttling point to CPU limits; high voluntary switches point to lock or I/O waits.</p>
+<h4 id="request-path-checkpoint">Request-path checkpoint</h4>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Draw fresh DNS + TCP + TLS + HTTP and then explain what reuse removes.</li>
+<li class="task"><input type="checkbox" class="chk"> Separate socket-pool wait, connect timeout, read timeout, and end-to-end deadline.</li>
+<li class="task"><input type="checkbox" class="chk"> Diagnose refusal, silent timeout, TLS failure, and HTTP 503 from different evidence.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain where a proxy, NAT, service mesh, or load balancer introduces another queue or connection.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain accept-queue overflow and why it looks like a network timeout with an idle server.</li>
+<li class="task"><input type="checkbox" class="chk"> Diagnose <code>TIME_WAIT</code> accumulation vs <code>CLOSE_WAIT</code> accumulation and name the owner of each.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain intermittent resets on pooled connections through idle-timeout ordering.</li>
+<li class="task"><input type="checkbox" class="chk"> Compare thread-per-request with an event loop, and say what must never run on the loop.</li>
+</ul>
+<hr />
+<h2 id="5-database-execution-and-durability-from-pages-upward">5. Database execution and durability from pages upward</h2>
+<p>Use the <a href="03-sql-interview-track.html">SQL interview track</a> for query practice and plans, and <a href="../handbook/02-hld/03-storage-and-databases.html">HLD storage and databases</a> for system-level choices. Here the goal is to connect a SQL statement to memory, CPU, and durable bytes.</p>
+<h3 id="51-pages-and-the-buffer-pool">5.1 Pages and the buffer pool</h3>
+<p>Databases organize tables and indexes into fixed-size <strong>pages</strong> (size and layout vary). Rows, index entries, free-space metadata, checksums, and version information live in page structures. A logical row lookup therefore becomes page access:</p>
+<ol>
+<li>Parse and plan the statement.</li>
+<li>Traverse an index or scan relation pages.</li>
+<li>Look for each needed page in the database buffer pool.</li>
+<li>On a miss, choose/evict a victim if needed, read the page through the OS/storage path, validate it, and install it.</li>
+<li>Latch in-memory structures briefly while inspecting or changing page state.</li>
+</ol>
+<p>A database <strong>buffer pool</strong> caches database pages with database-aware replacement, dirty state, and recovery metadata. The OS <strong>page cache</strong> caches file ranges. Depending on buffered versus direct I/O, both may participate. “The data is cached” is incomplete unless you name which cache and whether the query still spends CPU on tuple visibility, decompression, expression evaluation, joins, or copies.</p>
+<p>A lock protects logical concurrency among transactions; a latch protects short-lived in-memory structure access. Confusing them leads to bad diagnosis.</p>
+<h3 id="52-wal-log-the-change-before-flushing-the-changed-page">5.2 WAL: log the change before flushing the changed page</h3>
+<p>With write-ahead logging (WAL), the database records enough information to redo and/or undo changes before dirty data pages are allowed to reach durable storage. A typical commit path is:</p>
+<ol>
+<li>Transaction modifies buffer-pool pages in memory and produces WAL records with increasing log positions.</li>
+<li>Commit record is appended to the WAL stream.</li>
+<li>Required WAL is flushed to the configured durability boundary, often with group commit.</li>
+<li>The client is told commit succeeded under the selected durability policy.</li>
+<li>Dirty data pages may be written later.</li>
+</ol>
+<p>The write-ahead rule prevents a durable data-page change from lacking the log needed to recover it. It also turns many random logical changes into sequential log writes. It does not eliminate later page writes, replication delay, device failure, or recovery time.</p>
+<p>“Asynchronous commit” or relaxed flush policy can reduce latency by accepting a larger crash-loss window. Say which failure is tolerated: process crash, OS crash, power loss, or site loss are not equivalent.</p>
+<h3 id="53-checkpoints-bound-recovery-work-they-do-not-simply-save-the-database">5.3 Checkpoints bound recovery work; they do not simply “save the database”</h3>
+<p>A checkpoint establishes recovery metadata and advances the point from which crash recovery must reason, while background writers flush eligible dirty pages. Aggressive checkpointing can cause write bursts and cache churn; infrequent checkpoints can increase WAL retention and recovery work. Fuzzy checkpoints allow transactions to continue while the checkpoint is formed, so they do not imply all pages are mutually frozen at one instant.</p>
+<p>After a crash, the database reads control/checkpoint information, replays WAL as required, restores consistency, and handles incomplete transactions according to its recovery design. Filesystem journaling may first recover filesystem metadata, but the database still uses WAL for database-level invariants.</p>
+<h3 id="54-mvcc-visibility-is-a-function-not-a-second-copy-of-the-table">5.4 MVCC: visibility is a function, not a second copy of the table</h3>
+<p>Multi-version concurrency control (MVCC) lets readers choose a version visible to their snapshot while writers create new versions or mark old ones obsolete. A visibility decision typically depends on transaction/version identifiers, commit state, and the reader’s snapshot/isolation rules.</p>
+<p>Causal effects:</p>
+<ul>
+<li>readers and writers block each other less for ordinary row access;</li>
+<li>updates create obsolete versions that vacuum/garbage collection must eventually reclaim;</li>
+<li>long-running transactions can retain old versions and increase storage, cache pressure, and cleanup work;</li>
+<li>indexes may point to versions that are not visible, requiring additional page visits;</li>
+<li>MVCC alone does not prevent every anomaly: isolation level and conflict detection determine allowed outcomes;</li>
+<li>transaction-ID or timestamp management can impose maintenance requirements.</li>
+</ul>
+<p>When asked about “a slow query after a long transaction,” connect retained versions → more pages/visibility checks → buffer churn and cleanup delay; then verify with engine-specific version/dead-row and transaction-age evidence.</p>
+<h3 id="55-planning-depends-on-estimates-execution-reveals-reality">5.5 Planning depends on estimates; execution reveals reality</h3>
+<p>The optimizer transforms parsed and bound SQL into candidate relational plans, estimates cardinalities and costs using statistics, and chooses a plan. Cost units are a model, not elapsed milliseconds.</p>
+<p>Estimate errors propagate. If a predicate is believed to return 10 rows but returns 10 million, the planner may choose a nested-loop join with repeated inner lookups instead of a hash or merge strategy. Causes include stale statistics, correlated columns modeled as independent, skew, parameter-sensitive values, expressions without statistics, and changing data.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Join</th>
+<th>Efficient when</th>
+<th>Needs</th>
+<th>Common failure mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nested loop</td>
+<td>Outer input is small and inner lookup is cheap/indexed</td>
+<td>Fast repeated inner access</td>
+<td>Large unexpected outer side multiplies work</td>
+</tr>
+<tr>
+<td>Hash join</td>
+<td>Equality join; build side fits memory</td>
+<td>Hash table on build side</td>
+<td>Underestimated build spills into partitions</td>
+</tr>
+<tr>
+<td>Merge join</td>
+<td>Inputs are already sorted or sorting is worthwhile</td>
+<td>Compatible order and equality/range semantics</td>
+<td>Sort cost or duplicates increase work</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <strong>spill</strong> occurs when a sort, hash table, aggregation, or materialization exceeds its memory allowance and uses temporary storage. This converts memory operations into filesystem I/O, competes for cache and device bandwidth, and can multiply passes. Raising memory globally is not automatically safe: per-operator memory × concurrent operators × sessions can exceed RAM and trigger reclaim or OOM.</p>
+<p>Interview diagnosis sequence:</p>
+<ol>
+<li>Capture the exact query shape, parameters, isolation, and latency distribution.</li>
+<li>Compare estimated and actual rows at the first major divergence.</li>
+<li>Follow loops: actual rows × executions often explains hidden work.</li>
+<li>Check buffer hits/reads, temporary bytes, sort/hash batches, lock waits, and I/O timing.</li>
+<li>Fix the cause—query shape, statistics, index, data model, or bounded memory—and retest under concurrency.</li>
+</ol>
+<h4 id="database-checkpoint">Database checkpoint</h4>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Trace one <code>UPDATE</code> from SQL through page change, WAL flush, acknowledgment, checkpoint, and recovery.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain why WAL, filesystem journal, and replication log are not interchangeable names.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain one MVCC benefit and one cleanup/retention cost.</li>
+<li class="task"><input type="checkbox" class="chk"> Choose nested-loop, hash, or merge join from cardinality and ordering—not table size alone.</li>
+<li class="task"><input type="checkbox" class="chk"> Diagnose a spill without proposing unlimited per-query memory.</li>
+</ul>
+<hr />
+<h2 id="6-from-source-text-to-running-machine-code">6. From source text to running machine code</h2>
+<h3 id="61-front-end-characters-to-meaning">6.1 Front end: characters to meaning</h3>
+<p>A conventional compiler pipeline is:</p>
+<pre><code class="language-text">source
+  -&gt; lexer/tokens
+  -&gt; parser/concrete syntax
+  -&gt; AST
+  -&gt; name resolution + type checking
+  -&gt; typed IR
+  -&gt; optimization
+  -&gt; machine IR/instruction selection
+  -&gt; register allocation + scheduling
+  -&gt; object file
+  -&gt; linker/loading
+  -&gt; running program
+</code></pre>
+<p>Real compilers interleave or repeat phases, but the distinctions are useful.</p>
+<ul>
+<li><strong>Lexer:</strong> groups characters into tokens such as identifiers, literals, and operators. It handles whitespace/comments and reports malformed tokens.</li>
+<li><strong>Parser:</strong> checks grammar and builds syntax structure. Precedence and associativity explain why <code>a + b * c</code> has its shape.</li>
+<li><strong>AST:</strong> removes much concrete punctuation while preserving language-level structure and source locations.</li>
+<li><strong>Name resolution:</strong> maps each identifier use to a declaration, considering scope, imports, overloading, and shadowing.</li>
+<li><strong>Typing:</strong> validates operations, infers or checks types, inserts permitted conversions, and determines dispatch/layout facts needed later.</li>
+</ul>
+<p>A syntax-valid program can therefore fail in typing, while a type-correct program can still violate runtime invariants or perform undefined behavior in languages that define it.</p>
+<h3 id="62-ir-and-ssa-expose-data-flow">6.2 IR and SSA expose data flow</h3>
+<p>Intermediate representation (IR) decouples source language constructs from target-machine details. A compiler may use several IRs: high-level control/data abstractions, then lower-level operations close to machine instructions.</p>
+<p>In <strong>static single assignment (SSA)</strong> form, each virtual variable is assigned once; control-flow merges use <code>phi</code>-like selection. SSA makes reaching definitions and use-def chains explicit, enabling:</p>
+<ul>
+<li>constant propagation and folding;</li>
+<li>dead-code elimination;</li>
+<li>common-subexpression elimination;</li>
+<li>value numbering;</li>
+<li>loop-invariant code motion;</li>
+<li>bounds-check elimination when proven safe;</li>
+<li>inlining and devirtualization when call targets are known.</li>
+</ul>
+<p>Optimization must preserve the language’s observable semantics, including memory ordering, exceptions, floating-point rules, aliasing, and undefined-behavior model. “The compiler can optimize it” is not evidence; name the proof or profile information that makes the transformation legal and profitable.</p>
+<h3 id="63-register-allocation-and-code-generation">6.3 Register allocation and code generation</h3>
+<p>Instruction selection maps lowered IR operations to target instructions and addressing modes. Register allocation maps many virtual values onto a small set of physical registers. Values that cannot remain in registers are <strong>spilled</strong> to stack slots, adding loads/stores; this compiler spill is distinct from a database spill but shares the same memory-hierarchy penalty pattern.</p>
+<p>Allocation must honor:</p>
+<ul>
+<li>fixed registers required by particular instructions;</li>
+<li>values live across calls;</li>
+<li>caller-saved versus callee-saved registers;</li>
+<li>register classes such as integer, vector, and floating point;</li>
+<li>stack alignment and unwind/debug metadata.</li>
+</ul>
+<p>Code generation emits instructions, relocations, symbols, and sections. Scheduling considers instruction dependencies and target pipeline behavior. The CPU may then execute out of order, but architectural results must appear consistent with its memory model.</p>
+<h3 id="64-object-files-linking-loading-abi-and-calling-conventions">6.4 Object files, linking, loading, ABI, and calling conventions</h3>
+<p>An object file contains machine code and data sections plus a symbol table, relocation records, and often debugging/unwind metadata. Some addresses are unknown until linking or loading.</p>
+<ul>
+<li>The <strong>linker</strong> resolves symbols, combines sections, applies relocations, selects library code, and emits an executable or shared library.</li>
+<li><strong>Static linking</strong> copies needed library code into the output; <strong>dynamic linking</strong> leaves references to shared objects resolved at load time or lazily, depending on platform and policy.</li>
+<li>The <strong>loader</strong> maps executable/shared-object segments, establishes permissions, performs dynamic relocations, initializes runtime state, and transfers control to the entry sequence.</li>
+<li>Position-independent code and address-space layout randomization allow code to load at varying addresses with suitable relocation mechanisms.</li>
+</ul>
+<p>The <strong>ABI</strong> is the binary contract: object format, symbol naming, data sizes/layout/alignment, calling convention, register usage, stack discipline, return values, exception unwinding, and system interface. An API can be source-compatible while ABI-incompatible.</p>
+<p>A calling convention answers:</p>
+<ol>
+<li>Where do arguments and return values go—registers, stack, or both?</li>
+<li>Which registers must a callee preserve?</li>
+<li>How is the stack aligned and a frame represented?</li>
+<li>How are variable arguments, aggregates, exceptions, and unwinding handled?</li>
+</ol>
+<p>This is why independently compiled modules can call each other, and why mismatched declarations can corrupt state rather than produce a clean link error.</p>
+<h3 id="65-interpreter-jit-and-aot-are-execution-strategies">6.5 Interpreter, JIT, and AOT are execution strategies</h3>
+<ul>
+<li>An <strong>interpreter</strong> executes source, AST, or bytecode operations through an evaluation loop. Startup is often quick and runtime behavior is observable, but dispatch overhead can be high.</li>
+<li><strong>Ahead-of-time (AOT)</strong> compilation produces machine code before deployment. It favors predictable startup and avoids runtime compilation cost, but has less access to live profiles unless profile-guided optimization is fed back.</li>
+<li>A <strong>just-in-time (JIT)</strong> compiler observes running code, compiles hot paths, specializes using profile data, and may deoptimize when assumptions fail. Warmup, compilation queues, code cache, and deoptimization become latency factors.</li>
+<li>Many runtimes mix all three: interpret first, compile hot methods in tiers, and use AOT artifacts for selected code.</li>
+</ul>
+<p>For Java, source is commonly compiled to JVM bytecode; class loading, verification, linking/initialization, interpretation, tiered JIT compilation, and garbage collection shape execution. Connect this model to <a href="../handbook/03-lld/06-extensibility-java-senior.html">Java-specific interview depth</a> and use <a href="../sources/dsa/04-java-templates.html">Java templates</a> for coding practice—not as a substitute for runtime reasoning.</p>
+<h3 id="66-garbage-collection-is-reachability-plus-resource-policy">6.6 Garbage collection is reachability plus resource policy</h3>
+<p>A tracing collector starts from roots such as thread stacks, registers, static fields, and runtime handles, then finds reachable objects. Unreachable objects can be reclaimed. This differs from reference counting, which reclaims at zero references but needs special handling for cycles.</p>
+<p>Common mechanisms and trade-offs:</p>
+<ul>
+<li><strong>Mark-sweep:</strong> mark reachable objects, reclaim unmarked regions; can fragment.</li>
+<li><strong>Mark-compact:</strong> move live objects to reduce fragmentation; requires updating references.</li>
+<li><strong>Copying:</strong> copy live objects between regions; fast allocation/reclamation when survival is low, but needs spare space.</li>
+<li><strong>Generational:</strong> exploit the empirical tendency for many objects to die young; write barriers/card tables track old-to-young references.</li>
+<li><strong>Concurrent collectors:</strong> move portions of marking or relocation alongside application threads, reducing pauses at the cost of barriers, CPU, memory, and more complicated completion phases.</li>
+</ul>
+<p>Stop-the-world means application threads are paused for a phase; it does not imply the entire collection is stop-the-world. “Low pause” does not mean “free”: allocation rate, live-set size, reference processing, remembered-set work, heap headroom, CPU throttling, and safepoint reachability all matter.</p>
+<p>GC causality example:</p>
+<pre><code class="language-text">request burst -&gt; allocation rate rises -&gt; young collections become frequent
+-&gt; collector consumes CPU and pauses workers -&gt; runnable queues grow
+-&gt; request lifetime rises -&gt; more objects remain live -&gt; later collections copy/scan more
+-&gt; positive feedback increases tail latency
+</code></pre>
+<p>Measure allocation rate, pause distribution, concurrent-GC CPU, live set after collection, promotion, heap occupancy, safepoint time, and request traces before changing heap size.</p>
+<h4 id="compilerruntime-checkpoint">Compiler/runtime checkpoint</h4>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Follow one expression from tokens to AST, typed IR, SSA, instructions, and object code.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain a legal optimization and the semantic fact that justifies it.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain register spilling and calling convention obligations across a call.</li>
+<li class="task"><input type="checkbox" class="chk"> Distinguish compile-time, link-time, load-time, and runtime failure.</li>
+<li class="task"><input type="checkbox" class="chk"> Compare interpreter, JIT, and AOT using startup, peak throughput, profiling, memory, and predictability.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain a GC latency event without equating all GC work with stop-the-world pauses.</li>
+</ul>
+<hr />
+<h2 id="7-cross-layer-latency-scenario-fast-warm-service-slow-after-rolling-deploy">7. Cross-layer latency scenario: fast warm service, slow after rolling deploy</h2>
+<h3 id="prompt">Prompt</h3>
+<p>A Java order service normally has 40 ms p50 and 180 ms p99 latency. During each rolling deployment, new instances show 1–3 second p99 for five minutes. Error rate stays low. Database CPU is moderate, host CPU averages 45%, and no single dashboard shows saturation. Explain and diagnose the behavior.</p>
+<h3 id="do-not-jump-to-one-cause">Do not jump to one cause</h3>
+<p>“Cold cache,” “GC,” and “the network” are labels. Build a timeline and assign each interval to an owner:</p>
+<pre><code class="language-text">client deadline
+├─ client connection-pool wait
+├─ DNS + TCP + TLS, if no reusable connection
+├─ proxy queue and forwarding
+├─ service runnable wait
+├─ JVM class load/verify + interpretation/JIT + GC/safepoint
+├─ page faults and filesystem reads
+├─ DB-pool wait
+├─ database lock/CPU/page reads/plan spill
+├─ WAL flush, if request commits
+└─ response serialization + network transfer
+</code></pre>
+<h3 id="plausible-causal-chain-to-test">Plausible causal chain to test</h3>
+<ol>
+<li>A new process has no established upstream connections, empty application caches, cold JVM code, and few resident file/database-related pages.</li>
+<li>The first requests trigger DNS lookups and fresh TCP/TLS handshakes. Connection pools may serialize creation or reject while minimum connections are being established.</li>
+<li>Class loading maps bytecode and libraries; first touches cause mostly minor faults and some storage reads. The JIT initially interprets or compiles hot paths, consuming CPU that is hidden by host-wide averages.</li>
+<li>Cold service caches send more database queries. New DB sessions and prepared statements produce plan/setup work.</li>
+<li>A changed cardinality or lower effective work memory causes one query to hash/sort spill; temporary I/O competes with page reads and WAL flushes.</li>
+<li>Workers waiting on the DB retain request objects. Allocation and live-set pressure rise; GC work and brief safepoints delay many requests together.</li>
+<li>The service remains below average host CPU saturation, yet individual threads experience runnable delay, cgroup throttling, pool queues, faults, and I/O waits. p99 rises because several cold-path costs compose on the same requests.</li>
+<li>As code is JIT-compiled, connections and caches warm, pages become resident, and the rollout stops adding cold instances, tail latency recovers.</li>
+</ol>
+<p>This is a hypothesis, not a conclusion. A valid investigation must be able to disprove each step.</p>
+<h3 id="evidence-plan">Evidence plan</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Evidence</th>
+<th>Interpretation guardrail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Which phase grew?</td>
+<td>distributed trace spans plus client/proxy phase timing</td>
+<td>tracing can omit pool and DNS time; verify instrumentation boundaries</td>
+</tr>
+<tr>
+<td>Are workers runnable or blocked?</td>
+<td>per-thread CPU, scheduler delay, off-CPU profiles, cgroup throttle counters</td>
+<td>host average CPU hides per-core and quota contention</td>
+</tr>
+<tr>
+<td>Are faults involved?</td>
+<td>per-process minor/major faults, resident growth, block I/O latency</td>
+<td>minor faults are not disk reads</td>
+</tr>
+<tr>
+<td>Is JIT/class loading active?</td>
+<td>compilation queue/time, code-cache state, class-load counts</td>
+<td>correlation with startup alone is not proof</td>
+</tr>
+<tr>
+<td>Is GC causal or reactive?</td>
+<td>allocation, live set, pause and concurrent-GC CPU aligned to traces</td>
+<td>a GC log timestamp must share a reliable clock/timeline</td>
+</tr>
+<tr>
+<td>Is the DB pool queueing?</td>
+<td>acquisition latency, active/idle/waiter counts, creation failures</td>
+<td>query duration excludes time waiting for a connection in many libraries</td>
+</tr>
+<tr>
+<td>Did a query plan misestimate?</td>
+<td>actual plan with rows/loops/buffers/temp I/O</td>
+<td>avoid running intrusive analysis on production without controls</td>
+</tr>
+<tr>
+<td>Is commit storage slow?</td>
+<td>WAL flush/group-commit latency and storage queue metrics</td>
+<td>database CPU does not represent durable-write latency</td>
+</tr>
+<tr>
+<td>Is transport setup repeated?</td>
+<td>connection reuse, handshake count/latency, retransmits</td>
+<td>packet capture requires authorization and careful secret handling</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="controlled-fixes">Controlled fixes</h3>
+<ul>
+<li>Prestart enough instances and gate readiness on <strong>bounded, representative</strong> warmup rather than a shallow port check.</li>
+<li>Keep rollout surge and traffic ramp within downstream connection and cache capacity.</li>
+<li>Reuse connections; set pool size from concurrency and downstream capacity, not “larger is safer.”</li>
+<li>Preload only proven hot classes/data or use runtime-specific profile/AOT features after measurement.</li>
+<li>Fix the query estimate/index/statistics or memory bound causing the spill; retest at rollout concurrency.</li>
+<li>Preserve an end-to-end deadline and divide it across queue, connect, request, and retry operations.</li>
+<li>Compare a canary with one change at a time; verify p50, p99, errors, resource cost, and recovery behavior.</li>
+</ul>
+<h3 id="scenario-completion">Scenario completion</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Draw the phase timeline and mark every queue.</li>
+<li class="task"><input type="checkbox" class="chk"> Produce three competing hypotheses spanning at least two layers each.</li>
+<li class="task"><input type="checkbox" class="chk"> Name evidence that would falsify each hypothesis.</li>
+<li class="task"><input type="checkbox" class="chk"> Separate cold-start correlation from causation.</li>
+<li class="task"><input type="checkbox" class="chk"> Recommend one low-risk experiment and explicit success/rollback criteria.</li>
+</ul>
+<hr />
+<h2 id="8-role-based-drills">8. Role-based drills</h2>
+<p>For every drill, speak for 10–15 minutes, draw the path, then spend 5 minutes on evidence and failure semantics. Check a drill only after a second attempt without notes.</p>
+<h3 id="backend--full-stack-engineer">Backend / full-stack engineer</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <strong>Durable upload metadata:</strong> An API stores object metadata in a relational database and content in object storage. Explain why one SQL transaction cannot atomically cover both, then design idempotency, reconciliation, and client-visible states.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Slow endpoint:</strong> Given an actual plan with a nested loop whose outer side is 100,000× the estimate, trace CPU, buffer-pool, page-cache, and temporary-I/O effects; propose and validate a fix.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Connection exhaustion:</strong> Explain process FD limits, socket lifecycle, pool queues, deadlines, and why adding retries can amplify failure.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Atomic config publication:</strong> Design same-filesystem replacement and explain what concurrent readers and a post-rename power loss can observe.</li>
+</ul>
+<h3 id="sre--production-engineer">SRE / production engineer</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <strong>Timeout tree:</strong> Distinguish DNS timeout, no route, TCP drop, refusal, TLS alert, HTTP 503, and application deadline using the last proven boundary.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>High load, low CPU:</strong> Separate runnable contention, uninterruptible I/O wait, cgroup throttling, and blocked locks with safe evidence.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Deleted log still fills disk:</strong> Trace pathname unlink, inode link count, open FD, and reclamation; state a non-destructive mitigation.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>NUMA regression:</strong> A pinned network worker accesses a remote heap after a deployment. Define measurements, test policy, and rollback.</li>
+</ul>
+<h3 id="database--data-engineer">Database / data engineer</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <strong>Commit acknowledgment:</strong> Draw buffer page, WAL record, group commit, <code>fsync</code>, checkpoint, crash, and replay. State the loss window under two durability settings.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>MVCC bloat:</strong> Explain how a long snapshot retains versions, affects scans/indexes/cache, delays cleanup, and changes latency.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Spill storm:</strong> Estimate aggregate memory from sessions × operators, explain temporary-file I/O, and reject an unsafe global memory increase.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Join choice:</strong> Choose among nested loop, hash, and merge for three cardinality/order scenarios; explain sensitivity to estimate error.</li>
+</ul>
+<h3 id="systems--infrastructure-engineer">Systems / infrastructure engineer</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <strong>Fault taxonomy:</strong> For a memory access, distinguish TLB miss, minor fault, major fault, COW fault, and invalid-access signal.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>FD inheritance bug:</strong> A child keeps a pipe or listening socket open after <code>exec</code>; explain missing EOF or failed restart and the <code>CLOEXEC</code> fix.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Packet-to-thread path:</strong> Trace NIC interrupt/polling, kernel receive processing, socket queue, readiness notification, scheduler wakeup, and user read.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Memory placement:</strong> Compare page-cache pressure, anonymous memory, swap, COW, and NUMA remote access before proposing more RAM.</li>
+</ul>
+<h3 id="compiler--runtime-engineer">Compiler / runtime engineer</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <strong>Expression pipeline:</strong> Compile <code>sum += a[i] * 2</code> conceptually through tokens, AST, type checks, SSA, bounds-check reasoning, register allocation, and machine code.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>ABI mismatch:</strong> Explain how two modules can link yet disagree on structure layout or calling convention and fail at runtime.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>JIT deoptimization:</strong> State a specialization assumption, guard failure, stack-state reconstruction, and the latency consequence.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>GC tail latency:</strong> Separate allocation pressure, live-set growth, concurrent work, safepoint delay, and stop-the-world phases.</li>
+</ul>
+<h3 id="java-focused-senior-engineer">Java-focused senior engineer</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <strong>Warmup-safe rollout:</strong> Connect JVM bytecode, class loading, tiered JIT, code cache, GC, connection pools, and readiness design.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Direct versus heap buffers:</strong> Explain copy paths, allocation/reclamation, page pinning or native-memory accounting, and backpressure risks without claiming universal zero-copy.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Thread-pool overload:</strong> Connect submitted work, queue policy, OS runnable state, database-pool capacity, deadlines, and rejection behavior.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Native boundary:</strong> Explain JNI/foreign-call ABI obligations, safepoints, pinned/referenced objects, and why a crash can terminate process isolation.</li>
+</ul>
+<hr />
+<h2 id="9-interview-rubric">9. Interview rubric</h2>
+<p>Score each dimension from 0 to 3. <strong>Critical dimensions:</strong> causal correctness, failure/durability semantics, and diagnostic evidence. Any critical score below 2 is a fail even if the average passes.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>0 — Missing</th>
+<th>1 — Developing</th>
+<th>2 — Interview-ready</th>
+<th>3 — Strong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Causal model</td>
+<td>Lists terms or reverses cause/effect</td>
+<td>Has a partial sequence with gaps</td>
+<td>Traces trigger, state transition, owner, and result</td>
+<td>Crosses layers and explains feedback/queueing effects</td>
+</tr>
+<tr>
+<td>Boundary precision</td>
+<td>Conflates process/thread, mode/context switch, cache/disk</td>
+<td>Corrects errors after prompting</td>
+<td>Distinguishes interfaces and platform assumptions</td>
+<td>Uses precise contracts while acknowledging implementation variance</td>
+</tr>
+<tr>
+<td>Concurrency and queues</td>
+<td>Ignores blocking and contention</td>
+<td>Names threads/locks without states</td>
+<td>Identifies runnable, blocked, pool, device, and network queues</td>
+<td>Connects utilization, queueing, backpressure, and tail latency</td>
+</tr>
+<tr>
+<td>Memory/storage mechanics</td>
+<td>Treats virtual memory as RAM and write as durable</td>
+<td>Recognizes pages/cache but misses ordering</td>
+<td>Explains TLB/fault/cache/WAL/flush paths correctly</td>
+<td>Reasons about COW, NUMA, recovery, and durability boundaries</td>
+</tr>
+<tr>
+<td>Network path</td>
+<td>Says “DNS then HTTP”</td>
+<td>Knows layers but cannot localize failure</td>
+<td>Traces DNS, route/socket, TCP, TLS, HTTP and reuse</td>
+<td>Handles proxies, fallback, pooling, retransmission, and budgets</td>
+</tr>
+<tr>
+<td>Database mechanics</td>
+<td>Recites ACID/indexes</td>
+<td>Gives generic tuning advice</td>
+<td>Traces pages, plans, joins, MVCC, WAL, checkpoints, spills</td>
+<td>Finds estimate divergence and predicts cross-layer effects</td>
+</tr>
+<tr>
+<td>Compiler/runtime</td>
+<td>Names phases</td>
+<td>Describes phases independently</td>
+<td>Connects source, IR/SSA, allocation, object/link/ABI, execution</td>
+<td>Explains optimization proof, deoptimization, and GC/JIT latency</td>
+</tr>
+<tr>
+<td>Failure semantics</td>
+<td>Assumes success calls mean durable end-to-end success</td>
+<td>Names crashes but not guarantees</td>
+<td>Separates visibility, atomicity, ordering, and durability</td>
+<td>States guarantee per process/OS/power/site failure and recovery</td>
+</tr>
+<tr>
+<td>Diagnostic evidence</td>
+<td>Guesses or dumps commands</td>
+<td>Collects metrics without hypotheses</td>
+<td>Uses last proven boundary and falsifiable hypotheses</td>
+<td>Correlates traces, profiles, plans, kernel/storage evidence safely</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>Unstructured detail</td>
+<td>Structure needs prompting</td>
+<td>States assumptions, draws path, summarizes trade-off</td>
+<td>Adjusts depth, quantifies budgets, and handles follow-ups crisply</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="mock-scoring-record">Mock scoring record</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Scenario and assumptions recorded.</li>
+<li class="task"><input type="checkbox" class="chk"> Diagram includes state owners and all queues.</li>
+<li class="task"><input type="checkbox" class="chk"> At least three hypotheses are ranked, not merely listed.</li>
+<li class="task"><input type="checkbox" class="chk"> Each hypothesis has confirming and falsifying evidence.</li>
+<li class="task"><input type="checkbox" class="chk"> Proposed change includes side effects, rollout, and rollback.</li>
+<li class="task"><input type="checkbox" class="chk"> Critical dimensions are all at least 2.</li>
+<li class="task"><input type="checkbox" class="chk"> Overall average is at least 2.2, matching the <a href="index.html#universal-scoring-scale">depth index standard</a>.</li>
+</ul>
+<hr />
+<h2 id="10-exit-criteria">10. Exit criteria</h2>
+<p>You are interview-ready for systems fundamentals when all core items and the items for your target role are checked.</p>
+<h3 id="core-mechanics">Core mechanics</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> In five minutes, draw user code → syscall → kernel object → blocking/wakeup → scheduler return.</li>
+<li class="task"><input type="checkbox" class="chk"> Correctly distinguish syscall, interrupt, synchronous exception/trap, page fault, mode switch, and context switch.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain process/thread ownership and FD/open-file-description lifetime through <code>fork</code>, <code>exec</code>, <code>dup</code>, <code>close</code>, and unlink.</li>
+<li class="task"><input type="checkbox" class="chk"> Trace virtual address → TLB → page table → resident page or fault, including COW and protection failure.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain <code>mmap</code>, page cache, buffered I/O, dirty writeback, and NUMA without universal performance claims.</li>
+<li class="task"><input type="checkbox" class="chk"> Give a crash-aware atomic file-replacement protocol and distinguish rename atomicity from durability.</li>
+</ul>
+<h3 id="request-and-data-path">Request and data path</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Trace a fresh and a reused HTTPS request through DNS, route/socket, TCP, TLS, proxy, and HTTP.</li>
+<li class="task"><input type="checkbox" class="chk"> Localize five injected failures by the last successful boundary and choose discriminating evidence.</li>
+<li class="task"><input type="checkbox" class="chk"> Trace a database read from plan to pages and a committed update from buffer pool to WAL flush and recovery.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain checkpoints, MVCC retention, join selection, estimate error, and disk spill as connected mechanisms.</li>
+<li class="task"><input type="checkbox" class="chk"> Complete Levels 0–4 of the <a href="03-sql-interview-track.html">SQL track</a> relevant to your role.</li>
+<li class="task"><input type="checkbox" class="chk"> Complete process/filesystem/network diagnosis in the <a href="04-shell-and-linux-track.html">Shell and Linux track</a>.</li>
+</ul>
+<h3 id="compiler-and-runtime">Compiler and runtime</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Explain lexer → parser → AST → typing → IR/SSA → optimization → allocation/codegen without collapsing the phases.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain object files, relocations, linking, loading, ABI, and one calling convention at conceptual depth.</li>
+<li class="task"><input type="checkbox" class="chk"> Compare interpreter, JIT, and AOT and diagnose one warmup/deoptimization scenario.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain reachability, collection phases, barriers, safepoints, and one GC tail-latency feedback loop.</li>
+<li class="task"><input type="checkbox" class="chk"> For Java roles, complete the relevant <a href="../handbook/03-lld/06-extensibility-java-senior.html">Java depth</a> material and connect language constructs to JVM/runtime costs.</li>
+</ul>
+<h3 id="demonstrated-depth">Demonstrated depth</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Complete the rolling-deploy latency scenario with a phase budget and three falsifiable cross-layer hypotheses.</li>
+<li class="task"><input type="checkbox" class="chk"> Complete four drills for the target role and two from another role.</li>
+<li class="task"><input type="checkbox" class="chk"> Score at least 2 in every critical rubric dimension and at least 2.2 overall on two consecutive mocks.</li>
+<li class="task"><input type="checkbox" class="chk"> Re-answer every miss after 1, 3, 7, and 21 days, with the causal diagram reproduced from memory.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain not only what is slow or broken, but <strong>where time/state accumulated, why it accumulated, and what observation would prove it</strong>.</li>
+</ul>
+</article>
+<nav class="pn"><a href="12-java-concurrency-and-software-design-depth.html">← Java Concurrency and Software Design — Practical Interview Depth</a><a href="14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#outcome-and-answer-standard">Outcome and answer standard</a></li><li class="l3"><a href="#tracked-objectives">Tracked objectives</a></li><li class="l2"><a href="#1-cpu-privilege-kernel-entry-and-execution-units">1. CPU privilege, kernel entry, and execution units</a></li><li class="l3"><a href="#11-user-mode-and-kernel-mode-are-protection-states">1.1 User mode and kernel mode are protection states</a></li><li class="l3"><a href="#12-syscalls-interrupts-traps-and-faults">1.2 Syscalls, interrupts, traps, and faults</a></li><li class="l3"><a href="#13-processes-threads-and-scheduling">1.3 Processes, threads, and scheduling</a></li><li class="l3"><a href="#14-cpu-cache-hierarchy-coherence-and-hardware-ordering">1.4 CPU cache hierarchy, coherence, and hardware ordering</a></li><li class="l3"><a href="#15-file-descriptors-are-handles-not-files">1.5 File descriptors are handles, not files</a></li><li class="l2"><a href="#2-virtual-memory-from-a-load-instruction-to-bytes">2. Virtual memory: from a load instruction to bytes</a></li><li class="l3"><a href="#21-translation-and-protection">2.1 Translation and protection</a></li><li class="l3"><a href="#22-page-faults-are-a-dispatch-point-not-a-diagnosis">2.2 Page faults are a dispatch point, not a diagnosis</a></li><li class="l3"><a href="#23-copy-on-write-fork-and-memory-pressure">2.3 Copy-on-write, fork, and memory pressure</a></li><li class="l3"><a href="#24-mmap-and-the-page-cache">2.4 mmap and the page cache</a></li><li class="l3"><a href="#25-numa-changes-the-meaning-of-memory-is-available">2.5 NUMA changes the meaning of “memory is available”</a></li><li class="l2"><a href="#3-filesystems-names-objects-ordering-and-durability">3. Filesystems: names, objects, ordering, and durability</a></li><li class="l3"><a href="#31-path-lookup-and-inodes">3.1 Path lookup and inodes</a></li><li class="l3"><a href="#32-atomic-rename-is-not-the-same-as-durable-replacement">3.2 Atomic rename is not the same as durable replacement</a></li><li class="l3"><a href="#33-fsync-writeback-and-the-storage-stack">3.3 fsync, writeback, and the storage stack</a></li><li class="l3"><a href="#34-journaling-protects-filesystem-structure-not-arbitrary-intent">3.4 Journaling protects filesystem structure, not arbitrary intent</a></li><li class="l2"><a href="#4-one-outbound-request-dns--socket--tcp--tls--http">4. One outbound request: DNS → socket → TCP → TLS → HTTP</a></li><li class="l3"><a href="#41-name-resolution">4.1 Name resolution</a></li><li class="l3"><a href="#42-socket-creation-and-route-selection">4.2 Socket creation and route selection</a></li><li class="l3"><a href="#43-tcp-establishment-and-data-transfer">4.3 TCP establishment and data transfer</a></li><li class="l3"><a href="#44-tls-authentication-and-key-establishment">4.4 TLS authentication and key establishment</a></li><li class="l3"><a href="#45-http-exchange">4.5 HTTP exchange</a></li><li class="l3"><a href="#46-diagnose-by-the-last-proven-boundary">4.6 Diagnose by the last proven boundary</a></li><li class="l3"><a href="#47-connection-lifecycle-kernel-queues-and-io-models">4.7 Connection lifecycle, kernel queues, and I/O models</a></li><li class="l2"><a href="#5-database-execution-and-durability-from-pages-upward">5. Database execution and durability from pages upward</a></li><li class="l3"><a href="#51-pages-and-the-buffer-pool">5.1 Pages and the buffer pool</a></li><li class="l3"><a href="#52-wal-log-the-change-before-flushing-the-changed-page">5.2 WAL: log the change before flushing the changed page</a></li><li class="l3"><a href="#53-checkpoints-bound-recovery-work-they-do-not-simply-save-the-database">5.3 Checkpoints bound recovery work; they do not simply “save the database”</a></li><li class="l3"><a href="#54-mvcc-visibility-is-a-function-not-a-second-copy-of-the-table">5.4 MVCC: visibility is a function, not a second copy of the table</a></li><li class="l3"><a href="#55-planning-depends-on-estimates-execution-reveals-reality">5.5 Planning depends on estimates; execution reveals reality</a></li><li class="l2"><a href="#6-from-source-text-to-running-machine-code">6. From source text to running machine code</a></li><li class="l3"><a href="#61-front-end-characters-to-meaning">6.1 Front end: characters to meaning</a></li><li class="l3"><a href="#62-ir-and-ssa-expose-data-flow">6.2 IR and SSA expose data flow</a></li><li class="l3"><a href="#63-register-allocation-and-code-generation">6.3 Register allocation and code generation</a></li><li class="l3"><a href="#64-object-files-linking-loading-abi-and-calling-conventions">6.4 Object files, linking, loading, ABI, and calling conventions</a></li><li class="l3"><a href="#65-interpreter-jit-and-aot-are-execution-strategies">6.5 Interpreter, JIT, and AOT are execution strategies</a></li><li class="l3"><a href="#66-garbage-collection-is-reachability-plus-resource-policy">6.6 Garbage collection is reachability plus resource policy</a></li><li class="l2"><a href="#7-cross-layer-latency-scenario-fast-warm-service-slow-after-rolling-deploy">7. Cross-layer latency scenario: fast warm service, slow after rolling deploy</a></li><li class="l3"><a href="#prompt">Prompt</a></li><li class="l3"><a href="#do-not-jump-to-one-cause">Do not jump to one cause</a></li><li class="l3"><a href="#plausible-causal-chain-to-test">Plausible causal chain to test</a></li><li class="l3"><a href="#evidence-plan">Evidence plan</a></li><li class="l3"><a href="#controlled-fixes">Controlled fixes</a></li><li class="l3"><a href="#scenario-completion">Scenario completion</a></li><li class="l2"><a href="#8-role-based-drills">8. Role-based drills</a></li><li class="l3"><a href="#backend--full-stack-engineer">Backend / full-stack engineer</a></li><li class="l3"><a href="#sre--production-engineer">SRE / production engineer</a></li><li class="l3"><a href="#database--data-engineer">Database / data engineer</a></li><li class="l3"><a href="#systems--infrastructure-engineer">Systems / infrastructure engineer</a></li><li class="l3"><a href="#compiler--runtime-engineer">Compiler / runtime engineer</a></li><li class="l3"><a href="#java-focused-senior-engineer">Java-focused senior engineer</a></li><li class="l2"><a href="#9-interview-rubric">9. Interview rubric</a></li><li class="l3"><a href="#mock-scoring-record">Mock scoring record</a></li><li class="l2"><a href="#10-exit-criteria">10. Exit criteria</a></li><li class="l3"><a href="#core-mechanics">Core mechanics</a></li><li class="l3"><a href="#request-and-data-path">Request and data path</a></li><li class="l3"><a href="#compiler-and-runtime">Compiler and runtime</a></li><li class="l3"><a href="#demonstrated-depth">Demonstrated depth</a></li></ul></aside>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/items.js"></script>
+<script src="../assets/pages.js"></script>
+<script src="../assets/app.js"></script>
+</body></html>

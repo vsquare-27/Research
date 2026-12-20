@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sd/hld/04-interview-framework-estimation.md · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for sd/hld/04-interview-framework-estimation.md.">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="sources/sd/hld/04-interview-framework-estimation.html" data-root="../../../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../../../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../../../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../../../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../../../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../../../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../../../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../../../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../../../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../../../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../../../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../../../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../../../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../../../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../../../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../../../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../../../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../../../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../../../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../../../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../../../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../../../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../../../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../../../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../../../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../../../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../../../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../../../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../../../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../../index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../../../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../../../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../../../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../../../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../../../index.html">Home</a> › Original sources</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><div class="refnote">📚 <b>Reference copy.</b> Study and tick progress on the main pages — <a href="../../../data-structures/index.html">Data Structures</a> · <a href="../../../algorithms/01-foundations.html">Algorithms</a> · <a href="../../../system-design/hld/01-framework-estimation-foundations.html">HLD</a> · <a href="../../../system-design/lld/01-oop-solid-uml.html">LLD</a> · <a href="../../../plan/index.html">6-Month Plan</a>. Ticks on this page are not counted in your totals.</div>
+<h1 id="hld-interview-framework-estimation--level-expectations">HLD: Interview Framework, Estimation &amp; Level Expectations</h1>
+<h2 id="1-the-7-step-framework-4560-min">1. The 7-Step Framework (45–60 min)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Time</th>
+<th>Do</th>
+<th>Say (sample phrases)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Clarify requirements</td>
+<td>5–7 min</td>
+<td>Functional (top 3–5 use cases), non-functional (scale, latency, availability, consistency, durability), constraints, out of scope</td>
+<td>&quot;Who are the users? What are the 3 most important flows? Is this read- or write-heavy? Can reads be slightly stale?&quot;</td>
+</tr>
+<tr>
+<td>2. Estimate</td>
+<td>3–5 min</td>
+<td>DAU → QPS (avg, peak), storage/yr, bandwidth, cache memory</td>
+<td>&quot;100M DAU × 10 reads/day ≈ 1B/day ≈ 12K QPS avg, ~30K peak&quot;</td>
+</tr>
+<tr>
+<td>3. API design</td>
+<td>3–5 min</td>
+<td>4–6 key endpoints/events with params &amp; responses; idempotency where needed</td>
+<td>&quot;<code>POST /v1/orders</code> with <code>Idempotency-Key</code> header returns 202 + orderId&quot;</td>
+</tr>
+<tr>
+<td>4. Data model</td>
+<td>3–5 min</td>
+<td>Entities, keys, relationships; choose stores per access pattern; partition keys</td>
+<td>&quot;Messages in Cassandra, partition <code>conversation_id</code>, clustering <code>seq DESC</code>&quot;</td>
+</tr>
+<tr>
+<td>5. High-level design</td>
+<td>8–10 min</td>
+<td>Boxes: client, CDN, LB, gateway, services, caches, DBs, queues, blob store; walk the read path and write path</td>
+<td>&quot;Let me walk through a write end to end, then a read.&quot;</td>
+</tr>
+<tr>
+<td>6. Deep dives</td>
+<td>15–20 min</td>
+<td>2–3 hardest problems; propose options, compare, choose</td>
+<td>&quot;Two options for fan-out… I'd go hybrid because…&quot;</td>
+</tr>
+<tr>
+<td>7. Wrap-up</td>
+<td>3–5 min</td>
+<td>Bottlenecks, failures, scaling 10×, monitoring, security, cost, future work</td>
+<td>&quot;SPOFs are X; at 10× I'd shard Y; key SLOs are…&quot;</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="golden-rules">Golden rules</h3>
+<ol>
+<li><strong>Never start drawing before requirements.</strong></li>
+<li><strong>Numbers drive decisions</strong>: say how the estimate changes the design (&quot;4K writes/s fits one Postgres primary; 400K needs sharding&quot;).</li>
+<li><strong>Always present ≥2 options</strong> for important choices and <strong>justify</strong>.</li>
+<li><strong>Drive the interview</strong>; check in with the interviewer every ~10 min (&quot;Should I go deeper here or move on?&quot;).</li>
+<li><strong>Design for failure</strong>: ask &quot;what if this box dies?&quot; for every box.</li>
+<li><strong>Start simple, then evolve</strong> (v1 that works → scale bottlenecks → v2).</li>
+<li>Use <strong>real technologies</strong> with reasons (Kafka for replayable ordered events, Redis for sub-ms counters, etc.).</li>
+</ol>
+<hr />
+<h2 id="2-estimation-toolkit">2. Estimation Toolkit</h2>
+<h3 id="21-conversions-memorize">2.1 Conversions (memorize)</h3>
+<ul>
+<li>1 day = 86,400 s ≈ <strong>10^5 s</strong> for mental math (dividing by 10^5 underestimates QPS by ~14%, fine for interviews)</li>
+<li>1M/day ≈ <strong>12/s</strong> (≈ 10/s with 10^5) · 100M/day ≈ <strong>1.2K/s</strong> · 1B/day ≈ <strong>12K/s</strong></li>
+<li>Peak ≈ <strong>2–3× average</strong> (5–10× for flash sales)</li>
+<li>1 KB × 1B = <strong>1 TB</strong> · 1 MB × 1M = <strong>1 TB</strong></li>
+<li>Typical server: ~10K–50K simple HTTP RPS (depends on work per request); a well-tuned Redis node ~100K+ ops/s; Postgres primary ~5–20K writes/s (depends on schema/hardware); Kafka partition ~10 MB/s+</li>
+<li>WebSocket connections per server: ~50K–1M (memory-bound)</li>
+<li>Treat these as <strong>order-of-magnitude</strong> figures; say so in the interview.</li>
+<li> <strong>LLM numbers:</strong> weights ≈ params × bytes (70B fp16 ≈ 140 GB → ≥ 2 × 80 GB GPUs); KV bytes/token ≈ 2 × layers × KV heads × head_dim × bytes (Llama-3-70B ≈ 0.33 MB/token → 128K context ≈ 43 GB)</li>
+</ul>
+<h3 id="22-method">2.2 Method</h3>
+<ol>
+<li><strong>Users:</strong> DAU (or MAU × ~0.2–0.5).</li>
+<li><strong>Actions per user/day:</strong> reads, writes.</li>
+<li><strong>QPS</strong> = DAU × actions / 10^5 → peak = ×2–3.</li>
+<li><strong>Storage</strong> = writes/day × object size × retention (× replication factor 3).</li>
+<li><strong>Bandwidth</strong> = QPS × payload size (ingress &amp; egress separately).</li>
+<li><strong>Cache</strong> = hot set (e.g., 20% of daily reads, the 80/20 rule) × object size.</li>
+<li><strong>Servers</strong> = peak QPS / per-server capacity (+ headroom ~30%).</li>
+<li><strong>Cost</strong> = compute (instances × $/h) + storage (TB-month × tier) + egress (GB × $/GB); express as cost per request/order and compare with the unit-economics target.</li>
+</ol>
+<h3 id="23-worked-example-twitter-like">2.3 Worked example: Twitter-like</h3>
+<ul>
+<li>300M MAU, 150M DAU; 2 tweets/day/user → 300M tweets/day ≈ <strong>3.5K writes/s</strong>, peak ~7K.</li>
+<li>Timeline reads: 20/day/user → 3B/day ≈ <strong>35K QPS</strong>, peak ~70K.</li>
+<li>Tweet size: 300 B text + metadata ~1 KB → 300 GB/day → ~110 TB/yr (×3 replication ≈ 330 TB).</li>
+<li>Media: 10% tweets with 500 KB image → 15 TB/day → object storage + CDN.</li>
+<li>Timeline cache: 150M users × 800 tweet IDs × 8 B ≈ ~1 TB of Redis (sharded).</li>
+<li><strong>Design implications:</strong> writes fit a sharded store easily; read path needs precomputed timelines + cache; media dominates storage and egress → CDN.</li>
+</ul>
+<h3 id="24-worked-example-chat">2.4 Worked example: Chat</h3>
+<ul>
+<li>500M DAU, 40 messages/day → 20B/day ≈ <strong>230K msg/s</strong> avg, ~500K peak.</li>
+<li>100 B/message → 2 TB/day → ~730 TB/yr before replication → wide-column store, TTL/archival policy.</li>
+<li>Concurrent connections: ~30% of DAU online at peak = 150M → at ~500K connections/server → ~300 gateway servers (+ headroom).</li>
+</ul>
+<h3 id="25-worked-example-url-shortener">2.5 Worked example: URL shortener</h3>
+<ul>
+<li>100M new URLs/month ≈ 40/s writes; read:write 100:1 → 4K reads/s.</li>
+<li>5 yrs × 1.2B URLs × 500 B ≈ 3 TB → fits a sharded KV or even a large SQL cluster.</li>
+<li>Cache 20% hot URLs of daily reads: 4K × 10^5 × 0.2 × 500 B ≈ 40 GB → a small Redis cluster.</li>
+</ul>
+<hr />
+<h2 id="3-deep-dive-menu-pick-based-on-the-problem">3. Deep-Dive Menu (pick based on the problem)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>If the problem has…</th>
+<th>Go deep on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Huge read traffic</td>
+<td>Caching layers, CDN, read replicas, precomputation, cache invalidation</td>
+</tr>
+<tr>
+<td>Huge write traffic</td>
+<td>Sharding, LSM stores, batching, queues, write-behind</td>
+</tr>
+<tr>
+<td>Real-time delivery</td>
+<td>WebSockets/SSE, connection management, pub/sub fan-out, presence</td>
+</tr>
+<tr>
+<td>Money / inventory</td>
+<td>Idempotency, consistency, transactions vs sagas, reconciliation, state machines</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>Inverted index, sharding, ranking, freshness</td>
+</tr>
+<tr>
+<td>Location</td>
+<td>Geo-indexing, hot cells, update frequency</td>
+</tr>
+<tr>
+<td>Media</td>
+<td>Upload pipeline, transcoding, CDN, storage tiers, cost</td>
+</tr>
+<tr>
+<td>Analytics / counting</td>
+<td>Streaming windows, approximation (HLL, CMS), batch reconciliation</td>
+</tr>
+<tr>
+<td>Global users</td>
+<td>Multi-region, data residency, latency routing, conflict resolution</td>
+</tr>
+<tr>
+<td>Spiky traffic</td>
+<td>Autoscaling limits, queues, waiting room, load shedding</td>
+</tr>
+<tr>
+<td>Multi-tenant</td>
+<td>Isolation, noisy neighbor, quotas, per-tenant sharding</td>
+</tr>
+<tr>
+<td>LLM / GPU serving </td>
+<td>Batching, KV cache, TTFT/TPOT, admission control, GPU cost per 1M tokens</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4-what-each-level-must-demonstrate">4. What Each Level Must Demonstrate</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>SSE</th>
+<th>Lead / Staff</th>
+<th>Architect / Principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirements</td>
+<td>Asks the right clarifying questions</td>
+<td><strong>Shapes</strong> ambiguous problems; prioritizes; identifies hidden NFRs</td>
+<td>Links to business goals, constraints, org realities, existing landscape</td>
+</tr>
+<tr>
+<td>Estimation</td>
+<td>Correct and used for decisions</td>
+<td>Quick, and drives capacity/cost reasoning</td>
+<td>Includes cost/TCO and growth over years</td>
+</tr>
+<tr>
+<td>Design</td>
+<td>Complete working design; correct components</td>
+<td>Multiple alternatives with explicit trade-offs; evolution plan</td>
+<td>Platform-level thinking; reuse; standards; build vs buy</td>
+</tr>
+<tr>
+<td>Depth</td>
+<td>1–2 solid deep dives</td>
+<td>3+ deep dives incl. failure modes and consistency</td>
+<td>Can go deep anywhere when probed, <strong>and</strong> stay strategic</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>Mentions replication, failover</td>
+<td>SLOs, DR, multi-region, degradation strategies</td>
+<td>Resilience strategy, blast radius, operational maturity</td>
+</tr>
+<tr>
+<td>Operations</td>
+<td>Mentions monitoring</td>
+<td>Observability, deploy strategy, on-call impact, migration</td>
+<td>Org-wide operability, governance, risk management</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>Clear and structured</td>
+<td>Leads the discussion; adapts to interviewer</td>
+<td>Executive-level clarity; handles pushback; influences</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>One system</td>
+<td>Multiple interacting systems/teams</td>
+<td>Ecosystem, multi-year roadmap</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="5-common-mistakes-and-fixes">5. Common Mistakes (and fixes)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jumping to boxes without requirements</td>
+<td>Spend the first 5 min on requirements + scale</td>
+</tr>
+<tr>
+<td>No numbers / numbers not used</td>
+<td>Tie each major choice to an estimate</td>
+</tr>
+<tr>
+<td>Buzzword soup (&quot;add Kafka, add Redis&quot;)</td>
+<td>Explain <strong>why</strong> and <strong>what problem</strong> each solves</td>
+</tr>
+<tr>
+<td>Single DB for everything at huge scale</td>
+<td>Show the bottleneck → shard/replicate/cache</td>
+</tr>
+<tr>
+<td>Ignoring failure</td>
+<td>For each component: &quot;if it fails, then…&quot;</td>
+</tr>
+<tr>
+<td>Over-engineering v1</td>
+<td>Start simple; evolve with clear triggers</td>
+</tr>
+<tr>
+<td>Hand-wavy consistency</td>
+<td>State the guarantee per data type (e.g., &quot;inventory strong, reviews eventual&quot;)</td>
+</tr>
+<tr>
+<td>Not handling hot keys / celebrities</td>
+<td>Mention salting, caching, hybrid fan-out</td>
+</tr>
+<tr>
+<td>Forgetting idempotency in retries / payments</td>
+<td>Idempotency keys + dedup + unique constraints</td>
+</tr>
+<tr>
+<td>Not managing time</td>
+<td>Use the time box per step; ask what to deepen</td>
+</tr>
+<tr>
+<td>(Staff+) Staying at SSE depth</td>
+<td>Bring operations, evolution, cost, org impact unprompted</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6-requirements-question-bank-pick-relevant-ones">6. Requirements Question Bank (pick relevant ones)</h2>
+<p><strong>Functional:</strong> core user flows? who are the users (consumers, internal, partners)? mobile/web? search needed? notifications? admin features?
+<strong>Scale:</strong> DAU/MAU? QPS? data volume &amp; growth? object sizes? peak events (Black Friday, launches)? geographic distribution?
+<strong>Performance:</strong> latency targets (p99)? real-time requirements? freshness/staleness tolerance?
+<strong>Consistency:</strong> which data must be strongly consistent? acceptable staleness? ordering guarantees?
+<strong>Availability &amp; durability:</strong> target nines? acceptable data loss (RPO)? downtime (RTO)? multi-region?
+<strong>Security &amp; compliance:</strong> auth model? PII? PCI/GDPR? data residency? audit?
+<strong>Constraints:</strong> existing systems to integrate? team size? cloud/on-prem? budget? timeline?</p>
+<hr />
+<h2 id="7-diagram-vocabulary-draw-consistently">7. Diagram Vocabulary (draw consistently)</h2>
+<p><code>Client → DNS → CDN → Load Balancer → API Gateway → Services → Cache → Database (primary + replicas)</code>
+<code>Service → Message Queue/Stream → Workers → Datastores / Search index / Data lake</code>
+<code>Object Storage ↔ CDN</code> · <code>Coordination (etcd/ZooKeeper)</code> · <code>Observability (logs/metrics/traces)</code> · <code>Auth service</code></p>
+<p>Use the <strong>C4 model</strong> (Context → Containers → Components) for architect-level presentations.</p>
+<hr />
+<h2 id="8-mock-interview-plan">8. Mock Interview Plan</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Frequency</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weeks 1–8</td>
+<td>1 / week</td>
+<td>Self-timed: pick a T1 problem, 45 min, record yourself, compare with a reference solution</td>
+</tr>
+<tr>
+<td>Weeks 9–14</td>
+<td>2 / week</td>
+<td>Peer mock (alternate roles); use the scoring rubric in Section 4</td>
+</tr>
+<tr>
+<td>Weeks 15+</td>
+<td>3 / week</td>
+<td>Company-style: Google (ambiguous, deep), Meta (product + infra variants), Amazon (LP + design), Microsoft (Azure-flavored), Walmart (retail domain)</td>
+</tr>
+</tbody>
+</table></div>
+<p>After each mock, write down: requirements you missed, the weakest deep dive, wrong estimates, and one concept to study.</p>
+<hr />
+<h2 id="9-round-variants-you-may-get">9. Round Variants You May Get</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>Where</th>
+<th>How it differs</th>
+<th>Adjust by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Classic system design</strong></td>
+<td>Everywhere</td>
+<td>Backend architecture at scale</td>
+<td>Use the 7-step framework</td>
+</tr>
+<tr>
+<td><strong>Product Architecture</strong></td>
+<td>Meta (and others)</td>
+<td>Client–server APIs, data models, pagination, real-time updates, privacy for a product feature</td>
+<td>Spend more time on APIs, entities, client flows; less on infra internals</td>
+</tr>
+<tr>
+<td><strong>ML System Design</strong></td>
+<td>Meta, Google, AI labs, ML roles</td>
+<td>Data → features → model → training → serving → evaluation → monitoring</td>
+<td>Use the ML framework below</td>
+</tr>
+<tr>
+<td><strong>API design</strong></td>
+<td>Stripe, AI labs, platform teams</td>
+<td>Contract quality, idempotency, versioning, errors, DX</td>
+<td>See <code>../../interview-guide/03</code> §4</td>
+</tr>
+<tr>
+<td><strong>Architecture review / past-project deep dive</strong></td>
+<td>Staff+ everywhere</td>
+<td>You present your own system; deep probing</td>
+<td>See <code>../../interview-guide/02</code> §5</td>
+</tr>
+<tr>
+<td><strong>Infrastructure / distributed systems deep dive</strong></td>
+<td>Google, Databricks, infra teams</td>
+<td>Build a component (KV store, queue, scheduler, lock service) in depth</td>
+<td>Go deep on consistency, replication, failure handling</td>
+</tr>
+<tr>
+<td><strong>Domain design</strong></td>
+<td>Walmart, Uber, Tesla, fintech</td>
+<td>Retail/logistics/vehicle/payments domain realism</td>
+<td>Learn the domain vocabulary and constraints</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ml-system-design-framework-4560-min">ML System Design Framework (45–60 min)</h3>
+<ol>
+<li><strong>Clarify the business goal</strong> and how ML helps; define success metrics (online: CTR, revenue, retention; offline: AUC, NDCG, precision@k).</li>
+<li><strong>Data:</strong> sources, labels (explicit/implicit), volume, freshness, biases, privacy constraints.</li>
+<li><strong>Features:</strong> user, item, context, cross features; embeddings; feature store (online/offline).</li>
+<li><strong>Model:</strong> baseline (heuristic/logistic regression) → advanced (GBDT, deep two-tower, transformers); multi-stage (retrieval → ranking → re-ranking).</li>
+<li><strong>Training:</strong> sampling, negative sampling, train/test split by time, retraining cadence, distributed training if needed.</li>
+<li><strong>Serving:</strong> latency budget, candidate generation via ANN, caching, batch vs real-time, fallbacks.</li>
+<li><strong>Evaluation:</strong> offline metrics → online A/B test → guardrail metrics.</li>
+<li><strong>Monitoring &amp; iteration:</strong> drift, feedback loops, fairness, model refresh, cost.</li>
+</ol>
+<hr />
+<h2 id="10-design-document--adr-templates-staff-must-write-these">10. Design Document &amp; ADR Templates (Staff+ must write these)</h2>
+<h3 id="design-doc-outline">Design doc outline</h3>
+<ol>
+<li><strong>Title, authors, reviewers, status, date</strong></li>
+<li><strong>Context &amp; problem statement</strong>: why now, business impact</li>
+<li><strong>Goals / non-goals</strong></li>
+<li><strong>Requirements</strong>: functional, non-functional (SLOs, scale, compliance)</li>
+<li><strong>Proposed design</strong>: architecture diagram (C4), data model, APIs, key flows</li>
+<li><strong>Alternatives considered</strong>: with pros/cons and why rejected</li>
+<li><strong>Trade-offs &amp; risks</strong>: with mitigations</li>
+<li><strong>Scalability, reliability, security, privacy, cost analysis</strong></li>
+<li><strong>Observability &amp; operations</strong>: metrics, alerts, runbooks, on-call impact</li>
+<li><strong>Rollout &amp; migration plan</strong>: phases, feature flags, backfill, rollback</li>
+<li><strong>Testing strategy</strong></li>
+<li><strong>Open questions &amp; decision log</strong></li>
+</ol>
+<h3 id="adr-architecture-decision-record">ADR (Architecture Decision Record)</h3>
+<pre><code># ADR-012: Use Kafka for order events
+Status: Accepted (2026-10-21)
+Context: Order service must publish events to 6 consumers; need replay and ordering per order.
+Decision: Use Kafka with topic `orders.v1`, partitioned by order_id, 30-day retention, outbox pattern for publishing.
+Alternatives: RabbitMQ (no replay), SNS/SQS (no ordering across consumers), direct REST calls (coupling).
+Consequences: + replay, decoupling, ordering per order; − ops cost, schema governance needed (Schema Registry).
+</code></pre>
+</article>
+<nav class="pn"><span></span><span></span></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#1-the-7-step-framework-4560-min">1. The 7-Step Framework (45–60 min)</a></li><li class="l3"><a href="#golden-rules">Golden rules</a></li><li class="l2"><a href="#2-estimation-toolkit">2. Estimation Toolkit</a></li><li class="l3"><a href="#21-conversions-memorize">2.1 Conversions (memorize)</a></li><li class="l3"><a href="#22-method">2.2 Method</a></li><li class="l3"><a href="#23-worked-example-twitter-like">2.3 Worked example: Twitter-like</a></li><li class="l3"><a href="#24-worked-example-chat">2.4 Worked example: Chat</a></li><li class="l3"><a href="#25-worked-example-url-shortener">2.5 Worked example: URL shortener</a></li><li class="l2"><a href="#3-deep-dive-menu-pick-based-on-the-problem">3. Deep-Dive Menu (pick based on the problem)</a></li><li class="l2"><a href="#4-what-each-level-must-demonstrate">4. What Each Level Must Demonstrate</a></li><li class="l2"><a href="#5-common-mistakes-and-fixes">5. Common Mistakes (and fixes)</a></li><li class="l2"><a href="#6-requirements-question-bank-pick-relevant-ones">6. Requirements Question Bank (pick relevant ones)</a></li><li class="l2"><a href="#7-diagram-vocabulary-draw-consistently">7. Diagram Vocabulary (draw consistently)</a></li><li class="l2"><a href="#8-mock-interview-plan">8. Mock Interview Plan</a></li><li class="l2"><a href="#9-round-variants-you-may-get">9. Round Variants You May Get</a></li><li class="l3"><a href="#ml-system-design-framework-4560-min">ML System Design Framework (45–60 min)</a></li><li class="l2"><a href="#10-design-document--adr-templates-staff-must-write-these">10. Design Document &amp; ADR Templates (Staff+ must write these)</a></li><li class="l3"><a href="#design-doc-outline">Design doc outline</a></li><li class="l3"><a href="#adr-architecture-decision-record">ADR (Architecture Decision Record)</a></li></ul></aside>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/items.js"></script>
+<script src="../../../assets/pages.js"></script>
+<script src="../../../assets/app.js"></script>
+</body></html>

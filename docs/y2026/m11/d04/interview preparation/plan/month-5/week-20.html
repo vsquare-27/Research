@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 20 · Month 5 — Tree/graph/bitmask/digit/game DP + optimizations + NP-hard · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for Week 20 · Month 5 — Tree/graph/bitmask/digit/game DP + optimizations + NP-hard.">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="plan/month-5/week-20.html" data-root="../../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>6-Month Plan</summary><ul>
+<li><a href="../index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="week-20.html" data-page="plan/month-5/week-20.html" class="active">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../../index.html">Home</a> › 6-Month Plan</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><h1 id="week-20--month-5--treegraphbitmaskdigitgame-dp--optimizations--np-hard">Week 20 · Month 5 — Tree/graph/bitmask/digit/game DP + optimizations + NP-hard</h1>
+<p><strong>HLD:</strong> T Mobile &amp; frontend + product variant · <strong>LLD:</strong> P Senior LLD (libraries)</p>
+<blockquote>
+<p>📅 Week of <strong>Mon 08 Mar 2027</strong> · ⏱ core <strong>~28 h</strong> · full <strong>~36 h</strong> · 40 LC problems · ← <a href="week-19.html">W19</a> · <a href="week-21.html">W21</a> → · <a href="index.html">Month 5</a> · <a href="../index.html">Plan home</a> · <a href="../00-coverage-map.html">Coverage map</a></p>
+</blockquote>
+<h2 id="exit-criteria-tick-before-moving-on">🎯 Exit criteria (tick before moving on)</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Bitmask/digit/game DP skeletons from memory</li>
+<li class="task"><input type="checkbox" class="chk"> Product-architecture round: client state, sync, offline, pagination</li>
+<li class="task"><input type="checkbox" class="chk"> Library-style LLD: circuit breaker, retry, DI container APIs</li>
+</ul>
+<h2 id="day-by-day">🗓️ Day-by-day</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Day</th>
+<th>DSA (≈75–90 min)</th>
+<th>System design (≈30–45 min)</th>
+<th>Daily habit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mon</td>
+<td>Learn <strong>G9</strong> Tree DP; <strong>G10</strong> DP on Graphs / DAG; <strong>G11</strong> Bitmask DP<br>Tree DP: LC <a class="lcref d2" data-lc="337" href="https://leetcode.com/problems/house-robber-iii/" target="_blank" rel="noopener" title="House Robber III · Medium">337</a>, <a class="lcref d3" data-lc="968" href="https://leetcode.com/problems/binary-tree-cameras/" target="_blank" rel="noopener" title="Binary Tree Cameras · Hard">968</a>, <a class="lcref d3" data-lc="2246" href="https://leetcode.com/problems/longest-path-with-different-adjacent-characters/" target="_blank" rel="noopener" title="Longest Path With Different Adjacent Characters · Hard">2246</a>, <a class="lcref d3" data-lc="834" href="https://leetcode.com/problems/sum-of-distances-in-tree/" target="_blank" rel="noopener" title="Sum of Distances in Tree · Hard">834</a><br>DAG DP: LC <a class="lcref d3" data-lc="329" href="https://leetcode.com/problems/longest-increasing-path-in-a-matrix/" target="_blank" rel="noopener" title="Longest Increasing Path in a Matrix · Hard">329</a>, <a class="lcref d3" data-lc="1857" href="https://leetcode.com/problems/largest-color-value-in-a-directed-graph/" target="_blank" rel="noopener" title="Largest Color Value in a Directed Graph · Hard">1857</a><br>Bitmask: LC <a class="lcref d3" data-lc="847" href="https://leetcode.com/problems/shortest-path-visiting-all-nodes/" target="_blank" rel="noopener" title="Shortest Path Visiting All Nodes · Hard">847</a>, <a class="lcref d3" data-lc="1125" href="https://leetcode.com/problems/smallest-sufficient-team/" target="_blank" rel="noopener" title="Smallest Sufficient Team · Hard">1125</a></td>
+<td>HLD Part T read<br>LLD Part P read<br>HLD #89 (T2)</td>
+<td>15-min spaced repetition (D1/D3/D7/D21 re-solves)</td>
+</tr>
+<tr>
+<td>Tue</td>
+<td>Learn <strong>G12</strong> Digit DP; <strong>G15</strong> Game Theory DP (Google favorite); <strong>G16</strong> Classic Hard DP Puzzles<br>Bitmask: LC <a class="lcref d2" data-lc="526" href="https://leetcode.com/problems/beautiful-arrangement/" target="_blank" rel="noopener" title="Beautiful Arrangement · Medium">526</a>, <a class="lcref d2" data-lc="698" href="https://leetcode.com/problems/partition-to-k-equal-sum-subsets/" target="_blank" rel="noopener" title="Partition to K Equal Sum Subsets · Medium">698</a>, <a class="lcref d3" data-lc="943" href="https://leetcode.com/problems/find-the-shortest-superstring/" target="_blank" rel="noopener" title="Find the Shortest Superstring · Hard">943</a><br>Digit: LC <a class="lcref d3" data-lc="233" href="https://leetcode.com/problems/number-of-digit-one/" target="_blank" rel="noopener" title="Number of Digit One · Hard">233</a>, <a class="lcref d3" data-lc="902" href="https://leetcode.com/problems/numbers-at-most-n-given-digit-set/" target="_blank" rel="noopener" title="Numbers At Most N Given Digit Set · Hard">902</a>, <a class="lcref d3" data-lc="1012" href="https://leetcode.com/problems/numbers-with-repeated-digits/" target="_blank" rel="noopener" title="Numbers With Repeated Digits · Hard">1012</a><br>Optimized DP: LC <a class="lcref d3" data-lc="1235" href="https://leetcode.com/problems/maximum-profit-in-job-scheduling/" target="_blank" rel="noopener" title="Maximum Profit in Job Scheduling · Hard">1235</a>, <a class="lcref d2" data-lc="1696" href="https://leetcode.com/problems/jump-game-vi/" target="_blank" rel="noopener" title="Jump Game VI · Medium">1696</a></td>
+<td>HLD #63 (T2)<br>HLD #51 (T2)<br>HLD #52 (T2)</td>
+<td>15-min spaced repetition (D1/D3/D7/D21 re-solves)</td>
+</tr>
+<tr>
+<td>Wed</td>
+<td>Learn <strong>G17</strong> DP Optimizations; <strong>D5</strong> Handling Intractable (NP-hard) Problems (expected discussion at Lead/Architect level)<br>Optimized DP: LC <a class="lcref d3" data-lc="1425" href="https://leetcode.com/problems/constrained-subsequence-sum/" target="_blank" rel="noopener" title="Constrained Subsequence Sum · Hard">1425</a><br>Game theory DP: LC <a class="lcref d1" data-lc="292" href="https://leetcode.com/problems/nim-game/" target="_blank" rel="noopener" title="Nim Game · Easy">292</a>, <a class="lcref d2" data-lc="877" href="https://leetcode.com/problems/stone-game/" target="_blank" rel="noopener" title="Stone Game · Medium">877</a>, <a class="lcref d2" data-lc="486" href="https://leetcode.com/problems/predict-the-winner/" target="_blank" rel="noopener" title="Predict the Winner · Medium">486</a>, <a class="lcref d2" data-lc="1140" href="https://leetcode.com/problems/stone-game-ii/" target="_blank" rel="noopener" title="Stone Game II · Medium">1140</a>, <a class="lcref d3" data-lc="1406" href="https://leetcode.com/problems/stone-game-iii/" target="_blank" rel="noopener" title="Stone Game III · Hard">1406</a>, <a class="lcref d2" data-lc="464" href="https://leetcode.com/problems/can-i-win/" target="_blank" rel="noopener" title="Can I Win · Medium">464</a><br>Classic hard DP: LC <a class="lcref d3" data-lc="887" href="https://leetcode.com/problems/super-egg-drop/" target="_blank" rel="noopener" title="Super Egg Drop · Hard">887</a></td>
+<td>HLD #123 (T2)<br>HLD #71 (T3)<br>LLD #46 (T3)</td>
+<td>15-min spaced repetition (D1/D3/D7/D21 re-solves)</td>
+</tr>
+<tr>
+<td>Thu</td>
+<td>Classic hard DP: LC <a class="lcref d3" data-lc="363" href="https://leetcode.com/problems/max-sum-of-rectangle-no-larger-than-k/" target="_blank" rel="noopener" title="Max Sum of Rectangle No Larger Than K · Hard">363</a>, <a class="lcref d2" data-lc="790" href="https://leetcode.com/problems/domino-and-tromino-tiling/" target="_blank" rel="noopener" title="Domino and Tromino Tiling · Medium">790</a>, <a class="lcref d1" data-lc="1137" href="https://leetcode.com/problems/n-th-tribonacci-number/" target="_blank" rel="noopener" title="N-th Tribonacci Number · Easy">1137</a><br>📌F1: LC <a class="lcref d1" data-lc="997" href="https://leetcode.com/problems/find-the-town-judge/" target="_blank" rel="noopener" title="Find the Town Judge · Easy">997</a>, <a class="lcref d2" data-lc="1615" href="https://leetcode.com/problems/maximal-network-rank/" target="_blank" rel="noopener" title="Maximal Network Rank · Medium">1615</a>, <a class="lcref d2" data-lc="1557" href="https://leetcode.com/problems/minimum-number-of-vertices-to-reach-all-nodes/" target="_blank" rel="noopener" title="Minimum Number of Vertices to Reach All Nodes · Medium">1557</a>, <a class="lcref d1" data-lc="463" href="https://leetcode.com/problems/island-perimeter/" target="_blank" rel="noopener" title="Island Perimeter · Easy">463</a>, <a class="lcref d2" data-lc="286" href="https://leetcode.com/problems/walls-and-gates/" target="_blank" rel="noopener" title="Walls and Gates · Medium · Premium">286</a></td>
+<td>LLD #47 (T3)<br>LLD #48 (T3)</td>
+<td>15-min spaced repetition (D1/D3/D7/D21 re-solves)</td>
+</tr>
+<tr>
+<td>Fri</td>
+<td>📌F1: LC <a class="lcref d2" data-lc="1020" href="https://leetcode.com/problems/number-of-enclaves/" target="_blank" rel="noopener" title="Number of Enclaves · Medium">1020</a>, <a class="lcref d2" data-lc="934" href="https://leetcode.com/problems/shortest-bridge/" target="_blank" rel="noopener" title="Shortest Bridge · Medium">934</a>, <a class="lcref d2" data-lc="1926" href="https://leetcode.com/problems/nearest-exit-from-entrance-in-maze/" target="_blank" rel="noopener" title="Nearest Exit from Entrance in Maze · Medium">1926</a>, <a class="lcref d2" data-lc="433" href="https://leetcode.com/problems/minimum-genetic-mutation/" target="_blank" rel="noopener" title="Minimum Genetic Mutation · Medium">433</a>, <a class="lcref d3" data-lc="126" href="https://leetcode.com/problems/word-ladder-ii/" target="_blank" rel="noopener" title="Word Ladder II · Hard">126</a>, <a class="lcref d2" data-lc="2492" href="https://leetcode.com/problems/minimum-score-of-a-path-between-two-cities/" target="_blank" rel="noopener" title="Minimum Score of a Path Between Two Cities · Medium">2492</a>, <a class="lcref d2" data-lc="2368" href="https://leetcode.com/problems/reachable-nodes-with-restrictions/" target="_blank" rel="noopener" title="Reachable Nodes With Restrictions · Medium">2368</a><br>📌F7: LC <a class="lcref d3" data-lc="1617" href="https://leetcode.com/problems/count-subtrees-with-max-distance-between-cities/" target="_blank" rel="noopener" title="Count Subtrees With Max Distance Between Cities · Hard">1617</a></td>
+<td>Review this week’s notes</td>
+<td>15-min spaced repetition (D1/D3/D7/D21 re-solves)</td>
+</tr>
+<tr>
+<td><strong>Sat</strong> (≈4 h)</td>
+<td>Templates (write from memory, then diff): T40, T41, T42, T43, Py:Two pointers, Py:Intervals, Py:Meeting rooms II, Py:Fenwick tree (1-indexed), Py:Bit tricks</td>
+<td>HLD #67 Google Docs (collaborative editor) (T2)<br>HLD #68 Calendar (Google Calendar) (T2)<br>LLD #43 Circuit Breaker library (T3)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Sun</strong> (≈3–4 h)</td>
+<td>Timed set: 2 problems from this week, 45 min</td>
+<td>LLD #44 Retry library with backoff (T3)<br>Senior track: N9 Search &amp; ranking + N10 Vector search / RAG<br>IG2 §5 Staff+ Specific: Architecture Deep-Dive / &quot;Present Your System&quot;<br>IG3 §5 Integration / &quot;Real-world&quot; Coding Round<br><strong>Phase 6 checkpoint mock</strong> (2 DP Mediums + 1 DP Hard, 75 min)<br>Weekly review: trackers + error log</td>
+<td>Plan next week</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="this-weeks-study-list">✅ This week's study list</h2>
+<blockquote>
+<p>Tick items here <strong>or</strong> on the topic pages — progress is shared. Each ▸ link opens the full notes on the topic page.</p>
+</blockquote>
+<h3 id="1-dsa-topics">1. DSA topics</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk" data-id="u:dsa01:G9"><strong>G9</strong> Tree DP · <a href="../../algorithms/08-dynamic-programming.html#g9-tree-dp">📖 Study ▸</a></li>
+<li class="task"><input type="checkbox" class="chk" data-id="u:dsa01:G10"><strong>G10</strong> DP on Graphs / DAG · <a href="../../algorithms/08-dynamic-programming.html#g10-dp-on-graphs--dag">📖 Study ▸</a></li>
+<li class="task"><input type="checkbox" class="chk" data-id="u:dsa01:G11"><strong>G11</strong> Bitmask DP · <a href="../../algorithms/08-dynamic-programming.html#g11-bitmask-dp">📖 Study ▸</a></li>
+<li class="task"><input type="checkbox" class="chk" data-id="u:dsa01:G12"><strong>G12</strong> Digit DP · <a href="../../algorithms/08-dynamic-programming.html#g12-digit-dp">📖 Study ▸</a></li>
+<li class="task"><input type="checkbox" class="chk" data-id="u:dsa01:G15"><strong>G15</strong> Game Theory DP (Google favorite) · <a href="../../algorithms/08-dynamic-programming.html#g15-game-theory-dp---google-favorite">📖 Study ▸</a></li>
+<li class="task"><input type="checkbox" class="chk" data-id="u:dsa01:G16"><strong>G16</strong> Classic Hard DP Puzzles · <a href="../../algorithms/08-dynamic-programming.html#g16-classic-hard-dp-puzzles">📖 Study ▸</a></li>
+<li class="task"><input type="checkbox" class="chk" data-id="u:dsa01:G17"><strong>G17</strong> DP Optimizations · <a href="../../algorithms/08-dynamic-programming.html#g17-dp-optimizations">📖 Study ▸</a></li>
+<li class="task"><input type="checkbox" class="chk" data-id="u:dsa01:D5"><strong>D5</strong> Handling Intractable (NP-hard) Problems (expected discussion at Lead/Architect level) · <a href="../../algorithms/12-np-hard-and-parallel.html#d5-handling-intractable-np-hard-problems---expected-discussion-at-leadarchitect-level">📖 Study ▸</a></li>
+</ul>
+<h3 id="2-practice-problems">2. Practice problems</h3>
+<p>Each problem opens on LeetCode; a tick is shared with every page that lists the problem.</p>
+<p><strong>Week 20: Tree / Graph / Bitmask / Digit DP + optimizations</strong></p>
+<ul>
+<li class="plist"><span class="plabel">Tree DP</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:337" aria-label="Solved LeetCode 337: House Robber III"><a href="https://leetcode.com/problems/house-robber-iii/" target="_blank" rel="noopener" data-lc="337" title="House Robber III · Medium"><b>337</b> House Robber III</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:968" aria-label="Solved LeetCode 968: Binary Tree Cameras"><a href="https://leetcode.com/problems/binary-tree-cameras/" target="_blank" rel="noopener" data-lc="968" title="Binary Tree Cameras · Hard"><b>968</b> Binary Tree Cameras</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2246" aria-label="Solved LeetCode 2246: Longest Path With Different Adjacent Characters"><a href="https://leetcode.com/problems/longest-path-with-different-adjacent-characters/" target="_blank" rel="noopener" data-lc="2246" title="Longest Path With Different Adjacent Characters · Hard"><b>2246</b> Longest Path With Different Adjacent Characters</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:834" aria-label="Solved LeetCode 834: Sum of Distances in Tree"><a href="https://leetcode.com/problems/sum-of-distances-in-tree/" target="_blank" rel="noopener" data-lc="834" title="Sum of Distances in Tree · Hard"><b>834</b> Sum of Distances in Tree</a></span></span></li>
+<li class="plist"><span class="plabel">DAG DP</span> <span class="lcs"><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:329" aria-label="Solved LeetCode 329: Longest Increasing Path in a Matrix"><a href="https://leetcode.com/problems/longest-increasing-path-in-a-matrix/" target="_blank" rel="noopener" data-lc="329" title="Longest Increasing Path in a Matrix · Hard"><b>329</b> Longest Increasing Path in a Matrix</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1857" aria-label="Solved LeetCode 1857: Largest Color Value in a Directed Graph"><a href="https://leetcode.com/problems/largest-color-value-in-a-directed-graph/" target="_blank" rel="noopener" data-lc="1857" title="Largest Color Value in a Directed Graph · Hard"><b>1857</b> Largest Color Value in a Directed Graph</a></span></span></li>
+<li class="plist"><span class="plabel">Bitmask</span> <span class="lcs"><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:847" aria-label="Solved LeetCode 847: Shortest Path Visiting All Nodes"><a href="https://leetcode.com/problems/shortest-path-visiting-all-nodes/" target="_blank" rel="noopener" data-lc="847" title="Shortest Path Visiting All Nodes · Hard"><b>847</b> Shortest Path Visiting All Nodes</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1125" aria-label="Solved LeetCode 1125: Smallest Sufficient Team"><a href="https://leetcode.com/problems/smallest-sufficient-team/" target="_blank" rel="noopener" data-lc="1125" title="Smallest Sufficient Team · Hard"><b>1125</b> Smallest Sufficient Team</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:526" aria-label="Solved LeetCode 526: Beautiful Arrangement"><a href="https://leetcode.com/problems/beautiful-arrangement/" target="_blank" rel="noopener" data-lc="526" title="Beautiful Arrangement · Medium"><b>526</b> Beautiful Arrangement</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:698" aria-label="Solved LeetCode 698: Partition to K Equal Sum Subsets"><a href="https://leetcode.com/problems/partition-to-k-equal-sum-subsets/" target="_blank" rel="noopener" data-lc="698" title="Partition to K Equal Sum Subsets · Medium"><b>698</b> Partition to K Equal Sum Subsets</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:943" aria-label="Solved LeetCode 943: Find the Shortest Superstring"><a href="https://leetcode.com/problems/find-the-shortest-superstring/" target="_blank" rel="noopener" data-lc="943" title="Find the Shortest Superstring · Hard"><b>943</b> Find the Shortest Superstring</a></span></span></li>
+<li class="plist"><span class="plabel">Digit</span> <span class="lcs"><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:233" aria-label="Solved LeetCode 233: Number of Digit One"><a href="https://leetcode.com/problems/number-of-digit-one/" target="_blank" rel="noopener" data-lc="233" title="Number of Digit One · Hard"><b>233</b> Number of Digit One</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:902" aria-label="Solved LeetCode 902: Numbers At Most N Given Digit Set"><a href="https://leetcode.com/problems/numbers-at-most-n-given-digit-set/" target="_blank" rel="noopener" data-lc="902" title="Numbers At Most N Given Digit Set · Hard"><b>902</b> Numbers At Most N Given Digit Set</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1012" aria-label="Solved LeetCode 1012: Numbers With Repeated Digits"><a href="https://leetcode.com/problems/numbers-with-repeated-digits/" target="_blank" rel="noopener" data-lc="1012" title="Numbers With Repeated Digits · Hard"><b>1012</b> Numbers With Repeated Digits</a></span></span></li>
+<li class="plist"><span class="plabel">Optimized DP</span> <span class="lcs"><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1235" aria-label="Solved LeetCode 1235: Maximum Profit in Job Scheduling"><a href="https://leetcode.com/problems/maximum-profit-in-job-scheduling/" target="_blank" rel="noopener" data-lc="1235" title="Maximum Profit in Job Scheduling · Hard"><b>1235</b> Maximum Profit in Job Scheduling</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1696" aria-label="Solved LeetCode 1696: Jump Game VI"><a href="https://leetcode.com/problems/jump-game-vi/" target="_blank" rel="noopener" data-lc="1696" title="Jump Game VI · Medium"><b>1696</b> Jump Game VI</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1425" aria-label="Solved LeetCode 1425: Constrained Subsequence Sum"><a href="https://leetcode.com/problems/constrained-subsequence-sum/" target="_blank" rel="noopener" data-lc="1425" title="Constrained Subsequence Sum · Hard"><b>1425</b> Constrained Subsequence Sum</a></span></span></li>
+<li class="plist"><span class="plabel">Game theory DP</span> <span class="lcs"><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:292" aria-label="Solved LeetCode 292: Nim Game"><a href="https://leetcode.com/problems/nim-game/" target="_blank" rel="noopener" data-lc="292" title="Nim Game · Easy"><b>292</b> Nim Game</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:877" aria-label="Solved LeetCode 877: Stone Game"><a href="https://leetcode.com/problems/stone-game/" target="_blank" rel="noopener" data-lc="877" title="Stone Game · Medium"><b>877</b> Stone Game</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:486" aria-label="Solved LeetCode 486: Predict the Winner"><a href="https://leetcode.com/problems/predict-the-winner/" target="_blank" rel="noopener" data-lc="486" title="Predict the Winner · Medium"><b>486</b> Predict the Winner</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1140" aria-label="Solved LeetCode 1140: Stone Game II"><a href="https://leetcode.com/problems/stone-game-ii/" target="_blank" rel="noopener" data-lc="1140" title="Stone Game II · Medium"><b>1140</b> Stone Game II</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1406" aria-label="Solved LeetCode 1406: Stone Game III"><a href="https://leetcode.com/problems/stone-game-iii/" target="_blank" rel="noopener" data-lc="1406" title="Stone Game III · Hard"><b>1406</b> Stone Game III</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:464" aria-label="Solved LeetCode 464: Can I Win"><a href="https://leetcode.com/problems/can-i-win/" target="_blank" rel="noopener" data-lc="464" title="Can I Win · Medium"><b>464</b> Can I Win</a></span></span></li>
+<li class="task"><input type="checkbox" class="chk"> Classic hard DP: LC <a class="lcref d3" data-lc="887" href="https://leetcode.com/problems/super-egg-drop/" target="_blank" rel="noopener" title="Super Egg Drop · Hard">887</a> (egg drop), <a class="lcref d3" data-lc="363" href="https://leetcode.com/problems/max-sum-of-rectangle-no-larger-than-k/" target="_blank" rel="noopener" title="Max Sum of Rectangle No Larger Than K · Hard">363</a>, <a class="lcref d2" data-lc="790" href="https://leetcode.com/problems/domino-and-tromino-tiling/" target="_blank" rel="noopener" title="Domino and Tromino Tiling · Medium">790</a> + matrix exponentiation (LC <a class="lcref d1" data-lc="1137" href="https://leetcode.com/problems/n-th-tribonacci-number/" target="_blank" rel="noopener" title="N-th Tribonacci Number · Easy">1137</a> in O(log n))</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Phase 6 Checkpoint mock</strong> (2 DP Mediums + 1 DP Hard in 75 min).</li>
+</ul>
+<p><strong>📌 Extra problems from the syllabus</strong> — after the list above (pace B):</p>
+<ul>
+<li class="plist"><span class="plabel">F1 Graph Representation &amp; Traversal</span> <span class="lcs"><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:997" aria-label="Solved LeetCode 997: Find the Town Judge"><a href="https://leetcode.com/problems/find-the-town-judge/" target="_blank" rel="noopener" data-lc="997" title="Find the Town Judge · Easy"><b>997</b> Find the Town Judge</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1615" aria-label="Solved LeetCode 1615: Maximal Network Rank"><a href="https://leetcode.com/problems/maximal-network-rank/" target="_blank" rel="noopener" data-lc="1615" title="Maximal Network Rank · Medium"><b>1615</b> Maximal Network Rank</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1557" aria-label="Solved LeetCode 1557: Minimum Number of Vertices to Reach All Nodes"><a href="https://leetcode.com/problems/minimum-number-of-vertices-to-reach-all-nodes/" target="_blank" rel="noopener" data-lc="1557" title="Minimum Number of Vertices to Reach All Nodes · Medium"><b>1557</b> Minimum Number of Vertices to Reach All Nodes</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:463" aria-label="Solved LeetCode 463: Island Perimeter"><a href="https://leetcode.com/problems/island-perimeter/" target="_blank" rel="noopener" data-lc="463" title="Island Perimeter · Easy"><b>463</b> Island Perimeter</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:286" aria-label="Solved LeetCode 286: Walls and Gates"><a href="https://leetcode.com/problems/walls-and-gates/" target="_blank" rel="noopener" data-lc="286" title="Walls and Gates · Medium · Premium"><b>286</b> Walls and Gates 🔒</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1020" aria-label="Solved LeetCode 1020: Number of Enclaves"><a href="https://leetcode.com/problems/number-of-enclaves/" target="_blank" rel="noopener" data-lc="1020" title="Number of Enclaves · Medium"><b>1020</b> Number of Enclaves</a></span></span> <span class="pnote">— reinforcement for the topic learned in W14</span></li>
+<li class="plist"><span class="plabel">F1 Graph Representation &amp; Traversal</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:934" aria-label="Solved LeetCode 934: Shortest Bridge"><a href="https://leetcode.com/problems/shortest-bridge/" target="_blank" rel="noopener" data-lc="934" title="Shortest Bridge · Medium"><b>934</b> Shortest Bridge</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1926" aria-label="Solved LeetCode 1926: Nearest Exit from Entrance in Maze"><a href="https://leetcode.com/problems/nearest-exit-from-entrance-in-maze/" target="_blank" rel="noopener" data-lc="1926" title="Nearest Exit from Entrance in Maze · Medium"><b>1926</b> Nearest Exit from Entrance in Maze</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:433" aria-label="Solved LeetCode 433: Minimum Genetic Mutation"><a href="https://leetcode.com/problems/minimum-genetic-mutation/" target="_blank" rel="noopener" data-lc="433" title="Minimum Genetic Mutation · Medium"><b>433</b> Minimum Genetic Mutation</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:126" aria-label="Solved LeetCode 126: Word Ladder II"><a href="https://leetcode.com/problems/word-ladder-ii/" target="_blank" rel="noopener" data-lc="126" title="Word Ladder II · Hard"><b>126</b> Word Ladder II</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:2492" aria-label="Solved LeetCode 2492: Minimum Score of a Path Between Two Cities"><a href="https://leetcode.com/problems/minimum-score-of-a-path-between-two-cities/" target="_blank" rel="noopener" data-lc="2492" title="Minimum Score of a Path Between Two Cities · Medium"><b>2492</b> Minimum Score of a Path Between Two Cities</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:2368" aria-label="Solved LeetCode 2368: Reachable Nodes With Restrictions"><a href="https://leetcode.com/problems/reachable-nodes-with-restrictions/" target="_blank" rel="noopener" data-lc="2368" title="Reachable Nodes With Restrictions · Medium"><b>2368</b> Reachable Nodes With Restrictions</a></span></span> <span class="pnote">— reinforcement for the topic learned in W14</span></li>
+<li class="plist"><span class="plabel">F7 Advanced Graphs</span> <span class="lcs"><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1617" aria-label="Solved LeetCode 1617: Count Subtrees With Max Distance Between Cities"><a href="https://leetcode.com/problems/count-subtrees-with-max-distance-between-cities/" target="_blank" rel="noopener" data-lc="1617" title="Count Subtrees With Max Distance Between Cities · Hard"><b>1617</b> Count Subtrees With Max Distance Between Cities</a></span></span> <span class="pnote">— reinforcement for the topic learned in W16</span></li>
+</ul>
+<h3 id="3-templates--reference">3. Templates &amp; reference</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk" data-id="u:dsa04:40">Java template <strong>40</strong>: Matrix Exponentiation (linear recurrences in O(k³ log n)) — write from memory, then compare · <a href="../../algorithms/08-dynamic-programming.html#t40">💻 Code ▸</a></li>
+<li class="task"><input type="checkbox" class="chk" data-id="u:dsa04:41">Java template <strong>41</strong>: Bitmask DP — Traveling Salesman (Held–Karp, O(n²·2ⁿ)) — write from memory, then compare · <a href="../../algorithms/08-dynamic-programming.html#t41">💻 Code ▸</a></li>
+<li class="task"><input type="checkbox" class="chk" data-id="u:dsa04:42">Java template <strong>42</strong>: Digit DP skeleton (count x in [0, N] with digit sum == S) — write from memory, then compare · <a href="../../algorithms/08-dynamic-programming.html#t42">💻 Code ▸</a></li>
+<li class="task"><input type="checkbox" class="chk" data-id="u:dsa04:43">Java template <strong>43</strong>: Game Theory — Minimax as score difference (LC <a class="lcref d2" data-lc="486" href="https://leetcode.com/problems/predict-the-winner/" target="_blank" rel="noopener" title="Predict the Winner · Medium">486</a> / <a class="lcref d2" data-lc="877" href="https://leetcode.com/problems/stone-game/" target="_blank" rel="noopener" title="Stone Game · Medium">877</a>) — write from memory, then compare · <a href="../../algorithms/08-dynamic-programming.html#t43">💻 Code ▸</a></li>
+<li class="task"><input type="checkbox" class="chk"> Python template: Two pointers: pair sum in sorted array · <a href="../../algorithms/14-python-for-interviews.html">🐍 Code ▸</a></li>
+<li class="task"><input type="checkbox" class="chk"> Python template: Intervals: merge overlapping · <a href="../../algorithms/14-python-for-interviews.html">🐍 Code ▸</a></li>
+<li class="task"><input type="checkbox" class="chk"> Python template: Meeting rooms II: min rooms via end-time heap · <a href="../../algorithms/14-python-for-interviews.html">🐍 Code ▸</a></li>
+<li class="task"><input type="checkbox" class="chk"> Python template: Fenwick tree (1-indexed) · <a href="../../algorithms/14-python-for-interviews.html">🐍 Code ▸</a></li>
+<li class="task"><input type="checkbox" class="chk"> Python template: Bit tricks · <a href="../../algorithms/14-python-for-interviews.html">🐍 Code ▸</a></li>
+<li class="task"><input type="checkbox" class="chk" data-id="u:dsa07:3.8"><code>dsa/07-sse-lead-architect-syllabus.md</code> §3.8 Dynamic Programming — named classics · <a href="../../algorithms/08-dynamic-programming.html#38-dynamic-programming--named-classics">📖 Read ▸</a></li>
+</ul>
+<h3 id="4-hld">4. HLD</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk" data-id="u:hld01:T">Part <strong>T</strong>: Client-Side: Mobile &amp; Frontend System Design (full-stack, mobile and product-architecture rounds) · <a href="../../system-design/hld/13-client-edge-privacy.html#part-t-client-side-mobile--frontend-system-design--full-stack-mobile-and-product-architecture-rounds">📖 Study ▸</a></li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">✓</th>
+<th style="text-align:right">#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th>What it teaches</th>
+<th>Mode</th>
+<th>Breakdown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:67"></td>
+<td style="text-align:right">67</td>
+<td>Google Docs (collaborative editor)</td>
+<td style="text-align:center">T2</td>
+<td>OT vs CRDT, presence, versioning, WebSockets, document sharding</td>
+<td>SSE: 20-min sketch · Lead+: 45-min deep (≈40 min)</td>
+<td><a href="../../system-design/hld/15-problem-bank.html">P19 ▸</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:68"></td>
+<td style="text-align:right">68</td>
+<td>Calendar (Google Calendar)</td>
+<td style="text-align:center">T2</td>
+<td>Recurring events, time zones, free/busy, notifications</td>
+<td>SSE: 20-min sketch · Lead+: 45-min deep (≈40 min)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:89"></td>
+<td style="text-align:right">89</td>
+<td>Store associate app (offline-first)</td>
+<td style="text-align:center">T2</td>
+<td>Local storage, sync &amp; conflict resolution, intermittent connectivity</td>
+<td>SSE: 20-min sketch · Lead+: 45-min deep (≈40 min)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:63"></td>
+<td style="text-align:right">63</td>
+<td>Online judge (LeetCode)</td>
+<td style="text-align:center">T2</td>
+<td>Sandboxed execution, queues, autoscaling workers, results streaming</td>
+<td>SSE: 20-min sketch · Lead+: 45-min deep (≈40 min)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:51"></td>
+<td style="text-align:right">51</td>
+<td>Coupon / promotion engine</td>
+<td style="text-align:center">T2</td>
+<td>Rule evaluation, stacking rules, budget limits, idempotent redemption</td>
+<td>SSE: 20-min sketch · Lead+: 45-min deep (≈40 min)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:52"></td>
+<td style="text-align:right">52</td>
+<td>Auction system (eBay)</td>
+<td style="text-align:center">T2</td>
+<td>Bid ordering, real-time updates, closing semantics, anti-sniping</td>
+<td>SSE: 20-min sketch · Lead+: 45-min deep (≈40 min)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:123"></td>
+<td style="text-align:right">123</td>
+<td><strong>Conversation storage &amp; retrieval for a chat assistant</strong> (history, search, sharing, retention)</td>
+<td style="text-align:center">T2</td>
+<td>Sharded storage, encryption, retention/deletion, search, export</td>
+<td>SSE: 20-min sketch · Lead+: 45-min deep (≈40 min)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:71"></td>
+<td style="text-align:right">71</td>
+<td>Collaborative whiteboard (Miro / Figma)</td>
+<td style="text-align:center">T3</td>
+<td>CRDT, real-time sync, large canvases</td>
+<td>SSE/Lead: 15-min sketch · Architect: 45-min deep (≈25 min)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="5-lld">5. LLD</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk" data-id="u:lld01:P">Part <strong>P</strong>: Senior / Lead / Architect LLD Topics · <a href="../../system-design/lld/06-extensibility-java-senior.html#part-p-senior--lead--architect-lld-topics">📖 Study ▸</a></li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">✓</th>
+<th style="text-align:right">#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th>Key concepts</th>
+<th>Mode</th>
+<th>Breakdown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:43"></td>
+<td style="text-align:right">43</td>
+<td><strong>Circuit Breaker library</strong></td>
+<td style="text-align:center">T3</td>
+<td>✅ · State machine (closed/open/half-open), sliding window failure rate, thread safety</td>
+<td>Sketch 20 min · Lead+/Architect: full API + extension points (≈25 min)</td>
+<td><a href="../../system-design/lld/08-problem-bank.html">L15 ▸</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:44"></td>
+<td style="text-align:right">44</td>
+<td><strong>Retry library with backoff</strong></td>
+<td style="text-align:center">T3</td>
+<td>✅ · Policies (fixed/exponential/jitter), predicates, Strategy, Decorator</td>
+<td>Sketch 20 min · Lead+/Architect: full API + extension points (≈25 min)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:46"></td>
+<td style="text-align:right">46</td>
+<td><strong>Dependency Injection container (mini Spring)</strong></td>
+<td style="text-align:center">T3</td>
+<td>· Reflection, registry, lifecycle, scopes, cycle detection</td>
+<td>Sketch 20 min · Lead+/Architect: full API + extension points (≈25 min)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:47"></td>
+<td style="text-align:right">47</td>
+<td><strong>Feature Flag library</strong> (server-side rules engine; #99 is the client SDK)</td>
+<td style="text-align:center">T3</td>
+<td>✅ · Rules engine, percentage rollouts (consistent hashing), caching, refresh</td>
+<td>Sketch 20 min · Lead+/Architect: full API + extension points (≈25 min)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:48"></td>
+<td style="text-align:right">48</td>
+<td><strong>Metrics library (counters, timers, histograms)</strong></td>
+<td style="text-align:center">T3</td>
+<td>· Lock-free counters (<code>LongAdder</code>), percentiles, exporters</td>
+<td>Sketch 20 min · Lead+/Architect: full API + extension points (≈25 min)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="6-senior-track">6. Senior track</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Read (2 h) → draw from memory (30 min) → name one real system + one failure mode → use it in a mock</li>
+<li class="task"><input type="checkbox" class="chk" data-id="u:dsa07:N9">N9: Search, Ranking &amp; Recommendation · <a href="../../system-design/hld/11-data-engineering-specialized-domains.html#n9-search-ranking--recommendation">📖 Study ▸</a></li>
+<li class="task"><input type="checkbox" class="chk" data-id="u:dsa07:N10">N10: Vector Search &amp; AI-Era Algorithms (increasingly asked in 2025–2026) · <a href="../../system-design/hld/12-ml-llm-infrastructure.html#n10-vector-search--ai-era-algorithms-increasingly-asked-in-20252026">📖 Study ▸</a></li>
+</ul>
+<h3 id="7-interview-guide">7. Interview guide</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk" data-id="u:ig02:5">§5 Staff+ Specific: Architecture Deep-Dive / &quot;Present Your System&quot; · <a href="../../interviews/02-behavioral-and-leadership.html#5-staff-specific-architecture-deep-dive--present-your-system">📖 Read ▸</a></li>
+<li class="task"><input type="checkbox" class="chk" data-id="u:ig03:5">§5 Integration / &quot;Real-world&quot; Coding Round · <a href="../../interviews/03-practical-rounds.html#5-integration--real-world-coding-round">📖 Read ▸</a></li>
+</ul>
+<h3 id="8-mocks--weekly-review">8. Mocks &amp; weekly review</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <strong>Phase 6 checkpoint mock</strong> (2 DP Mediums + 1 DP Hard, 75 min)</li>
+<li class="task"><input type="checkbox" class="chk"> Update trackers + error log (3 lines per failed problem) · <a href="../../progress.html">📊 Progress ▸</a></li>
+<li class="task"><input type="checkbox" class="chk"> Re-solve every problem marked ❌ this week without looking (D1 → D3 → D7 → D21)</li>
+<li class="task"><input type="checkbox" class="chk"> 10-minute <a href="../../flashcards.html">flashcards ▸</a> on this week's topics</li>
+</ul>
+</article>
+<nav class="pn"><a href="week-19.html">← · W19 String DP, palindrome DP, interval DP</a><a href="week-21.html">· W21 Greedy + bit manipulation →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#exit-criteria-tick-before-moving-on">🎯 Exit criteria (tick before moving on)</a></li><li class="l2"><a href="#day-by-day">🗓️ Day-by-day</a></li><li class="l2"><a href="#this-weeks-study-list">✅ This week&#x27;s study list</a></li><li class="l3"><a href="#1-dsa-topics">1. DSA topics</a></li><li class="l3"><a href="#2-practice-problems">2. Practice problems</a></li><li class="l3"><a href="#3-templates--reference">3. Templates &amp; reference</a></li><li class="l3"><a href="#4-hld">4. HLD</a></li><li class="l3"><a href="#5-lld">5. LLD</a></li><li class="l3"><a href="#6-senior-track">6. Senior track</a></li><li class="l3"><a href="#7-interview-guide">7. Interview guide</a></li><li class="l3"><a href="#8-mocks--weekly-review">8. Mocks &amp; weekly review</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/items.js"></script>
+<script src="../../assets/pages.js"></script>
+<script src="../../assets/app.js"></script>
+</body></html>

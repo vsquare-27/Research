@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design Patterns (23 GoF + beyond) with Java · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for Design Patterns (23 GoF + beyond) with Java.">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="system-design/lld/02-design-patterns.html" data-root="../../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>System Design · LLD</summary><ul>
+<li><a href="01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html" class="active">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../../index.html">Home</a> › System Design · LLD</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><h1 id="design-patterns-23-gof--beyond-with-java">Design Patterns (23 GoF + beyond) with Java</h1>
+<h2 id="topics-on-this-page">🧭 Topics on this page</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">✓</th>
+<th>Topic</th>
+<th style="text-align:center">Priority</th>
+<th style="text-align:center">Subtopics</th>
+<th style="text-align:center">Problems</th>
+<th>Planner weeks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="u:lld01:D"></td>
+<td><a href="#part-d-design-patterns--details-in-02-design-patterns-catalogmd-java-snippets-for-the-most-used-patterns">PART D: Design Patterns  (details in <code>02-design-patterns-catalog.md</code>; Java snippets for the most-used patterns)</a></td>
+<td style="text-align:center">🔴</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td>📅 <a href="../../plan/month-2/week-06.html">W06</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How to study this page:</strong> read each topic’s subtopics → tick what you can explain <em>and</em> implement → solve the listed problems → write the templates from memory → answer the senior questions aloud. Re-solve misses on day 1 / 3 / 7 / 21.</p>
+<p class="legend"><b>Legend</b> 🔴 must-know · 🟡 should-know · 🟢 advanced · Depth per role: <b>K</b> know the basics · <b>D</b> discuss/apply in depth with trade-offs · <b>L</b> lead: design, critique, set standards · Tier: T1 core · T2 common · T3 senior/specialist</p>
+<h2 id="concepts">Concepts</h2>
+<h3 id="part-d-design-patterns--details-in-02-design-patterns-catalogmd-java-snippets-for-the-most-used-patterns">PART D: Design Patterns 🔴 (details in <code>02-design-patterns-catalog.md</code>; Java snippets for the most-used patterns)</h3>
+<p><sub>🔴 0 subtopics · 📅 <a href="../../plan/month-2/week-06.html">W06</a></sub></p>
+<div class="scard" data-card="lld01:D">
+<div class="sc-idea"><span class="sc-k">💡 Key idea</span> Patterns are named solutions to recurring design forces: creational (how objects are made), structural (how they compose) and behavioral (how they collaborate). Justify a pattern by the change it absorbs, not by its name.</div>
+<div class="sc-grid">
+<div><div class="sc-h">🔎 Recognise it when</div><ul><li>Interchangeable algorithms (pricing, eviction) → Strategy</li><li>Many optional constructor params with validation → Builder</li><li>Add logging/caching without subclass explosion → Decorator</li><li>Incompatible third-party API → Adapter; simplify a subsystem → Facade</li><li>Behavior depends on lifecycle state → State; notify subscribers of changes → Observer</li></ul></div>
+<div><div class="sc-h">⚠️ Pitfalls</div><ul><li>Double-checked locking without <code>volatile</code> on the instance field</li><li>Singleton as global mutable state that breaks testability</li><li>Confusing Decorator (adds behavior), Proxy (controls access) and Adapter (changes interface)</li><li>Pattern-itis: factories and strategies with one implementation and no change pressure</li></ul></div>
+</div>
+<div class="sc-cx"><span class="sc-k">⏱ Remember</span> Use a pattern only when it absorbs a real axis of change; for singletons prefer enum/holder idiom or DI scope.</div>
+<pre class="diagram" aria-label="Diagram">&lt;&lt;interface&gt;&gt; DataSource
+  ├── FileDataSource          (concrete)
+  └── DataSourceDecorator     (wraps a DataSource)
+        ├── EncryptionDecorator
+        └── CompressionDecorator
+
+new Compression(new Encryption(new FileDataSource(f)))
+write(): compress → encrypt → file</pre>
+<details class="quiz"><summary>🧠 Quiz me — answer aloud, then reveal</summary><ol><li><details><summary>Strategy vs State look identical in code. What differs?</summary><p>Strategy is chosen by the client and usually stays fixed; strategies don&#x27;t know each other. In State, the context&#x27;s behavior changes as it transitions, and states typically trigger transitions to other states. Intent and who drives the switch differ.</p></details></li><li><details><summary>How do you implement a thread-safe lazy Singleton in Java?</summary><p>Prefer an enum singleton or the initialization-on-demand holder idiom; JVM class initialization is lazy and thread-safe. Double-checked locking works only with a <code>volatile</code> field. In real systems prefer a DI-managed single instance for testability.</p></details></li><li><details><summary>Follow-up: your Observer-based design leaks memory. Why, and how do you fix it?</summary><p>The subject holds strong references to listeners that are never unregistered, keeping them reachable. Return a registration handle with <code>close()</code>/unsubscribe, unregister during lifecycle cleanup, and avoid inner-class listeners capturing large outer objects.</p></details></li></ol></details>
+</div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Patterns</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Creational</strong></td>
+<td>Singleton, Factory Method, Abstract Factory, Builder, Prototype</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Structural</strong></td>
+<td>Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Behavioral</strong></td>
+<td>Strategy, Observer, Command, State, Template Method, Chain of Responsibility, Iterator, Mediator, Memento, Visitor, Interpreter</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Enterprise / app</strong></td>
+<td>Repository, Unit of Work, Service Layer, DTO, Specification, Dependency Injection, MVC/MVP/MVVM, Null Object, Object Pool, Registry, Plugin</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Concurrency</strong></td>
+<td>Producer–Consumer, Thread Pool, Future/Promise, Read–Write Lock, Monitor, Active Object, Double-Checked Locking (requires <code>volatile</code>; prefer holder/enum), Guarded Suspension, Balking, Two-Phase Termination, Immutable Object</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Resilience (in-code)</strong></td>
+<td>Retry, Circuit Breaker, Bulkhead, Timeout, Rate Limiter, Fallback</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Anti-patterns</strong></td>
+<td>God object, singleton abuse, anemic domain model, golden hammer, spaghetti code, lava flow, premature optimization, primitive obsession</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Distributed-in-code</strong> </td>
+<td>Saga (orchestration vs choreography) / Process Manager, Transactional Outbox + Inbox / Idempotent Consumer, CQRS, Event Sourcing</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Integration / structural extras</strong> </td>
+<td>Pipeline / Pipes-and-Filters, Interceptor / middleware, Double Dispatch, Type Object, Fluent Interface / step builder, Identity Map, Lazy Load, Gateway, Money</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Concurrency extras</strong> </td>
+<td>Thread-per-message, Worker Thread, Thread-Specific Storage, Reactor / event loop, Half-Sync/Half-Async, Leader/Followers, Copy-on-write snapshot, Single-flight (request coalescing)</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td><strong>Anti-patterns (more)</strong> </td>
+<td>Service Locator, Big Ball of Mud, Poltergeist, copy-paste programming, magic numbers/strings, boolean-flag parameters, circular dependencies, sequential coupling, swallowed exceptions, pattern-itis / over-engineering</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>🧪 Practice problems for this part</strong> (<a href="08-problem-bank.html">problem bank</a>):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">✓</th>
+<th style="text-align:right">#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th>Breakdown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:4"></td>
+<td style="text-align:right">4</td>
+<td>ATM</td>
+<td style="text-align:center">T1</td>
+<td>L16</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:5"></td>
+<td style="text-align:right">5</td>
+<td>Library Management</td>
+<td style="text-align:center">T1</td>
+<td>L17</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:2"></td>
+<td style="text-align:right">2</td>
+<td>Elevator System</td>
+<td style="text-align:center">T1</td>
+<td>L2</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:7"></td>
+<td style="text-align:right">7</td>
+<td>Snake &amp; Ladder</td>
+<td style="text-align:center">T1</td>
+<td>L19</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:104"></td>
+<td style="text-align:right">104</td>
+<td>Music Player / Playlist (Spotify LLD) </td>
+<td style="text-align:center">T1</td>
+<td>L25</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:33"></td>
+<td style="text-align:right">33</td>
+<td>Logger / Logging framework</td>
+<td style="text-align:center">T1</td>
+<td>L8</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:31"></td>
+<td style="text-align:right">31</td>
+<td>LRU Cache (and generic cache with pluggable eviction)</td>
+<td style="text-align:center">T1</td>
+<td>L6</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pattern-catalog">Pattern catalog</h2>
+<h3 id="creational">Creational</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Intent</th>
+<th>Use when</th>
+<th>JDK / real example</th>
+<th>LLD problems</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Singleton</strong></td>
+<td>One instance, global access</td>
+<td>Shared config, registry, in-memory store in machine coding</td>
+<td><code>Runtime.getRuntime()</code></td>
+<td>Parking lot manager, logger, cache manager</td>
+</tr>
+<tr>
+<td><strong>Factory Method</strong></td>
+<td>Subclass/implementation overrides a creation operation to choose a product</td>
+<td>Creation varies by creator subtype</td>
+<td><code>Iterable.iterator()</code> as implemented by concrete collections; <code>Calendar.getInstance()</code> and <code>List.of()</code> are static factories, not GoF Factory Method</td>
+<td>Vehicle/spot creation, notification channel creation</td>
+</tr>
+<tr>
+<td><strong>Abstract Factory</strong></td>
+<td>Families of related objects</td>
+<td>Swap whole product families (UI themes, cloud providers)</td>
+<td><code>DocumentBuilderFactory</code></td>
+<td>Payment provider families, multi-region clients</td>
+</tr>
+<tr>
+<td><strong>Builder</strong></td>
+<td>Step-by-step construction of complex immutable objects</td>
+<td>Many optional params, validation at build</td>
+<td><code>HttpRequest.Builder</code>; <code>StringBuilder</code> is a mutable text accumulator, not the GoF Builder pattern</td>
+<td>Order, Pizza, HTTP request, Query builder</td>
+</tr>
+<tr>
+<td><strong>Prototype</strong></td>
+<td>Clone existing objects</td>
+<td>Expensive creation; templates</td>
+<td><code>Object.clone()</code> (avoid), copy constructors</td>
+<td>Document templates, game units</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li class="task" id="s3-1"><input type="checkbox" class="chk" data-id="u:lld02:3.1"> 3.1 Singleton (enum: thread-safe, serialization-safe) and lazy holder
+<sub>📅 <a href="../../plan/month-1/week-03.html">W03</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">public enum AppConfig {
+    INSTANCE;
+    private final Map&lt;String, String&gt; props = new ConcurrentHashMap&lt;&gt;();
+    public String get(String key) { return props.get(key); }
+}
+
+public final class IdGenerator {
+    private final AtomicLong next = new AtomicLong(1);
+    private IdGenerator() {}
+    private static class Holder { static final IdGenerator INSTANCE = new IdGenerator(); }
+    public static IdGenerator getInstance() { return Holder.INSTANCE; }   // lazy, thread-safe
+    public long nextId() { return next.getAndIncrement(); }
+}
+</code></pre>
+<blockquote>
+<p>In interviews prefer <strong>dependency injection</strong> over singletons; mention singletons hurt testability.</p>
+</blockquote>
+</details>
+<ul>
+<li class="task" id="s3-13"><input type="checkbox" class="chk" data-id="u:lld02:3.13"> 3.13 Abstract Factory (cloud provider family: storage + queue)
+<sub>📅 <a href="../../plan/month-1/week-03.html">W03</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<p>One factory per provider guarantees the client never mixes an AWS store with a GCP queue.</p>
+<pre><code class="language-java">interface BlobStore { void put(String key, byte[] data); }
+interface MessageQueue { void publish(String topic, String payload); }
+
+interface CloudFactory {                       // one factory = one consistent product family
+    BlobStore blobStore();
+    MessageQueue messageQueue();
+}
+
+final class S3Store implements BlobStore { public void put(String k, byte[] d) { /* AWS SDK */ } }
+final class SqsQueue implements MessageQueue { public void publish(String t, String p) { /* AWS SDK */ } }
+final class GcsStore implements BlobStore { public void put(String k, byte[] d) { /* GCP SDK */ } }
+final class PubSubQueue implements MessageQueue { public void publish(String t, String p) { /* GCP SDK */ } }
+
+final class AwsFactory implements CloudFactory {
+    public BlobStore blobStore() { return new S3Store(); }
+    public MessageQueue messageQueue() { return new SqsQueue(); }
+}
+final class GcpFactory implements CloudFactory {
+    public BlobStore blobStore() { return new GcsStore(); }
+    public MessageQueue messageQueue() { return new PubSubQueue(); }
+}
+
+final class ReportPublisher {                  // depends only on the abstract family
+    private final BlobStore store;
+    private final MessageQueue queue;
+    ReportPublisher(CloudFactory cloud) { this.store = cloud.blobStore(); this.queue = cloud.messageQueue(); }
+    void publish(String reportId, byte[] pdf) {
+        store.put(&quot;reports/&quot; + reportId, pdf);
+        queue.publish(&quot;reports.ready&quot;, reportId);
+    }
+}
+// CloudFactory cloud = switch (provider) { case &quot;aws&quot; -&gt; new AwsFactory(); case &quot;gcp&quot; -&gt; new GcpFactory();
+//                                          default -&gt; throw new IllegalArgumentException(provider); };
+</code></pre>
+<blockquote>
+<p>Adding a provider is one new factory plus its products; adding a new product type (e.g. <code>Cache</code>) touches every factory. That asymmetry is the trade-off to state.</p>
+</blockquote>
+</details>
+<ul>
+<li class="task" id="s3-3"><input type="checkbox" class="chk" data-id="u:lld02:3.3"> 3.3 Builder (immutable object with validation)
+<sub>📅 <a href="../../plan/month-1/week-03.html">W03</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">public final class Order {
+    private final String id;
+    private final List&lt;String&gt; items;
+    private final String couponCode;   // optional
+
+    private Order(Builder b) { this.id = b.id; this.items = List.copyOf(b.items); this.couponCode = b.couponCode; }
+    public static Builder builder(String id) { return new Builder(id); }
+
+    public static final class Builder {
+        private final String id;
+        private final List&lt;String&gt; items = new ArrayList&lt;&gt;();
+        private String couponCode;
+        private Builder(String id) { this.id = Objects.requireNonNull(id); }
+        public Builder item(String sku) { items.add(sku); return this; }
+        public Builder coupon(String code) { this.couponCode = code; return this; }
+        public Order build() {
+            if (items.isEmpty()) throw new IllegalStateException(&quot;Order needs at least one item&quot;);
+            return new Order(this);
+        }
+    }
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="s3-14"><input type="checkbox" class="chk" data-id="u:lld02:3.14"> 3.14 Prototype (document template via copy constructor; deep vs shallow)
+<sub>📅 <a href="../../plan/month-1/week-03.html">W03</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">record Style(String font, int sizePt) {}           // immutable -&gt; safe to share between copies
+
+final class DocumentTemplate {
+    private final String title;
+    private final List&lt;String&gt; sections;            // mutable -&gt; must be deep-copied
+    private final Map&lt;String, String&gt; metadata;     // mutable -&gt; must be deep-copied
+    private final Style style;
+
+    DocumentTemplate(String title, List&lt;String&gt; sections, Map&lt;String, String&gt; metadata, Style style) {
+        this.title = title; this.sections = new ArrayList&lt;&gt;(sections);
+        this.metadata = new HashMap&lt;&gt;(metadata); this.style = style;
+    }
+    DocumentTemplate(DocumentTemplate src) {        // copy constructor: preferred over Cloneable/clone()
+        this.title = src.title;
+        this.sections = new ArrayList&lt;&gt;(src.sections);   // shallow would be `= src.sections`: edits leak into the prototype
+        this.metadata = new HashMap&lt;&gt;(src.metadata);
+        this.style = src.style;                          // sharing immutable state is fine
+    }
+    DocumentTemplate copy() { return new DocumentTemplate(this); }
+    void addSection(String s) { sections.add(s); }
+    void tag(String key, String value) { metadata.put(key, value); }
+}
+
+final class TemplateRegistry {                      // prototype registry
+    private final Map&lt;String, DocumentTemplate&gt; prototypes = new ConcurrentHashMap&lt;&gt;();
+    void register(String name, DocumentTemplate t) { prototypes.put(name, t.copy()); }   // store a private copy
+    DocumentTemplate create(String name) {
+        DocumentTemplate p = prototypes.get(name);
+        if (p == null) throw new IllegalArgumentException(&quot;Unknown template: &quot; + name);
+        return p.copy();                                 // callers mutate their copy, never the prototype
+    }
+}
+</code></pre>
+<blockquote>
+<p>The registry is thread-safe because stored prototypes are never mutated after registration; concurrent <code>copy()</code> calls only read them. A copy of <code>List&lt;String&gt;</code> is &quot;deep enough&quot; only because <code>String</code> is immutable. Mutable elements need element-wise copies.</p>
+</blockquote>
+</details>
+<h3 id="structural">Structural</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Intent</th>
+<th>Use when</th>
+<th>JDK / real example</th>
+<th>LLD problems</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Adapter</strong></td>
+<td>Convert one interface to another</td>
+<td>Integrate 3rd-party/legacy APIs</td>
+<td><code>Arrays.asList</code>, <code>InputStreamReader</code></td>
+<td>Payment gateway adapters (Stripe, PayPal), SMS providers</td>
+</tr>
+<tr>
+<td><strong>Bridge</strong></td>
+<td>Separate abstraction from implementation</td>
+<td>Two independent dimensions of variation</td>
+<td>JDBC driver API</td>
+<td>Shapes × renderers, notification type × channel</td>
+</tr>
+<tr>
+<td><strong>Composite</strong></td>
+<td>Tree of objects treated uniformly</td>
+<td>Part–whole hierarchies</td>
+<td>Swing components</td>
+<td>File system (file/folder), org chart, menu</td>
+</tr>
+<tr>
+<td><strong>Decorator</strong></td>
+<td>Add behavior dynamically by wrapping</td>
+<td>Optional features combined freely</td>
+<td><code>BufferedInputStream</code>, <code>Collections.synchronizedList</code></td>
+<td>Pizza toppings, coffee add-ons, caching/logging wrappers</td>
+</tr>
+<tr>
+<td><strong>Facade</strong></td>
+<td>Simple interface over a subsystem</td>
+<td>Hide complexity</td>
+<td>SLF4J</td>
+<td>Home theater, booking facade, order placement facade</td>
+</tr>
+<tr>
+<td><strong>Flyweight</strong></td>
+<td>Share intrinsic state among many objects</td>
+<td>Huge numbers of similar objects</td>
+<td><code>Integer.valueOf</code> cache, <code>String</code> pool</td>
+<td>Text editor glyphs, chess pieces, map tiles</td>
+</tr>
+<tr>
+<td><strong>Proxy</strong></td>
+<td>Placeholder controlling access</td>
+<td>Lazy loading, access control, remote, caching</td>
+<td><code>java.lang.reflect.Proxy</code>, Spring AOP</td>
+<td>Image lazy loading, rate-limited API client, cached service</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li class="task" id="s3-11"><input type="checkbox" class="chk" data-id="u:lld02:3.11"> 3.11 Adapter (third-party payment gateway)
+<sub>📅 <a href="../../plan/month-1/week-04.html">W04</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">interface PaymentGateway { boolean charge(String customerId, long cents); }
+
+class LegacyPayClient {                      // third-party API we can't change
+    int makePayment(String acct, double dollars) { return 0; /* 0 = success */ }
+}
+class LegacyPayAdapter implements PaymentGateway {
+    private final LegacyPayClient client;
+    LegacyPayAdapter(LegacyPayClient client) { this.client = client; }
+    public boolean charge(String customerId, long cents) {      // legacy API forces double dollars; convert exactly via BigDecimal
+        return client.makePayment(customerId, BigDecimal.valueOf(cents, 2).doubleValue()) == 0;
+    }
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="s3-15"><input type="checkbox" class="chk" data-id="u:lld02:3.15"> 3.15 Bridge (notification type x delivery channel)
+<sub>📅 <a href="../../plan/month-1/week-04.html">W04</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">interface Channel { void deliver(String recipient, String subject, String body); }   // implementor side
+
+final class EmailChannel implements Channel {
+    public void deliver(String to, String subject, String body) { /* SMTP */ }
+}
+final class SmsChannel implements Channel {
+    public void deliver(String to, String subject, String body) { /* SMS gateway; subject dropped */ }
+}
+
+abstract class Notification {                      // abstraction side holds a reference, not a subclass
+    protected final Channel channel;
+    protected Notification(Channel channel) { this.channel = Objects.requireNonNull(channel); }
+    abstract void send(String recipient);
+}
+final class OrderShipped extends Notification {
+    private final String orderId;
+    OrderShipped(Channel channel, String orderId) { super(channel); this.orderId = orderId; }
+    void send(String r) { channel.deliver(r, &quot;Order shipped&quot;, &quot;Order &quot; + orderId + &quot; is on its way&quot;); }
+}
+final class PasswordReset extends Notification {
+    private final String link;
+    PasswordReset(Channel channel, String link) { super(channel); this.link = link; }
+    void send(String r) { channel.deliver(r, &quot;Reset your password&quot;, &quot;Use &quot; + link + &quot; within 15 minutes&quot;); }
+}
+// new OrderShipped(new SmsChannel(), &quot;o-42&quot;).send(&quot;+15551234567&quot;);
+</code></pre>
+<blockquote>
+<p>Two independent hierarchies grow additively (N + M classes) instead of multiplicatively (N x M subclasses like <code>SmsOrderShipped</code>). Adding <code>PushChannel</code> is one class.</p>
+</blockquote>
+</details>
+<ul>
+<li class="task" id="s3-10"><input type="checkbox" class="chk" data-id="u:lld02:3.10"> 3.10 Composite (file system)
+<sub>📅 <a href="../../plan/month-1/week-04.html">W04</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">interface FsNode { String name(); long size(); }
+record FileNode(String name, long size) implements FsNode {}
+final class DirNode implements FsNode {
+    private final String name;
+    private final List&lt;FsNode&gt; children = new ArrayList&lt;&gt;();
+    DirNode(String name) { this.name = name; }
+    void add(FsNode n) { children.add(n); }
+    public String name() { return name; }
+    public long size() { return children.stream().mapToLong(FsNode::size).sum(); }
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="s3-7"><input type="checkbox" class="chk" data-id="u:lld02:3.7"> 3.7 Decorator (add caching + logging around a service)
+<sub>📅 <a href="../../plan/month-1/week-04.html">W04</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">interface PriceService { long priceOf(String sku); }
+
+class CachingPriceService implements PriceService {
+    private final PriceService delegate;
+    private final Map&lt;String, Long&gt; cache = new ConcurrentHashMap&lt;&gt;();
+    CachingPriceService(PriceService delegate) { this.delegate = delegate; }
+    // Demo only: unbounded, no TTL, and computeIfAbsent holds a bin lock during the delegate call.
+    // Production: bounded loading cache (e.g. Caffeine) or ConcurrentHashMap&lt;String, CompletableFuture&lt;Long&gt;&gt; single-flight.
+    public long priceOf(String sku) { return cache.computeIfAbsent(sku, delegate::priceOf); }
+}
+class LoggingPriceService implements PriceService {
+    private final PriceService delegate;
+    LoggingPriceService(PriceService delegate) { this.delegate = delegate; }
+    public long priceOf(String sku) {
+        long start = System.nanoTime();
+        try { return delegate.priceOf(sku); }
+        finally { System.out.printf(&quot;priceOf(%s) took %d µs%n&quot;, sku, (System.nanoTime() - start) / 1000); }
+    }
+}
+// new LoggingPriceService(new CachingPriceService(realService))
+</code></pre>
+</details>
+<ul>
+<li class="task" id="s3-16"><input type="checkbox" class="chk" data-id="u:lld02:3.16"> 3.16 Facade (order placement over inventory, payment, shipping)
+<sub>📅 <a href="../../plan/month-1/week-04.html">W04</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">interface InventoryService { boolean reserve(String sku, int qty); void release(String sku, int qty); }
+interface PaymentService { String charge(String customerId, long cents); void refund(String paymentId); }
+interface ShippingService { String schedule(String orderId, String address); }
+
+record OrderRequest(String orderId, String customerId, String sku, int qty, long totalCents, String address) {}
+record OrderResult(String orderId, String paymentId, String trackingId) {}
+
+final class OrderFacade {
+    private final InventoryService inventory;
+    private final PaymentService payments;
+    private final ShippingService shipping;
+
+    OrderFacade(InventoryService inventory, PaymentService payments, ShippingService shipping) {
+        this.inventory = inventory; this.payments = payments; this.shipping = shipping;
+    }
+
+    OrderResult placeOrder(OrderRequest r) {       // one call hides ordering and compensation
+        if (!inventory.reserve(r.sku(), r.qty())) throw new IllegalStateException(&quot;Out of stock: &quot; + r.sku());
+        String paymentId;
+        try {
+            paymentId = payments.charge(r.customerId(), r.totalCents());
+        } catch (RuntimeException e) {
+            inventory.release(r.sku(), r.qty());
+            throw e;
+        }
+        try {
+            return new OrderResult(r.orderId(), paymentId, shipping.schedule(r.orderId(), r.address()));
+        } catch (RuntimeException e) {
+            payments.refund(paymentId);            // undo in reverse order
+            inventory.release(r.sku(), r.qty());
+            throw e;
+        }
+    }
+}
+</code></pre>
+<blockquote>
+<p>A facade simplifies; it does not forbid direct subsystem access. Across services this becomes a saga: each step needs idempotency keys and durable compensation, not in-process try/catch.</p>
+</blockquote>
+</details>
+<ul>
+<li class="task" id="s3-17"><input type="checkbox" class="chk" data-id="u:lld02:3.17"> 3.17 Flyweight (text glyphs: intrinsic vs extrinsic state, factory cache)
+<sub>📅 <a href="../../plan/month-1/week-04.html">W04</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">record GlyphKey(char symbol, String font, int sizePt) {}
+
+final class Glyph {                                 // flyweight: intrinsic state only, immutable
+    private final GlyphKey key;
+    private final byte[] bitmap;                    // the expensive part worth sharing; never exposed
+    Glyph(GlyphKey key) { this.key = key; this.bitmap = Rasterizer.render(key); }
+    void drawAt(Canvas canvas, int x, int y, int rgb) { canvas.blit(bitmap, x, y, rgb); }   // extrinsic passed in
+}
+
+final class GlyphFactory {
+    private final Map&lt;GlyphKey, Glyph&gt; pool = new ConcurrentHashMap&lt;&gt;();
+    Glyph get(char c, String font, int sizePt) {
+        return pool.computeIfAbsent(new GlyphKey(c, font, sizePt), Glyph::new);   // one Glyph per key
+    }
+    int poolSize() { return pool.size(); }
+}
+
+record PlacedGlyph(Glyph glyph, int x, int y, int rgb) {}   // extrinsic: one small record per character
+
+final class TextDocument {
+    private final GlyphFactory glyphs;
+    private final List&lt;PlacedGlyph&gt; chars = new ArrayList&lt;&gt;();
+    TextDocument(GlyphFactory glyphs) { this.glyphs = glyphs; }
+    void type(char c, int x, int y, String font, int sizePt, int rgb) {
+        chars.add(new PlacedGlyph(glyphs.get(c, font, sizePt), x, y, rgb));
+    }
+    void render(Canvas canvas) { chars.forEach(p -&gt; p.glyph().drawAt(canvas, p.x(), p.y(), p.rgb())); }
+}
+// Canvas and Rasterizer omitted. 1M characters in 2 fonts x 3 sizes -&gt; ~600 Glyphs, 1M tiny PlacedGlyphs.
+</code></pre>
+<blockquote>
+<p>Flyweights are shared across threads, so they must be immutable. The pool is unbounded, which is fine only because the key space (alphabet x fonts x sizes) is small. Bound or evict it if keys are open-ended. <code>computeIfAbsent</code> holds a bin lock while rasterizing, which is acceptable for a short, one-time cost.</p>
+</blockquote>
+</details>
+<ul>
+<li class="task" id="s3-18"><input type="checkbox" class="chk" data-id="u:lld02:3.18"> 3.18 Proxy (lazy-loading + access control)
+<sub>📅 <a href="../../plan/month-1/week-04.html">W04</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">record User(String id, Set&lt;String&gt; roles) {}
+interface ImageStore { byte[] load(String imageId, User caller); }
+
+final class S3ImageStore implements ImageStore {   // real subject: expensive to construct (clients, pools)
+    S3ImageStore() { /* open connection pool, warm credentials */ }
+    public byte[] load(String imageId, User caller) { return new byte[0]; /* fetch bytes */ }
+}
+
+final class SecureLazyImageStore implements ImageStore {
+    private final Supplier&lt;ImageStore&gt; factory;
+    private volatile ImageStore real;              // created on first authorized use
+
+    SecureLazyImageStore(Supplier&lt;ImageStore&gt; factory) { this.factory = Objects.requireNonNull(factory); }
+
+    public byte[] load(String imageId, User caller) {
+        if (!caller.roles().contains(&quot;VIEWER&quot;))    // protection proxy: check before touching the subject
+            throw new SecurityException(caller.id() + &quot; may not read &quot; + imageId);
+        return realStore().load(imageId, caller);
+    }
+
+    private ImageStore realStore() {               // virtual proxy: double-checked locking, safe because `real` is volatile
+        ImageStore r = real;
+        if (r == null) {
+            synchronized (this) {
+                r = real;
+                if (r == null) real = r = factory.get();
+            }
+        }
+        return r;
+    }
+}
+// ImageStore store = new SecureLazyImageStore(S3ImageStore::new);
+</code></pre>
+<blockquote>
+<p>Proxy and Decorator share a shape. A proxy controls access to the subject (lifecycle, permissions, remoteness). A decorator adds behavior. Frameworks generate proxies at runtime (<code>java.lang.reflect.Proxy</code>, Spring AOP for <code>@Transactional</code>/<code>@Cacheable</code>).</p>
+</blockquote>
+</details>
+<h3 id="behavioral">Behavioral</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Intent</th>
+<th>Use when</th>
+<th>JDK / real example</th>
+<th>LLD problems</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strategy</strong></td>
+<td>Interchangeable algorithms</td>
+<td>Policy varies (pricing, eviction, routing)</td>
+<td><code>Comparator</code></td>
+<td>Parking fee, cache eviction, payment methods, elevator scheduling</td>
+</tr>
+<tr>
+<td><strong>Observer</strong></td>
+<td>Notify subscribers of changes</td>
+<td>Event fan-out, decoupled reactions</td>
+<td><code>PropertyChangeListener</code>, Flow API</td>
+<td>Notifications, stock price alerts, pub-sub, order events</td>
+</tr>
+<tr>
+<td><strong>Command</strong></td>
+<td>Encapsulate a request as an object</td>
+<td>Undo/redo, queues, macro, audit</td>
+<td><code>Runnable</code></td>
+<td>Text editor undo, remote control, job queue</td>
+</tr>
+<tr>
+<td><strong>State</strong></td>
+<td>Behavior changes with internal state</td>
+<td>Explicit lifecycles</td>
+<td>No canonical JDK GoF example; <code>Thread.State</code> only names states in an enum and is not the State pattern</td>
+<td>Vending machine, ATM, elevator, order lifecycle, traffic light</td>
+</tr>
+<tr>
+<td><strong>Template Method</strong></td>
+<td>Skeleton algorithm, subclasses fill steps</td>
+<td>Shared flow with varying steps</td>
+<td><code>AbstractList</code>, <code>HttpServlet.service</code></td>
+<td>Report generation, game loop, data import pipeline</td>
+</tr>
+<tr>
+<td><strong>Chain of Responsibility</strong></td>
+<td>Pass request along handlers</td>
+<td>Pipelines, filters, approval chains</td>
+<td>Servlet <code>Filter</code>, logging handlers</td>
+<td>Logger levels, ATM cash dispenser, discount rules, auth filters</td>
+</tr>
+<tr>
+<td><strong>Iterator</strong></td>
+<td>Sequential access without exposing internals</td>
+<td>Custom collections</td>
+<td><code>Iterator</code></td>
+<td>Playlist, tree traversal iterator</td>
+</tr>
+<tr>
+<td><strong>Mediator</strong></td>
+<td>Central object coordinates peers</td>
+<td>Many-to-many interactions</td>
+<td>dialog/form controllers coordinating widgets, chat rooms</td>
+<td>Chat room, air-traffic control, auction</td>
+</tr>
+<tr>
+<td><strong>Memento</strong></td>
+<td>Capture/restore state</td>
+<td>Undo, snapshots</td>
+<td>Serialization snapshots</td>
+<td>Text editor, game save</td>
+</tr>
+<tr>
+<td><strong>Visitor</strong></td>
+<td>Add operations to a class hierarchy without modifying it</td>
+<td>Stable hierarchy, many operations</td>
+<td><code>FileVisitor</code></td>
+<td>AST evaluation, tax/price calculations over item types</td>
+</tr>
+<tr>
+<td><strong>Interpreter</strong></td>
+<td>Grammar evaluation</td>
+<td>Small DSLs, rules</td>
+<td><code>java.util.regex.Pattern</code></td>
+<td>Rule engines, expression evaluators</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li class="task" id="s3-4"><input type="checkbox" class="chk" data-id="u:lld02:3.4"> 3.4 Strategy (pluggable pricing)
+<sub>📅 <a href="../../plan/month-2/week-05.html">W05</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">interface PricingStrategy { long priceCents(long minutesParked); }
+
+class HourlyPricing implements PricingStrategy {
+    private final long centsPerHour;
+    HourlyPricing(long centsPerHour) { this.centsPerHour = centsPerHour; }
+    public long priceCents(long minutes) { return ((minutes + 59) / 60) * centsPerHour; }   // round up
+}
+class FlatPricing implements PricingStrategy {
+    private final long cents;
+    FlatPricing(long cents) { this.cents = cents; }
+    public long priceCents(long minutes) { return cents; }
+}
+// Context receives the strategy via constructor → new rules need no edits (Open/Closed)
+</code></pre>
+</details>
+<ul>
+<li class="task" id="s3-5"><input type="checkbox" class="chk" data-id="u:lld02:3.5"> 3.5 Observer (thread-safe subscription registry)
+<sub>📅 <a href="../../plan/month-2/week-05.html">W05</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">interface EventListener&lt;E&gt; { void onEvent(E event); }
+
+class EventBus&lt;E&gt; {
+    private final List&lt;EventListener&lt;E&gt;&gt; listeners = new CopyOnWriteArrayList&lt;&gt;();
+    void subscribe(EventListener&lt;E&gt; l) { listeners.add(Objects.requireNonNull(l)); }
+    void unsubscribe(EventListener&lt;E&gt; l) { listeners.remove(l); }
+    void publish(E event) {
+        RuntimeException failures = null;
+        for (EventListener&lt;E&gt; listener : listeners) {
+            try {
+                listener.onEvent(event);
+            } catch (RuntimeException failure) {
+                if (failures == null) failures = new RuntimeException(&quot;One or more event callbacks failed&quot;);
+                failures.addSuppressed(failure);             // continue notifying other listeners
+            }
+        }
+        if (failures != null) throw failures;                 // report after fan-out
+    }
+}
+</code></pre>
+<p><code>CopyOnWriteArrayList</code> makes registration and snapshot-style iteration thread-safe; it does <strong>not</strong> serialize callbacks. Concurrent <code>publish</code> calls can invoke the same listener concurrently, and callbacks can be re-entrant. The example isolates each callback exception so one bad listener does not skip the rest, then reports aggregated failures. If the contract requires serial delivery, define ordering, queue bounds, overload and shutdown semantics and dispatch through a deliberately single-consumer executor/queue.</p>
+</details>
+<ul>
+<li class="task" id="s3-9"><input type="checkbox" class="chk" data-id="u:lld02:3.9"> 3.9 Command (undo/redo)
+<sub>📅 <a href="../../plan/month-2/week-05.html">W05</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">interface Command { void execute(); void undo(); }
+
+class AppendText implements Command {
+    private final StringBuilder doc; private final String text;
+    AppendText(StringBuilder doc, String text) { this.doc = doc; this.text = text; }
+    public void execute() { doc.append(text); }
+    public void undo() { doc.setLength(doc.length() - text.length()); }
+}
+
+class Editor {
+    private final Deque&lt;Command&gt; undo = new ArrayDeque&lt;&gt;(), redo = new ArrayDeque&lt;&gt;();
+    void run(Command c) { c.execute(); undo.push(c); redo.clear(); }
+    void undo() { if (!undo.isEmpty()) { Command c = undo.pop(); c.undo(); redo.push(c); } }
+    void redo() { if (!redo.isEmpty()) { Command c = redo.pop(); c.execute(); undo.push(c); } }
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="s3-6"><input type="checkbox" class="chk" data-id="u:lld02:3.6"> 3.6 State (vending machine)
+<sub>📅 <a href="../../plan/month-2/week-05.html">W05</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">interface VendingState {
+    default VendingState insertCoin(VendingMachine m, int cents) { throw new IllegalStateException(&quot;Cannot insert coin now&quot;); }
+    default VendingState select(VendingMachine m, String code) { throw new IllegalStateException(&quot;Cannot select now&quot;); }
+    default VendingState dispense(VendingMachine m) { throw new IllegalStateException(&quot;Cannot dispense now&quot;); }
+}
+
+class IdleState implements VendingState {
+    public VendingState insertCoin(VendingMachine m, int cents) { m.addBalance(cents); return new HasMoneyState(); }
+}
+class HasMoneyState implements VendingState {
+    public VendingState insertCoin(VendingMachine m, int cents) { m.addBalance(cents); return this; }
+    public VendingState select(VendingMachine m, String code) {
+        if (!m.canAfford(code)) throw new IllegalStateException(&quot;Insufficient balance&quot;);
+        m.setSelection(code);
+        return new DispensingState();
+    }
+}
+class DispensingState implements VendingState {
+    public VendingState dispense(VendingMachine m) { m.releaseSelectionAndChange(); return new IdleState(); }
+}
+
+class VendingMachine {
+    private VendingState state = new IdleState();
+    private int balance;
+    private String selection;
+    private final Map&lt;String, Integer&gt; prices = new HashMap&lt;&gt;(Map.of(&quot;A1&quot;, 150, &quot;B2&quot;, 200));
+    private final Map&lt;String, Integer&gt; stock = new HashMap&lt;&gt;(Map.of(&quot;A1&quot;, 5, &quot;B2&quot;, 5));
+    private int lastChange;
+
+    public synchronized void insertCoin(int cents) { state = state.insertCoin(this, cents); }
+    public synchronized void select(String code) { state = state.select(this, code); }
+    public synchronized void dispense() { state = state.dispense(this); }
+
+    void addBalance(int cents) { balance += cents; }
+    boolean canAfford(String code) { Integer p = prices.get(code); return p != null &amp;&amp; balance &gt;= p &amp;&amp; stock.getOrDefault(code, 0) &gt; 0; }
+    void setSelection(String code) { selection = code; }
+    void releaseSelectionAndChange() {                    // dispense the item and hand back the change
+        int change = balance - prices.get(selection);
+        stock.merge(selection, -1, Integer::sum);
+        lastChange = change;
+        balance = 0;
+        selection = null;
+    }
+    int lastChange() { return lastChange; }
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="s3-12"><input type="checkbox" class="chk" data-id="u:lld02:3.12"> 3.12 Template Method
+<sub>📅 <a href="../../plan/month-2/week-05.html">W05</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">abstract class DataImporter {
+    public final void importData(String source) {      // fixed skeleton
+        List&lt;String&gt; raw = read(source);
+        List&lt;String&gt; valid = raw.stream().filter(this::isValid).toList();
+        save(valid);
+    }
+    protected abstract List&lt;String&gt; read(String source);
+    protected boolean isValid(String row) { return !row.isBlank(); }   // hook with default
+    protected abstract void save(List&lt;String&gt; rows);
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="s3-8"><input type="checkbox" class="chk" data-id="u:lld02:3.8"> 3.8 Chain of Responsibility (discount pipeline)
+<sub>📅 <a href="../../plan/month-2/week-05.html">W05</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">abstract class DiscountHandler {
+    private DiscountHandler next;
+    DiscountHandler linkWith(DiscountHandler next) { this.next = next; return next; }
+    long apply(long amountCents, String customerTier) {
+        long after = discount(amountCents, customerTier);
+        return next == null ? after : next.apply(after, customerTier);
+    }
+    protected abstract long discount(long amountCents, String customerTier);
+}
+class MemberDiscount extends DiscountHandler {
+    protected long discount(long a, String tier) { return &quot;PLUS&quot;.equals(tier) ? a * 95 / 100 : a; }
+}
+class BulkDiscount extends DiscountHandler {
+    protected long discount(long a, String tier) { return a &gt; 100_00 ? a - 10_00 : a; }
+}
+// DiscountHandler chain = new MemberDiscount(); chain.linkWith(new BulkDiscount());
+</code></pre>
+</details>
+<ul>
+<li class="task" id="s3-19"><input type="checkbox" class="chk" data-id="u:lld02:3.19"> 3.19 Iterator (BST in-order iterator, fail-fast)
+<sub>📅 <a href="../../plan/month-2/week-05.html">W05</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">final class BinarySearchTree&lt;T extends Comparable&lt;T&gt;&gt; implements Iterable&lt;T&gt; {
+    private static final class Node&lt;T&gt; { final T val; Node&lt;T&gt; left, right; Node(T v) { val = v; } }
+    private Node&lt;T&gt; root;
+    private int modCount;                                   // bumped on every structural change
+
+    void insert(T v) { root = insert(root, v); modCount++; }
+    private Node&lt;T&gt; insert(Node&lt;T&gt; n, T v) {
+        if (n == null) return new Node&lt;&gt;(v);
+        if (v.compareTo(n.val) &lt; 0) n.left = insert(n.left, v); else n.right = insert(n.right, v);
+        return n;
+    }
+
+    @Override public Iterator&lt;T&gt; iterator() {
+        return new Iterator&lt;&gt;() {
+            private final Deque&lt;Node&lt;T&gt;&gt; stack = new ArrayDeque&lt;&gt;();   // O(height) memory, not O(n)
+            private final int expectedModCount = modCount;
+            { pushLeft(root); }
+
+            private void pushLeft(Node&lt;T&gt; n) { for (; n != null; n = n.left) stack.push(n); }
+            @Override public boolean hasNext() { return !stack.isEmpty(); }
+            @Override public T next() {
+                if (modCount != expectedModCount) throw new ConcurrentModificationException();
+                if (stack.isEmpty()) throw new NoSuchElementException();
+                Node&lt;T&gt; n = stack.pop();
+                pushLeft(n.right);                                     // amortized O(1) per call
+                return n.val;
+            }
+        };
+    }
+}
+// for (int v : tree) ...   -&gt; ascending order; insert() during the loop -&gt; ConcurrentModificationException
+</code></pre>
+<blockquote>
+<p>Fail-fast is a best-effort bug detector, not a concurrency guarantee: <code>modCount</code> is not volatile and the tree is not thread-safe. For concurrent readers use external locking, an immutable snapshot, or a concurrent collection whose iterators are weakly consistent (e.g. <code>ConcurrentSkipListSet</code>).</p>
+</blockquote>
+</details>
+<ul>
+<li class="task" id="s3-20"><input type="checkbox" class="chk" data-id="u:lld02:3.20"> 3.20 Mediator (chat room)
+<sub>📅 <a href="../../plan/month-2/week-05.html">W05</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<p>Participants never hold references to each other; routing and policy (mute, DMs) live in one place.</p>
+<pre><code class="language-java">interface ChatMediator {
+    void join(Participant p);
+    void leave(String id);
+    void send(String fromId, String toId, String text);   // toId == null -&gt; broadcast
+}
+
+final class Participant {
+    private final String id;
+    private final ChatMediator room;
+    private final List&lt;String&gt; inbox = new CopyOnWriteArrayList&lt;&gt;();
+    Participant(String id, ChatMediator room) { this.id = id; this.room = room; }
+    String id() { return id; }
+    void say(String text) { room.send(id, null, text); }
+    void whisper(String toId, String text) { room.send(id, toId, text); }
+    void receive(String fromId, String text) { inbox.add(fromId + &quot;: &quot; + text); }
+    List&lt;String&gt; inbox() { return List.copyOf(inbox); }
+}
+
+final class ChatRoom implements ChatMediator {
+    private final Map&lt;String, Participant&gt; members = new ConcurrentHashMap&lt;&gt;();
+    private final Set&lt;String&gt; muted = ConcurrentHashMap.newKeySet();
+
+    public void join(Participant p) {
+        if (members.putIfAbsent(p.id(), p) != null) throw new IllegalArgumentException(&quot;Duplicate id: &quot; + p.id());
+    }
+    public void leave(String id) { members.remove(id); }
+    void mute(String id) { muted.add(id); }
+
+    public void send(String fromId, String toId, String text) {
+        if (!members.containsKey(fromId) || muted.contains(fromId)) return;   // policy centralized here
+        if (toId == null) {
+            members.values().stream().filter(p -&gt; !p.id().equals(fromId)).forEach(p -&gt; p.receive(fromId, text));
+        } else {
+            Participant target = members.get(toId);
+            if (target == null) throw new IllegalArgumentException(&quot;Unknown recipient: &quot; + toId);
+            target.receive(fromId, text);
+        }
+    }
+}
+// var room = new ChatRoom(); var alice = new Participant(&quot;alice&quot;, room); room.join(alice);
+</code></pre>
+<blockquote>
+<p>Register after construction rather than calling <code>room.join(this)</code> inside the constructor, which leaks <code>this</code> before it is fully built. Concurrent maps make membership changes safe during a broadcast, but message ordering across senders is not guaranteed. The mediator can also grow into a god object, so keep it to coordination only.</p>
+</blockquote>
+</details>
+<ul>
+<li class="task" id="s3-21"><input type="checkbox" class="chk" data-id="u:lld02:3.21"> 3.21 Memento (text editor undo with immutable snapshots)
+<sub>📅 <a href="../../plan/month-2/week-05.html">W05</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">public final class TextEditor {                                  // originator
+    public interface Memento {}                                  // opaque to the caretaker
+    private record State(String text, int cursor) implements Memento {}   // immutable snapshot
+
+    private final StringBuilder text = new StringBuilder();
+    private int cursor;
+
+    public void type(String s) { text.insert(cursor, s); cursor += s.length(); }
+    public void moveCursor(int pos) { cursor = Math.max(0, Math.min(pos, text.length())); }
+    public String content() { return text.toString(); }
+
+    public Memento save() { return new State(text.toString(), cursor); }   // toString() copies -&gt; no aliasing
+    public void restore(Memento m) {
+        if (!(m instanceof State s)) throw new IllegalArgumentException(&quot;Foreign memento&quot;);
+        text.setLength(0);
+        text.append(s.text());
+        cursor = s.cursor();
+    }
+}
+
+final class History {                                            // caretaker: stores, never inspects
+    private final TextEditor editor;
+    private final int maxDepth;
+    private final Deque&lt;TextEditor.Memento&gt; undo = new ArrayDeque&lt;&gt;(), redo = new ArrayDeque&lt;&gt;();
+    History(TextEditor editor, int maxDepth) { this.editor = editor; this.maxDepth = maxDepth; }
+
+    void checkpoint() {                                          // call before each edit
+        undo.push(editor.save());
+        if (undo.size() &gt; maxDepth) undo.removeLast();           // bound memory
+        redo.clear();
+    }
+    void undo() { if (!undo.isEmpty()) { redo.push(editor.save()); editor.restore(undo.pop()); } }
+    void redo() { if (!redo.isEmpty()) { undo.push(editor.save()); editor.restore(redo.pop()); } }
+}
+</code></pre>
+<blockquote>
+<p>Full snapshots cost O(document) per checkpoint. Command (3.9) stores deltas instead, which is cheaper for large documents but needs a correct inverse for every operation. Neither class is thread-safe, so confine both to the UI/editor thread.</p>
+</blockquote>
+</details>
+<ul>
+<li class="task" id="s3-22"><input type="checkbox" class="chk" data-id="u:lld02:3.22"> 3.22 Visitor (file system: size and search; sealed + switch alternative)
+<sub>📅 <a href="../../plan/month-2/week-05.html">W05</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">sealed interface Entry permits FileEntry, DirEntry { &lt;R&gt; R accept(EntryVisitor&lt;R&gt; v); }
+record FileEntry(String name, long bytes) implements Entry {
+    public &lt;R&gt; R accept(EntryVisitor&lt;R&gt; v) { return v.visitFile(this); }
+}
+record DirEntry(String name, List&lt;Entry&gt; children) implements Entry {
+    DirEntry { children = List.copyOf(children); }
+    public &lt;R&gt; R accept(EntryVisitor&lt;R&gt; v) { return v.visitDir(this); }   // double dispatch
+}
+
+interface EntryVisitor&lt;R&gt; { R visitFile(FileEntry f); R visitDir(DirEntry d); }
+
+final class SizeVisitor implements EntryVisitor&lt;Long&gt; {
+    public Long visitFile(FileEntry f) { return f.bytes(); }
+    public Long visitDir(DirEntry d) { return d.children().stream().mapToLong(c -&gt; c.accept(this)).sum(); }
+}
+final class FindByExtension implements EntryVisitor&lt;List&lt;String&gt;&gt; {
+    private final String ext;
+    FindByExtension(String ext) { this.ext = ext; }
+    public List&lt;String&gt; visitFile(FileEntry f) { return f.name().endsWith(ext) ? List.of(f.name()) : List.of(); }
+    public List&lt;String&gt; visitDir(DirEntry d) {
+        return d.children().stream().flatMap(c -&gt; c.accept(this).stream()).toList();
+    }
+}
+// long total = root.accept(new SizeVisitor());
+
+// Java 21 alternative: no accept()/visitor interface; sealed hierarchy makes the switch exhaustive.
+final class Entries {
+    static long size(Entry e) {
+        return switch (e) {
+            case FileEntry f -&gt; f.bytes();
+            case DirEntry d -&gt; d.children().stream().mapToLong(Entries::size).sum();
+        };   // adding a new Entry subtype becomes a compile error here, like a new visit method
+    }
+}
+</code></pre>
+<blockquote>
+<p>Visitor makes new operations cheap and new node types expensive (every visitor changes). With sealed types and pattern-matching <code>switch</code>, most modern Java code skips the boilerplate and keeps the same compile-time exhaustiveness.</p>
+</blockquote>
+</details>
+<ul>
+<li class="task" id="s3-23"><input type="checkbox" class="chk" data-id="u:lld02:3.23"> 3.23 Interpreter (boolean rule expression over a context map)
+<sub>📅 <a href="../../plan/month-2/week-05.html">W05</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">sealed interface Rule permits Eq, And, Or, Not { boolean eval(Map&lt;String, String&gt; ctx); }
+record Eq(String key, String value) implements Rule { public boolean eval(Map&lt;String, String&gt; c) { return value.equals(c.get(key)); } }
+record And(Rule l, Rule r) implements Rule { public boolean eval(Map&lt;String, String&gt; c) { return l.eval(c) &amp;&amp; r.eval(c); } }
+record Or(Rule l, Rule r)  implements Rule { public boolean eval(Map&lt;String, String&gt; c) { return l.eval(c) || r.eval(c); } }
+record Not(Rule inner)     implements Rule { public boolean eval(Map&lt;String, String&gt; c) { return !inner.eval(c); } }
+
+final class RuleParser {        // grammar: rule := eq(key,value) | not(rule) | and(rule,rule) | or(rule,rule)
+    private final String s;
+    private int pos;
+    private RuleParser(String s) { this.s = s.replace(&quot; &quot;, &quot;&quot;); }   // demo: values cannot contain spaces
+
+    static Rule parse(String text) {
+        RuleParser p = new RuleParser(text);
+        Rule rule = p.rule();
+        if (p.pos != p.s.length()) throw new IllegalArgumentException(&quot;Trailing input at &quot; + p.pos);
+        return rule;
+    }
+    private Rule rule() {                                  // recursive descent: one method per grammar rule
+        String op = until('(');
+        expect('(');
+        Rule r = switch (op) {
+            case &quot;eq&quot; -&gt; { String k = until(','); expect(','); yield new Eq(k, until(')')); }
+            case &quot;not&quot; -&gt; new Not(rule());
+            case &quot;and&quot;, &quot;or&quot; -&gt; {
+                Rule left = rule(); expect(','); Rule right = rule();
+                yield op.equals(&quot;and&quot;) ? new And(left, right) : new Or(left, right);
+            }
+            default -&gt; throw new IllegalArgumentException(&quot;Unknown operator: &quot; + op);
+        };
+        expect(')');
+        return r;
+    }
+    private String until(char c) { int start = pos; while (pos &lt; s.length() &amp;&amp; s.charAt(pos) != c) pos++; return s.substring(start, pos); }
+    private void expect(char c) {
+        if (pos &gt;= s.length() || s.charAt(pos) != c) throw new IllegalArgumentException(&quot;Expected '&quot; + c + &quot;' at &quot; + pos);
+        pos++;
+    }
+}
+// Rule r = RuleParser.parse(&quot;and(eq(country,US),not(eq(tier,FREE)))&quot;);
+// r.eval(Map.of(&quot;country&quot;, &quot;US&quot;, &quot;tier&quot;, &quot;PLUS&quot;))  -&gt; true
+</code></pre>
+<blockquote>
+<p>Parse once, evaluate many times. The AST is built from immutable records, so a single parsed rule can be shared across threads, and each evaluation gets its own context map. The parser itself is single-use and not thread-safe. Interpreter fits small grammars; beyond that, use a parser generator (ANTLR) or an existing expression language (SpEL, CEL).</p>
+</blockquote>
+</details>
+<h3 id="beyond-gof">Beyond GoF</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Purpose</th>
+<th>Where in LLD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Repository</strong></td>
+<td>Collection-like abstraction over persistence</td>
+<td>Every machine-coding problem (in-memory repo)</td>
+</tr>
+<tr>
+<td><strong>Service layer</strong></td>
+<td>Application use cases orchestrating domain objects</td>
+<td><code>BookingService</code>, <code>ParkingService</code></td>
+</tr>
+<tr>
+<td><strong>Dependency Injection</strong></td>
+<td>Supply dependencies from outside</td>
+<td>Constructor injection everywhere</td>
+</tr>
+<tr>
+<td><strong>Null Object</strong></td>
+<td>Do-nothing implementation instead of null</td>
+<td><code>NoDiscount</code>, <code>NoOpNotifier</code></td>
+</tr>
+<tr>
+<td><strong>Specification</strong></td>
+<td>Composable business rules (<code>and/or/not</code>)</td>
+<td>Coupon eligibility, search filters</td>
+</tr>
+<tr>
+<td><strong>Unit of Work</strong></td>
+<td>Track changes, commit atomically</td>
+<td>ORM sessions</td>
+</tr>
+<tr>
+<td><strong>Object Pool</strong></td>
+<td>Reuse expensive objects</td>
+<td>DB connection pool, thread pool</td>
+</tr>
+<tr>
+<td><strong>Registry / Plugin</strong></td>
+<td>Lookup implementations by key at runtime</td>
+<td>Strategy registries, payment method registry</td>
+</tr>
+<tr>
+<td><strong>Event Bus</strong></td>
+<td>In-process pub/sub</td>
+<td>Decoupled domain events</td>
+</tr>
+<tr>
+<td><strong>MVC / MVP / MVVM</strong></td>
+<td>UI separation</td>
+<td>Front-end / app layering discussions</td>
+</tr>
+<tr>
+<td><strong>Producer–Consumer</strong></td>
+<td>Decouple producers and consumers via queue</td>
+<td>Logger, task scheduler</td>
+</tr>
+<tr>
+<td><strong>Read–Write Lock</strong></td>
+<td>Many readers, single writer</td>
+<td>Caches, config</td>
+</tr>
+<tr>
+<td><strong>Circuit Breaker / Retry</strong></td>
+<td>Resilient remote calls</td>
+<td>Payment client, external APIs</td>
+</tr>
+<tr>
+<td><strong>Rate Limiter</strong></td>
+<td>Throttle operations</td>
+<td>API client, notification sender</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li class="task" id="s3-24"><input type="checkbox" class="chk" data-id="u:lld02:3.24"> 3.24 Specification (composable product search filters)
+<sub>📅 <a href="../../plan/month-2/week-05.html">W05</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">record Product(String sku, String category, long priceCents, double rating, boolean inStock) {}
+
+@FunctionalInterface
+interface Spec&lt;T&gt; {
+    boolean isSatisfiedBy(T candidate);
+    default Spec&lt;T&gt; and(Spec&lt;T&gt; other) { return t -&gt; isSatisfiedBy(t) &amp;&amp; other.isSatisfiedBy(t); }
+    default Spec&lt;T&gt; or(Spec&lt;T&gt; other)  { return t -&gt; isSatisfiedBy(t) || other.isSatisfiedBy(t); }
+    default Spec&lt;T&gt; not()              { return t -&gt; !isSatisfiedBy(t); }
+}
+
+final class ProductSpecs {                         // named, reusable business rules
+    private ProductSpecs() {}
+    static Spec&lt;Product&gt; inCategory(String c) { return p -&gt; p.category().equals(c); }
+    static Spec&lt;Product&gt; priceBetween(long minCents, long maxCents) {
+        return p -&gt; p.priceCents() &gt;= minCents &amp;&amp; p.priceCents() &lt;= maxCents;
+    }
+    static Spec&lt;Product&gt; ratingAtLeast(double r) { return p -&gt; p.rating() &gt;= r; }
+    static Spec&lt;Product&gt; inStock() { return Product::inStock; }
+}
+
+final class ProductSearch {
+    private final List&lt;Product&gt; catalog;
+    ProductSearch(List&lt;Product&gt; catalog) { this.catalog = List.copyOf(catalog); }
+    List&lt;Product&gt; find(Spec&lt;Product&gt; spec) { return catalog.stream().filter(spec::isSatisfiedBy).toList(); }
+}
+// import static ProductSpecs.*;
+// Spec&lt;Product&gt; q = inCategory(&quot;laptops&quot;).and(inStock())
+//         .and(ratingAtLeast(4.5).or(priceBetween(0, 700_00)))
+//         .and(inCategory(&quot;refurbished&quot;).not());
+// List&lt;Product&gt; hits = new ProductSearch(catalog).find(q);
+</code></pre>
+<blockquote>
+<p>Specs are stateless lambdas over immutable records, so they are thread-safe and reusable. In-memory filtering does not scale to a large catalog. In production, translate the spec into a query (Spring Data JPA <code>Specification</code> to the Criteria API, or an Elasticsearch bool query) so the filter runs in the datastore. Compare with Interpreter (3.23), which parses rules from text; Specification composes them in code.</p>
+</blockquote>
+</details>
+<h3 id="more-java-pattern-snippets">More Java pattern snippets</h3>
+<ul>
+<li class="task" id="s3-2"><input type="checkbox" class="chk" data-id="u:lld02:3.2"> 3.2 Factory + Registry
+<sub>📅 <a href="../../plan/month-1/week-03.html">W03</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">interface Notifier { void send(String to, String msg); }
+class EmailNotifier implements Notifier { public void send(String to, String msg) { /* ... */ } }
+class SmsNotifier implements Notifier { public void send(String to, String msg) { /* ... */ } }
+
+enum Channel { EMAIL, SMS }
+
+class NotifierFactory {
+    private final Map&lt;Channel, Supplier&lt;Notifier&gt;&gt; registry = new EnumMap&lt;&gt;(Channel.class);
+    NotifierFactory() {
+        registry.put(Channel.EMAIL, EmailNotifier::new);
+        registry.put(Channel.SMS, SmsNotifier::new);
+    }
+    Notifier create(Channel c) {
+        Supplier&lt;Notifier&gt; s = registry.get(c);
+        if (s == null) throw new IllegalArgumentException(&quot;Unsupported channel: &quot; + c);
+        return s.get();
+    }
+}
+</code></pre>
+</details>
+<h2 id="pattern-selection-cheatsheet">Pattern selection cheatsheet</h2>
+<h4 id="4-pattern-selection-cheatsheet">4. Pattern Selection Cheatsheet</h4>
+<p><sub>📅 <a href="../../plan/month-2/week-06.html">W06</a></sub></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Requirement in the problem</th>
+<th>Pattern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;Support different X types / methods / policies&quot;</td>
+<td>Strategy (+ Factory/Registry)</td>
+</tr>
+<tr>
+<td>&quot;Notify when something changes&quot;</td>
+<td>Observer / Event bus</td>
+</tr>
+<tr>
+<td>&quot;Object behaves differently based on its status&quot;</td>
+<td>State</td>
+</tr>
+<tr>
+<td>&quot;Undo / redo / queue requests / audit actions&quot;</td>
+<td>Command (+ Memento)</td>
+</tr>
+<tr>
+<td>&quot;Add optional features in combinations&quot;</td>
+<td>Decorator</td>
+</tr>
+<tr>
+<td>&quot;Integrate external/legacy system&quot;</td>
+<td>Adapter</td>
+</tr>
+<tr>
+<td>&quot;Simplify a complex subsystem for clients&quot;</td>
+<td>Facade</td>
+</tr>
+<tr>
+<td>&quot;Tree / hierarchy of items&quot;</td>
+<td>Composite</td>
+</tr>
+<tr>
+<td>&quot;Sequence of checks/handlers, any may handle&quot;</td>
+<td>Chain of Responsibility</td>
+</tr>
+<tr>
+<td>&quot;Complex object with many optional fields&quot;</td>
+<td>Builder</td>
+</tr>
+<tr>
+<td>&quot;Create objects without exposing concrete classes&quot;</td>
+<td>Factory Method / Abstract Factory</td>
+</tr>
+<tr>
+<td>&quot;Exactly one shared instance&quot;</td>
+<td>Singleton (or a DI-managed single instance)</td>
+</tr>
+<tr>
+<td>&quot;Millions of similar small objects&quot;</td>
+<td>Flyweight</td>
+</tr>
+<tr>
+<td>&quot;Control/lazy/remote access to an object&quot;</td>
+<td>Proxy</td>
+</tr>
+<tr>
+<td>&quot;Same algorithm, different steps&quot;</td>
+<td>Template Method</td>
+</tr>
+<tr>
+<td>&quot;Many objects talk to each other&quot;</td>
+<td>Mediator</td>
+</tr>
+<tr>
+<td>&quot;New operations over a fixed class hierarchy&quot;</td>
+<td>Visitor (or sealed types + pattern matching in Java 21)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="self-check-before-moving-on">✅ Self-check before moving on</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Pattern selection cheatsheet (<code>lld/02</code> §4) from memory</li>
+</ul>
+<h2 id="source-notes-reference">📎 Source notes (reference)</h2>
+<details><summary>From `sd/lld/02-design-patterns-catalog.md`</summary>
+<p><strong>LLD: Design Patterns Catalog (with Java)</strong></p>
+<p><strong>How to reason about a pattern</strong></p>
+<p>Do not select a pattern because a noun in the prompt matches its name. Explain:</p>
+<ol>
+<li><strong>Context and forces:</strong> what varies, what must remain stable, ownership/lifecycle, concurrency, latency and compatibility constraints.</li>
+<li><strong>Intent and invariant:</strong> the responsibility the pattern isolates and the property it preserves.</li>
+<li><strong>Structure and collaboration:</strong> participants, dependency direction and runtime call/event flow.</li>
+<li><strong>Consequences:</strong> indirection, allocation, coupling, observability, failure, testing and operational costs.</li>
+<li><strong>Alternatives:</strong> the simpler design rejected and the condition under which it would win.</li>
+<li><strong>Composition:</strong> adjacent patterns and the ordering/lifecycle between them.</li>
+<li><strong>Misuse indicators:</strong> unnecessary abstraction, hidden global state, duplicated policy, callback leaks or behavior spread across wrappers.</li>
+<li><strong>Evolution proof:</strong> how a likely new requirement is added without breaking contracts.</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Compare</th>
+<th>Decision boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strategy vs State vs Template Method</td>
+<td>Caller-selected policy vs lifecycle-driven behavior vs fixed algorithm skeleton with controlled hooks</td>
+</tr>
+<tr>
+<td>Adapter vs Facade vs Proxy vs Decorator</td>
+<td>Translate contract vs simplify subsystem vs control access/lifecycle vs add composable behavior</td>
+</tr>
+<tr>
+<td>Factory Method vs Abstract Factory vs Builder</td>
+<td>Vary one creation decision vs create compatible families vs construct one validated complex value incrementally</td>
+</tr>
+<tr>
+<td>Observer vs event bus vs reactive stream</td>
+<td>Direct subject subscriptions vs mediated in-process routing vs demand, backpressure and terminal/error semantics</td>
+</tr>
+<tr>
+<td>Command vs message/event</td>
+<td>Executable intent with receiver/undo metadata vs transport fact/request with delivery and schema semantics</td>
+</tr>
+<tr>
+<td>Repository vs DAO vs Active Record vs Data Mapper</td>
+<td>Domain collection boundary vs persistence operation boundary vs entity-owned persistence vs separate object/row mapping</td>
+</tr>
+<tr>
+<td>Singleton vs dependency-injection scope</td>
+<td>Global access hidden in type vs explicit dependency with container-managed lifecycle and test seam</td>
+</tr>
+<tr>
+<td>Retry, circuit breaker, bulkhead, rate limiter</td>
+<td>Repeat transient work, stop futile calls, isolate capacity, and limit admission; ordering and shared budgets determine behavior</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pattern review checklist</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> The forces and rejected simpler option are explicit.</li>
+<li class="task"><input type="checkbox" class="chk"> Ownership, lifecycle, thread safety and failure behavior are specified.</li>
+<li class="task"><input type="checkbox" class="chk"> Added indirection has a test/observability strategy.</li>
+<li class="task"><input type="checkbox" class="chk"> Pattern composition does not duplicate retries, buffering, caching or state.</li>
+<li class="task"><input type="checkbox" class="chk"> The design remains understandable if the pattern names are removed.</li>
+</ul>
+<p><strong>1. GoF Patterns: Quick Reference</strong></p>
+<p><strong>1.1 Creational</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Intent</th>
+<th>Use when</th>
+<th>JDK / real example</th>
+<th>LLD problems</th>
+</tr>
+</thead>
+</table></div>
+<p><strong>1.2 Structural</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Intent</th>
+<th>Use when</th>
+<th>JDK / real example</th>
+<th>LLD problems</th>
+</tr>
+</thead>
+</table></div>
+<p><strong>1.3 Behavioral</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Intent</th>
+<th>Use when</th>
+<th>JDK / real example</th>
+<th>LLD problems</th>
+</tr>
+</thead>
+</table></div>
+<p><strong>2. Beyond GoF</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Purpose</th>
+<th>Where in LLD</th>
+</tr>
+</thead>
+</table></div>
+<p><strong>3. Java Snippets for the Most-Used Patterns</strong></p>
+<p>The snippets assume <strong>Java 17</strong>, omit imports/package declarations, and favor clarity over production completeness. On Java 8–15, replace <code>Stream.toList()</code> with an appropriate collector; on Java 8, replace <code>List.copyOf</code>/<code>Map.of</code> with explicit defensive copies and unmodifiable wrappers. Where a target baseline lacks records, sealed types or newer pattern matching, use ordinary final classes/interfaces with the same contract.</p>
+</details>
+</article>
+<nav class="pn"><a href="01-oop-solid-uml.html">← OOP, SOLID/GRASP &amp; UML</a><a href="03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#topics-on-this-page">🧭 Topics on this page</a></li><li class="l2"><a href="#concepts">Concepts</a></li><li class="l3"><a href="#part-d-design-patterns--details-in-02-design-patterns-catalogmd-java-snippets-for-the-most-used-patterns">PART D: Design Patterns 🔴 (details in 02-design-patterns-catalog.md; Java snippe</a></li><li class="l2"><a href="#pattern-catalog">Pattern catalog</a></li><li class="l3"><a href="#creational">Creational</a></li><li class="l3"><a href="#structural">Structural</a></li><li class="l3"><a href="#behavioral">Behavioral</a></li><li class="l3"><a href="#beyond-gof">Beyond GoF</a></li><li class="l3"><a href="#more-java-pattern-snippets">More Java pattern snippets</a></li><li class="l2"><a href="#pattern-selection-cheatsheet">Pattern selection cheatsheet</a></li><li class="l2"><a href="#self-check-before-moving-on">✅ Self-check before moving on</a></li><li class="l2"><a href="#source-notes-reference">📎 Source notes (reference)</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/items.js"></script>
+<script src="../../assets/pages.js"></script>
+<script src="../../assets/app.js"></script>
+</body></html>

@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scale, Systems &amp; Concurrency Data Structures · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for Scale, Systems &amp; Concurrency Data Structures.">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="handbook/01-dsa/11-scale-systems-concurrency-ds.html" data-root="../../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../../index.html">Home</a> › Handbook</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><div class="refnote">📚 <b>Reference copy.</b> Study and tick progress on the main pages — <a href="../../data-structures/index.html">Data Structures</a> · <a href="../../algorithms/01-foundations.html">Algorithms</a> · <a href="../../system-design/hld/01-framework-estimation-foundations.html">HLD</a> · <a href="../../system-design/lld/01-oop-solid-uml.html">LLD</a> · <a href="../../plan/index.html">6-Month Plan</a>. Ticks on this page are not counted in your totals.</div>
+<h1 id="scale-systems--concurrency-data-structures">Scale, Systems &amp; Concurrency Data Structures</h1>
+<blockquote>
+<p><strong>Data Structures &amp; Algorithms</strong> · page 11/14 · <a href="index.html">Module index</a> · <a href="../index.html">Handbook home</a> · <a href="../00-topic-map.html">Topic map</a><br />
+<a href="10-advanced-ds-string-algorithms.html">← Advanced Data Structures, String Algorithms &amp; DS Design</a> · <a href="12-patterns-and-decision-tables.html">Problem-Solving Patterns &amp; Decision Tables →</a></p>
+</blockquote>
+<p>Probabilistic, storage, distributed, big-data and thread-safe structures — the bridge from DSA to system design.</p>
+<p>🔗 <strong>Related pages:</strong> <a href="../02-hld/03-storage-and-databases.html">Storage &amp; Databases</a> · <a href="../02-hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency</a> · <a href="../02-hld/05-caching.html">Caching</a> · <a href="../02-hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems</a> · <a href="../02-hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time</a> · <a href="../02-hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability Patterns</a> · <a href="../03-lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines</a></p>
+<h2 id="topics-on-this-page">🧭 Topics on this page</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">✓</th>
+<th>Topic</th>
+<th style="text-align:center">Priority</th>
+<th style="text-align:center">Subtopics</th>
+<th style="text-align:center">Problems</th>
+<th>Planner weeks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td><a href="#l1-probabilistic-data-structures">L1. Probabilistic Data Structures</a></td>
+<td style="text-align:center">•</td>
+<td style="text-align:center">10</td>
+<td style="text-align:center">2</td>
+<td>📅 <a href="../../plan/month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td><a href="#l2-storage--index-structures">L2. Storage &amp; Index Structures</a></td>
+<td style="text-align:center">•</td>
+<td style="text-align:center">14</td>
+<td style="text-align:center">—</td>
+<td>📅 <a href="../../plan/month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td><a href="#l3-distributed--networking-structures">L3. Distributed / Networking Structures</a></td>
+<td style="text-align:center">•</td>
+<td style="text-align:center">10</td>
+<td style="text-align:center">—</td>
+<td>📅 <a href="../../plan/month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td><a href="#l4-big-data-algorithm-patterns">L4. Big-Data Algorithm Patterns</a></td>
+<td style="text-align:center">•</td>
+<td style="text-align:center">12</td>
+<td style="text-align:center">—</td>
+<td>📅 <a href="../../plan/month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td><a href="#l5-concurrency--thread-safe-data-structures--microsoft--google--infra-roles">L5. Concurrency &amp; Thread-Safe Data Structures  (Microsoft / Google / infra roles)</a></td>
+<td style="text-align:center">🟡</td>
+<td style="text-align:center">15</td>
+<td style="text-align:center">9</td>
+<td>📅 <a href="../../plan/month-6/week-25.html">W25</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How to study this page:</strong> read each topic’s subtopics → tick what you can explain <em>and</em> implement → solve the listed problems → write the templates from memory → answer the senior questions aloud. Re-solve misses on day 1 / 3 / 7 / 21.</p>
+<h2 id="topics">Topics</h2>
+<h3 id="l1-probabilistic-data-structures">L1. Probabilistic Data Structures</h3>
+<p><sub>• 10 subtopics · 📅 <a href="../../plan/month-6/week-25.html">W25</a></sub></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <strong>Bloom filter</strong>: no false negatives only without unsupported deletion/corruption; <code>p ≈ (1-e^{-kn/m})^k</code>, optimal <code>k ≈ (m/n) ln 2</code>; union requires compatible dimensions/hashes</li>
+<li class="task"><input type="checkbox" class="chk"> Counting Bloom / Cuckoo filters: deletion and overflow/relocation failure contracts; false-positive and capacity assumptions</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Count-Min Sketch</strong>: insertion-only point estimate never undercounts; for <code>0 &lt; ε ≤ 1</code> and <code>0 &lt; δ &lt; 1</code>, positive dimensions <code>w=⌈e/ε⌉</code>, <code>d=⌈ln(1/δ)⌉</code> give overcount at most <code>εN</code> with probability <code>≥1-δ</code> for a fixed query</li>
+<li class="task"><input type="checkbox" class="chk"> CMS operational caveats: cannot enumerate keys alone; merge only compatible sketches; union-bound or strengthen <code>δ</code> for many queries; adversarial/adaptive inputs can violate hash assumptions; a saturated counter invalidates the one-sided/error contract, so reject the update/report or mark the sketch invalid</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>HyperLogLog</strong>: approximate distinct count, relative standard error about <code>1.04/√m</code>; merge register-wise max only with compatible precision/hash/domain</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Reservoir sampling</strong>: uniform <code>k</code>-sample from an insertion stream; define weighted/distributed variant separately (LC <a class="lcref d2" data-lc="382" href="https://leetcode.com/problems/linked-list-random-node/" target="_blank" rel="noopener" title="Linked List Random Node · Medium">382</a>, <a class="lcref d2" data-lc="398" href="https://leetcode.com/problems/random-pick-index/" target="_blank" rel="noopener" title="Random Pick Index · Medium">398</a>)</li>
+<li class="task"><input type="checkbox" class="chk"> MinHash / LSH (concept): Jaccard/similarity probability, banding trade-off, no deterministic nearest-neighbor guarantee</li>
+<li class="task"><input type="checkbox" class="chk"> For every sketch: state stream model, estimator, one/two-sided error, probability scope, merge/deletion/window semantics, hash/seed threat model, and memory in bytes</li>
+<li class="task"><input type="checkbox" class="chk"> More sketches: Count sketch / AMS (two-sided error, L2 / heavy-hitter guarantees), Space-Saving and HeavyKeeper for top-k, quantile sketches (t-digest, KLL, GK, HDR histogram) with rank- vs value-error semantics, exponential histograms for sliding windows</li>
+<li class="task"><input type="checkbox" class="chk"> Bloom-filter engineering: blocked (cache-line) and partitioned Bloom filters, scalable Bloom filters that grow by adding slices, per-SSTable filters in LSM trees (templates 51, 76, 77)</li>
+</ul>
+<h3 id="l2-storage--index-structures">L2. Storage &amp; Index Structures</h3>
+<p><sub>• 14 subtopics · 📅 <a href="../../plan/month-6/week-25.html">W25</a></sub></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> External-memory/I/O model: <code>N</code> records, block <code>B</code>, memory <code>M</code>; optimize block transfers as well as CPU, RAM, and write amplification</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>B-Tree / B+ Tree</strong>: page-sized fan-out, <code>O(log_B N)</code> search I/Os, leaf-linked range scans <code>O(log_B N + K/B)</code>; trace leaf split, separator propagation, redistribution/merge and root height changes; define occupancy/fill-factor policy</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>LSM Tree</strong>: memtable + WAL + SSTables + compaction (Cassandra, RocksDB, BigTable); trace writes, point/range reads, tombstones, flushes and compaction; quantify read/write/space amplification by leveled vs tiered policy</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>External hash tables/joins</strong>: partition to memory-sized buckets; skew, overflow, random-I/O and resize costs</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>External merge sort</strong>: run generation and buffered k-way merge; under <code>N ≥ 1</code>, <code>M ≥ 3B ≥ 3</code>, report <code>Scan(N)=Θ(⌈N/B⌉)</code> and <code>Sort(N)=Θ(Scan(N)·(1+⌈log_{M/B}(max(1,⌈N/M⌉))⌉))</code> I/Os, plus temporary space, merge fan-in, and recovery boundaries</li>
+<li class="task"><input type="checkbox" class="chk"> Cache-aware vs cache-oblivious layouts: tune blocking/fan-out with known <code>B,M</code> vs recursive locality under tall-cache assumptions</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Skip list</strong> (Redis sorted sets, LevelDB memtable); expected bounds and pointer/cache overhead</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Inverted index</strong> (search engines, Elasticsearch/Lucene): postings compression, skip data, segment merge</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Trie / radix tree</strong> (IP routing, autocomplete, URL routing): path compression and key-byte/Unicode contract</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Vector indexes</strong>: HNSW layered proximity graph (<code>M</code>, <code>efConstruction</code>, <code>efSearch</code>; high recall/low latency but memory-heavy and deletion/repair-sensitive); IVF/IVF-PQ centroid partitions plus compressed residual/vector codes (<code>nprobe</code> controls recall/latency); define build, update, delete, persistence and filtering behavior</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Write-ahead log</strong>, append-only log: ordering, flush/group commit, checksums, recovery and truncation contract</li>
+<li class="task"><input type="checkbox" class="chk"> Column stores: columnar layout, dictionary / RLE / bit-packing / delta encodings, zone maps (min/max per block), row groups (Parquet / ORC), late materialization and vectorized scans</li>
+<li class="task"><input type="checkbox" class="chk"> More index types: hash index with in-memory key → file offset (Bitcask), bitmap indexes (Roaring), clustered vs secondary vs covering indexes, PostgreSQL GIN / GiST / BRIN, adaptive radix tree (ART) for in-memory databases</li>
+<li class="task"><input type="checkbox" class="chk"> Concurrency &amp; buffering in storage: B-link trees (Lehman–Yao) for concurrent B-tree access, Bε-trees / fractal trees for write-optimized indexing, buffer pool replacement (clock, LRU-K, 2Q), MVCC version chains</li>
+</ul>
+<h3 id="l3-distributed--networking-structures">L3. Distributed / Networking Structures</h3>
+<p><sub>• 10 subtopics · 📅 <a href="../../plan/month-6/week-25.html">W25</a></sub></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <strong>Consistent hashing</strong>: ordered token ring with collision-safe token identity, virtual-node ownership and clockwise lookup; replica placement must choose distinct physical nodes; define stable key encoding/hash, membership version, handoff and rebalance behavior</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Rendezvous (highest-random-weight), Jump and Maglev hashing</strong>: alternatives with different memory, weighting, lookup and churn contracts</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Merkle tree</strong> — anti-entropy, Git, blockchain; compatible leaf partitioning/framing and hash algorithms are prerequisites before roots can be compared</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>CRDT state</strong>: state-based merge must be associative, commutative and idempotent; operation-based delivery needs its own ordering/deduplication contract; account for causal metadata, tombstone growth and garbage collection</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Vector clocks / Lamport timestamps</strong> (concept)</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Geohash, Quadtree, R-tree, S2/H3 cells</strong> — proximity search; boundary-neighbor fan-out and moving-object update rate affect the design</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Ring buffer / circular buffer</strong> — logging, producer-consumer, network queues</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Hierarchical timing wheel</strong>: bucketed deadlines with O(1) typical schedule/cancel/tick work; define tick resolution, cascade behavior, long-delay horizon and cancellation cleanup</li>
+<li class="task"><input type="checkbox" class="chk"> Distributed hash tables: Chord finger tables (O(log n) hops), Kademlia XOR distance and k-buckets; gossip / SWIM membership lists; bounded-load consistent hashing</li>
+<li class="task"><input type="checkbox" class="chk"> Logical-clock and CRDT catalog: hybrid logical clocks, dotted version vectors; G-Counter, PN-Counter, G-Set, 2P-Set, OR-Set, LWW- and MV-Registers, sequence CRDTs (RGA); replicated log entry = (term, index, command) with commit index</li>
+</ul>
+<h3 id="l4-big-data-algorithm-patterns">L4. Big-Data Algorithm Patterns</h3>
+<p><sub>• 12 subtopics · 📅 <a href="../../plan/month-6/week-25.html">W25</a></sub></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Cost model first: CPU work/span and wall time; memory per worker/coordinator; local/durable I/O; shuffle bytes; message count/rounds; replication; skew/straggler tail latency</li>
+<li class="task"><input type="checkbox" class="chk"> MapReduce/BSP reasoning: local compute → partition/shuffle → barrier/reduce; distinguish total work from critical path and communication rounds</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>External sorting</strong> &amp; buffered k-way merge — report <code>sort(N)</code> I/Os, temporary space, merge fan-in, and recovery boundaries</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Top-K from billions</strong>: heap per shard → merge; account for local candidate size, coordinator memory, shard skew, and exactness</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Distributed counting / inverted index / join</strong>: combiners reduce bytes only for associative operations; partition hot keys, handle duplicates/retries, and bound reducer load</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Streaming algorithms</strong>: running median, sliding-window counts, heavy hitters (Misra–Gries / Space-Saving / Count-Min); state approximation, probability and merge/window contracts</li>
+<li class="task"><input type="checkbox" class="chk"> Candidate verification is exact only for a threshold whose capacity guarantee retains every possible answer (<code>1/(m+1) ≤ φ</code> for Misra–Gries; <code>1/m ≤ φ</code> for Space-Saving); recounting retained candidates does not make arbitrary top-k exact near ties</li>
+<li class="task"><input type="checkbox" class="chk"> Fixed-bucket windows must charge event mass outside both ends of <code>(T-W,T]</code>, unless queries are bucket-aligned and no represented event is later than <code>T</code></li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Rate limiters</strong>: token bucket, leaky bucket, fixed window, sliding window log/counter; define clock, consistency, overshoot and failure behavior</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Caching policies</strong>: LRU, LFU, ARC, TTL eviction, write-through vs write-back; include invalidation traffic and consistency</li>
+<li class="task"><input type="checkbox" class="chk"> Distributed lower bounds/trade-offs (concept): communication can dominate local complexity; exact global answers often require moving sufficient information or coordinating</li>
+<li class="task"><input type="checkbox" class="chk"> Windowed aggregation: tumbling / sliding / session windows; two-stack sliding aggregation (SWAG) for non-invertible associative operations (template 78); pane / bucket pre-aggregation</li>
+</ul>
+<h3 id="l5-concurrency--thread-safe-data-structures--microsoft--google--infra-roles">L5. Concurrency &amp; Thread-Safe Data Structures 🟡 (Microsoft / Google / infra roles)</h3>
+<p><sub>🟡 15 subtopics · 📅 <a href="../../plan/month-6/week-25.html">W25</a></sub></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Locks, mutex vs semaphore, condition variables; deadlock (4 conditions), livelock, starvation, fairness, priority inversion</li>
+<li class="task"><input type="checkbox" class="chk"> Correctness contracts: invariant preservation, linearizability/linearization point, sequential consistency vs language memory model, safe publication and happens-before</li>
+<li class="task"><input type="checkbox" class="chk"> Progress contracts: blocking vs obstruction-free vs lock-free vs wait-free; distinguish system-wide from per-thread progress</li>
+<li class="task"><input type="checkbox" class="chk"> Producer–consumer with bounded blocking queue (LC <a class="lcref d2" data-lc="1188" href="https://leetcode.com/problems/design-bounded-blocking-queue/" target="_blank" rel="noopener" title="Design Bounded Blocking Queue · Medium · Premium">1188</a> P); backpressure, shutdown and interruption semantics</li>
+<li class="task"><input type="checkbox" class="chk"> Readers–writers, dining philosophers (LC <a class="lcref d2" data-lc="1226" href="https://leetcode.com/problems/the-dining-philosophers/" target="_blank" rel="noopener" title="The Dining Philosophers · Medium">1226</a>); lock ordering, upgrade/downgrade and starvation policy</li>
+<li class="task"><input type="checkbox" class="chk"> Thread-safe LRU cache and singleton (double-checked locking requires correct memory semantics); compound operations need one atomic contract</li>
+<li class="task"><input type="checkbox" class="chk"> <code>ConcurrentHashMap</code> internals (CAS/bin synchronization); lock-free stack/queue CAS loops; identify each operation's linearization point</li>
+<li class="task"><input type="checkbox" class="chk"> Named designs (explain, not memorize blindly): Michael–Scott lock-free queue, bounded MPMC sequence ring, Chase–Lev work-stealing deque; state memory-ordering, capacity and reclamation assumptions</li>
+<li class="task"><input type="checkbox" class="chk"> ABA defenses: tagged/versioned references where adequate; GC does not eliminate logical ABA</li>
+<li class="task"><input type="checkbox" class="chk"> Safe memory reclamation outside GC: hazard pointers, epoch/QSBR, RCU; delayed readers, thread failure and reclamation latency</li>
+<li class="task"><input type="checkbox" class="chk"> Testing/verification: stress and randomized schedulers, history-based linearizability checking, model checking/JCStress-style memory tests; absence of observed failure is not proof</li>
+<li class="task"><input type="checkbox" class="chk"> Multithreaded web crawler (LC <a class="lcref d2" data-lc="1242" href="https://leetcode.com/problems/web-crawler-multithreaded/" target="_blank" rel="noopener" title="Web Crawler Multithreaded · Medium · Premium">1242</a> P), traffic light (LC <a class="lcref d1" data-lc="1279" href="https://leetcode.com/problems/traffic-light-controlled-intersection/" target="_blank" rel="noopener" title="Traffic Light Controlled Intersection · Easy · Premium">1279</a> P)</li>
+<li class="task"><input type="checkbox" class="chk"> Java concurrent collection catalog: <code>ConcurrentHashMap</code>, <code>ConcurrentSkipListMap/Set</code>, <code>CopyOnWriteArrayList/Set</code> (read-mostly, snapshot iterators), <code>ConcurrentLinkedQueue/Deque</code> (Michael–Scott), <code>ArrayBlockingQueue</code> (one lock) vs <code>LinkedBlockingQueue</code> (two locks), <code>SynchronousQueue</code>, <code>LinkedTransferQueue</code>, <code>PriorityBlockingQueue</code>, <code>DelayQueue</code>; <code>Collections.synchronizedX</code> needs external locking for iteration and compound actions</li>
+<li class="task"><input type="checkbox" class="chk"> Contention structures: <code>AtomicInteger</code> / <code>AtomicReference</code> / <code>AtomicStampedReference</code> (ABA), <code>LongAdder</code> striped counters, false sharing and cache-line padding (<code>@Contended</code>), <code>ReadWriteLock</code> vs <code>StampedLock</code>, <code>ThreadLocal</code> / per-thread sharding</li>
+<li class="task"><input type="checkbox" class="chk"> Read-mostly and high-throughput designs: immutable snapshot published via a <code>volatile</code> reference (copy-on-write config), LMAX Disruptor (pre-allocated ring + sequence barriers), lock striping for maps and LRU caches</li>
+<li class="plist"><span class="plabel">Core practice</span> <span class="lcs"><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:1114" aria-label="Solved LeetCode 1114: Print in Order"><a href="https://leetcode.com/problems/print-in-order/" target="_blank" rel="noopener" data-lc="1114" title="Print in Order · Easy"><b>1114</b> Print in Order</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1115" aria-label="Solved LeetCode 1115: Print FooBar Alternately"><a href="https://leetcode.com/problems/print-foobar-alternately/" target="_blank" rel="noopener" data-lc="1115" title="Print FooBar Alternately · Medium"><b>1115</b> Print FooBar Alternately</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1116" aria-label="Solved LeetCode 1116: Print Zero Even Odd"><a href="https://leetcode.com/problems/print-zero-even-odd/" target="_blank" rel="noopener" data-lc="1116" title="Print Zero Even Odd · Medium"><b>1116</b> Print Zero Even Odd</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1117" aria-label="Solved LeetCode 1117: Building H2O"><a href="https://leetcode.com/problems/building-h2o/" target="_blank" rel="noopener" data-lc="1117" title="Building H2O · Medium"><b>1117</b> Building H2O</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1195" aria-label="Solved LeetCode 1195: Fizz Buzz Multithreaded"><a href="https://leetcode.com/problems/fizz-buzz-multithreaded/" target="_blank" rel="noopener" data-lc="1195" title="Fizz Buzz Multithreaded · Medium"><b>1195</b> Fizz Buzz Multithreaded</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1226" aria-label="Solved LeetCode 1226: The Dining Philosophers"><a href="https://leetcode.com/problems/the-dining-philosophers/" target="_blank" rel="noopener" data-lc="1226" title="The Dining Philosophers · Medium"><b>1226</b> The Dining Philosophers</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1188" aria-label="Solved LeetCode 1188: Design Bounded Blocking Queue"><a href="https://leetcode.com/problems/design-bounded-blocking-queue/" target="_blank" rel="noopener" data-lc="1188" title="Design Bounded Blocking Queue · Medium · Premium"><b>1188</b> Design Bounded Blocking Queue 🔒</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1242" aria-label="Solved LeetCode 1242: Web Crawler Multithreaded"><a href="https://leetcode.com/problems/web-crawler-multithreaded/" target="_blank" rel="noopener" data-lc="1242" title="Web Crawler Multithreaded · Medium · Premium"><b>1242</b> Web Crawler Multithreaded 🔒</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:1279" aria-label="Solved LeetCode 1279: Traffic Light Controlled Intersection"><a href="https://leetcode.com/problems/traffic-light-controlled-intersection/" target="_blank" rel="noopener" data-lc="1279" title="Traffic Light Controlled Intersection · Easy · Premium"><b>1279</b> Traffic Light Controlled Intersection 🔒</a></span></span></li>
+</ul>
+<h2 id="named-algorithms-catalog">Named algorithms (catalog)</h2>
+<h4 id="312-randomized-streaming--probabilistic">3.12 Randomized, Streaming &amp; Probabilistic</h4>
+<p><sub>📅 <a href="../../plan/month-6/week-25.html">W25</a></sub></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fisher–Yates shuffle</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Reservoir sampling (Algorithm R)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Weighted random (prefix sum + binary search, alias method)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Randomized quicksort / quickselect</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Bloom filter (sizing: m = −n ln p / (ln 2)²)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Count-Min Sketch</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>HyperLogLog</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Misra–Gries / Space-Saving (heavy hitters)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Quantile sketches: t-digest, KLL, GK</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>MinHash + LSH (similarity / dedup)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>SimHash (near-duplicate documents)</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Monte Carlo vs Las Vegas</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Skip list</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="315-hashing--cryptography-concept-level--know-when-to-use">3.15 Hashing &amp; Cryptography (concept level — know when to use)</h4>
+<p><sub>📅 <a href="../../plan/month-6/week-25.html">W25</a></sub></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Non-crypto hashes: MurmurHash, xxHash, FNV, polynomial</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Crypto hashes: SHA-256, SHA-3 (MD5/SHA-1 = broken)</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>HMAC (message authentication, JWT HS256)</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Password hashing: bcrypt, scrypt, Argon2 (+ salt)</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Symmetric: AES-GCM</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Asymmetric: RSA, ECC (ECDSA, Ed25519), Diffie–Hellman / ECDHE</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>TLS 1.3 handshake, certificates, mTLS</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Consistent hashing / rendezvous hashing (see N3)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="java-templates">Java templates</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> 48. Bounded Blocking Queue — producer/consumer with shutdown (LC <a class="lcref d2" data-lc="1188" href="https://leetcode.com/problems/design-bounded-blocking-queue/" target="_blank" rel="noopener" title="Design Bounded Blocking Queue · Medium · Premium">1188</a>)
+<sub>📅 <a href="../../plan/month-6/week-25.html">W25</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">class BoundedBlockingQueue&lt;T&gt; {
+    private final Deque&lt;T&gt; q = new ArrayDeque&lt;&gt;();
+    private final int capacity;
+    private final ReentrantLock lock = new ReentrantLock();
+    private final Condition notFull = lock.newCondition(), notEmpty = lock.newCondition();
+    private boolean closed;
+
+    BoundedBlockingQueue(int capacity) {
+        if (capacity &lt;= 0) throw new IllegalArgumentException(&quot;capacity must be positive&quot;);
+        this.capacity = capacity;
+    }
+    public void put(T x) throws InterruptedException {
+        Objects.requireNonNull(x, &quot;element&quot;);
+        lock.lockInterruptibly();
+        try {
+            while (q.size() == capacity &amp;&amp; !closed) notFull.await(); // `while`: spurious wakeups
+            if (closed) throw new IllegalStateException(&quot;queue is closed&quot;);
+            q.addLast(x);
+            notEmpty.signal();
+        } finally { lock.unlock(); }
+    }
+    public T take() throws InterruptedException {
+        lock.lockInterruptibly();
+        try {
+            while (q.isEmpty() &amp;&amp; !closed) notEmpty.await();
+            if (q.isEmpty()) throw new NoSuchElementException(&quot;queue closed and drained&quot;);
+            T x = q.removeFirst();
+            notFull.signal();
+            return x;
+        } finally { lock.unlock(); }
+    }
+    public void close() {
+        lock.lock();
+        try {
+            closed = true;
+            notFull.signalAll();
+            notEmpty.signalAll();
+        } finally { lock.unlock(); }
+    }
+}
+// Contract: interruption is propagated; close rejects future puts and lets consumers
+// drain queued elements before take reports end-of-stream. Add timed offer/poll only
+// after defining timeout, fairness and cancellation semantics.
+</code></pre>
+</details>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> 49. Token Bucket Rate Limiter
+<sub>📅 <a href="../../plan/month-3/week-13.html">W13</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">class TokenBucket {
+    private final long capacity;
+    private final double refillPerNano;
+    private double tokens;
+    private long lastRefill;
+
+    TokenBucket(long capacity, double refillPerSecond) {
+        this.capacity = capacity;
+        this.refillPerNano = refillPerSecond / 1e9;
+        this.tokens = capacity;
+        this.lastRefill = System.nanoTime();
+    }
+    synchronized boolean tryAcquire() {
+        long now = System.nanoTime();
+        tokens = Math.min(capacity, tokens + (now - lastRefill) * refillPerNano);
+        lastRefill = now;
+        if (tokens &gt;= 1) { tokens -= 1; return true; }
+        return false;
+    }
+}
+// Distributed: store (tokens, lastRefill) per key in Redis and update atomically with a Lua script.
+</code></pre>
+</details>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> 50. Consistent Hashing Ring with collision-safe virtual nodes and replicas
+<sub>📅 <a href="../../plan/month-4/week-14.html">W14</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">class ConsistentHashRing {
+    private static class Token {
+        final String node;
+        final int vnode;
+        Token(String node, int vnode) { this.node = node; this.vnode = vnode; }
+    }
+
+    private final NavigableMap&lt;Long, List&lt;Token&gt;&gt; ring = new TreeMap&lt;&gt;();
+    private final Set&lt;String&gt; nodes = new HashSet&lt;&gt;();
+    private final int virtualNodes;
+
+    ConsistentHashRing(int virtualNodes) {
+        if (virtualNodes &lt;= 0) throw new IllegalArgumentException(&quot;virtualNodes must be positive&quot;);
+        this.virtualNodes = virtualNodes;
+    }
+    void addNode(String node) {
+        Objects.requireNonNull(node, &quot;node&quot;);
+        if (!nodes.add(node)) return;
+        for (int i = 0; i &lt; virtualNodes; i++) {
+            List&lt;Token&gt; bucket = ring.computeIfAbsent(hash(node + &quot;#&quot; + i), k -&gt; new ArrayList&lt;&gt;());
+            bucket.add(new Token(node, i));               // do not overwrite a colliding token
+            bucket.sort(Comparator.comparing((Token t) -&gt; t.node).thenComparingInt(t -&gt; t.vnode));
+        }
+    }
+    void removeNode(String node) {
+        if (!nodes.remove(node)) return;
+        for (int i = 0; i &lt; virtualNodes; i++) {
+            int vnode = i;
+            long token = hash(node + &quot;#&quot; + vnode);
+            List&lt;Token&gt; bucket = ring.get(token);
+            bucket.removeIf(t -&gt; t.node.equals(node) &amp;&amp; t.vnode == vnode);
+            if (bucket.isEmpty()) ring.remove(token);
+        }
+    }
+    String nodeFor(String key) {
+        List&lt;String&gt; owners = nodesFor(key, 1);
+        return owners.isEmpty() ? null : owners.get(0);
+    }
+    List&lt;String&gt; nodesFor(String key, int replicas) {
+        if (replicas &lt; 0) throw new IllegalArgumentException(&quot;replicas must be non-negative&quot;);
+        LinkedHashSet&lt;String&gt; owners = new LinkedHashSet&lt;&gt;();
+        if (ring.isEmpty() || replicas == 0) return new ArrayList&lt;&gt;();
+        long token = hash(key);
+        collect(ring.tailMap(token, true).values(), replicas, owners);
+        if (owners.size() &lt; replicas) collect(ring.headMap(token, false).values(), replicas, owners);
+        return new ArrayList&lt;&gt;(owners);                   // distinct physical nodes clockwise
+    }
+    private static void collect(Collection&lt;List&lt;Token&gt;&gt; buckets, int limit, Set&lt;String&gt; out) {
+        for (List&lt;Token&gt; bucket : buckets)
+            for (Token token : bucket) {
+                out.add(token.node);
+                if (out.size() == limit) return;
+            }
+    }
+    private static long hash(String s) {                 // deterministic UTF-8 FNV-1a demo
+        long h = 0xcbf29ce484222325L;
+        for (byte b : s.getBytes(StandardCharsets.UTF_8)) { h ^= b &amp; 0xffL; h *= 0x100000001b3L; }
+        return h;                                        // use a reviewed hash in production
+    }
+}
+// Production membership changes need ring-version agreement, bounded handoff/rebalance,
+// health-aware replica selection and stable serialization/hash compatibility.
+</code></pre>
+</details>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> 51. Bloom Filter
+<sub>📅 <a href="../../plan/month-4/week-16.html">W16</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">class BloomFilter {
+    private final BitSet bits;
+    private final int m, k;
+
+    BloomFilter(int expectedItems, double falsePositiveRate) {
+        m = (int) Math.ceil(-expectedItems * Math.log(falsePositiveRate) / (Math.log(2) * Math.log(2)));
+        k = Math.max(1, (int) Math.round((double) m / expectedItems * Math.log(2)));
+        bits = new BitSet(m);
+    }
+    void add(String key) { for (int i = 0; i &lt; k; i++) bits.set(index(key, i)); }
+    boolean mightContain(String key) {               // false → definitely absent
+        for (int i = 0; i &lt; k; i++) if (!bits.get(index(key, i))) return false;
+        return true;
+    }
+    private int index(String key, int i) {           // Kirsch–Mitzenmacher: h1 + i·h2
+        int h1 = key.hashCode();
+        int h2 = Integer.reverse(h1) * 0x9E3779B9 | 1;   // demo only — use Murmur3 128-bit in production
+        return Math.floorMod(h1 + i * h2, m);
+    }
+}
+</code></pre>
+</details>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> 52. Snowflake ID Generator (64-bit: 41 time | 10 machine | 12 sequence)
+<sub>📅 <a href="../../plan/month-4/week-17.html">W17</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">class SnowflakeIdGenerator {
+    private static final long EPOCH = 1704067200000L;      // 2024-01-01T00:00:00Z
+    private static final int MACHINE_BITS = 10, SEQ_BITS = 12;
+    private static final long MAX_SEQ = (1L &lt;&lt; SEQ_BITS) - 1;
+    private final long machineId;
+    private long lastTs = -1, seq = 0;
+
+    SnowflakeIdGenerator(long machineId) {
+        if (machineId &lt; 0 || machineId &gt;= (1L &lt;&lt; MACHINE_BITS)) throw new IllegalArgumentException(&quot;machineId out of range&quot;);
+        this.machineId = machineId;
+    }
+    synchronized long nextId() {
+        long ts = System.currentTimeMillis();
+        if (ts &lt; lastTs) throw new IllegalStateException(&quot;Clock moved backwards&quot;);
+        if (ts == lastTs) {
+            seq = (seq + 1) &amp; MAX_SEQ;
+            if (seq == 0) while ((ts = System.currentTimeMillis()) &lt;= lastTs) { /* spin to next ms */ }
+        } else {
+            seq = 0;
+        }
+        lastTs = ts;
+        return ((ts - EPOCH) &lt;&lt; (MACHINE_BITS + SEQ_BITS)) | (machineId &lt;&lt; SEQ_BITS) | seq;
+    }
+}
+</code></pre>
+</details>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> 53. In-memory KV store with nested transactions (classic senior question)
+<sub>📅 <a href="../../plan/month-5/week-18.html">W18</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">class TransactionalKV {
+    private static final Object DELETED = new Object();
+    private final Map&lt;String, Object&gt; base = new HashMap&lt;&gt;();
+    private final Deque&lt;Map&lt;String, Object&gt;&gt; txStack = new ArrayDeque&lt;&gt;();   // newest on top
+
+    public void begin() { txStack.push(new HashMap&lt;&gt;()); }
+
+    public void set(String k, Object v) { (txStack.isEmpty() ? base : txStack.peek()).put(k, v); }
+
+    public void delete(String k) {
+        if (txStack.isEmpty()) base.remove(k); else txStack.peek().put(k, DELETED);
+    }
+
+    public Object get(String k) {
+        for (Map&lt;String, Object&gt; layer : txStack)                // iterates newest → oldest
+            if (layer.containsKey(k)) { Object v = layer.get(k); return v == DELETED ? null : v; }
+        return base.get(k);
+    }
+
+    public boolean rollback() { return txStack.poll() != null; }
+
+    public boolean commit() {                                     // commit innermost into its parent
+        Map&lt;String, Object&gt; top = txStack.poll();
+        if (top == null) return false;
+        if (txStack.isEmpty()) {
+            top.forEach((k, v) -&gt; { if (v == DELETED) base.remove(k); else base.put(k, v); });
+        } else {
+            txStack.peek().putAll(top);
+        }
+        return true;
+    }
+}
+</code></pre>
+</details>
+<h2 id="senior-coding-questions">Senior coding questions</h2>
+<p>Code each in Java, then answer the senior follow-ups aloud.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Core DSA</th>
+<th>Senior follow-ups</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>Rate limiter (token bucket / sliding window)</td>
+<td>Queue / counters</td>
+<td>Distributed (Redis)? Per-user + global? Clock skew?</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Consistent hashing ring</td>
+<td><code>TreeMap.ceilingKey</code></td>
+<td>Virtual nodes, node removal, replication factor</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Bloom filter</td>
+<td>BitSet + k hashes</td>
+<td>Sizing math, deletion (counting BF), false-positive rate</td>
+</tr>
+<tr>
+<td>6</td>
+<td>In-memory DB with <code>BEGIN / COMMIT / ROLLBACK</code> (nested)</td>
+<td>Stack of maps</td>
+<td>Isolation, MVCC, memory overhead</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Delayed job scheduler</td>
+<td>Min-heap + worker thread</td>
+<td>Timing wheel, persistence, at-least-once delivery</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Snowflake ID generator</td>
+<td>Bit packing</td>
+<td>Clock rollback, sequence overflow, multi-DC</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Bounded blocking queue / producer–consumer (LC <a class="lcref d2" data-lc="1188" href="https://leetcode.com/problems/design-bounded-blocking-queue/" target="_blank" rel="noopener" title="Design Bounded Blocking Queue · Medium · Premium">1188</a> P)</td>
+<td>Locks + conditions</td>
+<td>Fairness, <code>ArrayBlockingQueue</code> vs <code>LinkedBlockingQueue</code>, lock-free</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Dedup near-duplicate documents / products</td>
+<td>Hashing, MinHash</td>
+<td>LSH banding, threshold tuning, scale</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Elevator / parking lot (LLD + algorithms)</td>
+<td>Heaps, state machines</td>
+<td>Scheduling policy (SCAN/LOOK), extensibility</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Inventory reservation with concurrent orders</td>
+<td>Hash map + locks / CAS</td>
+<td>Oversell prevention, optimistic locking, Saga</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="extra-practice-sets-classic-24-week-list">Extra practice sets (classic 24-week list)</h2>
+<details><summary>🗓️ Week 23½ (spread over weekends): Scale, Systems & Concurrency DS (Part L)</summary>
+<p><strong> Week 23½ (spread over weekends): Scale, Systems &amp; Concurrency DS (Part L)</strong></p>
+<blockquote>
+<p>Survey first, then deepen only the areas required by your target role. For each area produce one artifact: implementation, operation trace, decision table or mock-design use.</p>
+</blockquote>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Probabilistic: Bloom filter, Count-Min Sketch, HyperLogLog — implement a Bloom filter; compare CMS/Misra–Gries/Space-Saving and KLL/t-digest/HDR guarantees</li>
+<li class="task"><input type="checkbox" class="chk"> Storage: trace B+ Tree search/split/merge/range scan and LSM write/read/tombstone/flush/compaction; compare leveled versus tiered amplification</li>
+<li class="task"><input type="checkbox" class="chk"> Distributed: consistent hashing with collision-safe virtual nodes, distinct-node replicas, versioned handoff; Merkle tree; state-based versus operation-based CRDT merge contracts</li>
+<li class="task"><input type="checkbox" class="chk"> Succinct/search indexes: explain rank/select, Elias–Fano, LOUDS/wavelet trees, HNSW and IVF-PQ; mark these role-specific rather than coding requirements</li>
+<li class="task"><input type="checkbox" class="chk"> Big-data: external sort, top-K from billions, streaming heavy hitters, rate limiters (token bucket)</li>
+<li class="task"><input type="checkbox" class="chk"> Intractability: branch-and-bound, approximation-ratio proof, exact cover/Algorithm X and one online competitive-analysis example</li>
+<li class="task"><input type="checkbox" class="chk"> Parallel: work/span, Amdahl/Gustafson, scan/reduction, Fork/Join/work stealing and deterministic-associative reduction contracts</li>
+<li class="task"><input type="checkbox" class="chk"> Concurrency: LC <a class="lcref d1" data-lc="1114" href="https://leetcode.com/problems/print-in-order/" target="_blank" rel="noopener" title="Print in Order · Easy">1114</a>, <a class="lcref d2" data-lc="1115" href="https://leetcode.com/problems/print-foobar-alternately/" target="_blank" rel="noopener" title="Print FooBar Alternately · Medium">1115</a>, <a class="lcref d2" data-lc="1116" href="https://leetcode.com/problems/print-zero-even-odd/" target="_blank" rel="noopener" title="Print Zero Even Odd · Medium">1116</a>, <a class="lcref d2" data-lc="1117" href="https://leetcode.com/problems/building-h2o/" target="_blank" rel="noopener" title="Building H2O · Medium">1117</a>, <a class="lcref d2" data-lc="1195" href="https://leetcode.com/problems/fizz-buzz-multithreaded/" target="_blank" rel="noopener" title="Fizz Buzz Multithreaded · Medium">1195</a>, <a class="lcref d2" data-lc="1226" href="https://leetcode.com/problems/the-dining-philosophers/" target="_blank" rel="noopener" title="The Dining Philosophers · Medium">1226</a>, <a class="lcref d2" data-lc="1188" href="https://leetcode.com/problems/design-bounded-blocking-queue/" target="_blank" rel="noopener" title="Design Bounded Blocking Queue · Medium · Premium">1188</a>(P); thread-safe LRU; producer-consumer with shutdown/interruption; identify invariants, linearization points, progress class and reclamation assumptions</li>
+</ul>
+</details>
+<h2 id="self-check-before-moving-on">✅ Self-check before moving on</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Sketch guarantees (Bloom, Count-Min, HyperLogLog) and sizing</li>
+<li class="task"><input type="checkbox" class="chk"> B+ tree / LSM write-read traces and amplification trade-offs</li>
+<li class="task"><input type="checkbox" class="chk"> Consistent hashing, Merkle trees and CRDT basics</li>
+<li class="task"><input type="checkbox" class="chk"> Top-K, external sort and heavy-hitter patterns at scale</li>
+<li class="task"><input type="checkbox" class="chk"> LC concurrency problems + a bounded blocking queue from memory</li>
+</ul>
+<h2 id="source-notes-reference">📎 Source notes (reference)</h2>
+<details><summary>From `dsa/01-topics-and-subtopics.md`</summary>
+<p><strong>PART L — SCALE &amp; SYSTEMS-ORIENTED DATA STRUCTURES 🟡 (expected at SSE / Senior / Staff level)</strong></p>
+<blockquote>
+<p>These show up as <strong>follow-ups</strong> (&quot;what if the data is 1 TB?&quot;, &quot;what if it's a stream?&quot;, &quot;how would Redis/Cassandra do this?&quot;) and in system design rounds. Know the idea, complexity, trade-offs, and one real-world use.</p>
+</blockquote>
+</details>
+<details><summary>From `dsa/04-java-templates.md`</summary>
+<p><strong>54. Hash Table from scratch — separate chaining</strong></p>
+<pre><code class="language-java">class IntHashMap {
+    private static class Node {
+        final int key;
+        int value;
+        Node next;
+        Node(int key, int value, Node next) { this.key = key; this.value = value; this.next = next; }
+    }
+
+    private Node[] table = new Node[16];               // power-of-two capacity
+    private int size;
+
+    boolean containsKey(int key) { return find(key) != null; }
+    int getOrDefault(int key, int fallback) {
+        Node node = find(key);
+        return node == null ? fallback : node.value;
+    }
+    void put(int key, int value) {
+        Node node = find(key);
+        if (node != null) { node.value = value; return; }
+        if ((size + 1) * 4 &gt; table.length * 3) resize(); // load factor &gt; 0.75
+        int i = index(key, table.length);
+        table[i] = new Node(key, value, table[i]);
+        size++;
+    }
+    boolean remove(int key) {
+        int i = index(key, table.length);
+        Node prev = null, cur = table[i];
+        while (cur != null) {
+            if (cur.key == key) {
+                if (prev == null) table[i] = cur.next; else prev.next = cur.next;
+                size--;
+                return true;
+            }
+            prev = cur; cur = cur.next;
+        }
+        return false;
+    }
+    private Node find(int key) {
+        for (Node n = table[index(key, table.length)]; n != null; n = n.next)
+            if (n.key == key) return n;
+        return null;
+    }
+    private static int index(int key, int length) {
+        int h = key ^ (key &gt;&gt;&gt; 16);
+        return h &amp; (length - 1);
+    }
+    private void resize() {
+        Node[] old = table;
+        table = new Node[old.length &lt;&lt; 1];
+        for (Node head : old)
+            while (head != null) {
+                Node next = head.next;
+                int i = index(head.key, table.length);
+                head.next = table[i]; table[i] = head;
+                head = next;
+            }
+    }
+}
+</code></pre>
+<p><strong>55. Circular Queue / Ring Buffer — reject when full</strong></p>
+<pre><code class="language-java">class RingBuffer&lt;T&gt; {
+    private final Object[] elements;
+    private int head, tail, size;
+
+    RingBuffer(int capacity) {
+        if (capacity &lt;= 0) throw new IllegalArgumentException(&quot;capacity must be positive&quot;);
+        elements = new Object[capacity];
+    }
+    boolean offer(T value) {
+        if (size == elements.length) return false;      // contract: reject, never overwrite
+        elements[tail] = value;
+        tail = (tail + 1) % elements.length;
+        size++;
+        return true;
+    }
+    @SuppressWarnings(&quot;unchecked&quot;)
+    T poll() {
+        if (size == 0) throw new NoSuchElementException();
+        T value = (T) elements[head];
+        elements[head] = null;
+        head = (head + 1) % elements.length;
+        size--;
+        return value;
+    }
+    int size() { return size; }
+    boolean isEmpty() { return size == 0; }
+    boolean isFull() { return size == elements.length; }
+}
+</code></pre>
+<p><strong>56. Binary Search Tree — insert, search, delete</strong></p>
+<pre><code class="language-java">class BST {
+    static class Node { int key; Node left, right; Node(int key) { this.key = key; } }
+    private Node root;                                  // contract: duplicate keys are ignored
+
+    boolean contains(int key) {
+        Node n = root;
+        while (n != null) {
+            if (key == n.key) return true;
+            n = key &lt; n.key ? n.left : n.right;
+        }
+        return false;
+    }
+    void insert(int key) { root = insert(root, key); }
+    private Node insert(Node n, int key) {
+        if (n == null) return new Node(key);
+        if (key &lt; n.key) n.left = insert(n.left, key);
+        else if (key &gt; n.key) n.right = insert(n.right, key);
+        return n;
+    }
+    void delete(int key) { root = delete(root, key); }
+    private Node delete(Node n, int key) {
+        if (n == null) return null;
+        if (key &lt; n.key) n.left = delete(n.left, key);
+        else if (key &gt; n.key) n.right = delete(n.right, key);
+        else {
+            if (n.left == null) return n.right;
+            if (n.right == null) return n.left;
+            Node successor = n.right;
+            while (successor.left != null) successor = successor.left;
+            n.key = successor.key;
+            n.right = delete(n.right, successor.key);
+        }
+        return n;
+    }
+}
+</code></pre>
+<p><strong>57. AVL Tree — insertion and rotations</strong></p>
+<pre><code class="language-java">class AVLTree {
+    static class Node { int key, height = 1; Node left, right; Node(int key) { this.key = key; } }
+    private Node root;
+
+    void insert(int key) { root = insert(root, key); }
+    private Node insert(Node n, int key) {
+        if (n == null) return new Node(key);
+        if (key &lt; n.key) n.left = insert(n.left, key);
+        else if (key &gt; n.key) n.right = insert(n.right, key);
+        else return n;                                  // duplicate policy: ignore
+        update(n);
+        int balance = height(n.left) - height(n.right);
+        if (balance &gt; 1) {
+            if (key &gt; n.left.key) n.left = rotateLeft(n.left);   // LR
+            return rotateRight(n);                               // LL
+        }
+        if (balance &lt; -1) {
+            if (key &lt; n.right.key) n.right = rotateRight(n.right); // RL
+            return rotateLeft(n);                                  // RR
+        }
+        return n;
+    }
+    private Node rotateRight(Node y) {
+        Node x = y.left, middle = x.right;
+        x.right = y; y.left = middle;
+        update(y); update(x);
+        return x;
+    }
+    private Node rotateLeft(Node x) {
+        Node y = x.right, middle = y.left;
+        y.left = x; x.right = middle;
+        update(x); update(y);
+        return y;
+    }
+    private static int height(Node n) { return n == null ? 0 : n.height; }
+    private static void update(Node n) { n.height = 1 + Math.max(height(n.left), height(n.right)); }
+}
+</code></pre>
+<p><strong>58. Ordered Multiset / Bag with <code>TreeMap</code></strong></p>
+<pre><code class="language-java">class OrderedMultiset&lt;K extends Comparable&lt;? super K&gt;&gt; {
+    private final TreeMap&lt;K, Integer&gt; counts = new TreeMap&lt;&gt;();
+    private int size;
+
+    void add(K key) { counts.merge(key, 1, Integer::sum); size++; }
+    boolean removeOne(K key) {
+        Integer count = counts.get(key);
+        if (count == null) return false;
+        if (count == 1) counts.remove(key); else counts.put(key, count - 1);
+        size--;
+        return true;
+    }
+    int count(K key) { return counts.getOrDefault(key, 0); }
+    K first() { return counts.firstKey(); }
+    K last() { return counts.lastKey(); }
+    K lower(K key) { return counts.lowerKey(key); }
+    K higher(K key) { return counts.higherKey(key); }
+    int size() { return size; }
+}
+// Rank/select need subtree-size augmentation, coordinate compression + Fenwick, or another indexed structure.
+</code></pre>
+<p><strong>59. Dynamic Array — amortized append, shift on insert/remove, shrink at ¼</strong></p>
+<pre><code class="language-java">class DynamicArray {
+    private int[] a = new int[4];
+    private int size;
+
+    int get(int i) { check(i); return a[i]; }
+    void set(int i, int v) { check(i); a[i] = v; }
+    void add(int v) {                                   // amortized O(1)
+        if (size == a.length) resize(a.length * 2);
+        a[size++] = v;
+    }
+    void add(int i, int v) {                            // O(n - i) shift
+        if (i &lt; 0 || i &gt; size) throw new IndexOutOfBoundsException(i);
+        if (size == a.length) resize(a.length * 2);
+        System.arraycopy(a, i, a, i + 1, size - i);
+        a[i] = v;
+        size++;
+    }
+    int removeAt(int i) {
+        check(i);
+        int v = a[i];
+        System.arraycopy(a, i + 1, a, i, size - i - 1);
+        size--;
+        if (a.length &gt; 4 &amp;&amp; size &lt;= a.length / 4) resize(a.length / 2); // shrink at 1/4, not 1/2 → no thrashing
+        return v;
+    }
+    int size() { return size; }
+    private void resize(int capacity) { a = Arrays.copyOf(a, capacity); }
+    private void check(int i) { if (i &lt; 0 || i &gt;= size) throw new IndexOutOfBoundsException(i); }
+}
+// Doubling: total copy work ≤ 2n → O(1) amortized append. Java ArrayList grows by 1.5× (less memory slack, more copies).
+</code></pre>
+<p><strong>60. Open-Addressing Hash Map — linear probing, tombstones, rehash</strong></p>
+<pre><code class="language-java">class OpenAddressingMap {                               // int → int
+    private static final byte EMPTY = 0, OCCUPIED = 1, DELETED = 2;
+    private int[] keys = new int[16], vals = new int[16];
+    private byte[] state = new byte[16];
+    private int size, used;                             // used = live + tombstones; drives resizing
+
+    Integer get(int key) { int i = find(key); return i &lt; 0 ? null : vals[i]; }
+    void put(int key, int val) {
+        if ((used + 1) * 2 &gt; keys.length)               // keep (live + tombstones) ≤ 50% so probes terminate
+            rehash((size + 1) * 4 &gt; keys.length ? keys.length * 2 : keys.length); // tombstone-heavy → clean in place
+        int mask = keys.length - 1, i = mix(key) &amp; mask, firstDeleted = -1;
+        while (state[i] != EMPTY) {
+            if (state[i] == OCCUPIED &amp;&amp; keys[i] == key) { vals[i] = val; return; }
+            if (state[i] == DELETED &amp;&amp; firstDeleted &lt; 0) firstDeleted = i;
+            i = (i + 1) &amp; mask;
+        }
+        int slot = firstDeleted &gt;= 0 ? firstDeleted : i; // reuse a tombstone only after proving the key is absent
+        if (state[slot] == EMPTY) used++;
+        keys[slot] = key; vals[slot] = val; state[slot] = OCCUPIED;
+        size++;
+    }
+    boolean remove(int key) {
+        int i = find(key);
+        if (i &lt; 0) return false;
+        state[i] = DELETED;                             // never EMPTY: that would cut later probe chains
+        size--;
+        return true;
+    }
+    int size() { return size; }
+    private int find(int key) {
+        int mask = keys.length - 1;
+        for (int i = mix(key) &amp; mask; state[i] != EMPTY; i = (i + 1) &amp; mask) // search stops only at EMPTY
+            if (state[i] == OCCUPIED &amp;&amp; keys[i] == key) return i;
+        return -1;
+    }
+    private void rehash(int capacity) {
+        int[] oldKeys = keys, oldVals = vals; byte[] oldState = state;
+        keys = new int[capacity]; vals = new int[capacity]; state = new byte[capacity];
+        size = used = 0;
+        for (int i = 0; i &lt; oldKeys.length; i++)
+            if (oldState[i] == OCCUPIED) put(oldKeys[i], oldVals[i]); // reinsert live entries; drop tombstones
+    }
+    private static int mix(int h) { h *= 0x9E3779B9; return h ^ (h &gt;&gt;&gt; 16); }
+}
+</code></pre>
+<p><strong>61. Doubly Linked List with sentinels (LC <a class="lcref d2" data-lc="707" href="https://leetcode.com/problems/design-linked-list/" target="_blank" rel="noopener" title="Design Linked List · Medium">707</a> API)</strong></p>
+<pre><code class="language-java">class MyLinkedList {
+    private static class Node { int val; Node prev, next; Node(int val) { this.val = val; } }
+    private final Node head = new Node(0), tail = new Node(0); // sentinels are never removed
+    private int size;
+
+    MyLinkedList() { head.next = tail; tail.prev = head; }
+    public int get(int index) { return index &lt; 0 || index &gt;= size ? -1 : node(index).val; }
+    public void addAtHead(int val) { linkBefore(head.next, val); }
+    public void addAtTail(int val) { linkBefore(tail, val); }
+    public void addAtIndex(int index, int val) {
+        if (index &lt; 0 || index &gt; size) return;          // contract: out-of-range insert is ignored
+        linkBefore(index == size ? tail : node(index), val);
+    }
+    public void deleteAtIndex(int index) {
+        if (index &lt; 0 || index &gt;= size) return;
+        Node n = node(index);
+        n.prev.next = n.next;
+        n.next.prev = n.prev;
+        size--;
+    }
+    private void linkBefore(Node succ, int val) {
+        Node n = new Node(val);
+        n.prev = succ.prev; n.next = succ;
+        succ.prev.next = n; succ.prev = n;
+        size++;
+    }
+    private Node node(int index) {                      // walk from the nearer end: O(min(i, n − i))
+        if (index &lt; size / 2) {
+            Node n = head.next;
+            while (index-- &gt; 0) n = n.next;
+            return n;
+        }
+        Node n = tail.prev;
+        for (int i = size - 1; i &gt; index; i--) n = n.prev;
+        return n;
+    }
+}
+// Sentinels remove every head/tail null special case; with a known node, unlink is O(1) (LRU, LFU, AllOne).
+</code></pre>
+<p><strong>62. Min Stack (LC <a class="lcref d2" data-lc="155" href="https://leetcode.com/problems/min-stack/" target="_blank" rel="noopener" title="Min Stack · Medium">155</a>) and Queue via Two Stacks (LC <a class="lcref d1" data-lc="232" href="https://leetcode.com/problems/implement-queue-using-stacks/" target="_blank" rel="noopener" title="Implement Queue using Stacks · Easy">232</a>)</strong></p>
+<pre><code class="language-java">class MinStack {                                        // every operation O(1)
+    private final Deque&lt;int[]&gt; st = new ArrayDeque&lt;&gt;(); // {value, minimum of this element and everything below}
+    void push(int x) { st.push(new int[]{x, st.isEmpty() ? x : Math.min(x, st.peek()[1])}); }
+    void pop() { st.pop(); }                            // throws NoSuchElementException when empty
+    int top() { return st.element()[0]; }
+    int getMin() { return st.element()[1]; }
+}
+class MyQueue {                                         // amortized O(1): each element moves in → out once
+    private final Deque&lt;Integer&gt; in = new ArrayDeque&lt;&gt;(), out = new ArrayDeque&lt;&gt;();
+    void push(int x) { in.push(x); }
+    int pop() { shift(); return out.pop(); }
+    int peek() { shift(); return out.element(); }
+    boolean empty() { return in.isEmpty() &amp;&amp; out.isEmpty(); }
+    private void shift() { if (out.isEmpty()) while (!in.isEmpty()) out.push(in.pop()); }
+}
+</code></pre>
+<p><strong>63. Iterative Preorder, Postorder and Level-Order Traversal</strong></p>
+<pre><code class="language-java">List&lt;Integer&gt; preorder(TreeNode root) {
+    List&lt;Integer&gt; res = new ArrayList&lt;&gt;();
+    Deque&lt;TreeNode&gt; st = new ArrayDeque&lt;&gt;();
+    if (root != null) st.push(root);
+    while (!st.isEmpty()) {
+        TreeNode n = st.pop();
+        res.add(n.val);
+        if (n.right != null) st.push(n.right);          // push right first so left is processed first
+        if (n.left != null) st.push(n.left);
+    }
+    return res;
+}
+List&lt;Integer&gt; postorder(TreeNode root) {                // one stack + last-visited pointer
+    List&lt;Integer&gt; res = new ArrayList&lt;&gt;();
+    Deque&lt;TreeNode&gt; st = new ArrayDeque&lt;&gt;();
+    TreeNode cur = root, last = null;
+    while (cur != null || !st.isEmpty()) {
+        while (cur != null) { st.push(cur); cur = cur.left; }
+        TreeNode top = st.peek();
+        if (top.right != null &amp;&amp; top.right != last) cur = top.right; // right subtree not finished yet
+        else { res.add(top.val); last = st.pop(); }
+    }
+    return res;
+}
+List&lt;List&lt;Integer&gt;&gt; levelOrder(TreeNode root) {
+    List&lt;List&lt;Integer&gt;&gt; res = new ArrayList&lt;&gt;();
+    Deque&lt;TreeNode&gt; q = new ArrayDeque&lt;&gt;();
+    if (root != null) q.offer(root);
+    while (!q.isEmpty()) {
+        List&lt;Integer&gt; level = new ArrayList&lt;&gt;();
+        for (int k = q.size(); k &gt; 0; k--) {            // size snapshot = exactly one level
+            TreeNode n = q.poll();
+            level.add(n.val);
+            if (n.left != null) q.offer(n.left);
+            if (n.right != null) q.offer(n.right);
+        }
+        res.add(level);
+    }
+    return res;
+}
+// Iterative traversals avoid StackOverflowError on skewed trees (depth ~10^5 with the default JVM stack).
+</code></pre>
+<p><strong>64. Indexed Min-Priority Queue — decrease-key in O(log n)</strong></p>
+<pre><code class="language-java">class IndexedMinPQ {                                    // ids 0..n−1 with long priorities
+    private final int[] heap, pos;                      // heap[i] = id; pos[id] = heap index or −1
+    private final long[] pri;
+    private int size;
+
+    IndexedMinPQ(int n) { heap = new int[n]; pos = new int[n]; pri = new long[n]; Arrays.fill(pos, -1); }
+    boolean contains(int id) { return pos[id] &gt;= 0; }
+    boolean isEmpty() { return size == 0; }
+    long priority(int id) { return pri[id]; }
+    void insert(int id, long p) {
+        if (contains(id)) throw new IllegalArgumentException(&quot;id already present&quot;);
+        pri[id] = p; heap[size] = id; pos[id] = size;
+        up(size++);
+    }
+    void decreaseKey(int id, long p) {
+        if (!contains(id) || p &gt; pri[id]) throw new IllegalArgumentException(&quot;absent id or not a decrease&quot;);
+        pri[id] = p;
+        up(pos[id]);
+    }
+    int pollMin() {
+        if (size == 0) throw new NoSuchElementException();
+        int min = heap[0];
+        swap(0, --size);
+        pos[min] = -1;
+        if (size &gt; 0) down(0);
+        return min;
+    }
+    private void up(int i) {
+        while (i &gt; 0 &amp;&amp; pri[heap[(i - 1) / 2]] &gt; pri[heap[i]]) { swap(i, (i - 1) / 2); i = (i - 1) / 2; }
+    }
+    private void down(int i) {
+        while (true) {
+            int l = 2 * i + 1, r = l + 1, s = i;
+            if (l &lt; size &amp;&amp; pri[heap[l]] &lt; pri[heap[s]]) s = l;
+            if (r &lt; size &amp;&amp; pri[heap[r]] &lt; pri[heap[s]]) s = r;
+            if (s == i) return;
+            swap(i, s);
+            i = s;
+        }
+    }
+    private void swap(int i, int j) {                   // every swap keeps pos[] in sync with heap[]
+        int t = heap[i]; heap[i] = heap[j]; heap[j] = t;
+        pos[heap[i]] = i; pos[heap[j]] = j;
+    }
+}
+// Dijkstra with this PQ holds ≤ V entries; java.util.PriorityQueue needs re-insert + stale-entry skip instead.
+</code></pre>
+<p><strong>65. Tarjan — Strongly Connected Components</strong></p>
+<pre><code class="language-java">class TarjanSCC {                                       // O(V + E); recursive — convert to an explicit stack for deep graphs
+    private final List&lt;List&lt;Integer&gt;&gt; g;
+    private final int[] index, low, comp;
+    private final boolean[] onStack;
+    private final Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+    private int timer, count;
+
+    TarjanSCC(List&lt;List&lt;Integer&gt;&gt; g) {
+        this.g = g;
+        int n = g.size();
+        index = new int[n]; low = new int[n]; comp = new int[n]; onStack = new boolean[n];
+        Arrays.fill(index, -1);
+        for (int v = 0; v &lt; n; v++) if (index[v] == -1) dfs(v);
+    }
+    private void dfs(int u) {
+        index[u] = low[u] = timer++;
+        stack.push(u); onStack[u] = true;
+        for (int v : g.get(u)) {
+            if (index[v] == -1) { dfs(v); low[u] = Math.min(low[u], low[v]); }
+            else if (onStack[v]) low[u] = Math.min(low[u], index[v]); // edge back into the open SCC
+        }
+        if (low[u] == index[u]) {                       // u roots an SCC: pop it off
+            int v;
+            do { v = stack.pop(); onStack[v] = false; comp[v] = count; } while (v != u);
+            count++;
+        }
+    }
+    int components() { return count; }
+    int componentOf(int v) { return comp[v]; }          // ids are a reverse topological order of the condensation DAG
+}
+// Kosaraju alternative: DFS finish order on G, then DFS on the transpose graph in reverse finish order.
+</code></pre>
+<p><strong>66. Bipartite Check — BFS 2-coloring over every component</strong></p>
+<pre><code class="language-java">int[] bipartiteColors(List&lt;List&lt;Integer&gt;&gt; g) {          // undirected; colors 0/1, or null if an odd cycle exists
+    int n = g.size();
+    int[] color = new int[n];
+    Arrays.fill(color, -1);
+    Deque&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();
+    for (int s = 0; s &lt; n; s++) {
+        if (color[s] != -1) continue;                   // start every component, not just node 0
+        color[s] = 0;
+        q.offer(s);
+        while (!q.isEmpty()) {
+            int u = q.poll();
+            for (int v : g.get(u)) {
+                if (color[v] == -1) { color[v] = color[u] ^ 1; q.offer(v); }
+                else if (color[v] == color[u]) return null; // same-color edge → odd cycle
+            }
+        }
+    }
+    return color;
+}
+</code></pre>
+<p><strong>67. Hierholzer — Eulerian Path in a Directed Graph</strong></p>
+<pre><code class="language-java">List&lt;Integer&gt; eulerPath(int n, int[][] edges) {        // returns the vertex sequence, or an empty list if none exists
+    List&lt;Deque&lt;Integer&gt;&gt; g = new ArrayList&lt;&gt;();
+    for (int i = 0; i &lt; n; i++) g.add(new ArrayDeque&lt;&gt;());
+    int[] out = new int[n], in = new int[n];
+    for (int[] e : edges) { g.get(e[0]).add(e[1]); out[e[0]]++; in[e[1]]++; }
+    int start = -1, plus = 0, minus = 0;
+    for (int v = 0; v &lt; n; v++) {
+        int d = out[v] - in[v];
+        if (d == 1) { plus++; start = v; }
+        else if (d == -1) minus++;
+        else if (d != 0) return List.of();
+    }
+    if (!(plus == 0 &amp;&amp; minus == 0 || plus == 1 &amp;&amp; minus == 1)) return List.of();
+    if (start == -1) for (int v = 0; v &lt; n; v++) if (out[v] &gt; 0) { start = v; break; }
+    if (start == -1) return List.of();                  // no edges: define the empty-path contract separately
+    LinkedList&lt;Integer&gt; path = new LinkedList&lt;&gt;();
+    Deque&lt;Integer&gt; st = new ArrayDeque&lt;&gt;();
+    st.push(start);
+    while (!st.isEmpty()) {
+        int u = st.peek();
+        if (!g.get(u).isEmpty()) st.push(g.get(u).poll()); // follow an unused edge
+        else path.addFirst(st.pop());                       // dead end → prepend to the answer
+    }
+    return path.size() == edges.length + 1 ? path : List.of(); // shorter → some edges unreachable
+}
+// LC 332 (lexicographic itinerary): keep neighbors in a PriorityQueue. Undirected graphs: mark edge ids as used.
+</code></pre>
+<p><strong>68. Dinic — Maximum Flow / Minimum Cut</strong></p>
+<pre><code class="language-java">class Dinic {
+    private final int n;
+    private final List&lt;List&lt;int[]&gt;&gt; g = new ArrayList&lt;&gt;(); // edge = {to, index of reverse edge, residual capacity}
+    private int[] level, it;
+
+    Dinic(int n) { this.n = n; for (int i = 0; i &lt; n; i++) g.add(new ArrayList&lt;&gt;()); }
+    void addEdge(int u, int v, int cap) {
+        if (u == v) return;                             // self-loops never carry s→t flow
+        g.get(u).add(new int[]{v, g.get(v).size(), cap});
+        g.get(v).add(new int[]{u, g.get(u).size() - 1, 0}); // residual reverse edge
+    }
+    long maxFlow(int s, int t) {
+        long flow = 0;
+        while (bfs(s, t)) {                             // level graph
+            it = new int[n];
+            for (int f; (f = dfs(s, t, Integer.MAX_VALUE)) &gt; 0; ) flow += f; // blocking flow
+        }
+        return flow;                                    // after return: level[v] &gt;= 0 ⇔ v is on the source side of a min cut
+    }
+    private boolean bfs(int s, int t) {
+        level = new int[n];
+        Arrays.fill(level, -1);
+        level[s] = 0;
+        Deque&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();
+        q.offer(s);
+        while (!q.isEmpty()) {
+            int u = q.poll();
+            for (int[] e : g.get(u))
+                if (e[2] &gt; 0 &amp;&amp; level[e[0]] &lt; 0) { level[e[0]] = level[u] + 1; q.offer(e[0]); }
+        }
+        return level[t] &gt;= 0;
+    }
+    private int dfs(int u, int t, int f) {
+        if (u == t) return f;
+        for (; it[u] &lt; g.get(u).size(); it[u]++) {      // it[] skips dead edges: current-arc optimization
+            int[] e = g.get(u).get(it[u]);
+            if (e[2] &gt; 0 &amp;&amp; level[e[0]] == level[u] + 1) {
+                int d = dfs(e[0], t, Math.min(f, e[2]));
+                if (d &gt; 0) { e[2] -= d; g.get(e[0]).get(e[1])[2] += d; return d; }
+            }
+        }
+        return 0;
+    }
+}
+// O(V²E) general, O(E√V) on unit-capacity bipartite graphs (matching). Use long capacities if sums can exceed int.
+</code></pre>
+<p><strong>69. Skip List (LC <a class="lcref d3" data-lc="1206" href="https://leetcode.com/problems/design-skiplist/" target="_blank" rel="noopener" title="Design Skiplist · Hard">1206</a>) — duplicates allowed, expected O(log n)</strong></p>
+<pre><code class="language-java">class Skiplist {
+    private static final int MAX_LEVEL = 16;
+    private static class Node {
+        final int val; final Node[] next;
+        Node(int val, int level) { this.val = val; next = new Node[level]; }
+    }
+    private final Node head = new Node(Integer.MIN_VALUE, MAX_LEVEL);
+    private final Random rnd = new Random();
+    private int level = 1;
+
+    public boolean search(int target) {
+        Node n = head;
+        for (int i = level - 1; i &gt;= 0; i--)
+            while (n.next[i] != null &amp;&amp; n.next[i].val &lt; target) n = n.next[i];
+        n = n.next[0];
+        return n != null &amp;&amp; n.val == target;
+    }
+    public void add(int num) {
+        Node[] update = predecessors(num);
+        int lvl = randomLevel();
+        if (lvl &gt; level) { for (int i = level; i &lt; lvl; i++) update[i] = head; level = lvl; }
+        Node x = new Node(num, lvl);
+        for (int i = 0; i &lt; lvl; i++) { x.next[i] = update[i].next[i]; update[i].next[i] = x; }
+    }
+    public boolean erase(int num) {
+        Node[] update = predecessors(num);
+        Node x = update[0].next[0];                     // first node with val &gt;= num
+        if (x == null || x.val != num) return false;
+        for (int i = 0; i &lt; x.next.length; i++) update[i].next[i] = x.next[i];
+        while (level &gt; 1 &amp;&amp; head.next[level - 1] == null) level--;
+        return true;
+    }
+    private Node[] predecessors(int num) {              // last node &lt; num on every level
+        Node[] update = new Node[MAX_LEVEL];
+        Node n = head;
+        for (int i = level - 1; i &gt;= 0; i--) {
+            while (n.next[i] != null &amp;&amp; n.next[i].val &lt; num) n = n.next[i];
+            update[i] = n;
+        }
+        return update;
+    }
+    private int randomLevel() { int l = 1; while (l &lt; MAX_LEVEL &amp;&amp; rnd.nextBoolean()) l++; return l; }
+}
+// Every level is a sorted subsequence of level 0, so the first duplicate on level 0 is also first on its upper levels.
+</code></pre>
+<p><strong>70. Fenwick Order Statistics — k-th smallest by binary lifting</strong></p>
+<pre><code class="language-java">class OrderStatisticBIT {                               // multiset over values 0..n−1 (coordinate-compress first)
+    private final int n, topBit;
+    private final int[] t;
+
+    OrderStatisticBIT(int n) { this.n = n; t = new int[n + 1]; topBit = Integer.highestOneBit(Math.max(1, n)); }
+    void add(int v, int delta) { for (int i = v + 1; i &lt;= n; i += i &amp; -i) t[i] += delta; } // +1 insert, −1 erase
+    int countLessOrEqual(int v) {
+        int s = 0;
+        for (int i = Math.min(v + 1, n); i &gt; 0; i -= i &amp; -i) s += t[i];
+        return s;
+    }
+    int kth(int k) {                                    // 1-based k-th smallest; caller ensures 1 ≤ k ≤ size
+        int pos = 0;
+        for (int step = topBit; step &gt; 0; step &gt;&gt;= 1)
+            if (pos + step &lt;= n &amp;&amp; t[pos + step] &lt; k) { pos += step; k -= t[pos]; }
+        return pos;                                     // pos = longest prefix with count &lt; k → 0-based value
+    }
+}
+// Rank/select on a dynamic multiset in O(log n) — Java's TreeMap has no rank, so this is the usual substitute.
+</code></pre>
+<p><strong>71. Iterative (bottom-up) Segment Tree — 2n array</strong></p>
+<pre><code class="language-java">class IterSegTree {                                     // point assign, half-open range sum [l, r)
+    private final int n;
+    private final long[] t;
+
+    IterSegTree(int[] a) {
+        n = a.length;
+        t = new long[2 * n];
+        for (int i = 0; i &lt; n; i++) t[n + i] = a[i];
+        for (int i = n - 1; i &gt; 0; i--) t[i] = t[2 * i] + t[2 * i + 1];
+    }
+    void set(int i, long v) { for (t[i += n] = v; i &gt; 1; i &gt;&gt;= 1) t[i &gt;&gt; 1] = t[i] + t[i ^ 1]; }
+    long query(int l, int r) {
+        long res = 0;
+        for (l += n, r += n; l &lt; r; l &gt;&gt;= 1, r &gt;&gt;= 1) {
+            if ((l &amp; 1) == 1) res += t[l++];
+            if ((r &amp; 1) == 1) res += t[--r];
+        }
+        return res;
+    }
+}
+// Any n works for commutative operations; for non-commutative merges keep separate left and right accumulators.
+</code></pre>
+<p><strong>72. Randomized Set — insert / remove / getRandom in O(1) (LC <a class="lcref d2" data-lc="380" href="https://leetcode.com/problems/insert-delete-getrandom-o1/" target="_blank" rel="noopener" title="Insert Delete GetRandom O(1) · Medium">380</a>)</strong></p>
+<pre><code class="language-java">class RandomizedSet {
+    private final List&lt;Integer&gt; vals = new ArrayList&lt;&gt;();
+    private final Map&lt;Integer, Integer&gt; idx = new HashMap&lt;&gt;(); // value → index in vals
+    private final Random rnd = new Random();
+
+    public boolean insert(int v) {
+        if (idx.containsKey(v)) return false;
+        idx.put(v, vals.size());
+        vals.add(v);
+        return true;
+    }
+    public boolean remove(int v) {
+        Integer i = idx.remove(v);
+        if (i == null) return false;
+        int last = vals.remove(vals.size() - 1);        // swap-with-last keeps removal O(1)
+        if (i &lt; vals.size()) { vals.set(i, last); idx.put(last, i); }
+        return true;
+    }
+    public int getRandom() {
+        if (vals.isEmpty()) throw new NoSuchElementException();
+        return vals.get(rnd.nextInt(vals.size()));
+    }
+}
+// LC 381 (duplicates): map value → Set&lt;Integer&gt; of indices and update the moved element's index set.
+</code></pre>
+<p><strong>73. Peeking Iterator (LC <a class="lcref d2" data-lc="284" href="https://leetcode.com/problems/peeking-iterator/" target="_blank" rel="noopener" title="Peeking Iterator · Medium">284</a>) and Lazy Nested-List Iterator (LC <a class="lcref d2" data-lc="341" href="https://leetcode.com/problems/flatten-nested-list-iterator/" target="_blank" rel="noopener" title="Flatten Nested List Iterator · Medium">341</a>)</strong></p>
+<pre><code class="language-java">class PeekingIterator&lt;T&gt; implements Iterator&lt;T&gt; {
+    private final Iterator&lt;T&gt; it;
+    private T peeked;
+    private boolean hasPeeked;
+
+    PeekingIterator(Iterator&lt;T&gt; it) { this.it = it; }
+    public T peek() {
+        if (!hasPeeked) { peeked = it.next(); hasPeeked = true; } // throws NoSuchElementException when exhausted
+        return peeked;
+    }
+    @Override public boolean hasNext() { return hasPeeked || it.hasNext(); }
+    @Override public T next() {
+        if (!hasPeeked) return it.next();
+        T v = peeked;
+        peeked = null; hasPeeked = false;
+        return v;
+    }
+}
+interface NestedInteger { boolean isInteger(); Integer getInteger(); List&lt;NestedInteger&gt; getList(); }
+class NestedIterator implements Iterator&lt;Integer&gt; {     // lazy: O(depth) extra space, no up-front flattening
+    private final Deque&lt;Iterator&lt;NestedInteger&gt;&gt; stack = new ArrayDeque&lt;&gt;();
+    private Integer nextVal;
+
+    NestedIterator(List&lt;NestedInteger&gt; list) { stack.push(list.iterator()); }
+    @Override public boolean hasNext() {
+        while (nextVal == null &amp;&amp; !stack.isEmpty()) {
+            Iterator&lt;NestedInteger&gt; top = stack.peek();
+            if (!top.hasNext()) { stack.pop(); continue; }
+            NestedInteger ni = top.next();
+            if (ni.isInteger()) nextVal = ni.getInteger();
+            else stack.push(ni.getList().iterator());
+        }
+        return nextVal != null;
+    }
+    @Override public Integer next() {
+        if (!hasNext()) throw new NoSuchElementException();
+        Integer v = nextVal;
+        nextVal = null;
+        return v;
+    }
+}
+// Iterator contract: hasNext() is idempotent, next() throws when exhausted, and modifying the source is defined or rejected.
+</code></pre>
+<p><strong>74. Time-Based Key-Value Store (LC <a class="lcref d2" data-lc="981" href="https://leetcode.com/problems/time-based-key-value-store/" target="_blank" rel="noopener" title="Time Based Key-Value Store · Medium">981</a>) — versioned reads with <code>floorEntry</code></strong></p>
+<pre><code class="language-java">class TimeMap {
+    private final Map&lt;String, TreeMap&lt;Integer, String&gt;&gt; versions = new HashMap&lt;&gt;();
+
+    public void set(String key, String value, int timestamp) {
+        versions.computeIfAbsent(key, k -&gt; new TreeMap&lt;&gt;()).put(timestamp, value);
+    }
+    public String get(String key, int timestamp) {
+        TreeMap&lt;Integer, String&gt; v = versions.get(key);
+        if (v == null) return &quot;&quot;;
+        Map.Entry&lt;Integer, String&gt; e = v.floorEntry(timestamp); // latest version at or before timestamp
+        return e == null ? &quot;&quot; : e.getValue();
+    }
+}
+// LC 981 guarantees increasing timestamps per key → ArrayList + binary search is lighter. Snapshot array (LC 1146) is the same idea.
+</code></pre>
+<p><strong>75. All O(1) Data Structure (LC <a class="lcref d3" data-lc="432" href="https://leetcode.com/problems/all-oone-data-structure/" target="_blank" rel="noopener" title="All O`one Data Structure · Hard">432</a>) — HashMap + doubly linked list of count buckets</strong></p>
+<pre><code class="language-java">class AllOne {
+    private static class Bucket {                       // every key with the same count; buckets kept in count order
+        final int count;
+        final Set&lt;String&gt; keys = new LinkedHashSet&lt;&gt;();
+        Bucket prev, next;
+        Bucket(int count) { this.count = count; }
+    }
+    private final Bucket head = new Bucket(0), tail = new Bucket(Integer.MAX_VALUE);
+    private final Map&lt;String, Bucket&gt; where = new HashMap&lt;&gt;();
+
+    AllOne() { head.next = tail; tail.prev = head; }
+    public void inc(String key) {
+        Bucket cur = where.getOrDefault(key, head);
+        Bucket nxt = cur.next;
+        if (nxt.count != cur.count + 1) nxt = insertAfter(cur, cur.count + 1);
+        nxt.keys.add(key);
+        where.put(key, nxt);
+        if (cur != head) removeKey(cur, key);
+    }
+    public void dec(String key) {
+        Bucket cur = where.get(key);
+        if (cur == null) return;
+        if (cur.count == 1) where.remove(key);
+        else {
+            Bucket prv = cur.prev;
+            if (prv.count != cur.count - 1) prv = insertAfter(cur.prev, cur.count - 1);
+            prv.keys.add(key);
+            where.put(key, prv);
+        }
+        removeKey(cur, key);
+    }
+    public String getMaxKey() { return tail.prev == head ? &quot;&quot; : tail.prev.keys.iterator().next(); }
+    public String getMinKey() { return head.next == tail ? &quot;&quot; : head.next.keys.iterator().next(); }
+    private Bucket insertAfter(Bucket b, int count) {
+        Bucket n = new Bucket(count);
+        n.prev = b; n.next = b.next;
+        b.next.prev = n; b.next = n;
+        return n;
+    }
+    private void removeKey(Bucket b, String key) {
+        b.keys.remove(key);
+        if (b.keys.isEmpty()) { b.prev.next = b.next; b.next.prev = b.prev; } // unlink empty bucket
+    }
+}
+// Same bucket-list shape gives O(1) LFU eviction and leaderboards with unit score changes.
+</code></pre>
+<p><strong>76. Count-Min Sketch — approximate frequency (insertion-only)</strong></p>
+<pre><code class="language-java">class CountMinSketch {
+    private final long[][] table;
+    private final long[] seeds;
+    private final int w, d;
+
+    CountMinSketch(double eps, double delta, long seed) {
+        if (!(eps &gt; 0 &amp;&amp; eps &lt;= 1 &amp;&amp; delta &gt; 0 &amp;&amp; delta &lt; 1)) throw new IllegalArgumentException(&quot;need 0&lt;eps&lt;=1, 0&lt;delta&lt;1&quot;);
+        w = (int) Math.ceil(Math.E / eps);
+        d = (int) Math.ceil(Math.log(1 / delta));
+        table = new long[d][w];
+        seeds = new long[d];
+        Random r = new Random(seed);
+        for (int i = 0; i &lt; d; i++) seeds[i] = r.nextLong() | 1;
+    }
+    void add(String key, long count) {
+        if (count &lt; 0) throw new IllegalArgumentException(&quot;insertion-only sketch&quot;);
+        for (int i = 0; i &lt; d; i++) {
+            int j = bucket(key, i);
+            table[i][j] = Math.addExact(table[i][j], count); // overflow fails loudly → treat the sketch as invalid
+        }
+    }
+    long estimate(String key) {                         // never undercounts; ≤ true + εN with prob. ≥ 1 − δ per query
+        long best = Long.MAX_VALUE;
+        for (int i = 0; i &lt; d; i++) best = Math.min(best, table[i][bucket(key, i)]);
+        return best;
+    }
+    private int bucket(String key, int row) {
+        long h = key.hashCode() * seeds[row];
+        h ^= h &gt;&gt;&gt; 31; h *= 0x9E3779B97F4A7C15L; h ^= h &gt;&gt;&gt; 29;
+        return (int) Math.floorMod(h, (long) w);
+    }
+}
+// Demo hashing: production uses a seeded 64-bit hash family; merge only sketches with identical w, d and seeds.
+</code></pre>
+<p><strong>77. HyperLogLog — approximate distinct count</strong></p>
+<pre><code class="language-java">class HyperLogLog {                                     // m = 2^p registers; relative std. error ≈ 1.04/√m
+    private final int p, m;
+    private final byte[] reg;
+
+    HyperLogLog(int p) {
+        if (p &lt; 4 || p &gt; 16) throw new IllegalArgumentException(&quot;4 &lt;= p &lt;= 16&quot;);
+        this.p = p; m = 1 &lt;&lt; p; reg = new byte[m];
+    }
+    void add(long hash64) {                             // pass a well-mixed 64-bit hash (Murmur3 / xxHash) of the item
+        int idx = (int) (hash64 &gt;&gt;&gt; (64 - p));          // top p bits choose the register
+        long rest = hash64 &lt;&lt; p;
+        int rank = Math.min(Long.numberOfLeadingZeros(rest), 64 - p) + 1; // position of the first 1-bit
+        if (rank &gt; reg[idx]) reg[idx] = (byte) rank;
+    }
+    double estimate() {
+        double sum = 0;
+        int zeros = 0;
+        for (byte r : reg) { sum += 1.0 / (1L &lt;&lt; r); if (r == 0) zeros++; }
+        double alpha = m == 16 ? 0.673 : m == 32 ? 0.697 : m == 64 ? 0.709 : 0.7213 / (1 + 1.079 / m);
+        double e = alpha * m * m / sum;
+        if (e &lt;= 2.5 * m &amp;&amp; zeros &gt; 0) e = m * Math.log((double) m / zeros); // small range: linear counting
+        return e;
+    }
+    void merge(HyperLogLog o) {                         // register-wise max; same p and hash function only
+        if (o.p != p) throw new IllegalArgumentException(&quot;precision mismatch&quot;);
+        for (int i = 0; i &lt; m; i++) reg[i] = (byte) Math.max(reg[i], o.reg[i]);
+    }
+}
+</code></pre>
+<p><strong>78. Two-Stack Sliding Aggregation — FIFO queue with O(1) amortized max</strong></p>
+<pre><code class="language-java">class MaxQueue {                                        // works for any associative op (max, min, gcd, matrix product)
+    private final Deque&lt;long[]&gt; in = new ArrayDeque&lt;&gt;(), out = new ArrayDeque&lt;&gt;(); // {value, aggregate of its stack}
+
+    void push(long v) { in.push(new long[]{v, in.isEmpty() ? v : Math.max(in.peek()[1], v)}); }
+    long pop() {
+        if (out.isEmpty())
+            while (!in.isEmpty()) {
+                long v = in.pop()[0];
+                out.push(new long[]{v, out.isEmpty() ? v : Math.max(v, out.peek()[1])});
+            }
+        if (out.isEmpty()) throw new NoSuchElementException();
+        return out.pop()[0];
+    }
+    long max() {
+        if (in.isEmpty() &amp;&amp; out.isEmpty()) throw new NoSuchElementException();
+        if (in.isEmpty()) return out.peek()[1];
+        if (out.isEmpty()) return in.peek()[1];
+        return Math.max(out.peek()[1], in.peek()[1]);   // non-commutative ops: combine as out ⊕ in
+    }
+}
+// Monotonic deques handle only max/min; this needs just associativity — no inverse (unlike prefix sums).
+</code></pre>
+</details>
+</article>
+<nav class="pn"><span></span><span></span></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#topics-on-this-page">🧭 Topics on this page</a></li><li class="l2"><a href="#topics">Topics</a></li><li class="l3"><a href="#l1-probabilistic-data-structures">L1. Probabilistic Data Structures</a></li><li class="l3"><a href="#l2-storage--index-structures">L2. Storage &amp; Index Structures</a></li><li class="l3"><a href="#l3-distributed--networking-structures">L3. Distributed / Networking Structures</a></li><li class="l3"><a href="#l4-big-data-algorithm-patterns">L4. Big-Data Algorithm Patterns</a></li><li class="l3"><a href="#l5-concurrency--thread-safe-data-structures--microsoft--google--infra-roles">L5. Concurrency &amp; Thread-Safe Data Structures 🟡 (Microsoft / Google / infra </a></li><li class="l2"><a href="#named-algorithms-catalog">Named algorithms (catalog)</a></li><li class="l2"><a href="#java-templates">Java templates</a></li><li class="l2"><a href="#senior-coding-questions">Senior coding questions</a></li><li class="l2"><a href="#extra-practice-sets-classic-24-week-list">Extra practice sets (classic 24-week list)</a></li><li class="l2"><a href="#self-check-before-moving-on">✅ Self-check before moving on</a></li><li class="l2"><a href="#source-notes-reference">📎 Source notes (reference)</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/items.js"></script>
+<script src="../../assets/pages.js"></script>
+<script src="../../assets/app.js"></script>
+</body></html>

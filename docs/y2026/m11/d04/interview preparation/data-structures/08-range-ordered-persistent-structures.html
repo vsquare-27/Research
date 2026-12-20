@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures · Tech Interview Mastery</title>
+<meta name="description" content="Range-workload selection, algebraic contracts, ordered multisets, persistence and advanced structures.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="data-structures/08-range-ordered-persistent-structures.html" data-root="../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>Data Structures</summary><ul>
+<li><a href="index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html" class="active">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Data Structures</a></div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><h1 id="segment-tree-fenwick-sparse-table-ordered-persistent--exotic-structures">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures</h1>
+<p>Range-workload selection, algebraic contracts, ordered multisets, persistence and advanced structures.</p>
+<p>🔗 <strong>Related pages:</strong> <a href="../algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line</a> · <a href="../algorithms/08-dynamic-programming.html">Dynamic Programming</a></p>
+<h2 id="topics-on-this-page">🧭 Topics on this page</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">✓</th>
+<th>Topic</th>
+<th style="text-align:center">Priority</th>
+<th style="text-align:center">Subtopics</th>
+<th style="text-align:center">Problems</th>
+<th>Planner weeks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="u:dsa01:K1"></td>
+<td><a href="#k1-segment-tree">K1. Segment Tree</a></td>
+<td style="text-align:center">🟢</td>
+<td style="text-align:center">8</td>
+<td style="text-align:center">18</td>
+<td>📅 <a href="../plan/month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="u:dsa01:K2"></td>
+<td><a href="#k2-fenwick-tree-binary-indexed-tree">K2. Fenwick Tree (Binary Indexed Tree)</a></td>
+<td style="text-align:center">🟢</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">9</td>
+<td>📅 <a href="../plan/month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="u:dsa01:K3"></td>
+<td><a href="#k3-sparse-table--rmq">K3. Sparse Table &amp; RMQ</a></td>
+<td style="text-align:center">🟢</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">—</td>
+<td>📅 <a href="../plan/month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="u:dsa01:K4"></td>
+<td><a href="#k4-ordered-structures">K4. Ordered Structures</a></td>
+<td style="text-align:center">🟢</td>
+<td style="text-align:center">7</td>
+<td style="text-align:center">17</td>
+<td>📅 <a href="../plan/month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="u:dsa01:K6"></td>
+<td><a href="#k6-persistent--functional-data-structures">K6. Persistent &amp; Functional Data Structures</a></td>
+<td style="text-align:center">🟢</td>
+<td style="text-align:center">6</td>
+<td style="text-align:center">2</td>
+<td>📅 <a href="../plan/month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="u:dsa01:K8"></td>
+<td><a href="#k8-exotic-succinct--compressed-structures--know-they-exist---concept-only-almost-never-coded-in-interviews">K8. Exotic, Succinct &amp; Compressed Structures — &quot;know they exist&quot;   (concept only, almost never coded in interviews)</a></td>
+<td style="text-align:center">🟢</td>
+<td style="text-align:center">11</td>
+<td style="text-align:center">—</td>
+<td>📅 <a href="../plan/month-6/week-25.html">W25</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How to study this page:</strong> read each topic’s subtopics → tick what you can explain <em>and</em> implement → solve the listed problems → write the templates from memory → answer the senior questions aloud. Re-solve misses on day 1 / 3 / 7 / 21.</p>
+<p class="legend"><b>Legend</b> 🔴 must-know (asked very often) · 🟡 should-know · 🟢 advanced / differentiator · 📅 planner week · LeetCode: <span class="dot d1"></span>Easy <span class="dot d2"></span>Medium <span class="dot d3"></span>Hard · 🔒 Premium · tick a problem once and it is ticked everywhere</p>
+<h2 id="topics">Topics</h2>
+<h3 id="k1-segment-tree">K1. Segment Tree</h3>
+<p><sub>🟢 8 subtopics · 📅 <a href="../plan/month-6/week-23.html">W23</a></sub></p>
+<div class="scard" data-card="dsa01:K1">
+<div class="sc-idea"><span class="sc-k">💡 Key idea</span> A binary tree over index ranges; each node stores the merge (sum/min/max/gcd) of its range, so any query range splits into O(log n) nodes. Lazy tags defer range updates until a node is actually visited.</div>
+<div class="sc-grid">
+<div><div class="sc-h">🔎 Recognise it when</div><ul><li>range query + point update on a mutable array → segment tree or BIT (LC 307)</li><li>range assign/add + range query → lazy propagation</li><li>coordinates up to 1e9 with few operations → compression or dynamic nodes (LC 715, 732)</li><li>range max subarray or other rich merge → node stores (sum, prefix, suffix, best)</li><li>count smaller after self (LC 315) → tree over compressed values</li></ul></div>
+<div><div class="sc-h">⚠️ Pitfalls</div><ul><li>Allocating 2n for the recursive 1-indexed layout; it needs up to 4n.</li><li>Not pushing lazy tags down before descending into children.</li><li>Wrong tag composition when assign and add coexist: assign must clear the pending add.</li><li>Non-associative merge, or wrong identity (0 for min instead of +∞).</li></ul></div>
+</div>
+<div class="sc-cx"><span class="sc-k">⏱ Remember</span> Build O(n); query/update O(log n); space up to 4n recursive or 2n iterative; lazy range update O(log n).</div>
+<pre class="diagram" aria-label="Diagram">              [0,7]
+          ┌─────┴─────┐
+        [0,3]       [4,7]
+       ┌──┴──┐     ┌──┴──┐
+     [0,1] [2,3] [4,5] [6,7]
+ query [1,6] = [1] + [2,3] + [4,5] + [6]
+ node i → children 2i, 2i+1 (1-indexed)</pre>
+<details class="quiz"><summary>🧠 Quiz me — answer aloud, then reveal</summary><ol><li><details><summary>Why is a segment tree range query O(log n)?</summary><p>Fully covered nodes return immediately and disjoint nodes return the identity. Only nodes straddling the query&#x27;s two boundaries recurse, so at most four nodes are visited per level across O(log n) levels.</p></details></li><li><details><summary>Segment tree or Fenwick tree?</summary><p>Fenwick is shorter and faster for invertible operations such as prefix sums with point updates. A segment tree handles non-invertible merges (min, max, gcd), range assignment via lazy tags, rich node data and tree descent queries. Both are O(log n) per operation.</p></details></li><li><details><summary>Follow-up: support range add and range assign together.</summary><p>Keep a tag (assign or none, add). Applying an assign sets the value and clears the pending add; applying an add on top of an assign just increases the add. Push tags in that order before visiting children. Affine tags (mul, add) generalize this.</p></details></li></ol></details>
+</div>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Contract: associative merge operation plus identity element; O(n) build/space (commonly up to <code>4n</code> storage), O(log n) point update/range query</li>
+<li class="task"><input type="checkbox" class="chk"> Build / point update / range query (sum, min, max, gcd)</li>
+<li class="task"><input type="checkbox" class="chk"> Lazy propagation (range update / range assignment); define tag composition and push ordering, especially when assignment and addition coexist</li>
+<li class="task"><input type="checkbox" class="chk"> Coordinate compression; dynamic (sparse) segment tree</li>
+<li class="task"><input type="checkbox" class="chk"> Segment tree storing complex merge info (max subarray in range) </li>
+<li class="task"><input type="checkbox" class="chk"> Merge sort tree, persistent segment tree (concept) </li>
+<li class="task"><input type="checkbox" class="chk"> Iterative bottom-up segment tree on a 2n array (template 71); descend the tree to find the first index whose prefix reaches k or whose value exceeds x in O(log n) </li>
+<li class="task"><input type="checkbox" class="chk"> Lazy tag algebra: affine tags <code>(mul, add)</code> compose as <code>(m₂·m₁, m₂·a₁ + a₂)</code> (LC <a class="lcref d3" data-lc="1622" href="https://leetcode.com/problems/fancy-sequence/" target="_blank" rel="noopener" title="Fancy Sequence · Hard">1622</a>); assignment overrides pending adds; segment tree beats for chmin/chmax and Li Chao tree for line minima (concept) 🟢</li>
+<li class="plist"><span class="plabel">Core practice</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:307" aria-label="Solved LeetCode 307: Range Sum Query - Mutable"><a href="https://leetcode.com/problems/range-sum-query-mutable/" target="_blank" rel="noopener" data-lc="307" title="Range Sum Query - Mutable · Medium"><b>307</b> Range Sum Query - Mutable</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:308" aria-label="Solved LeetCode 308: Range Sum Query 2D - Mutable"><a href="https://leetcode.com/problems/range-sum-query-2d-mutable/" target="_blank" rel="noopener" data-lc="308" title="Range Sum Query 2D - Mutable · Medium · Premium"><b>308</b> Range Sum Query 2D - Mutable 🔒</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:315" aria-label="Solved LeetCode 315: Count of Smaller Numbers After Self"><a href="https://leetcode.com/problems/count-of-smaller-numbers-after-self/" target="_blank" rel="noopener" data-lc="315" title="Count of Smaller Numbers After Self · Hard"><b>315</b> Count of Smaller Numbers After Self</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:327" aria-label="Solved LeetCode 327: Count of Range Sum"><a href="https://leetcode.com/problems/count-of-range-sum/" target="_blank" rel="noopener" data-lc="327" title="Count of Range Sum · Hard"><b>327</b> Count of Range Sum</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:493" aria-label="Solved LeetCode 493: Reverse Pairs"><a href="https://leetcode.com/problems/reverse-pairs/" target="_blank" rel="noopener" data-lc="493" title="Reverse Pairs · Hard"><b>493</b> Reverse Pairs</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:699" aria-label="Solved LeetCode 699: Falling Squares"><a href="https://leetcode.com/problems/falling-squares/" target="_blank" rel="noopener" data-lc="699" title="Falling Squares · Hard"><b>699</b> Falling Squares</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:715" aria-label="Solved LeetCode 715: Range Module"><a href="https://leetcode.com/problems/range-module/" target="_blank" rel="noopener" data-lc="715" title="Range Module · Hard"><b>715</b> Range Module</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:732" aria-label="Solved LeetCode 732: My Calendar III"><a href="https://leetcode.com/problems/my-calendar-iii/" target="_blank" rel="noopener" data-lc="732" title="My Calendar III · Hard"><b>732</b> My Calendar III</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:218" aria-label="Solved LeetCode 218: The Skyline Problem"><a href="https://leetcode.com/problems/the-skyline-problem/" target="_blank" rel="noopener" data-lc="218" title="The Skyline Problem · Hard"><b>218</b> The Skyline Problem</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:850" aria-label="Solved LeetCode 850: Rectangle Area II"><a href="https://leetcode.com/problems/rectangle-area-ii/" target="_blank" rel="noopener" data-lc="850" title="Rectangle Area II · Hard"><b>850</b> Rectangle Area II</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2407" aria-label="Solved LeetCode 2407: Longest Increasing Subsequence II"><a href="https://leetcode.com/problems/longest-increasing-subsequence-ii/" target="_blank" rel="noopener" data-lc="2407" title="Longest Increasing Subsequence II · Hard"><b>2407</b> Longest Increasing Subsequence II</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2286" aria-label="Solved LeetCode 2286: Booking Concert Tickets in Groups"><a href="https://leetcode.com/problems/booking-concert-tickets-in-groups/" target="_blank" rel="noopener" data-lc="2286" title="Booking Concert Tickets in Groups · Hard"><b>2286</b> Booking Concert Tickets in Groups</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2213" aria-label="Solved LeetCode 2213: Longest Substring of One Repeating Character"><a href="https://leetcode.com/problems/longest-substring-of-one-repeating-character/" target="_blank" rel="noopener" data-lc="2213" title="Longest Substring of One Repeating Character · Hard"><b>2213</b> Longest Substring of One Repeating Character</a></span></span></li>
+<li class="plist"><span class="plabel">More practice</span> <span class="lcs"><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1157" aria-label="Solved LeetCode 1157: Online Majority Element In Subarray"><a href="https://leetcode.com/problems/online-majority-element-in-subarray/" target="_blank" rel="noopener" data-lc="1157" title="Online Majority Element In Subarray · Hard"><b>1157</b> Online Majority Element In Subarray</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2569" aria-label="Solved LeetCode 2569: Handling Sum Queries After Update"><a href="https://leetcode.com/problems/handling-sum-queries-after-update/" target="_blank" rel="noopener" data-lc="2569" title="Handling Sum Queries After Update · Hard"><b>2569</b> Handling Sum Queries After Update</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2940" aria-label="Solved LeetCode 2940: Find Building Where Alice and Bob Can Meet"><a href="https://leetcode.com/problems/find-building-where-alice-and-bob-can-meet/" target="_blank" rel="noopener" data-lc="2940" title="Find Building Where Alice and Bob Can Meet · Hard"><b>2940</b> Find Building Where Alice and Bob Can Meet</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1622" aria-label="Solved LeetCode 1622: Fancy Sequence"><a href="https://leetcode.com/problems/fancy-sequence/" target="_blank" rel="noopener" data-lc="1622" title="Fancy Sequence · Hard"><b>1622</b> Fancy Sequence</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2276" aria-label="Solved LeetCode 2276: Count Integers in Intervals"><a href="https://leetcode.com/problems/count-integers-in-intervals/" target="_blank" rel="noopener" data-lc="2276" title="Count Integers in Intervals · Hard"><b>2276</b> Count Integers in Intervals</a></span></span></li>
+</ul>
+<h3 id="k2-fenwick-tree-binary-indexed-tree">K2. Fenwick Tree (Binary Indexed Tree)</h3>
+<p><sub>🟢 3 subtopics · 📅 <a href="../plan/month-6/week-23.html">W23</a></sub></p>
+<div class="scard" data-card="dsa01:K2">
+<div class="sc-idea"><span class="sc-k">💡 Key idea</span> A 1-indexed array where <code>tree[i]</code> holds the sum of the <code>i &amp; -i</code> elements ending at i. Prefix queries strip the low bit going down; updates add it going up. Range queries need an invertible operation like subtraction.</div>
+<div class="sc-grid">
+<div><div class="sc-h">🔎 Recognise it when</div><ul><li>prefix sums with point updates → BIT (LC 307)</li><li>inversions / count smaller after self → BIT over compressed ranks, scan right to left (LC 315, 493)</li><li>range add + point query → BIT on the difference array</li><li>k-th smallest in a frequency multiset → Fenwick binary lifting, O(log n)</li><li>2D sums with updates → 2D BIT, O(log n · log m)</li></ul></div>
+<div><div class="sc-h">⚠️ Pitfalls</div><ul><li>0-indexed i: <code>0 &amp; -0</code> is 0, so the loop never moves; shift to 1-indexed.</li><li>Using a BIT for range min with arbitrary updates; min has no inverse.</li><li>Skipping coordinate compression for values up to 1e9 or negatives.</li><li>Point update must add the delta (new − old), not overwrite the value.</li></ul></div>
+</div>
+<div class="sc-cx"><span class="sc-k">⏱ Remember</span> Update and prefix query O(log n); O(n) space and O(n) linear build; range sum = prefix(r) − prefix(l − 1).</div>
+<pre class="diagram" aria-label="Diagram"> i      :  1   2   3   4   5   6   7   8
+ covers : [1] 1-2 [3] 1-4 [5] 5-6 [7] 1-8
+          (block length = i &amp; -i)
+ query(7) : 7 → 6 → 4 → 0     i -= i &amp; -i
+ update(3): 3 → 4 → 8         i += i &amp; -i</pre>
+<details class="quiz"><summary>🧠 Quiz me — answer aloud, then reveal</summary><ol><li><details><summary>Count of Smaller Numbers After Self (LC 315) with a BIT?</summary><p>Compress values to ranks 1..m. Iterate from the right: answer[i] = query(rank − 1), then update(rank, +1). Each step is O(log m), so O(n log n) overall.</p></details></li><li><details><summary>Find the smallest index whose prefix sum ≥ k in O(log n).</summary><p>Binary lifting: pos = 0; for step from the highest power of two ≤ n down to 1, if pos + step ≤ n and tree[pos + step] &lt; k, then k −= tree[pos + step] and pos += step. Answer is pos + 1. Requires nonnegative values.</p></details></li><li><details><summary>Follow-up: support range add and range sum together.</summary><p>Use two BITs. For add(l, r, v): B1 gets +v at l and −v at r+1; B2 gets +v·(l−1) at l and −v·r at r+1. prefix(i) = sum(B1, i)·i − sum(B2, i). Every operation stays O(log n).</p></details></li></ol></details>
+</div>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Point update + prefix query for an invertible cumulative operation; arbitrary range query needs a usable inverse (such as subtraction for sums), while min/max require restricted monotone-update variants</li>
+<li class="task"><input type="checkbox" class="chk"> Prefix sum/update in O(log n), O(n) storage and O(n) linear build; range update + point query; range update + range query (two BITs); 2D BIT</li>
+<li class="task"><input type="checkbox" class="chk"> Fenwick binary lifting: find the smallest index whose prefix sum ≥ k in O(log n) — order statistics on a frequency BIT (template 70); offline inversion/rank counting after coordinate compression</li>
+<li class="plist"><span class="plabel">Core practice</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:307" aria-label="Solved LeetCode 307: Range Sum Query - Mutable"><a href="https://leetcode.com/problems/range-sum-query-mutable/" target="_blank" rel="noopener" data-lc="307" title="Range Sum Query - Mutable · Medium"><b>307</b> Range Sum Query - Mutable</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:315" aria-label="Solved LeetCode 315: Count of Smaller Numbers After Self"><a href="https://leetcode.com/problems/count-of-smaller-numbers-after-self/" target="_blank" rel="noopener" data-lc="315" title="Count of Smaller Numbers After Self · Hard"><b>315</b> Count of Smaller Numbers After Self</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:493" aria-label="Solved LeetCode 493: Reverse Pairs"><a href="https://leetcode.com/problems/reverse-pairs/" target="_blank" rel="noopener" data-lc="493" title="Reverse Pairs · Hard"><b>493</b> Reverse Pairs</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1649" aria-label="Solved LeetCode 1649: Create Sorted Array through Instructions"><a href="https://leetcode.com/problems/create-sorted-array-through-instructions/" target="_blank" rel="noopener" data-lc="1649" title="Create Sorted Array through Instructions · Hard"><b>1649</b> Create Sorted Array through Instructions</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2179" aria-label="Solved LeetCode 2179: Count Good Triplets in an Array"><a href="https://leetcode.com/problems/count-good-triplets-in-an-array/" target="_blank" rel="noopener" data-lc="2179" title="Count Good Triplets in an Array · Hard"><b>2179</b> Count Good Triplets in an Array</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:308" aria-label="Solved LeetCode 308: Range Sum Query 2D - Mutable"><a href="https://leetcode.com/problems/range-sum-query-2d-mutable/" target="_blank" rel="noopener" data-lc="308" title="Range Sum Query 2D - Mutable · Medium · Premium"><b>308</b> Range Sum Query 2D - Mutable 🔒</a></span></span></li>
+<li class="plist"><span class="plabel">More practice</span> <span class="lcs"><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1505" aria-label="Solved LeetCode 1505: Minimum Possible Integer After at Most K Adjacent Swaps On Digits"><a href="https://leetcode.com/problems/minimum-possible-integer-after-at-most-k-adjacent-swaps-on-digits/" target="_blank" rel="noopener" data-lc="1505" title="Minimum Possible Integer After at Most K Adjacent Swaps On Digits · Hard"><b>1505</b> Minimum Possible Integer After at Most K Adjacent Swaps On Digits</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2426" aria-label="Solved LeetCode 2426: Number of Pairs Satisfying Inequality"><a href="https://leetcode.com/problems/number-of-pairs-satisfying-inequality/" target="_blank" rel="noopener" data-lc="2426" title="Number of Pairs Satisfying Inequality · Hard"><b>2426</b> Number of Pairs Satisfying Inequality</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1409" aria-label="Solved LeetCode 1409: Queries on a Permutation With Key"><a href="https://leetcode.com/problems/queries-on-a-permutation-with-key/" target="_blank" rel="noopener" data-lc="1409" title="Queries on a Permutation With Key · Medium"><b>1409</b> Queries on a Permutation With Key</a></span></span></li>
+</ul>
+<h3 id="k3-sparse-table--rmq">K3. Sparse Table &amp; RMQ</h3>
+<p><sub>🟢 4 subtopics · 📅 <a href="../plan/month-6/week-23.html">W23</a></sub></p>
+<div class="scard" data-card="dsa01:K3">
+<div class="sc-idea"><span class="sc-k">💡 Key idea</span> Precompute every power-of-two range: <code>st[k][i]</code> = op over [i, i + 2^k). For idempotent operations (min, max, gcd), any query is two overlapping blocks, giving O(1) answers on a static array.</div>
+<div class="sc-grid">
+<div><div class="sc-h">🔎 Recognise it when</div><ul><li>many range min/max queries, array never changes → sparse table, O(1) per query</li><li>LCA queries on a static tree → Euler tour + RMQ</li><li>updates present → segment tree or BIT instead</li><li>range sums on a static array → plain prefix sums, not a sparse table</li><li>offline range queries with cheap add/remove → Mo&#x27;s algorithm, O((n + q)√n)</li></ul></div>
+<div><div class="sc-h">⚠️ Pitfalls</div><ul><li>Using the overlapping O(1) query for sums, which double counts the overlap.</li><li>Computing logs with <code>Math.log</code>; precompute <code>lg[i] = lg[i/2] + 1</code>.</li><li>Off by one: k = lg[r − l + 1], answer = op(st[k][l], st[k][r − 2^k + 1]).</li><li>Choosing it with updates: one change can invalidate O(n) table entries.</li></ul></div>
+</div>
+<div class="sc-cx"><span class="sc-k">⏱ Remember</span> Build O(n log n) time and space; idempotent query O(1); non-idempotent (sum) O(log n) via disjoint blocks; sqrt decomposition O(√n) per op.</div>
+<pre class="diagram" aria-label="Diagram"> min over [l, r]:  len = r-l+1,  k = floor(log2(len))
+ l                         r
+ ├──────────────────┤             st[k][l]
+        ├──────────────────┤      st[k][r-2^k+1]
+ answer = min(both); overlap is harmless for min/max/gcd</pre>
+<details class="quiz"><summary>🧠 Quiz me — answer aloud, then reveal</summary><ol><li><details><summary>Why is the O(1) query valid only for idempotent operations?</summary><p>The two 2^k blocks overlap. min(x, x) = x, so double coverage is harmless, but a sum would count the overlap twice. For sums use a disjoint power-of-two decomposition in O(log n), or simply prefix sums.</p></details></li><li><details><summary>Sparse table or segment tree for RMQ?</summary><p>Sparse table: O(n log n) memory, O(1) query, static data only. Segment tree: O(n) memory, O(log n) query, supports updates. Pick the sparse table for read-heavy static data such as LCA via Euler tour.</p></details></li><li><details><summary>Follow-up: what is sqrt decomposition and when is it worth it?</summary><p>Split the array into blocks of about √n and store each block&#x27;s aggregate. A query combines O(√n) full blocks plus partial ends; a point update fixes one block. O(√n) per operation with very little code, and per-block lazy tags handle range updates.</p></details></li></ol></details>
+</div>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> O(n log n) preprocessing/storage; overlapping-block O(1) queries require an idempotent operation such as min/max/gcd, while generic associative operations need disjoint decomposition (typically O(log n))</li>
+<li class="task"><input type="checkbox" class="chk"> O(1) static range min/max/gcd queries after preprocessing; immutable input only</li>
+<li class="task"><input type="checkbox" class="chk"> LCA via Euler tour + RMQ (concept)</li>
+<li class="task"><input type="checkbox" class="chk"> Sqrt (block) decomposition: O(√n) query/update with tiny code, per-block lazy tags; Mo's algorithm for offline range queries in O((n + q)√n) (concept, see D4)</li>
+</ul>
+<h3 id="k4-ordered-structures">K4. Ordered Structures</h3>
+<p><sub>🟢 7 subtopics · 📅 <a href="../plan/month-6/week-23.html">W23</a></sub></p>
+<div class="scard" data-card="dsa01:K4">
+<div class="sc-idea"><span class="sc-k">💡 Key idea</span> Balanced BSTs (<code>TreeMap</code>/<code>TreeSet</code>, red-black trees in Java) keep keys sorted with O(log n) insert and delete, plus floor/ceiling and range views. Reach for them when you need nearest-key lookups or a sliding-window multiset.</div>
+<div class="sc-grid">
+<div><div class="sc-h">🔎 Recognise it when</div><ul><li>value within t among the last k items → TreeSet ceiling over a sliding window (LC 220)</li><li>booking / overlap checks → TreeMap start→end, inspect floor and ceiling neighbors (LC 729)</li><li>multiset with duplicates → <code>TreeMap&lt;val, count&gt;</code></li><li>lookup by time or version → <code>floorEntry(timestamp)</code> (LC 981, 1146)</li><li>rank or k-th with updates → order-statistic tree, or BIT over compressed values</li></ul></div>
+<div><div class="sc-h">⚠️ Pitfalls</div><ul><li><code>TreeSet</code> silently drops duplicates; use counts or (value, index) pairs.</li><li>Comparator <code>a - b</code> overflows; use <code>Integer.compare(a, b)</code>.</li><li>Assuming TreeMap gives the k-th key in O(log n); iteration costs O(k).</li><li><code>floorKey</code> returns null when absent; unboxing it to int throws NullPointerException.</li></ul></div>
+</div>
+<div class="sc-cx"><span class="sc-k">⏱ Remember</span> TreeMap ops O(log n), no built-in rank/select; skip list expected O(log n), worst O(n); sorted array O(log n) reads, O(n) inserts.</div>
+<pre class="diagram" aria-label="Diagram"> L3: head ─────────────────────▶ 50 ───────────▶ nil
+ L2: head ─────────▶ 20 ───────▶ 50 ───────────▶ nil
+ L1: head ─▶ 10 ─▶ 20 ─▶ 30 ─▶ 50 ─▶ 70 ─▶ nil
+ search 30: move right while next &lt; 30, else drop a level</pre>
+<details class="quiz"><summary>🧠 Quiz me — answer aloud, then reveal</summary><ol><li><details><summary>Contains Duplicate III (LC 220): TreeSet approach and a faster alternative?</summary><p>Keep a TreeSet of the last k values. For each x, check that ceiling(x − t) exists and is ≤ x + t; then add x and remove the value leaving the window. O(n log k). Buckets of width t + 1 give O(n) expected. Use long to avoid overflow.</p></details></li><li><details><summary>Skip list or red-black tree?</summary><p>Both give O(log n), the skip list only in expectation. Skip lists are simpler and easier to make concurrent (Java&#x27;s ConcurrentSkipListMap, Redis sorted sets). The costs are randomized bounds, an O(n) worst case, extra pointers and weaker cache locality.</p></details></li><li><details><summary>Follow-up: how do you get the rank of a key in Java?</summary><p>TreeMap has no rank operation, and <code>headMap(k).size()</code> walks the submap in O(n). Use a Fenwick tree over compressed keys when the key set is known, or a custom treap/order-statistic tree that maintains subtree sizes through rotations.</p></details></li></ol></details>
+</div>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <code>TreeMap</code> / <code>TreeSet</code> tricks: floor/ceiling, sliding window with ordered set</li>
+<li class="task"><input type="checkbox" class="chk"> Ordered multiset / bag via <code>TreeMap&lt;K,Integer&gt;</code>: duplicate counts, insert/delete-one, min/max, predecessor/successor; rank/select and range counts require subtree augmentation, Fenwick compression or another indexed structure</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Skip list</strong>: sorted forward-pointer levels chosen randomly; expected O(log n) search/insert/delete and O(n) space, O(n) adversarial worst case; preserve sorted links at every level and define duplicate policy (LC <a class="lcref d3" data-lc="1206" href="https://leetcode.com/problems/design-skiplist/" target="_blank" rel="noopener" title="Design Skiplist · Hard">1206</a>); used in Redis sorted sets</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Order-statistic tree</strong>: balanced BST augmented with subtree sizes; rank/select O(log n) only when rotations and updates maintain the size invariant</li>
+<li class="task"><input type="checkbox" class="chk"> Java ordered toolbox: <code>NavigableMap</code>/<code>NavigableSet</code> (<code>floorEntry</code>, <code>ceilingKey</code>, <code>descendingMap</code>, live range views), <code>ConcurrentSkipListMap/Set</code> for concurrent ordered access, sorted <code>ArrayList</code> + binary search for read-mostly data, rank via BIT over compressed values (template 70)</li>
+<li class="task"><input type="checkbox" class="chk"> Online interval maps: <code>TreeMap&lt;start,end&gt;</code> merge-on-insert for disjoint intervals, range modules and covered-count queries (LC <a class="lcref d3" data-lc="352" href="https://leetcode.com/problems/data-stream-as-disjoint-intervals/" target="_blank" rel="noopener" title="Data Stream as Disjoint Intervals · Hard">352</a>, <a class="lcref d3" data-lc="715" href="https://leetcode.com/problems/range-module/" target="_blank" rel="noopener" title="Range Module · Hard">715</a>, <a class="lcref d3" data-lc="2276" href="https://leetcode.com/problems/count-integers-in-intervals/" target="_blank" rel="noopener" title="Count Integers in Intervals · Hard">2276</a>); choose half-open <code>[l, r)</code> endpoints</li>
+<li class="task"><input type="checkbox" class="chk"> Sorted-container trade-offs: balanced BST vs skip list vs in-memory B-tree (cache-friendly) vs sorted array (fast reads, O(n) inserts) (template 69 for skip list)</li>
+<li class="plist"><span class="plabel">Core practice</span> <span class="lcs"><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:220" aria-label="Solved LeetCode 220: Contains Duplicate III"><a href="https://leetcode.com/problems/contains-duplicate-iii/" target="_blank" rel="noopener" data-lc="220" title="Contains Duplicate III · Hard"><b>220</b> Contains Duplicate III</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:352" aria-label="Solved LeetCode 352: Data Stream as Disjoint Intervals"><a href="https://leetcode.com/problems/data-stream-as-disjoint-intervals/" target="_blank" rel="noopener" data-lc="352" title="Data Stream as Disjoint Intervals · Hard"><b>352</b> Data Stream as Disjoint Intervals</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:729" aria-label="Solved LeetCode 729: My Calendar I"><a href="https://leetcode.com/problems/my-calendar-i/" target="_blank" rel="noopener" data-lc="729" title="My Calendar I · Medium"><b>729</b> My Calendar I</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:731" aria-label="Solved LeetCode 731: My Calendar II"><a href="https://leetcode.com/problems/my-calendar-ii/" target="_blank" rel="noopener" data-lc="731" title="My Calendar II · Medium"><b>731</b> My Calendar II</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1146" aria-label="Solved LeetCode 1146: Snapshot Array"><a href="https://leetcode.com/problems/snapshot-array/" target="_blank" rel="noopener" data-lc="1146" title="Snapshot Array · Medium"><b>1146</b> Snapshot Array</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:2034" aria-label="Solved LeetCode 2034: Stock Price Fluctuation "><a href="https://leetcode.com/problems/stock-price-fluctuation/" target="_blank" rel="noopener" data-lc="2034" title="Stock Price Fluctuation  · Medium"><b>2034</b> Stock Price Fluctuation </a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1606" aria-label="Solved LeetCode 1606: Find Servers That Handled Most Number of Requests"><a href="https://leetcode.com/problems/find-servers-that-handled-most-number-of-requests/" target="_blank" rel="noopener" data-lc="1606" title="Find Servers That Handled Most Number of Requests · Hard"><b>1606</b> Find Servers That Handled Most Number of Requests</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:855" aria-label="Solved LeetCode 855: Exam Room"><a href="https://leetcode.com/problems/exam-room/" target="_blank" rel="noopener" data-lc="855" title="Exam Room · Medium"><b>855</b> Exam Room</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1206" aria-label="Solved LeetCode 1206: Design Skiplist"><a href="https://leetcode.com/problems/design-skiplist/" target="_blank" rel="noopener" data-lc="1206" title="Design Skiplist · Hard"><b>1206</b> Design Skiplist</a></span></span></li>
+<li class="plist"><span class="plabel">More practice</span> <span class="lcs"><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2102" aria-label="Solved LeetCode 2102: Sequentially Ordinal Rank Tracker"><a href="https://leetcode.com/problems/sequentially-ordinal-rank-tracker/" target="_blank" rel="noopener" data-lc="2102" title="Sequentially Ordinal Rank Tracker · Hard"><b>2102</b> Sequentially Ordinal Rank Tracker</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:846" aria-label="Solved LeetCode 846: Hand of Straights"><a href="https://leetcode.com/problems/hand-of-straights/" target="_blank" rel="noopener" data-lc="846" title="Hand of Straights · Medium"><b>846</b> Hand of Straights</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:975" aria-label="Solved LeetCode 975: Odd Even Jump"><a href="https://leetcode.com/problems/odd-even-jump/" target="_blank" rel="noopener" data-lc="975" title="Odd Even Jump · Hard"><b>975</b> Odd Even Jump</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1825" aria-label="Solved LeetCode 1825: Finding MK Average"><a href="https://leetcode.com/problems/finding-mk-average/" target="_blank" rel="noopener" data-lc="1825" title="Finding MK Average · Hard"><b>1825</b> Finding MK Average</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1488" aria-label="Solved LeetCode 1488: Avoid Flood in The City"><a href="https://leetcode.com/problems/avoid-flood-in-the-city/" target="_blank" rel="noopener" data-lc="1488" title="Avoid Flood in The City · Medium"><b>1488</b> Avoid Flood in The City</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:683" aria-label="Solved LeetCode 683: K Empty Slots"><a href="https://leetcode.com/problems/k-empty-slots/" target="_blank" rel="noopener" data-lc="683" title="K Empty Slots · Hard · Premium"><b>683</b> K Empty Slots 🔒</a></span></span></li>
+</ul>
+<h3 id="k6-persistent--functional-data-structures">K6. Persistent &amp; Functional Data Structures 🟢</h3>
+<p><sub>🟢 6 subtopics · 📅 <a href="../plan/month-6/week-24.html">W24</a></sub></p>
+<div class="scard" data-card="dsa01:K6">
+<div class="sc-idea"><span class="sc-k">💡 Key idea</span> A persistent structure keeps every old version readable after updates by copying only the root-to-change path and sharing the rest. Version roots act as snapshots. Persistence means immutable history, not durable storage.</div>
+<div class="sc-grid">
+<div><div class="sc-h">🔎 Recognise it when</div><ul><li>query the state at version or time t → persistent segment tree or per-key version list</li><li>snapshot array (LC 1146) → per-index list of (snapId, value), floor lookup</li><li>time-based key-value store (LC 981) → per-key (time, value) list, binary search</li><li>k-th smallest in subarray [l, r] → persistent segment tree over prefixes, subtract roots</li><li>undo/history in functional code → immutable maps/lists with structural sharing</li></ul></div>
+<div><div class="sc-h">⚠️ Pitfalls</div><ul><li>Copying the whole array on each snapshot: O(n) per snapshot instead of per-change records.</li><li>Mutating a shared node corrupts every version that references it.</li><li>Keeping all old roots forever leaks memory; define a retention policy.</li><li>Calling <code>List.copyOf</code> persistent: it is a full copy, with no structural sharing.</li></ul></div>
+</div>
+<div class="sc-cx"><span class="sc-k">⏱ Remember</span> Path copying: O(log n) time and O(log n) new nodes per update; queries O(log n) on any version root.</div>
+<pre class="diagram" aria-label="Diagram"> version 1        version 2 (after updating C)
+     R1               R2
+    /  \             /  \
+   A    B           A    B2      A and D are the same
+       / \              /  \     objects in both
+      C   D            C2   D    versions (shared)
+ new nodes per update = path length = O(log n)</pre>
+<details class="quiz"><summary>🧠 Quiz me — answer aloud, then reveal</summary><ol><li><details><summary>Snapshot Array (LC 1146): design?</summary><p>For each index keep a list of (snapId, value), appending or overwriting the last entry on set. snap() returns the counter and increments it. get(i, s) binary-searches the last entry with snapId ≤ s. snap O(1), set O(1), get O(log changes).</p></details></li><li><details><summary>k-th smallest in a range using a persistent segment tree?</summary><p>Version i inserts a[i] into version i − 1 over compressed values. Node counts for [l, r] are count(root_r) − count(root_{l−1}). Descend left if the left difference ≥ k, else subtract it and go right. O(log n) per query, O(n log n) space.</p></details></li><li><details><summary>Follow-up: are Java&#x27;s unmodifiable collections persistent?</summary><p>No. <code>List.copyOf</code> copies everything, and <code>Collections.unmodifiableList</code> is a read-only view over a mutable list. Persistent collections such as Vavr, PCollections or Clojure&#x27;s return new versions that share structure, with O(log n) updates.</p></details></li></ol></details>
+</div>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Persistence models: partial (update only newest version), full (update any version) and confluent (merge versions); persistence is not the same as durable storage</li>
+<li class="task"><input type="checkbox" class="chk"> Update mechanisms: path copying (copy root-to-change path), fat nodes (versioned fields) and structural sharing; define version-root ownership, iterator stability and reclamation/retention policy</li>
+<li class="task"><input type="checkbox" class="chk"> Persistent segment tree: O(log n) query/update and O(log n) new nodes per point update; old roots remain valid and expose the space-per-version trade-off</li>
+<li class="task"><input type="checkbox" class="chk"> HAMT / persistent hash map: expected O(log₍branching factor₎ n) path updates with collision nodes; persistent vector: wide shallow trie plus tail; immutable queue: two lists with amortized O(1) operations</li>
+<li class="task"><input type="checkbox" class="chk"> Failure modes: accidental mutation of shared nodes, retaining an old root that pins a large graph, unsafe transient-to-persistent publication and unbounded version history</li>
+<li class="task"><input type="checkbox" class="chk"> Persistent stacks / cons lists and persistent treaps; Java unmodifiable / <code>List.copyOf</code> collections are copies or views, not persistent structures (Vavr / PCollections / Clojure are) </li>
+<li class="plist"><span class="plabel">Core practice</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1146" aria-label="Solved LeetCode 1146: Snapshot Array"><a href="https://leetcode.com/problems/snapshot-array/" target="_blank" rel="noopener" data-lc="1146" title="Snapshot Array · Medium · snapshot array"><b>1146</b> Snapshot Array</a> <i>snapshot array</i></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:981" aria-label="Solved LeetCode 981: Time Based Key-Value Store"><a href="https://leetcode.com/problems/time-based-key-value-store/" target="_blank" rel="noopener" data-lc="981" title="Time Based Key-Value Store · Medium · time-based KV"><b>981</b> Time Based Key-Value Store</a> <i>time-based KV</i></span></span></li>
+</ul>
+<h3 id="k8-exotic-succinct--compressed-structures--know-they-exist---concept-only-almost-never-coded-in-interviews">K8. Exotic, Succinct &amp; Compressed Structures — &quot;know they exist&quot; 🟢 (concept only, almost never coded in interviews)</h3>
+<p><sub>🟢 11 subtopics · 📅 <a href="../plan/month-6/week-25.html">W25</a></sub></p>
+<div class="scard" data-card="dsa01:K8">
+<div class="sc-idea"><span class="sc-k">💡 Key idea</span> Know they exist and what they buy. Succinct structures (rank/select bitvectors, Elias–Fano, wavelet trees) answer queries in near-minimal space. Roaring bitmaps compress integer sets. vEB/y-fast tries give sub-log integer operations. Link-cut trees handle dynamic forests.</div>
+<div class="sc-grid">
+<div><div class="sc-h">🔎 Recognise it when</div><ul><li>compressed posting lists / monotone integer sequences → Elias–Fano or Roaring bitmap</li><li>range k-th or range frequency on a static array → wavelet tree, O(log σ)</li><li>integer keys in universe U, predecessor queries → van Emde Boas, O(log log U)</li><li>dynamic forest with link/cut and path queries → link-cut tree, O(log n) amortized</li><li>Bloom filter alternative that supports deletes → cuckoo or quotient filter</li></ul></div>
+<div><div class="sc-h">⚠️ Pitfalls</div><ul><li>Proposing vEB without noting O(U) space; mention y-fast tries for O(n) space.</li><li>Claiming Roaring is always smaller than a dense bitset; dense data may not compress.</li><li>Coding an exotic structure when a TreeMap or segment tree already meets the bound.</li><li>Calling a merely compact layout &#x27;succinct&#x27; without a proved space bound.</li></ul></div>
+</div>
+<div class="sc-cx"><span class="sc-k">⏱ Remember</span> rank/select O(1) with o(n) extra bits; wavelet tree O(log σ) per query; vEB O(log log U) per op but O(U) space; link-cut O(log n) amortized.</div>
+<details class="quiz"><summary>🧠 Quiz me — answer aloud, then reveal</summary><ol><li><details><summary>When would you mention Roaring bitmaps?</summary><p>For large integer sets such as document or user IDs that need fast AND/OR/count, as in bitmap indexes and search filters. Roaring partitions values by their high 16 bits and stores each chunk as a sorted array, a bitmap or runs, whichever suits that chunk&#x27;s density.</p></details></li><li><details><summary>What do rank and select provide?</summary><p>rank1(i) counts ones up to position i and select1(k) finds the k-th one, both O(1) with o(n) extra bits. They let you navigate encoded trees (LOUDS) and compressed sequences without decompressing, and they underpin wavelet trees and compressed text indexes.</p></details></li><li><details><summary>Follow-up: predecessor search on 32-bit integers faster than O(log n)?</summary><p>van Emde Boas gives O(log log U), about 5 levels for U = 2^32, but needs O(U) memory. A y-fast trie keeps O(log log U) expected time with O(n) space using hashing. In practice a cache-friendly B-tree or sorted array often wins.</p></details></li></ol></details>
+</div>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Succinct contract: approach the information-theoretic representation size while still supporting operations; distinguish compact engineering from a proved succinct bound</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Rank/select bitvectors</strong>: <code>rank₁(i)</code> counts set bits through position i and <code>select₁(k)</code> locates the k-th set bit; foundational for compressed indexes</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Elias–Fano</strong>: monotone integer sequences/posting lists in near-optimal space with fast select/predecessor; <strong>LOUDS</strong> / balanced-parentheses encodings represent tree topology with bitvectors</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Wavelet tree/matrix</strong>: value-partitioned bitvectors plus rank operations for access/rank/select and range-frequency/k-th queries; typically O(log σ)</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Roaring bitmap</strong>: partition integers by high bits and choose array/bitmap/run containers; fast compressed set operations, but not universally smaller than a dense bitset</li>
+<li class="task"><input type="checkbox" class="chk"> Van Emde Boas tree, y-fast trie, fusion tree (integer keys, sub-log operations)</li>
+<li class="task"><input type="checkbox" class="chk"> Link-cut tree, Euler tour tree (dynamic trees)</li>
+<li class="task"><input type="checkbox" class="chk"> Disjoint sparse table, finger tree; cache-oblivious B-tree, fractional cascading</li>
+<li class="task"><input type="checkbox" class="chk"> Cuckoo filter, quotient filter, XOR filter (Bloom alternatives)</li>
+<li class="task"><input type="checkbox" class="chk"> Scope: specialist awareness for search/database/compression/runtime/low-memory roles; not a generalist coding-from-memory requirement</li>
+<li class="task"><input type="checkbox" class="chk"> More specialist structures 🟢: adaptive radix tree (ART), Judy arrays, HAT-trie / burst trie, Bε-tree / fractal tree, Patricia trie, implicit treap, pairing heap — awareness only</li>
+</ul>
+<h2 id="java-templates">Java templates</h2>
+<ul>
+<li class="task" id="t19"><input type="checkbox" class="chk" data-id="u:dsa04:19"> 19. Fenwick Tree (BIT)
+<sub>📅 <a href="../plan/month-6/week-23.html">W23</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">class BIT {
+    long[] t;
+    BIT(int n) { t = new long[n + 1]; }
+    void add(int i, long delta) { for (i++; i &lt; t.length; i += i &amp; -i) t[i] += delta; }
+    long prefix(int i) { long s = 0; for (i++; i &gt; 0; i -= i &amp; -i) s += t[i]; return s; } // sum[0..i]
+    long range(int l, int r) { return prefix(r) - (l &gt; 0 ? prefix(l - 1) : 0); }
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t20"><input type="checkbox" class="chk" data-id="u:dsa04:20"> 20. Segment Tree (point update, range sum)
+<sub>📅 <a href="../plan/month-6/week-23.html">W23</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">class SegTree {
+    int n; long[] tree;
+    SegTree(int[] a) {
+        if (a.length == 0) throw new IllegalArgumentException(&quot;Segment tree requires non-empty input&quot;);
+        n = a.length; tree = new long[4 * n]; build(a, 1, 0, n - 1);
+    }
+    void build(int[] a, int node, int l, int r) {
+        if (l == r) { tree[node] = a[l]; return; }
+        int m = (l + r) / 2;
+        build(a, 2 * node, l, m); build(a, 2 * node + 1, m + 1, r);
+        tree[node] = tree[2 * node] + tree[2 * node + 1];
+    }
+    void update(int node, int l, int r, int idx, int val) {
+        if (l == r) { tree[node] = val; return; }
+        int m = (l + r) / 2;
+        if (idx &lt;= m) update(2 * node, l, m, idx, val); else update(2 * node + 1, m + 1, r, idx, val);
+        tree[node] = tree[2 * node] + tree[2 * node + 1];
+    }
+    long query(int node, int l, int r, int ql, int qr) {
+        if (qr &lt; l || r &lt; ql) return 0;
+        if (ql &lt;= l &amp;&amp; r &lt;= qr) return tree[node];
+        int m = (l + r) / 2;
+        return query(2 * node, l, m, ql, qr) + query(2 * node + 1, m + 1, r, ql, qr);
+    }
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t33"><input type="checkbox" class="chk" data-id="u:dsa04:33"> 33. Segment Tree with Lazy Propagation (range add, range sum)
+<sub>📅 <a href="../plan/month-6/week-23.html">W23</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">class LazySegTree {
+    final int n;
+    final long[] sum, lazy;
+    LazySegTree(int n) { this.n = n; sum = new long[4 * n]; lazy = new long[4 * n]; }
+    void add(int l, int r, long v) { add(1, 0, n - 1, l, r, v); }
+    long query(int l, int r) { return query(1, 0, n - 1, l, r); }
+
+    private void apply(int node, int l, int r, long v) { sum[node] += v * (r - l + 1); lazy[node] += v; }
+    private void push(int node, int l, int r) {
+        if (lazy[node] == 0) return;
+        int m = (l + r) / 2;
+        apply(2 * node, l, m, lazy[node]);
+        apply(2 * node + 1, m + 1, r, lazy[node]);
+        lazy[node] = 0;
+    }
+    private void add(int node, int l, int r, int ql, int qr, long v) {
+        if (qr &lt; l || r &lt; ql) return;
+        if (ql &lt;= l &amp;&amp; r &lt;= qr) { apply(node, l, r, v); return; }
+        push(node, l, r);
+        int m = (l + r) / 2;
+        add(2 * node, l, m, ql, qr, v);
+        add(2 * node + 1, m + 1, r, ql, qr, v);
+        sum[node] = sum[2 * node] + sum[2 * node + 1];
+    }
+    private long query(int node, int l, int r, int ql, int qr) {
+        if (qr &lt; l || r &lt; ql) return 0;
+        if (ql &lt;= l &amp;&amp; r &lt;= qr) return sum[node];
+        push(node, l, r);
+        int m = (l + r) / 2;
+        return query(2 * node, l, m, ql, qr) + query(2 * node + 1, m + 1, r, ql, qr);
+    }
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t34"><input type="checkbox" class="chk" data-id="u:dsa04:34"> 34. Sparse Table (static RMQ, O(1) query)
+<sub>📅 <a href="../plan/month-6/week-23.html">W23</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">class SparseTable {
+    final int[][] st;
+    final int[] log;
+    SparseTable(int[] a) {
+        int n = a.length;
+        log = new int[n + 1];
+        for (int i = 2; i &lt;= n; i++) log[i] = log[i / 2] + 1;
+        st = new int[log[n] + 1][];
+        st[0] = a.clone();
+        for (int j = 1; j &lt;= log[n]; j++) {
+            st[j] = new int[n - (1 &lt;&lt; j) + 1];
+            for (int i = 0; i + (1 &lt;&lt; j) &lt;= n; i++)
+                st[j][i] = Math.min(st[j - 1][i], st[j - 1][i + (1 &lt;&lt; (j - 1))]);
+        }
+    }
+    int min(int l, int r) {                          // inclusive
+        int j = log[r - l + 1];
+        return Math.min(st[j][l], st[j][r - (1 &lt;&lt; j) + 1]);
+    }
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t58"><input type="checkbox" class="chk" data-id="u:dsa04:58"> 58. Ordered Multiset / Bag with <code>TreeMap</code>
+<sub>📅 <a href="../plan/month-6/week-23.html">W23</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">class OrderedMultiset&lt;K extends Comparable&lt;? super K&gt;&gt; {
+    private final TreeMap&lt;K, Integer&gt; counts = new TreeMap&lt;&gt;();
+    private int size;
+
+    void add(K key) { counts.merge(key, 1, Integer::sum); size++; }
+    boolean removeOne(K key) {
+        Integer count = counts.get(key);
+        if (count == null) return false;
+        if (count == 1) counts.remove(key); else counts.put(key, count - 1);
+        size--;
+        return true;
+    }
+    int count(K key) { return counts.getOrDefault(key, 0); }
+    K first() { return counts.firstKey(); }
+    K last() { return counts.lastKey(); }
+    K lower(K key) { return counts.lowerKey(key); }
+    K higher(K key) { return counts.higherKey(key); }
+    int size() { return size; }
+}
+// Rank/select need subtree-size augmentation, coordinate compression + Fenwick, or another indexed structure.
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t69"><input type="checkbox" class="chk" data-id="u:dsa04:69"> 69. Skip List (LC <a class="lcref d3" data-lc="1206" href="https://leetcode.com/problems/design-skiplist/" target="_blank" rel="noopener" title="Design Skiplist · Hard">1206</a>) — duplicates allowed, expected O(log n)
+<sub>📅 <a href="../plan/month-6/week-23.html">W23</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">class Skiplist {
+    private static final int MAX_LEVEL = 16;
+    private static class Node {
+        final int val; final Node[] next;
+        Node(int val, int level) { this.val = val; next = new Node[level]; }
+    }
+    private final Node head = new Node(Integer.MIN_VALUE, MAX_LEVEL);
+    private final Random rnd = new Random();
+    private int level = 1;
+
+    public boolean search(int target) {
+        Node n = head;
+        for (int i = level - 1; i &gt;= 0; i--)
+            while (n.next[i] != null &amp;&amp; n.next[i].val &lt; target) n = n.next[i];
+        n = n.next[0];
+        return n != null &amp;&amp; n.val == target;
+    }
+    public void add(int num) {
+        Node[] update = predecessors(num);
+        int lvl = randomLevel();
+        if (lvl &gt; level) { for (int i = level; i &lt; lvl; i++) update[i] = head; level = lvl; }
+        Node x = new Node(num, lvl);
+        for (int i = 0; i &lt; lvl; i++) { x.next[i] = update[i].next[i]; update[i].next[i] = x; }
+    }
+    public boolean erase(int num) {
+        Node[] update = predecessors(num);
+        Node x = update[0].next[0];                     // first node with val &gt;= num
+        if (x == null || x.val != num) return false;
+        for (int i = 0; i &lt; x.next.length; i++) update[i].next[i] = x.next[i];
+        while (level &gt; 1 &amp;&amp; head.next[level - 1] == null) level--;
+        return true;
+    }
+    private Node[] predecessors(int num) {              // last node &lt; num on every level
+        Node[] update = new Node[MAX_LEVEL];
+        Node n = head;
+        for (int i = level - 1; i &gt;= 0; i--) {
+            while (n.next[i] != null &amp;&amp; n.next[i].val &lt; num) n = n.next[i];
+            update[i] = n;
+        }
+        return update;
+    }
+    private int randomLevel() { int l = 1; while (l &lt; MAX_LEVEL &amp;&amp; rnd.nextBoolean()) l++; return l; }
+}
+// Every level is a sorted subsequence of level 0, so the first duplicate on level 0 is also first on its upper levels.
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t70"><input type="checkbox" class="chk" data-id="u:dsa04:70"> 70. Fenwick Order Statistics — k-th smallest by binary lifting
+<sub>📅 <a href="../plan/month-6/week-23.html">W23</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">class OrderStatisticBIT {                               // multiset over values 0..n−1 (coordinate-compress first)
+    private final int n, topBit;
+    private final int[] t;
+
+    OrderStatisticBIT(int n) { this.n = n; t = new int[n + 1]; topBit = Integer.highestOneBit(Math.max(1, n)); }
+    void add(int v, int delta) { for (int i = v + 1; i &lt;= n; i += i &amp; -i) t[i] += delta; } // +1 insert, −1 erase
+    int countLessOrEqual(int v) {
+        int s = 0;
+        for (int i = Math.min(v + 1, n); i &gt; 0; i -= i &amp; -i) s += t[i];
+        return s;
+    }
+    int kth(int k) {                                    // 1-based k-th smallest; caller ensures 1 ≤ k ≤ size
+        int pos = 0;
+        for (int step = topBit; step &gt; 0; step &gt;&gt;= 1)
+            if (pos + step &lt;= n &amp;&amp; t[pos + step] &lt; k) { pos += step; k -= t[pos]; }
+        return pos;                                     // pos = longest prefix with count &lt; k → 0-based value
+    }
+}
+// Rank/select on a dynamic multiset in O(log n) — Java's TreeMap has no rank, so this is the usual substitute.
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t71"><input type="checkbox" class="chk" data-id="u:dsa04:71"> 71. Iterative (bottom-up) Segment Tree — 2n array
+<sub>📅 <a href="../plan/month-6/week-23.html">W23</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">class IterSegTree {                                     // point assign, half-open range sum [l, r)
+    private final int n;
+    private final long[] t;
+
+    IterSegTree(int[] a) {
+        n = a.length;
+        t = new long[2 * n];
+        for (int i = 0; i &lt; n; i++) t[n + i] = a[i];
+        for (int i = n - 1; i &gt; 0; i--) t[i] = t[2 * i] + t[2 * i + 1];
+    }
+    void set(int i, long v) { for (t[i += n] = v; i &gt; 1; i &gt;&gt;= 1) t[i &gt;&gt; 1] = t[i] + t[i ^ 1]; }
+    long query(int l, int r) {
+        long res = 0;
+        for (l += n, r += n; l &lt; r; l &gt;&gt;= 1, r &gt;&gt;= 1) {
+            if ((l &amp; 1) == 1) res += t[l++];
+            if ((r &amp; 1) == 1) res += t[--r];
+        }
+        return res;
+    }
+}
+// Any n works for commutative operations; for non-commutative merges keep separate left and right accumulators.
+</code></pre>
+</details>
+<h2 id="extra-practice-sets-classic-24-week-list">Extra practice sets (classic 24-week list)</h2>
+<details><summary>🗓️ Week 22: Segment tree, Fenwick, ordered sets</summary>
+<p><strong>Week 22: Segment tree, Fenwick, ordered sets</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Implement segment tree (with lazy propagation) &amp; Fenwick from scratch</li>
+<li class="task"><input type="checkbox" class="chk"> Implement sparse-table RMQ and an ordered multiset with <code>TreeMap&lt;K,count&gt;</code>; compare prefix/difference/Fenwick/segment/sparse-table workloads</li>
+<li class="plist"><span class="plabel">Practice</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:307" aria-label="Solved LeetCode 307: Range Sum Query - Mutable"><a href="https://leetcode.com/problems/range-sum-query-mutable/" target="_blank" rel="noopener" data-lc="307" title="Range Sum Query - Mutable · Medium"><b>307</b> Range Sum Query - Mutable</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:315" aria-label="Solved LeetCode 315: Count of Smaller Numbers After Self"><a href="https://leetcode.com/problems/count-of-smaller-numbers-after-self/" target="_blank" rel="noopener" data-lc="315" title="Count of Smaller Numbers After Self · Hard"><b>315</b> Count of Smaller Numbers After Self</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:493" aria-label="Solved LeetCode 493: Reverse Pairs"><a href="https://leetcode.com/problems/reverse-pairs/" target="_blank" rel="noopener" data-lc="493" title="Reverse Pairs · Hard"><b>493</b> Reverse Pairs</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:327" aria-label="Solved LeetCode 327: Count of Range Sum"><a href="https://leetcode.com/problems/count-of-range-sum/" target="_blank" rel="noopener" data-lc="327" title="Count of Range Sum · Hard"><b>327</b> Count of Range Sum</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:699" aria-label="Solved LeetCode 699: Falling Squares"><a href="https://leetcode.com/problems/falling-squares/" target="_blank" rel="noopener" data-lc="699" title="Falling Squares · Hard"><b>699</b> Falling Squares</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:715" aria-label="Solved LeetCode 715: Range Module"><a href="https://leetcode.com/problems/range-module/" target="_blank" rel="noopener" data-lc="715" title="Range Module · Hard"><b>715</b> Range Module</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:732" aria-label="Solved LeetCode 732: My Calendar III"><a href="https://leetcode.com/problems/my-calendar-iii/" target="_blank" rel="noopener" data-lc="732" title="My Calendar III · Hard"><b>732</b> My Calendar III</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:218" aria-label="Solved LeetCode 218: The Skyline Problem"><a href="https://leetcode.com/problems/the-skyline-problem/" target="_blank" rel="noopener" data-lc="218" title="The Skyline Problem · Hard"><b>218</b> The Skyline Problem</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2407" aria-label="Solved LeetCode 2407: Longest Increasing Subsequence II"><a href="https://leetcode.com/problems/longest-increasing-subsequence-ii/" target="_blank" rel="noopener" data-lc="2407" title="Longest Increasing Subsequence II · Hard"><b>2407</b> Longest Increasing Subsequence II</a></span></span></li>
+<li class="plist"><span class="plabel">Ordered sets</span> <span class="lcs"><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:220" aria-label="Solved LeetCode 220: Contains Duplicate III"><a href="https://leetcode.com/problems/contains-duplicate-iii/" target="_blank" rel="noopener" data-lc="220" title="Contains Duplicate III · Hard"><b>220</b> Contains Duplicate III</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:352" aria-label="Solved LeetCode 352: Data Stream as Disjoint Intervals"><a href="https://leetcode.com/problems/data-stream-as-disjoint-intervals/" target="_blank" rel="noopener" data-lc="352" title="Data Stream as Disjoint Intervals · Hard"><b>352</b> Data Stream as Disjoint Intervals</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1146" aria-label="Solved LeetCode 1146: Snapshot Array"><a href="https://leetcode.com/problems/snapshot-array/" target="_blank" rel="noopener" data-lc="1146" title="Snapshot Array · Medium"><b>1146</b> Snapshot Array</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:2034" aria-label="Solved LeetCode 2034: Stock Price Fluctuation "><a href="https://leetcode.com/problems/stock-price-fluctuation/" target="_blank" rel="noopener" data-lc="2034" title="Stock Price Fluctuation  · Medium"><b>2034</b> Stock Price Fluctuation </a></span></span></li>
+</ul>
+</details>
+<h2 id="self-check-before-moving-on">✅ Self-check before moving on</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Lazy segment tree + Fenwick from scratch</li>
+<li class="task"><input type="checkbox" class="chk"> Explain persistence by path copying (persistent segment tree / versioned map)</li>
+<li class="task"><input type="checkbox" class="chk"> Pick an exotic/succinct structure for a constraint and justify it</li>
+</ul>
+<h2 id="source-notes-reference">📎 Source notes (reference)</h2>
+<details><summary>From `dsa/01-topics-and-subtopics.md`</summary>
+<p><strong>PART K — ADVANCED DATA STRUCTURES 🟢 (mastery level)</strong></p>
+</details>
+</article>
+<nav class="pn"><a href="07-graph-representation-union-find.html">← Graphs: Representation, Traversal, Union-Find &amp; Algorithms</a><a href="09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …) →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#topics-on-this-page">🧭 Topics on this page</a></li><li class="l2"><a href="#topics">Topics</a></li><li class="l3"><a href="#k1-segment-tree">K1. Segment Tree</a></li><li class="l3"><a href="#k2-fenwick-tree-binary-indexed-tree">K2. Fenwick Tree (Binary Indexed Tree)</a></li><li class="l3"><a href="#k3-sparse-table--rmq">K3. Sparse Table &amp; RMQ</a></li><li class="l3"><a href="#k4-ordered-structures">K4. Ordered Structures</a></li><li class="l3"><a href="#k6-persistent--functional-data-structures">K6. Persistent &amp; Functional Data Structures 🟢</a></li><li class="l3"><a href="#k8-exotic-succinct--compressed-structures--know-they-exist---concept-only-almost-never-coded-in-interviews">K8. Exotic, Succinct &amp; Compressed Structures — &quot;know they exist&quot; 🟢</a></li><li class="l2"><a href="#java-templates">Java templates</a></li><li class="l2"><a href="#extra-practice-sets-classic-24-week-list">Extra practice sets (classic 24-week list)</a></li><li class="l2"><a href="#self-check-before-moving-on">✅ Self-check before moving on</a></li><li class="l2"><a href="#source-notes-reference">📎 Source notes (reference)</a></li></ul></aside>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/items.js"></script>
+<script src="../assets/pages.js"></script>
+<script src="../assets/app.js"></script>
+</body></html>

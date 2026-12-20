@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sd/hld/02-core-concepts-and-tradeoffs.md · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for sd/hld/02-core-concepts-and-tradeoffs.md.">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="sources/sd/hld/02-core-concepts-and-tradeoffs.html" data-root="../../../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../../../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../../../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../../../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../../../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../../../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../../../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../../../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../../../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../../../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../../../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../../../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../../../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../../../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../../../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../../../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../../../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../../../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../../../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../../../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../../../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../../../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../../../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../../../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../../../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../../../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../../../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../../../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../../../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../../index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../../../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../../../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../../../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../../../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../../../index.html">Home</a> › Original sources</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><div class="refnote">📚 <b>Reference copy.</b> Study and tick progress on the main pages — <a href="../../../data-structures/index.html">Data Structures</a> · <a href="../../../algorithms/01-foundations.html">Algorithms</a> · <a href="../../../system-design/hld/01-framework-estimation-foundations.html">HLD</a> · <a href="../../../system-design/lld/01-oop-solid-uml.html">LLD</a> · <a href="../../../plan/index.html">6-Month Plan</a>. Ticks on this page are not counted in your totals.</div>
+<h1 id="hld-core-concepts-to-understand--key-trade-offs">HLD: Core Concepts to Understand &amp; Key Trade-offs</h1>
+<blockquote>
+<p>Interviewers grade <strong>reasoning</strong>, not diagrams. For every choice say: <em>&quot;I pick X over Y because of requirement Z; the cost is W, and I mitigate it with V.&quot;</em>
+Each entry below covers what it is, when to pick each side, and a real example.</p>
+</blockquote>
+<hr />
+<h2 id="1-consistency--availability">1. Consistency &amp; Availability</h2>
+<h3 id="11-cap-theorem-as-interviewers-expect-it">1.1 CAP theorem (as interviewers expect it)</h3>
+<ul>
+<li>When a <strong>network partition</strong> happens, a distributed data system must choose between <strong>Consistency</strong> (every read sees the latest write, or errors) and <strong>Availability</strong> (every request gets a non-error response, maybe stale).</li>
+<li>Partitions are not optional, so the real choice is <strong>CP vs AP during partitions</strong>, decided <strong>per operation</strong> (many real systems are formally neither C nor A; see <code>01</code> Part H).</li>
+<li><strong>CP:</strong> bank balances, inventory decrements, leader election (etcd, ZooKeeper, Spanner).</li>
+<li><strong>AP:</strong> shopping cart, social feed, likes counter, DNS (Dynamo, Cassandra with low consistency levels).</li>
+</ul>
+<h3 id="12-pacelc">1.2 PACELC</h3>
+<ul>
+<li><strong>If Partition → A or C; Else → Latency or Consistency.</strong> Even without failures, strong consistency costs latency (cross-replica coordination).</li>
+<li>Example: DynamoDB/Cassandra = PA/EL; Spanner = PC/EC.</li>
+</ul>
+<h3 id="13-strong-vs-eventual-consistency">1.3 Strong vs eventual consistency</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Strong (linearizable)</th>
+<th>Eventual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Guarantees</td>
+<td>Reads see latest committed write</td>
+<td>Replicas converge eventually</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Higher latency, lower availability, coordination</td>
+<td>Low latency, highly available</td>
+</tr>
+<tr>
+<td>Use</td>
+<td>Payments, inventory, unique usernames, locks</td>
+<td>Feeds, counters, recommendations, analytics</td>
+</tr>
+<tr>
+<td>Middle ground</td>
+<td>Read-your-writes, monotonic reads, causal consistency, bounded staleness</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="14-quorums-n-r-w">1.4 Quorums: N, R, W</h3>
+<ul>
+<li>R + W &gt; N ⇒ reads overlap the latest write (strong-ish).</li>
+<li>W = N (slow writes, fast reads), R = 1 (fast reads), or W = R = majority (balanced).</li>
+<li>Sloppy quorum + hinted handoff trades consistency for availability.</li>
+</ul>
+<hr />
+<h2 id="2-data-storage-choices">2. Data Storage Choices</h2>
+<h3 id="21-sql-vs-nosql">2.1 SQL vs NoSQL</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Pick SQL when</th>
+<th>Pick NoSQL when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Complex queries, joins, ad-hoc analytics</td>
+<td>Known, simple access patterns (key lookups)</td>
+</tr>
+<tr>
+<td>Strong transactions across entities</td>
+<td>Massive scale / write throughput beyond one node</td>
+</tr>
+<tr>
+<td>Relational integrity matters (orders, payments)</td>
+<td>Flexible/evolving schema (catalog attributes)</td>
+</tr>
+<tr>
+<td>Data fits in one (sharded) cluster</td>
+<td>Multi-region active-active with tunable consistency</td>
+</tr>
+<tr>
+<td><strong>Modern answer:</strong> &quot;Postgres until proven otherwise; Cassandra/DynamoDB/Bigtable for huge write-heavy key-based workloads; Spanner/CockroachDB if you need both scale and SQL transactions.&quot;</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="22-normalization-vs-denormalization">2.2 Normalization vs denormalization</h3>
+<ul>
+<li>Normalize for <strong>write integrity</strong> (no update anomalies).</li>
+<li>Denormalize for <strong>read performance</strong> (avoid joins); costs write amplification and consistency handling.</li>
+<li>Common: normalized source of truth + denormalized read models (CQRS, materialized views, search index).</li>
+</ul>
+<h3 id="23-b-tree-vs-lsm-tree-storage">2.3 B-tree vs LSM-tree storage</h3>
+<ul>
+<li><strong>B-tree</strong> (Postgres, MySQL InnoDB): predictable reads, in-place updates, write amplification on random writes.</li>
+<li><strong>LSM</strong> (Cassandra, RocksDB, Bigtable): very fast writes (sequential), reads may check multiple SSTables (Bloom filters help), compaction cost.</li>
+</ul>
+<h3 id="24-row-vs-columnar">2.4 Row vs columnar</h3>
+<ul>
+<li>Row store for OLTP (fetch whole entity). Columnar for OLAP (scan few columns over billions of rows, great compression).</li>
+</ul>
+<h3 id="25-blob-storage-vs-database">2.5 Blob storage vs database</h3>
+<ul>
+<li>Store large binary objects (images, videos, files) in <strong>object storage</strong>; keep <strong>metadata</strong> in a DB. Serve via CDN with pre-signed URLs.</li>
+</ul>
+<hr />
+<h2 id="3-scaling-choices">3. Scaling Choices</h2>
+<h3 id="31-vertical-vs-horizontal-scaling">3.1 Vertical vs horizontal scaling</h3>
+<ul>
+<li><strong>Vertical:</strong> simple, no distribution complexity; hard ceiling, single point of failure.</li>
+<li><strong>Horizontal:</strong> near-linear scale, fault tolerant; needs stateless services, partitioning, coordination.</li>
+<li>Start vertical for databases where possible; scale out stateless tiers first.</li>
+</ul>
+<h3 id="32-stateless-vs-stateful-services">3.2 Stateless vs stateful services</h3>
+<ul>
+<li><strong>Stateless:</strong> any instance can serve any request → easy autoscaling, LB anywhere. Move state to DB/cache/session store.</li>
+<li><strong>Stateful:</strong> needed for WebSocket connections, game servers, stream processors; requires sticky routing, partition ownership, state migration on failover.</li>
+</ul>
+<h3 id="33-range-vs-hash-vs-consistent-hashing-sharding">3.3 Range vs hash vs consistent hashing (sharding)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Pros</th>
+<th>Cons</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Range</td>
+<td>Efficient range scans</td>
+<td>Hot spots on sequential keys</td>
+<td>Bigtable, HBase, time-ordered data</td>
+</tr>
+<tr>
+<td>Hash (mod N)</td>
+<td>Even distribution</td>
+<td>Range queries scatter; resharding moves most keys</td>
+<td>Simple sharded MySQL</td>
+</tr>
+<tr>
+<td>Consistent hashing</td>
+<td>Minimal data movement when nodes change</td>
+<td>Needs virtual nodes for balance</td>
+<td>Dynamo, Cassandra, caches</td>
+</tr>
+<tr>
+<td>Directory/lookup</td>
+<td>Flexible placement, easy moves</td>
+<td>Extra lookup hop, directory is critical</td>
+<td>Tenant → shard maps</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="34-shard-key-selection">3.4 Shard key selection</h3>
+<ul>
+<li>High cardinality, even distribution, aligned with the main query (avoid cross-shard queries for the hot path).</li>
+<li>Example: chat messages → <code>conversation_id</code>; orders → <code>customer_id</code> (customer view) but analytics needs a separate store.</li>
+</ul>
+<h3 id="35-fan-out-on-write-push-vs-fan-out-on-read-pull">3.5 Fan-out on write (push) vs fan-out on read (pull)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Push (write-time)</th>
+<th>Pull (read-time)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Write cost</td>
+<td>High (write to every follower's feed)</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Read cost</td>
+<td>Very low (precomputed)</td>
+<td>High (merge N sources)</td>
+</tr>
+<tr>
+<td>Celebrity problem</td>
+<td>Terrible (millions of writes)</td>
+<td>Fine</td>
+</tr>
+<tr>
+<td><strong>Hybrid</strong></td>
+<td>Push for normal users, pull for celebrities at read time (Twitter/Instagram)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="36-read-replicas-vs-caching">3.6 Read replicas vs caching</h3>
+<ul>
+<li>Replicas: full query flexibility, replication lag, costlier.</li>
+<li>Cache: microsecond reads for hot keys, invalidation complexity. Usually <strong>both</strong>.</li>
+</ul>
+<h3 id="37-primaryreplica--leaderfollower-replication">3.7 Primary–replica / leader–follower replication</h3>
+<ul>
+<li><strong>Terminology:</strong> use <strong>primary–replica</strong> for databases and <strong>leader–follower</strong> for replicated logs. <strong>Master–slave</strong> is a legacy term that may appear in older documentation; clarify its modern equivalent instead of assuming identical semantics.</li>
+<li><strong>Mechanism:</strong> the primary orders writes and appends WAL/binlog/redo; replicas receive and replay records. Physical replication copies storage-level changes; logical replication copies rows/events and supports selective replication or heterogeneous consumers.</li>
+<li><strong>Async:</strong> primary acknowledges without waiting for a replica—lowest latency and best write availability, but a failover can lose acknowledged writes. <strong>Semi-sync:</strong> waits for at least one replica-defined receive/flush stage—smaller loss window at added tail latency. <strong>Sync:</strong> waits for the configured durable replica quorum—lowest RPO, but cross-region latency and replica failure can block writes.</li>
+<li><strong>Lag-safe reads:</strong> route correctness-sensitive reads to the primary, keep a user/session sticky after writes, propagate a commit version/LSN and choose a caught-up replica, or enforce bounded staleness with primary fallback. Round-robin replicas alone do not guarantee read-your-writes or monotonic reads.</li>
+<li><strong>Safe failover:</strong> detect failure → establish one authority → select the most advanced eligible replica → promote → redirect clients → fence the former primary → reconcile/rejoin replicas → fail back deliberately. Without quorum/witness and fencing, a partition can create split brain and divergent writes.</li>
+<li><strong>Do not conflate goals:</strong> read replicas scale reads; HA reduces outage; cross-region replication supports DR; point-in-time backups recover from operator error, corruption, or ransomware. Replication can copy bad writes immediately and is not a backup.</li>
+</ul>
+<hr />
+<h2 id="4-caching-choices">4. Caching Choices</h2>
+<h3 id="41-cache-aside-vs-read-through-vs-write-through-vs-write-behind">4.1 Cache-aside vs read-through vs write-through vs write-behind</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>How</th>
+<th>Pros</th>
+<th>Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cache-aside</td>
+<td>App reads cache → miss → DB → populate</td>
+<td>Simple, cache failure tolerant</td>
+<td>First-read miss; stale after writes unless invalidated</td>
+</tr>
+<tr>
+<td>Read-through</td>
+<td>Cache library loads from DB</td>
+<td>Cleaner app code</td>
+<td>Cache must know the DB</td>
+</tr>
+<tr>
+<td>Write-through</td>
+<td>Write cache + DB synchronously</td>
+<td>Cache always fresh</td>
+<td>Higher write latency</td>
+</tr>
+<tr>
+<td>Write-behind</td>
+<td>Write cache, flush to DB async</td>
+<td>Fast writes, batching</td>
+<td>Data-loss risk on cache failure</td>
+</tr>
+<tr>
+<td>Write-around</td>
+<td>Write DB only; cache on read</td>
+<td>Avoids caching write-only data</td>
+<td>Read-after-write miss</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="42-invalidate-vs-update-on-write">4.2 Invalidate vs update on write</h3>
+<ul>
+<li>Prefer <strong>delete (invalidate) on write</strong> over updating the cache: avoids races where an older value overwrites a newer one.</li>
+<li>For hot keys, use leases/versioning to prevent stale sets.</li>
+</ul>
+<h3 id="43-local-in-process-vs-distributed-cache">4.3 Local (in-process) vs distributed cache</h3>
+<ul>
+<li>Local: fastest (ns), no network, but duplicated per instance and inconsistent across instances.</li>
+<li>Distributed (Redis): shared, consistent-ish, network hop (~0.5 ms).</li>
+<li>Two-level: L1 local with short TTL + L2 Redis.</li>
+</ul>
+<hr />
+<h2 id="5-communication-choices">5. Communication Choices</h2>
+<h3 id="51-synchronous-vs-asynchronous">5.1 Synchronous vs asynchronous</h3>
+<ul>
+<li><strong>Sync (REST/gRPC):</strong> simple, immediate response; tight coupling, cascading failures, latency adds up.</li>
+<li><strong>Async (queues/events):</strong> decoupled, absorbs spikes, retries; eventual consistency, harder debugging, need idempotency.</li>
+<li>Rule: sync for <strong>queries and user-facing confirmations</strong>, async for <strong>side effects</strong> (emails, analytics, downstream updates).</li>
+</ul>
+<h3 id="52-rest-vs-grpc-vs-graphql">5.2 REST vs gRPC vs GraphQL</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>REST</th>
+<th>gRPC</th>
+<th>GraphQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best for</td>
+<td>Public APIs, CRUD, cacheable resources</td>
+<td>Internal service-to-service, low latency, streaming</td>
+<td>Client-driven data fetching, many UIs</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>JSON over HTTP/1.1+</td>
+<td>Protobuf over HTTP/2</td>
+<td>JSON over HTTP</td>
+</tr>
+<tr>
+<td>Caching</td>
+<td>HTTP caching easy</td>
+<td>Custom</td>
+<td>Hard (POST, varied queries)</td>
+</tr>
+<tr>
+<td>Cons</td>
+<td>Over/under-fetching</td>
+<td>Browser support needs proxy</td>
+<td>N+1, complexity, security (query cost)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="53-polling-vs-long-polling-vs-sse-vs-websockets">5.3 Polling vs long polling vs SSE vs WebSockets</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Short polling</th>
+<th>Long polling</th>
+<th>SSE</th>
+<th>WebSockets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direction</td>
+<td>Client pull</td>
+<td>Client pull (held)</td>
+<td>Server → client</td>
+<td>Bidirectional</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>Poll interval</td>
+<td>Near real-time</td>
+<td>Real-time</td>
+<td>Real-time</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Wasteful</td>
+<td>Moderate</td>
+<td>Low</td>
+<td>Low per message, but stateful connections</td>
+</tr>
+<tr>
+<td>Use</td>
+<td>Rare updates</td>
+<td>Fallback</td>
+<td>Live scores, notifications, LLM token streaming</td>
+<td>Chat, collaboration, gaming</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="54-message-queue-vs-pubsub-vs-log-stream">5.4 Message queue vs pub/sub vs log stream</h3>
+<ul>
+<li><strong>Queue (SQS, RabbitMQ):</strong> each message processed by one consumer; work distribution; message deleted after ack.</li>
+<li><strong>Pub/Sub (SNS, Google Pub/Sub):</strong> fan-out to many subscribers.</li>
+<li><strong>Log (Kafka, Pulsar):</strong> durable ordered log, replayable, multiple consumer groups at their own offsets, partition ordering. Best for event streaming, CDC, analytics pipelines.</li>
+</ul>
+<h3 id="55-kafka-vs-rabbitmq">5.5 Kafka vs RabbitMQ</h3>
+<ul>
+<li>Kafka: high throughput, retention/replay, ordering per partition, stream processing. Weaker at per-message routing, priorities, delayed messages.</li>
+<li>RabbitMQ: flexible routing, per-message acks, priorities, lower latency at low volume; not built for replay or huge retention.</li>
+</ul>
+<h3 id="56-orchestration-vs-choreography">5.6 Orchestration vs choreography</h3>
+<ul>
+<li><strong>Orchestration:</strong> central coordinator (Temporal, Step Functions) drives steps; easy to see and change flow; the coordinator is a dependency.</li>
+<li><strong>Choreography:</strong> services react to events; loose coupling; flow is implicit and harder to debug.</li>
+<li>Use orchestration for complex business workflows (order fulfillment, payments); choreography for simple fan-out reactions.</li>
+</ul>
+<h3 id="57-soap-vs-rest-vs-grpc-vs-asynchronous-messaging">5.7 SOAP vs REST vs gRPC vs asynchronous messaging</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>SOAP</th>
+<th>REST</th>
+<th>gRPC</th>
+<th>Async messaging</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contract</td>
+<td>WSDL + XSD, usually strict and contract-first</td>
+<td>OpenAPI optional; resource/HTTP semantics</td>
+<td>Protobuf IDL, strongly typed</td>
+<td>Event/message schema such as Avro, Protobuf, JSON Schema</td>
+</tr>
+<tr>
+<td>Best fit</td>
+<td>Regulated B2B, ERP/legacy estates, strict contracts, message-level security</td>
+<td>Public/browser APIs, resource CRUD, broad interoperability</td>
+<td>Low-latency internal RPC and streaming</td>
+<td>Decoupled workflows, buffering, fan-out, replay</td>
+</tr>
+<tr>
+<td>Strength</td>
+<td>WS-Security and WS-ReliableMessaging can protect/reliably deliver a message through intermediaries</td>
+<td>Simple tooling, HTTP caching, human-readable payloads</td>
+<td>Compact payloads, generated clients, HTTP/2 streaming</td>
+<td>Temporal and availability decoupling</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Verbose XML, parsing/tooling complexity, brittle generated clients if schemas evolve poorly</td>
+<td>Contract drift and inconsistent conventions without governance</td>
+<td>Browser/proxy constraints and tighter client/server coupling</td>
+<td>Eventual consistency, duplicates, ordering and observability complexity</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A SOAP message has an XML <strong>Envelope</strong>, optional <strong>Header</strong>, <strong>Body</strong>, and <strong>Fault</strong>. WSDL defines operations, messages, bindings, and endpoints; XSD defines types and compatibility boundaries.</li>
+<li>TLS/mTLS protects a connection. <strong>WS-Security</strong> can sign/encrypt message parts and carry identity end to end through intermediaries; timestamps, nonces, and signature validation are required for replay resistance.</li>
+<li>Defend XML parsers against XXE, entity expansion, signature wrapping, oversized messages, and sensitive payload logging. Disable external entities and DTDs unless explicitly required.</li>
+<li><strong>SOA/ESB:</strong> an enterprise service bus can centralize routing, transformation, protocol bridging, policy, and adapters. It improves legacy interoperability but can become a bottleneck and shared change domain; prefer bounded ownership and anti-corruption layers over an enterprise-wide canonical model where coupling costs dominate.</li>
+<li>Choose from requirements, not protocol age. Preserve SOAP where contractual, partner, security, or reliability value exceeds replacement benefit; modernize incrementally with adapters, strangler routing, compatibility tests, observability, and reversible cutovers.</li>
+</ul>
+<hr />
+<h2 id="6-correctness-under-failure">6. Correctness Under Failure</h2>
+<h3 id="61-at-least-once--idempotency-vs-exactly-once">6.1 At-least-once + idempotency vs exactly-once</h3>
+<ul>
+<li>True exactly-once delivery across systems is impractical; build <strong>at-least-once delivery + idempotent processing</strong> (dedup by message ID / idempotency key / natural keys / upserts).</li>
+<li>Kafka offers exactly-once <em>within</em> Kafka (idempotent producer + transactions).</li>
+</ul>
+<h3 id="62-2pc-vs-saga">6.2 2PC vs Saga</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>2PC</th>
+<th>Saga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atomicity / consistency</td>
+<td>Atomic commit across participants (strong)</td>
+<td>No global atomicity; eventual consistency via compensations</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Coordinator blocking; locks held</td>
+<td>High; no global locks</td>
+</tr>
+<tr>
+<td>Use</td>
+<td>Within a single DB / tightly coupled resources</td>
+<td>Microservices (order → payment → inventory → shipping)</td>
+</tr>
+<tr>
+<td>Complexity</td>
+<td>Protocol complexity, failure recovery</td>
+<td>Compensation logic for every step; semantic locks</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="63-optimistic-vs-pessimistic-concurrency">6.3 Optimistic vs pessimistic concurrency</h3>
+<ul>
+<li><strong>Pessimistic (locks / <code>SELECT FOR UPDATE</code>):</strong> good under high contention; risk of deadlocks and lower throughput.</li>
+<li><strong>Optimistic (version column / CAS / conditional writes):</strong> high throughput under low contention; retries on conflict.</li>
+<li>Booking a hot seat: short-TTL hold (reservation) + conditional write; avoid long-held DB locks.</li>
+</ul>
+<h3 id="64-distributed-lock-vs-no-lock">6.4 Distributed lock vs no lock</h3>
+<ul>
+<li>First try to <strong>avoid</strong> the lock: single-writer partitioning, conditional writes, idempotency, CRDTs.</li>
+<li>If needed: etcd/ZooKeeper leases + <strong>fencing tokens</strong>; Redis locks are acceptable for efficiency (not correctness) cases.</li>
+</ul>
+<h3 id="65-dual-writes-vs-outboxcdc">6.5 Dual writes vs outbox/CDC</h3>
+<ul>
+<li>Writing to the DB and publishing an event separately can leave the two out of sync if either fails.</li>
+<li><strong>Transactional outbox:</strong> write the event to an outbox table in the same DB transaction; a relay publishes it. Or use <strong>CDC</strong> from the DB log.</li>
+</ul>
+<h3 id="66-timeouts-retries--circuit-breakers-together">6.6 Timeouts, retries &amp; circuit breakers together</h3>
+<ul>
+<li>Timeout &lt; caller's timeout (deadline propagation); retry only idempotent operations, with <strong>exponential backoff + jitter</strong> and a <strong>retry budget</strong>; circuit breaker stops hammering a failing dependency; fallback (cached/stale/default).</li>
+</ul>
+<hr />
+<h2 id="7-availability-architecture">7. Availability Architecture</h2>
+<h3 id="71-active-passive-vs-active-active">7.1 Active-passive vs active-active</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Active-passive</th>
+<th>Active-active</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Complexity</td>
+<td>Lower</td>
+<td>High (conflicts, routing, data replication)</td>
+</tr>
+<tr>
+<td>Failover</td>
+<td>Minutes (promotion), possible data loss (async)</td>
+<td>Fast traffic shift bounded by failure detection + DNS/LB; writes still need an authority/conflict contract; capacity must absorb the other region's load</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Idle standby</td>
+<td>All capacity used</td>
+</tr>
+<tr>
+<td>Use</td>
+<td>Most stateful systems, DBs</td>
+<td>Global user-facing systems with partitioned or conflict-tolerant data</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="72-rpo-vs-rto">7.2 RPO vs RTO</h3>
+<ul>
+<li><strong>RPO:</strong> how much data you can lose (time). <strong>RTO:</strong> how long you can be down.</li>
+<li>RPO≈0 needs synchronous replication (latency cost); low RTO needs automated failover + warm capacity (cost).</li>
+</ul>
+<h3 id="73-multi-az-vs-multi-region">7.3 Multi-AZ vs multi-region</h3>
+<ul>
+<li>Multi-AZ: protects against data-center failure; low-latency synchronous replication possible. Default for production.</li>
+<li>Multi-region: protects against regional outages and serves global latency; async replication, complex consistency, higher cost.</li>
+</ul>
+<h3 id="74-monolith-vs-microservices">7.4 Monolith vs microservices</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Monolith / modular monolith</th>
+<th>Microservices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Small teams, early product, simple deploys</td>
+<td>Many teams needing independent deploys and scaling</td>
+</tr>
+<tr>
+<td>In-process calls, ACID transactions</td>
+<td>Network calls, distributed data, eventual consistency</td>
+</tr>
+<tr>
+<td>Risk: big ball of mud</td>
+<td>Risk: distributed monolith, operational overhead</td>
+</tr>
+<tr>
+<td><strong>Senior answer:</strong> start modular; extract services along bounded contexts when team or scaling pain justifies it.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="75-serverless-vs-containers">7.5 Serverless vs containers</h3>
+<ul>
+<li>Serverless: zero ops, scale to zero, pay per use; cold starts, time/memory limits, vendor lock-in, costly at sustained high load.</li>
+<li>Containers/K8s: full control, steady-state efficiency, long-running workloads; more ops burden.</li>
+</ul>
+<hr />
+<h2 id="8-identity-ids--time">8. Identity, IDs &amp; Time</h2>
+<h3 id="81-auto-increment-vs-uuid-vs-snowflake-vs-ulid">8.1 Auto-increment vs UUID vs Snowflake vs ULID</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Auto-increment</th>
+<th>UUIDv4</th>
+<th>UUIDv7 / ULID</th>
+<th>Snowflake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unique across shards</td>
+<td>❌ (needs coordination)</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Sortable by time</td>
+<td>✅ (single writer; gaps possible)</td>
+<td>❌</td>
+<td>≈ (ms precision; k-sorted across generators)</td>
+<td>≈ (k-sorted; clock skew across workers)</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>8 B</td>
+<td>16 B</td>
+<td>16 B</td>
+<td>8 B</td>
+</tr>
+<tr>
+<td>Index locality</td>
+<td>Great</td>
+<td>Poor (random)</td>
+<td>Good</td>
+<td>Good</td>
+</tr>
+<tr>
+<td>Leaks info</td>
+<td>Count of records</td>
+<td>No</td>
+<td>Creation time</td>
+<td>Creation time, machine</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="82-offset-vs-cursor-pagination">8.2 Offset vs cursor pagination</h3>
+<ul>
+<li>Offset: simple, random page access; slow for deep pages; duplicates/missing items when data changes.</li>
+<li>Cursor (keyset <code>WHERE id &lt; last_id</code>): stable, fast at any depth; no random page jump. <strong>Default for feeds and APIs.</strong></li>
+</ul>
+<h3 id="83-jwt-vs-server-sessions">8.3 JWT vs server sessions</h3>
+<ul>
+<li>JWT: stateless verification, good for distributed services; revocation is hard (short TTL + refresh tokens + denylist).</li>
+<li>Sessions: easy revocation, server-side state (Redis); one lookup per request.</li>
+</ul>
+<hr />
+<h2 id="9-processing-models">9. Processing Models</h2>
+<h3 id="91-batch-vs-stream-processing">9.1 Batch vs stream processing</h3>
+<ul>
+<li>Batch: simpler, cheaper, high throughput, latency of minutes to hours (daily reports, ML training).</li>
+<li>Stream: second-level latency (fraud, real-time dashboards, alerts); harder: state, late data, exactly-once.</li>
+<li><strong>Lambda</strong> (batch + speed layers) vs <strong>Kappa</strong> (stream only, replay from log).</li>
+</ul>
+<h3 id="92-precompute-vs-compute-on-demand">9.2 Precompute vs compute on demand</h3>
+<ul>
+<li>Precompute when reads ≫ writes and results are reusable (feeds, leaderboards, recommendations, aggregates).</li>
+<li>Compute on demand when inputs change too often or the result space is too large.</li>
+</ul>
+<h3 id="93-push-vs-pull-cdn">9.3 Push vs pull CDN</h3>
+<ul>
+<li>Pull: CDN fetches from origin on first request (easy, good for large catalogs).</li>
+<li>Push: you upload content proactively (good for large, predictable releases like video launches).</li>
+</ul>
+<h3 id="94-l4-vs-l7-load-balancing">9.4 L4 vs L7 load balancing</h3>
+<ul>
+<li>L4 (TCP/UDP): fast, protocol-agnostic, no content awareness.</li>
+<li>L7 (HTTP): path/header routing, TLS termination, retries, auth, canaries; more CPU.</li>
+</ul>
+<h3 id="95-client-side-vs-server-side-load-balancing--discovery">9.5 Client-side vs server-side load balancing / discovery</h3>
+<ul>
+<li>Client-side (gRPC with service registry): no extra hop, smarter routing; logic in every client.</li>
+<li>Server-side (LB / mesh): language-agnostic, centralized policy; extra hop.</li>
+</ul>
+<hr />
+<h2 id="10-concepts-every-senior-must-explain-clearly-self-test-list">10. Concepts Every Senior Must Explain Clearly (self-test list)</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Why a cache can make a system <strong>less</strong> reliable (stampede, cold start, dependency)</li>
+<li class="task"><input type="checkbox" class="chk"> Why retries can cause outages (retry storms, metastable failure) and how to prevent them</li>
+<li class="task"><input type="checkbox" class="chk"> How replication lag breaks read-your-writes and how to fix it (route to leader, version tokens, sticky reads)</li>
+<li class="task"><input type="checkbox" class="chk"> What happens when the leader DB fails mid-write (async replication data loss, split brain, fencing)</li>
+<li class="task"><input type="checkbox" class="chk"> Why distributed locks are hard (GC pauses, clock drift, lease expiry → fencing tokens)</li>
+<li class="task"><input type="checkbox" class="chk"> How to keep DB + cache + search index consistent (CDC/outbox, idempotent consumers, reindex)</li>
+<li class="task"><input type="checkbox" class="chk"> How to change a schema with zero downtime (expand → dual write → backfill → switch reads → contract)</li>
+<li class="task"><input type="checkbox" class="chk"> How to handle a hot key / celebrity (replicate key, local cache, split counters, hybrid fan-out)</li>
+<li class="task"><input type="checkbox" class="chk"> How to guarantee no double charge (idempotency key + unique constraint + state machine + reconciliation)</li>
+<li class="task"><input type="checkbox" class="chk"> How to prevent overselling (atomic conditional decrement, reservations with TTL, single-writer per SKU partition)</li>
+<li class="task"><input type="checkbox" class="chk"> How to design for a 10× traffic spike (autoscaling lead time, queues, load shedding, pre-warming, waiting room)</li>
+<li class="task"><input type="checkbox" class="chk"> How to migrate data between databases live (dual writes / CDC, shadow reads, verification, cutover, rollback)</li>
+<li class="task"><input type="checkbox" class="chk"> How to choose an SLO and what an error budget changes in practice</li>
+<li class="task"><input type="checkbox" class="chk"> Cost of a design: what dominates (egress, storage, compute) and how to cut it</li>
+</ul>
+</article>
+<nav class="pn"><span></span><span></span></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#1-consistency--availability">1. Consistency &amp; Availability</a></li><li class="l3"><a href="#11-cap-theorem-as-interviewers-expect-it">1.1 CAP theorem (as interviewers expect it)</a></li><li class="l3"><a href="#12-pacelc">1.2 PACELC</a></li><li class="l3"><a href="#13-strong-vs-eventual-consistency">1.3 Strong vs eventual consistency</a></li><li class="l3"><a href="#14-quorums-n-r-w">1.4 Quorums: N, R, W</a></li><li class="l2"><a href="#2-data-storage-choices">2. Data Storage Choices</a></li><li class="l3"><a href="#21-sql-vs-nosql">2.1 SQL vs NoSQL</a></li><li class="l3"><a href="#22-normalization-vs-denormalization">2.2 Normalization vs denormalization</a></li><li class="l3"><a href="#23-b-tree-vs-lsm-tree-storage">2.3 B-tree vs LSM-tree storage</a></li><li class="l3"><a href="#24-row-vs-columnar">2.4 Row vs columnar</a></li><li class="l3"><a href="#25-blob-storage-vs-database">2.5 Blob storage vs database</a></li><li class="l2"><a href="#3-scaling-choices">3. Scaling Choices</a></li><li class="l3"><a href="#31-vertical-vs-horizontal-scaling">3.1 Vertical vs horizontal scaling</a></li><li class="l3"><a href="#32-stateless-vs-stateful-services">3.2 Stateless vs stateful services</a></li><li class="l3"><a href="#33-range-vs-hash-vs-consistent-hashing-sharding">3.3 Range vs hash vs consistent hashing (sharding)</a></li><li class="l3"><a href="#34-shard-key-selection">3.4 Shard key selection</a></li><li class="l3"><a href="#35-fan-out-on-write-push-vs-fan-out-on-read-pull">3.5 Fan-out on write (push) vs fan-out on read (pull)</a></li><li class="l3"><a href="#36-read-replicas-vs-caching">3.6 Read replicas vs caching</a></li><li class="l3"><a href="#37-primaryreplica--leaderfollower-replication">3.7 Primary–replica / leader–follower replication</a></li><li class="l2"><a href="#4-caching-choices">4. Caching Choices</a></li><li class="l3"><a href="#41-cache-aside-vs-read-through-vs-write-through-vs-write-behind">4.1 Cache-aside vs read-through vs write-through vs write-behind</a></li><li class="l3"><a href="#42-invalidate-vs-update-on-write">4.2 Invalidate vs update on write</a></li><li class="l3"><a href="#43-local-in-process-vs-distributed-cache">4.3 Local (in-process) vs distributed cache</a></li><li class="l2"><a href="#5-communication-choices">5. Communication Choices</a></li><li class="l3"><a href="#51-synchronous-vs-asynchronous">5.1 Synchronous vs asynchronous</a></li><li class="l3"><a href="#52-rest-vs-grpc-vs-graphql">5.2 REST vs gRPC vs GraphQL</a></li><li class="l3"><a href="#53-polling-vs-long-polling-vs-sse-vs-websockets">5.3 Polling vs long polling vs SSE vs WebSockets</a></li><li class="l3"><a href="#54-message-queue-vs-pubsub-vs-log-stream">5.4 Message queue vs pub/sub vs log stream</a></li><li class="l3"><a href="#55-kafka-vs-rabbitmq">5.5 Kafka vs RabbitMQ</a></li><li class="l3"><a href="#56-orchestration-vs-choreography">5.6 Orchestration vs choreography</a></li><li class="l3"><a href="#57-soap-vs-rest-vs-grpc-vs-asynchronous-messaging">5.7 SOAP vs REST vs gRPC vs asynchronous messaging</a></li><li class="l2"><a href="#6-correctness-under-failure">6. Correctness Under Failure</a></li><li class="l3"><a href="#61-at-least-once--idempotency-vs-exactly-once">6.1 At-least-once + idempotency vs exactly-once</a></li><li class="l3"><a href="#62-2pc-vs-saga">6.2 2PC vs Saga</a></li><li class="l3"><a href="#63-optimistic-vs-pessimistic-concurrency">6.3 Optimistic vs pessimistic concurrency</a></li><li class="l3"><a href="#64-distributed-lock-vs-no-lock">6.4 Distributed lock vs no lock</a></li><li class="l3"><a href="#65-dual-writes-vs-outboxcdc">6.5 Dual writes vs outbox/CDC</a></li><li class="l3"><a href="#66-timeouts-retries--circuit-breakers-together">6.6 Timeouts, retries &amp; circuit breakers together</a></li><li class="l2"><a href="#7-availability-architecture">7. Availability Architecture</a></li><li class="l3"><a href="#71-active-passive-vs-active-active">7.1 Active-passive vs active-active</a></li><li class="l3"><a href="#72-rpo-vs-rto">7.2 RPO vs RTO</a></li><li class="l3"><a href="#73-multi-az-vs-multi-region">7.3 Multi-AZ vs multi-region</a></li><li class="l3"><a href="#74-monolith-vs-microservices">7.4 Monolith vs microservices</a></li><li class="l3"><a href="#75-serverless-vs-containers">7.5 Serverless vs containers</a></li><li class="l2"><a href="#8-identity-ids--time">8. Identity, IDs &amp; Time</a></li><li class="l3"><a href="#81-auto-increment-vs-uuid-vs-snowflake-vs-ulid">8.1 Auto-increment vs UUID vs Snowflake vs ULID</a></li><li class="l3"><a href="#82-offset-vs-cursor-pagination">8.2 Offset vs cursor pagination</a></li><li class="l3"><a href="#83-jwt-vs-server-sessions">8.3 JWT vs server sessions</a></li><li class="l2"><a href="#9-processing-models">9. Processing Models</a></li><li class="l3"><a href="#91-batch-vs-stream-processing">9.1 Batch vs stream processing</a></li><li class="l3"><a href="#92-precompute-vs-compute-on-demand">9.2 Precompute vs compute on demand</a></li><li class="l3"><a href="#93-push-vs-pull-cdn">9.3 Push vs pull CDN</a></li><li class="l3"><a href="#94-l4-vs-l7-load-balancing">9.4 L4 vs L7 load balancing</a></li><li class="l3"><a href="#95-client-side-vs-server-side-load-balancing--discovery">9.5 Client-side vs server-side load balancing / discovery</a></li><li class="l2"><a href="#10-concepts-every-senior-must-explain-clearly-self-test-list">10. Concepts Every Senior Must Explain Clearly (self-test list)</a></li></ul></aside>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/items.js"></script>
+<script src="../../../assets/pages.js"></script>
+<script src="../../../assets/app.js"></script>
+</body></html>

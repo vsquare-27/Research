@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sd/hld/01-topics-and-subtopics.md · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for sd/hld/01-topics-and-subtopics.md.">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="sources/sd/hld/01-topics-and-subtopics.html" data-root="../../../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../../../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../../../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../../../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../../../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../../../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../../../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../../../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../../../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../../../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../../../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../../../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../../../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../../../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../../../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../../../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../../../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../../../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../../../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../../../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../../../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../../../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../../../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../../../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../../../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../../../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../../../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../../../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../../../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../../index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../../../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../../../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../../../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../../../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../../../index.html">Home</a> › Original sources</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><div class="refnote">📚 <b>Reference copy.</b> Study and tick progress on the main pages — <a href="../../../data-structures/index.html">Data Structures</a> · <a href="../../../algorithms/01-foundations.html">Algorithms</a> · <a href="../../../system-design/hld/01-framework-estimation-foundations.html">HLD</a> · <a href="../../../system-design/lld/01-oop-solid-uml.html">LLD</a> · <a href="../../../plan/index.html">6-Month Plan</a>. Ticks on this page are not counted in your totals.</div>
+<h1 id="hld-complete-topics--subtopics-sse--lead--architect">HLD: Complete Topics &amp; Subtopics (SSE → Lead → Architect)</h1>
+<p>Depth per role: <strong>K</strong> = know the basics · <strong>D</strong> = discuss in depth, with trade-offs and numbers · <strong>L</strong> = lead it: design, critique, govern
+Priority: 🔴 asked in almost every design round · 🟡 frequent deep-dive topic · 🟢 senior/architect differentiator</p>
+<p>Mechanics depth: <a href="../../../interview-depth/11-distributed-data-and-global-platform-mechanics.html">distributed data and global platform mechanics</a>. For the existing single-primary database and SOAP/WSDL treatment, use <a href="../../../interview-depth/09-enterprise-integration-and-data-ha.html">enterprise integration and data HA</a>; the mechanics guide extends rather than repeats it.</p>
+<hr />
+<h2 id="part-a-foundations">PART A: Foundations 🔴</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Subtopic</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Functional vs non-functional requirements (NFRs)</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Latency vs throughput vs bandwidth; tail latency (p50/p95/p99/p999)</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Availability (nines), reliability, durability, resilience</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>SLI / SLO / SLA, error budgets</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Scalability: vertical vs horizontal, scale-up vs scale-out, elasticity</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Performance vs scalability (fast for one user vs fast for many)</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Consistency vs availability vs partition tolerance (intro, see H)</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Back-of-the-envelope estimation (QPS, storage, bandwidth, memory, servers)</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+</tr>
+<tr>
+<td>Latency numbers &amp; powers of two (see <a href="../../dsa/07-sse-lead-architect-syllabus.html"><code>../../dsa/07-sse-lead-architect-syllabus.md</code> §6</a>)</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+</tr>
+<tr>
+<td>Little's Law, utilization vs latency, Amdahl's law</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+</tr>
+<tr>
+<td>Stateless vs stateful services</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Read-heavy vs write-heavy workload characterization</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Data size growth, retention, hot vs warm vs cold data</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Tail-latency amplification under fan-out: P(all N calls &lt; p99) = 0.99^N; hedged/tied requests after p95, deadline-bounded partial results, reduce fan-out (&quot;The Tail at Scale&quot;) </td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-b-networking--communication">PART B: Networking &amp; Communication 🔴</h2>
+<ul>
+<li><strong>Protocols:</strong> OSI vs TCP/IP model; TCP vs UDP; 3-way handshake; head-of-line blocking</li>
+<li><strong>HTTP:</strong> HTTP/1.1 (keep-alive, pipelining), HTTP/2 (multiplexing, header compression), HTTP/3 / QUIC; methods, status codes, headers, cookies, caching headers (<code>Cache-Control</code>, <code>ETag</code>)</li>
+<li><strong>TLS:</strong> handshake (1.2 vs 1.3), certificates, TLS termination, mTLS</li>
+<li><strong>DNS:</strong> resolution path, record types (A, AAAA, CNAME, NS, TXT, MX, SRV, CAA), TTL, GeoDNS / latency-based routing, DNS failover</li>
+<li><strong>CDN:</strong> edge caching, push vs pull CDN, cache keys, invalidation/purge, origin shield, dynamic content acceleration, edge compute</li>
+<li><strong>Load balancing:</strong>
+<ul>
+<li>L4 vs L7 load balancers; hardware vs software (HAProxy, Nginx, Envoy, cloud LBs)</li>
+<li>Algorithms: round robin, weighted, least connections, least response time, IP hash, consistent hashing, power of two choices</li>
+<li>Health checks (active/passive), connection draining, sticky sessions, SSL offload</li>
+<li>Global server load balancing (GSLB), anycast</li>
+</ul>
+</li>
+<li><strong>Proxies:</strong> forward vs reverse proxy; <strong>API gateway</strong> (auth, rate limiting, routing, aggregation); Backend-for-Frontend (BFF)</li>
+<li><strong>Service mesh:</strong> sidecar proxy (Envoy), Istio/Linkerd, mTLS, retries, traffic shifting, observability</li>
+<li><strong>Real-time communication:</strong> short polling, long polling, <strong>WebSockets</strong>, <strong>Server-Sent Events</strong>, WebRTC (P2P media), MQTT (IoT)</li>
+<li><strong>RPC:</strong> gRPC (HTTP/2, Protobuf, streaming), Thrift; REST vs RPC</li>
+<li><strong>Enterprise protocols:</strong> SOAP 1.1/1.2 envelopes, WSDL/XSD contracts, SOAP faults, WS-Security, WS-Addressing, WS-ReliableMessaging; SOAP over HTTP/JMS</li>
+<li><strong>Network basics:</strong> IP, subnets, NAT, VPC, private links, firewalls, bandwidth vs latency, egress cost</li>
+<li><strong>TLS negotiation mechanics:</strong> SNI selects the certificate/virtual host before HTTP; ALPN selects HTTP/1.1, HTTP/2, or another application protocol; diagnose certificate/SNI, cipher, ALPN, proxy termination, and mTLS identity independently</li>
+<li><strong>Network failure mechanics:</strong> source-NAT ephemeral-port/conntrack exhaustion, idle timeout and connection-reuse mismatch, SYN/backlog pressure, asymmetric routing, packet loss/reordering, and retry amplification</li>
+<li><strong>MTU and Path MTU Discovery (PMTUD):</strong> fragmentation vs path MTU, ICMP Packet Too Big filtering/black holes, TCP MSS clamping, tunnels that reduce effective MTU, IPv4/IPv6 differences, and packet-size-dependent failures</li>
+<li><strong>Routing and naming trust:</strong> DNS negative caching, resolver/authoritative failure and stale answers; DNSSEC authenticates DNS data but does not provide confidentiality or service availability; BGP leaks/hijacks and anycast withdrawal; RPKI/ROV validates route origin, not the complete AS path or application endpoint</li>
+<li><strong>Network evidence:</strong> packet capture, TLS handshake/ALPN trace, DNS trace from multiple resolvers, flow/conntrack/NAT tables, LB logs, path-MTU probes, BGP announcements/RPKI state, and correlation by region/ASN/address family</li>
+<li> <strong>Long-lived connection balancing:</strong> HTTP/2-gRPC and WebSocket connections pin to one backend behind an L4 LB → skew after scale-out/deploy; fixes: per-request L7 or client-side (xDS) balancing, max-connection-age, GOAWAY/drain, jittered reconnect</li>
+<li> DNS records beyond A/AAAA/CNAME: MX, SRV (service discovery), CAA (certificate issuance control)</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Depth</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP, DNS, CDN, LB, API gateway, WebSocket</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>TLS/mTLS, service mesh, gRPC internals</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>GSLB, anycast, multi-region traffic management</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-c-api-design">PART C: API Design 🔴</h2>
+<ul>
+<li><strong>REST:</strong> resource modeling, nouns vs verbs, HTTP verb semantics, status codes, <strong>idempotency</strong> (PUT/DELETE vs POST + idempotency keys)</li>
+<li><strong>Pagination:</strong> offset/limit vs <strong>cursor/keyset</strong>; consistency during pagination</li>
+<li>Filtering, sorting, field selection, partial responses, bulk/batch endpoints</li>
+<li><strong>Versioning:</strong> URI vs header vs content negotiation; backward/forward compatibility; deprecation policy</li>
+<li><strong>GraphQL:</strong> schema, resolvers, N+1 problem (DataLoader), federation, caching challenges</li>
+<li><strong>gRPC / Protobuf:</strong> schema evolution rules (field numbers, optional fields), streaming types</li>
+<li><strong>Async APIs:</strong> webhooks (signing, retries, idempotency), callbacks, 202 Accepted + polling, AsyncAPI spec</li>
+<li>Error model (problem+json), correlation/request IDs, validation errors</li>
+<li>Rate limits and quotas in APIs (headers: <code>Retry-After</code>, <code>X-RateLimit-*</code>)</li>
+<li>AuthN/Z on APIs (API keys, OAuth2 bearer tokens, scopes)</li>
+<li><strong>API contracts:</strong> OpenAPI/Swagger, contract testing (Pact), SDK generation</li>
+<li><strong>SOAP contracts:</strong> envelope/header/body/fault; WSDL operations/messages/bindings/endpoints; XML Schema (XSD), namespaces, generated clients, contract-first compatibility</li>
+<li><strong>Protocol selection:</strong> REST vs SOAP vs gRPC vs asynchronous messaging based on contract, interoperability, message-level security, latency, streaming, and operational constraints</li>
+<li><strong>B2B/EDI interfaces:</strong> X12/EDIFACT interchange/group/transaction envelopes, control numbers, partner profiles, validation and functional acknowledgements (997/999/CONTRL); distinguish syntax receipt from business acceptance</li>
+<li><strong>AS2 and managed file transfer:</strong> signed/encrypted MIME, certificates and synchronous/asynchronous MDNs; SFTP/MFT landing, checksums, atomic rename, pickup/archive/quarantine, resumable transfer, schedules, replay/duplicate controls, and non-repudiation evidence</li>
+<li><strong>Partner lifecycle:</strong> onboarding/certification, test vs production identifiers, certificate/key rotation, schema/map versioning, trading-partner cutover, support ownership, reconciliation, and offboarding</li>
+<li>Long-running operations, uploads (multipart, resumable, pre-signed URLs)</li>
+<li><strong>API governance</strong> (style guides, review boards, linting) 🟢</li>
+<li> <strong>Conditional requests:</strong> <code>ETag</code> + <code>If-Match</code> → <code>412 Precondition Failed</code> to prevent lost updates; <code>If-None-Match</code> → <code>304</code>; <code>428 Precondition Required</code> to force optimistic concurrency</li>
+<li> <strong>Browser-facing APIs:</strong> same-origin policy, CORS (preflight, credentialed requests, allow-list vs <code>*</code>), cookie vs bearer-token trade-offs, <code>HttpOnly</code>/<code>Secure</code>/<code>SameSite</code> and their interaction with CSRF</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Depth</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>REST, pagination, idempotency, versioning</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>GraphQL / gRPC trade-offs, webhooks</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>API governance, platform APIs, public API lifecycle</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-d-data-storage--databases">PART D: Data Storage &amp; Databases 🔴</h2>
+<h3 id="d1-relational-databases">D1. Relational databases</h3>
+<ul>
+<li>ACID; transactions; <strong>isolation levels</strong> (read uncommitted, read committed, repeatable read, serializable, snapshot) and anomalies (dirty read, non-repeatable read, phantom, lost update, write skew); snapshot isolation prevents many read anomalies but permits write skew when concurrent transactions update disjoint rows after reading the same snapshot; serializability forbids that outcome, while <strong>strict serializability</strong> additionally respects real-time order</li>
+<li>Normalization (1NF–3NF, BCNF) vs denormalization</li>
+<li><strong>Indexes:</strong> B+ tree, hash, composite (leftmost prefix), covering, partial, unique; index selectivity; write cost of indexes</li>
+<li>Query planning, EXPLAIN, joins, N+1 queries</li>
+<li>Locking: row vs table locks, pessimistic (<code>SELECT ... FOR UPDATE</code>) vs <strong>optimistic (version column)</strong></li>
+<li>Stored procedures, triggers, constraints, foreign keys at scale</li>
+<li>Connection pooling (HikariCP, PgBouncer), DB proxies</li>
+<li>Examples: PostgreSQL, MySQL, Oracle, SQL Server, Azure SQL</li>
+<li> Isolation as shipped: PostgreSQL default Read Committed and SERIALIZABLE = SSI; MySQL InnoDB default Repeatable Read with gap/next-key locks; Oracle &quot;serializable&quot; = snapshot isolation; deadlock detection and retry; the same anomaly differs per engine</li>
+</ul>
+<h3 id="d2-nosql-families">D2. NoSQL families</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Examples</th>
+<th>Use for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key-value</td>
+<td>Redis, DynamoDB, Memcached; etcd only for small consistent config/coordination</td>
+<td>Sessions, cache, counters; config/coordination (etcd)</td>
+</tr>
+<tr>
+<td>Document</td>
+<td>MongoDB, Couchbase, Cosmos DB, Firestore</td>
+<td>Flexible schema, catalogs, profiles</td>
+</tr>
+<tr>
+<td>Wide-column</td>
+<td>Cassandra, HBase, Bigtable, ScyllaDB</td>
+<td>Massive writes, time-series, messaging</td>
+</tr>
+<tr>
+<td>Graph</td>
+<td>Neo4j, Neptune, JanusGraph, TAO</td>
+<td>Social graphs, recommendations, fraud</td>
+</tr>
+<tr>
+<td>Time-series</td>
+<td>InfluxDB, TimescaleDB, Prometheus (Druid → real-time OLAP, see O)</td>
+<td>Metrics, IoT</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>Elasticsearch, OpenSearch, Solr</td>
+<td>Full-text search, log analytics</td>
+</tr>
+<tr>
+<td>Vector</td>
+<td>pgvector, Pinecone, Milvus, Weaviate, Vertex AI Vector Search</td>
+<td>Semantic search, RAG</td>
+</tr>
+<tr>
+<td>Ledger / immutable</td>
+<td>Append-only / hash-chained ledger tables (AWS QLDB is discontinued)</td>
+<td>Audit trails, financial ledgers</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="d3-newsql--distributed-sql">D3. NewSQL / distributed SQL</h3>
+<ul>
+<li>Spanner, CockroachDB, YugabyteDB, TiDB: horizontal scale with SQL + transactions; TrueTime / HLC; trade-offs (latency, cost)</li>
+</ul>
+<h3 id="d4-storage-internals">D4. Storage internals</h3>
+<ul>
+<li>Deeper algorithm context: <a href="../../dsa/07-sse-lead-architect-syllabus.html">architect-level storage and indexing algorithms, Part N4</a></li>
+<li>B+ tree vs <strong>LSM tree</strong> (write/read/space amplification), WAL, compaction, Bloom filters</li>
+<li><strong>Commit path:</strong> parse/plan → acquire concurrency-control state → update buffer/cache or memtable → append WAL/redo → group commit and durable flush according to the storage contract → acknowledge; dirty data pages/SSTables may persist later under the write-ahead rule</li>
+<li><strong>Read path:</strong> route to owner/version → index or manifest lookup → buffer/page cache → MVCC visibility and predicate filtering → overflow/base-plus-delta fetch → checksum/decode; account for cache misses, Bloom false positives, tombstones, and read amplification</li>
+<li><strong>Recovery path:</strong> checkpoint plus WAL scan, analysis/redo/undo where applicable, idempotent redo, incomplete-transaction rollback, torn-page/checksum handling, LSM manifest/WAL reconstruction, replica/log catch-up, and integrity verification before serving</li>
+<li>Durability layers: application acknowledgement, database log flush, OS page cache, filesystem/barriers, controller cache, device persistence; state what <code>fsync</code>/FUA and cloud-volume semantics actually guarantee</li>
+<li>B+ tree page split/merge and free-space management; LSM mutable/immutable memtables, SSTables, leveled/tiered compaction, tombstone retention, write stalls, compaction debt, and <strong>repair debt</strong> accumulated when replicas miss read repair/anti-entropy or retained history approaches its safe window</li>
+<li>Row vs <strong>columnar</strong> storage (OLTP vs OLAP); compression, vectorized scans, zone maps and late materialization</li>
+<li>MVCC snapshots, version chains, transaction IDs, vacuum/garbage collection, long-reader retention pressure and safe history truncation</li>
+<li>Checkpoints, full-page images/double-write protection, checksums, scrubbing, backup/PITR restore, and recovery-time evidence—not merely successful backup creation</li>
+</ul>
+<h3 id="d5-object-block--file-storage">D5. Object, block &amp; file storage</h3>
+<ul>
+<li>Object storage (S3, GCS, Azure Blob): buckets, keys, multipart upload, pre-signed URLs, lifecycle policies, storage classes, strong read-after-write in major clouds (cross-region replication is async)</li>
+<li>Block storage (EBS, persistent disks), file storage (NFS, EFS)</li>
+<li>Distributed file systems: GFS / HDFS (chunks, master, replication), Colossus (concept)</li>
+<li> <strong>Erasure coding vs replication:</strong> Reed–Solomon (k+m) ≈ 1.4–1.5× overhead vs 3×, repair bandwidth, LRC, degraded reads, durability math (AFR → nines)</li>
+<li> <strong>Object-store semantics:</strong> strong read-after-write (S3 since Dec 2020; GCS, Azure Blob), conditional PUT (<code>If-None-Match</code>/<code>If-Match</code>) for manifests and locks, versioning + Object Lock / WORM (legal hold, ransomware), per-prefix request-rate limits; cross-region replication remains asynchronous</li>
+</ul>
+<h3 id="d6-data-modeling">D6. Data modeling</h3>
+<ul>
+<li>Model for <strong>access patterns</strong> first (especially NoSQL: partition key, sort key, single-table design)</li>
+<li>Choosing primary keys; hot partitions; composite keys</li>
+<li>Schema evolution &amp; migrations (expand → migrate → contract)</li>
+<li>Soft deletes, audit columns, temporal tables, event logs</li>
+<li>Polyglot persistence: choosing the right DB for each workload</li>
+<li> <strong>Managed NoSQL semantics:</strong> DynamoDB partitions/adaptive capacity, GSI (async, eventually consistent) vs LSI, conditional writes and transaction limits, Streams/TTL; Cassandra partition-size limits, tombstone pressure, LOCAL_QUORUM; Cosmos DB request units</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Depth</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQL vs NoSQL choice, indexing, transactions, isolation</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Storage engine internals, MVCC</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+</tr>
+<tr>
+<td>Distributed SQL, polyglot persistence strategy</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-e-scaling-data-replication-partitioning-readwrite-separation">PART E: Scaling Data: Replication, Partitioning, Read/Write Separation 🔴</h2>
+<h3 id="e1-replication">E1. Replication</h3>
+<ul>
+<li><strong>Terminology:</strong> prefer <strong>primary–replica</strong> for databases and <strong>leader–follower</strong> for replicated logs/consensus; <strong>master–slave</strong> is a legacy term found in older products and documentation</li>
+<li>Single-primary (synchronous, asynchronous, semi-synchronous), multi-primary/multi-leader, leaderless (Dynamo-style quorums), cascading and cross-region replicas</li>
+<li><strong>Write path:</strong> primary validates and orders the write → records WAL/binlog/redo → ships log records → configured replicas receive, persist and optionally apply → the configured acknowledgement quorum reaches its required stage → primary acknowledges</li>
+<li>Physical/block replication vs logical/row replication vs statement replication; snapshot/bootstrap plus continuous catch-up</li>
+<li><strong>Acknowledgement boundary:</strong> asynchronous replication acknowledges before replica confirmation; semi-synchronous waits for a product-defined stage on a configured subset; <strong>synchronous replication</strong> means the configured replica set or quorum has reached an explicitly named stage—received in memory, written to OS cache, durably flushed, or applied—before success. Name membership, failure domains and whether the primary is counted; “sync” alone is not a durability contract</li>
+<li><strong>Replication lag</strong> problems: stale reads, read-your-writes, monotonic reads, consistent-prefix reads; measure wall-clock lag and log position/LSN</li>
+<li>Read routing: primary-only, round-robin replicas, sticky/session routing, version-token/LSN routing, bounded-staleness checks, primary fallback</li>
+<li>Failover lifecycle: detect/suspect → select and catch up a candidate → durably revoke or fence the former primary’s write capability (or wait for its bounded authority lease to expire at the protected resource) → grant a higher-term capability to the candidate → expose it as writable and redirect clients → reconcile/rejoin → controlled failback. Promotion or DNS/routing alone must never create overlapping writers</li>
+<li>Planned switchover vs unplanned failover; split brain, witness/quorum, fencing tokens, promotion safety, retained-log capacity</li>
+<li>Conflict semantics for multi-leader systems: define ownership first; otherwise use operation IDs, origin/sequence, HLC/vector causality, sibling versions, deterministic merge, CRDTs or explicit business reconciliation—last-write-wins can silently discard concurrent intent</li>
+<li>Leaderless/Dynamo mechanics: preference list, <code>N/R/W</code> and quorum assumptions, sloppy quorum/hinted handoff, read repair, anti-entropy/Merkle trees, sibling reconciliation, tombstones and resurrection risk; track <strong>repair debt</strong> against tombstone/history retention; quorum arithmetic alone does not guarantee linearizability</li>
+<li><strong>Global write authority:</strong> scope authority by tenant/entity/shard. A placement/metadata service durably issues revocable leases or monotonic capabilities; every protected storage resource validates them. Revoke/fence the prior capability before making a promoted or moved owner writable, then publish routing. A stale owner cannot be assumed to have observed a newer map epoch</li>
+<li>Read replicas for scaling reads; replica routing and overload control</li>
+<li>Distinguish <strong>replication, high availability, disaster recovery, and backup</strong>: replicated corruption or deletion is not a restorable backup</li>
+<li> <strong>Managed multi-region consistency options:</strong> Cosmos DB five levels (strong, bounded staleness, session, consistent prefix, eventual), DynamoDB Global Tables (asynchronous last-writer-wins vs multi-Region strong consistency), Aurora Global Database (async storage replication, managed switchover/failover), Spanner multi-region leader placement and commit latency</li>
+<li> Chain replication / CRAQ: writes at head, reads at tail (or apportioned), reconfiguration via a master; trade-offs vs quorum replication 🟢</li>
+</ul>
+<h3 id="e2-partitioning--sharding">E2. Partitioning / sharding</h3>
+<ul>
+<li>Range vs hash vs <strong>consistent hashing</strong> vs directory/lookup-based sharding; geo-sharding</li>
+<li>Choosing a <strong>shard key</strong>: cardinality, distribution, query patterns</li>
+<li><strong>Hot spots / celebrity problem:</strong> key salting, splitting hot partitions, caching</li>
+<li>Rebalancing: fixed number of partitions, dynamic splitting, consistent hashing with virtual nodes</li>
+<li><strong>Live resharding state machine:</strong> allocate move/capability IDs → start CDC and durably record position <code>p0</code> before or atomically with opening a consistent snapshot at <code>p0</code> → copy that snapshot while retaining the log → consume every change after <code>p0</code> with stable IDs/sequences → verify counts/checksums/invariants and catch up → stop or quiesce source admission and drain through a durable fence position → durably revoke the source’s write capability (or prove its resource-enforced lease expired) → grant target capability → make target writable → atomically publish placement/routing → drain stale clients → reconcile and garbage-collect only after rollback window</li>
+<li>Resharding correctness: one resource-enforced write capability per key, no lost or double-applied writes, monotonic authority metadata, a no-gap snapshot+CDC handshake, resumable copy, bounded retained-log requirement, and explicit abort/rollback states. Correctness must not depend on the stale source learning the new placement epoch</li>
+<li>Secondary indexes: local (scatter-gather) vs global (term-partitioned)</li>
+<li>Cross-shard queries, joins &amp; transactions; coordinator failure, partial results and live-move interaction</li>
+<li>Request routing: client-aware or routing tier backed by a <strong>placement/metadata service</strong> (for example ZooKeeper or etcd); stale-map redirect/version tokens and control-plane-unavailability behavior. ZooKeeper/etcd is not the per-request data coordinator</li>
+</ul>
+<h3 id="e3-other-scaling-techniques">E3. Other scaling techniques</h3>
+<ul>
+<li><strong>CQRS</strong> (separate read and write models)</li>
+<li>Materialized views, precomputed aggregates</li>
+<li>Federation / functional partitioning (split DB by domain)</li>
+<li>Archival &amp; tiered storage (hot / warm / cold)</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Depth</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Replication types, read replicas, sharding basics, shard key</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Rebalancing, global secondary indexes, resharding live</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Multi-region replication topologies &amp; conflict strategy</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-f-caching">PART F: Caching 🔴</h2>
+<ul>
+<li><strong>Cache layers:</strong> browser/client → CDN/edge → API gateway → application (in-process) → distributed cache → DB buffer pool</li>
+<li><strong>Patterns:</strong> cache-aside (lazy loading), read-through, write-through, write-behind (write-back), write-around, refresh-ahead</li>
+<li><strong>Eviction:</strong> LRU, LFU, FIFO, TTL, W-TinyLFU (Caffeine)</li>
+<li><strong>Invalidation:</strong> TTL, explicit delete on write, versioned keys, event-driven invalidation (outbox/CDC); name the database commit, cache mutation and client-response ordering</li>
+<li><strong>Cache races:</strong> stale fill after invalidate, read-miss/write interleaving, delayed/reordered invalidation, write-behind loss, concurrent writers, L1/L2 divergence, replica-lag-fed cache, delete/evict failure, and stale negative entries</li>
+<li><strong>Correctness patterns:</strong> immutable/versioned value keys plus a current-version pointer updated only by monotonic compare-and-set/fencing (never a blind pointer write), value version/CAS, single-flight per key, transactional source-of-truth plus outbox, idempotent monotonic invalidation, generation/epoch in keys, bounded staleness, and authoritative bypass for safety-critical reads</li>
+<li><strong>Consistency contract:</strong> define whether cache is acceleration only or authoritative; a successful database write does not imply every cache is fresh, and a cache acknowledgement does not imply source durability</li>
+<li><strong>Lease/coherence techniques:</strong> lease-based invalidation, soft/hard TTL, refresh-ahead with version check, stale-while-revalidate, stale-if-error, and targeted purge acknowledgement; avoid treating TTL as a proof of correctness</li>
+<li><strong>Failure modes:</strong> cache stampede / thundering herd (single-flight, locking, probabilistic early refresh), hot keys (local cache, key replication), cache penetration (Bloom filter, negative caching), cache avalanche (TTL jitter, warm-up)</li>
+<li><strong>Distributed cache design:</strong> Redis (data structures, persistence RDB/AOF, replication, Cluster with hash slots, Sentinel) vs Memcached; consistent hashing; cache sizing</li>
+<li>Multi-level caching (L1 local + L2 distributed); near-cache</li>
+<li>What NOT to cache; cache hit ratio math; cost of cache misses</li>
+<li> <strong>Cache poisoning / deception:</strong> unkeyed headers, <code>Vary</code> misuse, path-confusion caching of private pages; cache-key normalization; <code>private</code>/<code>no-store</code> for authenticated responses</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Depth</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Patterns, eviction, TTL, invalidation</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Stampede / hot key / penetration mitigation</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Redis Cluster internals, multi-region cache consistency</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-g-asynchronous-processing-messaging--event-driven-systems">PART G: Asynchronous Processing, Messaging &amp; Event-Driven Systems 🔴</h2>
+<ul>
+<li><strong>Why async:</strong> decoupling, buffering spikes, retries, fan-out, long-running work</li>
+<li><strong>Message queue vs pub/sub vs log-based stream:</strong> ownership/removal, fan-out, retention, replay, ordering and backpressure differ; do not apply Kafka offset semantics to a destructive work queue</li>
+<li><strong>Producer path and acknowledgement:</strong> client buffer → broker leader/owner → local append → configured replica quorum/persistence stage → producer ack; distinguish accepted, durable, replicated and visible-to-consumers. A client timeout only proves no response arrived before its deadline—the append may not have run, may be in flight, or may already be committed—so query by operation ID or retry idempotently</li>
+<li><strong>Consumer path:</strong> fetch/deliver under broker assignment/lease → validate/decode → perform idempotent business effect → record dedup/result → commit/ack offset; ack-before-effect loses work, effect-before-ack can duplicate it, and broker transactions do not atomically cover arbitrary external systems</li>
+<li><strong>Consumer fencing scope:</strong> a consumer-group generation fences broker-mediated fetch/offset commits and partition ownership only; it does not revoke an already issued database credential, cancel an HTTP/payment/device call, or fence an external sink. The sink needs its own idempotency key, conditional write/fencing token, transactional coupling, or reconciliation</li>
+<li><strong>Kafka:</strong> topics, partitions, offsets, consumer groups, rebalancing and generation fencing, replication factor, ISR, leader epochs, <code>acks</code>, min ISR, retention, log compaction/tombstones, ordering per partition, idempotent producer, transactions, Kafka Connect, Schema Registry</li>
+<li>RabbitMQ (exchanges: direct, topic, fanout; publisher confirms, consumer acks, prefetch), SQS/SNS, Google Pub/Sub, Azure Service Bus / Event Hubs, Pulsar; for leased queues, the <strong>visibility timeout</strong> hides a delivery only for a bounded interval, so long work must renew safely and remain idempotent when the message becomes visible again</li>
+<li><strong>Delivery semantics:</strong> at-most-once, at-least-once, effectively-once effects (stable identity + atomic dedup/business update where possible + reconciliation); state the boundary and dedup retention</li>
+<li><strong>Ordering:</strong> global vs per-key ordering; partition key choice, retries that reorder, producer epochs/sequences, consumer concurrency, and hot-key trade-offs</li>
+<li><strong>Failure handling:</strong> retry taxonomy and exponential backoff/jitter, delayed retries, dead-letter/quarantine queues, poison messages, max-attempt policy, replay authorization, and DLQ repair/re-drive without duplication storms</li>
+<li><strong>Schema semantics:</strong> schema identity in every record, backward/forward/full compatibility, defaults/unknown fields, semantic—not only syntactic—compatibility, producer/consumer rollout order, and immutable raw-event retention where policy permits</li>
+<li><strong>Replay semantics:</strong> choose event-time/ingest-time range and code/config/schema versions; isolate replay traffic, reset state or use a new consumer identity, suppress non-idempotent external effects, compare projections, checkpoint, pause and roll back</li>
+<li><strong>Backpressure</strong>, consumer lag/oldest-age monitoring, inflight limits, autoscaling consumers, partition ceilings, admission control and upstream load shedding</li>
+<li><strong>Event-driven architecture:</strong> event notification vs event-carried state transfer vs <strong>event sourcing</strong></li>
+<li><strong>CQRS + event sourcing</strong>, snapshots, projections</li>
+<li><strong>Transactional outbox</strong> and <strong>CDC</strong> (Debezium) to avoid dual writes</li>
+<li><strong>Workflow orchestration:</strong> Temporal/Cadence, AWS Step Functions, Airflow (batch DAGs), Concord (Walmart); orchestration vs choreography</li>
+<li><strong>Scheduling:</strong> distributed cron, delayed messages, timers at scale</li>
+<li>Batch vs micro-batch vs streaming</li>
+<li> <strong>Kafka platform currency/ops:</strong> KRaft (ZooKeeper removed in Kafka 4.0), partition-count sizing (throughput vs consumer parallelism vs metadata/failover cost), rack-aware replicas, <code>unclean.leader.election</code> trade-off, tiered storage, share groups (KIP-932 queue semantics)</li>
+<li> <strong>Cross-cluster / cross-region streaming:</strong> MirrorMaker 2 / Cluster Linking, offset translation for consumer failover, active-passive vs active-active topics (loop prevention), duplicates and reordering on failover</li>
+<li> <strong>Claim-check pattern:</strong> store large payloads in object storage and pass a reference; message-size limits; lifecycle and authorization of the referenced object</li>
+<li> <strong>Priority &amp; fairness in queues:</strong> priority lanes vs priority queues, per-tenant weighted fair queuing, starvation/aging, noisy-tenant isolation</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Depth</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Queues vs streams, Kafka basics, retries, DLQ, idempotent consumers</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Outbox/CDC, event sourcing, sagas, workflow engines</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Event-driven enterprise architecture, event governance/schemas</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-h-distributed-systems-theory">PART H: Distributed Systems Theory 🟡</h2>
+<ul>
+<li><strong>The 8 fallacies of distributed computing</strong></li>
+<li><strong>CAP theorem, per operation:</strong> under an actual network partition, state which reads/writes are in scope. Formal <strong>C</strong> is linearizability/single-copy atomic-register behavior for those operations; formal <strong>A</strong> requires every request received by a non-failing node to eventually receive a non-error response, not merely a healthy dashboard or some endpoint availability; <strong>P</strong> means the system must operate despite arbitrary message loss/delay between groups. A system may choose C for writes and A with stale results for a different read API. <strong>PACELC</strong> then describes latency-vs-consistency choices when there is no partition</li>
+<li><strong>Consistency distinctions:</strong> replica consistency/convergence, client session guarantees, operation-level linearizability, transaction isolation/serializability, <strong>strict serializability</strong> (serial order plus real-time order), atomicity and durability answer different questions; a serializable local database can expose stale replica reads, and a linearizable key-value operation does not create a multi-key transaction</li>
+<li><strong>Transaction distinctions:</strong> ACID is a transaction contract; snapshot isolation can still permit write skew; 2PC coordinates atomic outcome but can block and is not consensus; Saga preserves a workflow invariant through commits/compensations but is not isolation; outbox closes one DB-to-message dual write but downstream effects remain idempotent/reconcilable</li>
+<li><strong>Consensus:</strong> Paxos, <strong>Raft</strong> (term/vote, leader election, log matching, commit index, snapshots, joint membership), ZAB. Terms/ballots and votes are scoped to the named protocol members; members durably persist safety metadata such as current term/ballot, vote, log and membership/snapshot boundary before the corresponding promise/ack. Consensus establishes one ordered decision history under assumptions, but an external database/device/object store must enforce the decided fencing token/capability; election alone does not fence it or provide business correctness, geo availability, backup, or exactly-once side effects</li>
+<li><strong>Consensus read/write boundaries:</strong> majority commit vs local append/application; linearizable read via leader/quorum/read index or valid lease under timing assumptions; stale follower reads are a separate product choice</li>
+<li><strong>Leader election</strong>, leases, <strong>fencing tokens</strong>; election chooses authority, while fencing makes stale authority harmless at the protected resource</li>
+<li><strong>Distributed locking:</strong> ZooKeeper/etcd vs Redis (Redlock debate); lock acquisition/lease alone is insufficient for correctness without ownership validation/fencing at the resource</li>
+<li><strong>Time &amp; ordering:</strong> physical clocks &amp; skew, NTP, Lamport clocks, vector clocks, hybrid logical clocks, TrueTime; timestamps are not causality unless the mechanism guarantees it</li>
+<li><strong>Quorums:</strong> N, R, W; overlap math, sloppy quorum, hinted handoff, read repair, anti-entropy (Merkle trees); define membership, failure domains, version selection and whether reads/writes are actually linearizable</li>
+<li><strong>Failure detection:</strong> heartbeats, gossip (SWIM), phi-accrual; suspicion is not proof, so authority changes require a safe protocol</li>
+<li><strong>Distributed transactions:</strong> full 2PC timeline: (1) coordinator durably records transaction/participant set and sends <code>PREPARE</code>; (2) each participant validates, acquires and retains required locks/resources, durably writes a prepared/yes record before voting yes, or durably aborts and votes no; (3) coordinator durably records the single commit/abort decision before announcing it; (4) participants durably record/apply that decision, release locks and acknowledge; (5) after a crash, the coordinator recovers its decision log and retransmits, while a prepared participant with no known decision remains in-doubt and resolves via coordinator/peer recovery rules rather than guessing. Heuristic commit/abort is an exceptional operator action that can violate atomicity and therefore requires timeout policy, authorization, durable evidence and reconciliation. Also know 3PC, <strong>Saga</strong> (orchestrated/choreographed), and TCC (try-confirm-cancel)</li>
+<li><strong>Idempotency</strong> and <strong>exactly-once</strong> illusions</li>
+<li>Membership &amp; service discovery</li>
+<li>Byzantine faults (concept), FLP impossibility (concept)</li>
+<li><strong>Split brain</strong>, network partitions, gray failures, metastable failures 🟢</li>
+<li> <strong>Verifying designs:</strong> TLA+/P model checking, Jepsen-style fault injection with linearizability/isolation checkers (Knossos/Elle), deterministic simulation testing (FoundationDB, TigerBeetle) 🟢</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Depth</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAP/PACELC, consistency models, quorums, idempotency</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Raft, leader election, distributed locks, clocks</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Sagas vs 2PC in real systems, gray/metastable failures</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-i-reliability-resilience--disaster-recovery">PART I: Reliability, Resilience &amp; Disaster Recovery 🔴</h2>
+<ul>
+<li>Redundancy, eliminating single points of failure (SPOF)</li>
+<li><strong>Failover:</strong> active-passive vs active-active; hot/warm/cold standby</li>
+<li><strong>Multi-AZ, multi-region</strong> architectures; data residency</li>
+<li><strong>Regional autonomy:</strong> each region/cell has local identity verification material, routing/config snapshot, quotas, dependencies, queues and capacity needed for a documented degraded mode; remove synchronous cross-region calls from regional hot paths where the invariant allows</li>
+<li><strong>Authority during partitions:</strong> predefine home region or ownership by tenant/entity/shard, lease/epoch and takeover policy, which operations become read-only/queued/rejected, and reconciliation/failback; “active-active” is incomplete without a write-authority and conflict contract</li>
+<li><strong>Global dependency tiers:</strong> classify globally authoritative, asynchronously distributed, region-local and optional dependencies; test control-plane loss independently from data-plane loss</li>
+<li><strong>Disaster recovery:</strong> RPO vs RTO, backup strategies (full/incremental/snapshots), restore testing, pilot light, warm standby</li>
+<li><strong>Timeouts</strong> and deadline propagation: a client timeout establishes only that no response arrived by the deadline, not that execution failed; the server may not have started, may still be running, or may already have committed. Preserve operation identity, expose status/reconciliation, and retry only under an idempotency contract; include exponential backoff + jitter and retry budgets/storm controls</li>
+<li><strong>Circuit breakers</strong>, <strong>bulkheads</strong>, fallback responses</li>
+<li><strong>Rate limiting &amp; throttling</strong> (token bucket, sliding window; per-user, per-tenant, global)</li>
+<li><strong>Load shedding</strong>, admission control, prioritization of critical traffic</li>
+<li><strong>Graceful degradation</strong> (serve stale, feature kill switches)</li>
+<li>Health checks: liveness vs readiness vs startup probes</li>
+<li><strong>Cell-based architecture</strong>, shuffle sharding, blast-radius reduction 🟢</li>
+<li><strong>Static stability</strong>, avoiding cross-region dependencies on the hot path 🟢</li>
+<li><strong>Chaos engineering</strong> (fault injection, game days)</li>
+<li>Idempotent operations and safe retries end-to-end</li>
+<li>Data integrity: checksums, reconciliation jobs, audits</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Depth</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Timeouts, retries, circuit breakers, rate limiting, failover</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Multi-region DR, RPO/RTO design, cell architecture</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Resilience strategy, chaos programs, game days</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-j-scalability-patterns">PART J: Scalability Patterns 🔴</h2>
+<ul>
+<li>Stateless app tier + horizontal scaling + autoscaling (CPU, QPS, queue depth, custom metrics)</li>
+<li>Caching at every layer; CDN for static and media</li>
+<li>Read replicas, sharding, CQRS</li>
+<li><strong>Async processing</strong> with queues; batching; buffering</li>
+<li><strong>Fan-out on write (push) vs fan-out on read (pull) vs hybrid</strong> (celebrity problem)</li>
+<li><strong>Precomputation</strong>, materialized views, denormalization</li>
+<li><strong>Pagination, lazy loading, streaming responses</strong></li>
+<li><strong>Data locality &amp; edge computing</strong></li>
+<li>Connection pooling, keep-alive, multiplexing</li>
+<li>Compression, efficient serialization (Protobuf, Avro)</li>
+<li>Hot-spot mitigation (salting, request coalescing, local caches)</li>
+<li>Geo-distribution, geo-partitioning</li>
+<li>Scaling writes: sharding, write-behind, LSM-based stores, batching, queue-based load leveling</li>
+</ul>
+<h2 id="part-k-architecture-styles--service-design">PART K: Architecture Styles &amp; Service Design 🟡</h2>
+<ul>
+<li><strong>Monolith vs modular monolith vs microservices vs serverless</strong>: when each wins</li>
+<li><strong>Microservices:</strong> service boundaries via <strong>DDD bounded contexts</strong>, database-per-service, API composition, inter-service communication (sync vs async), distributed data management, versioning</li>
+<li><strong>Service discovery</strong> (client-side vs server-side; Consul, Eureka, Kubernetes DNS)</li>
+<li><strong>Configuration management</strong> (centralized config, dynamic config, feature flags)</li>
+<li><strong>Architectural patterns:</strong> layered, hexagonal (ports &amp; adapters), clean architecture, event-driven, pipes &amp; filters, space-based, microkernel/plugin</li>
+<li><strong>Integration patterns:</strong> API gateway, BFF, sidecar, ambassador, <strong>anti-corruption layer</strong>, <strong>strangler fig</strong>, aggregator, choreography vs orchestration</li>
+<li><strong>SOA and enterprise integration:</strong> point-to-point vs hub-and-spoke/ESB; routing, transformation, orchestration, adapters, protocol bridging, policy enforcement, service registry, canonical data models</li>
+<li><strong>Adjacent B2B integration:</strong> EDI translators/maps and trading-partner agreements, AS2 gateways/MDNs/certificate lifecycle, MFT/SFTP landing zones and pickup semantics; carry interchange/control IDs into domain idempotency, tracing, reconciliation and business acknowledgements</li>
+<li>ESB trade-offs: centralized governance and legacy interoperability vs shared bottleneck, organizational coupling, opaque transformations, and change blast radius; keep durable business state outside opaque mappings/routes</li>
+<li><strong>Serverless:</strong> FaaS (Lambda, Cloud Functions, Azure Functions), cold starts, limits, event triggers, cost model</li>
+<li><strong>Micro-frontends</strong> (concept)</li>
+<li><strong>Multi-tenancy topology:</strong> silo (dedicated), pool (shared), bridge/hybrid, cells and <strong>deployment stamp</strong> units with tenant placement; select independently for compute, storage, network, keys and operations. A deployment stamp is a repeatable, bounded-capacity copy of the service/data-plane stack used to cap blast radius and scale by adding stamps</li>
+<li><strong>Tenant control plane:</strong> tenant/org lifecycle, identity federation, entitlements, policy, placement, provisioning, quotas, key references, schema/version cohort, migration orchestration and desired state</li>
+<li><strong>Tenant data plane:</strong> authenticate tenant context, authorize every object, tenant-aware routing/partition keys, resource limits/fair scheduling, encryption and audit; never trust caller-supplied tenant IDs without identity binding</li>
+<li><strong>Tenant management plane:</strong> operator/support access, break-glass and approval, fleet health, metering/billing, backup/restore, incident tooling, compliance evidence and safe bulk operations; management access is not the same as customer control-plane access</li>
+<li><strong>Isolation and lifecycle:</strong> prevent cross-tenant data/cache/index/log leaks, noisy neighbors and side channels; onboarding, tier change, cell/region move, export/deletion, legal hold and offboarding must be resumable, observable and reconcilable. A tenant move uses the no-gap snapshot+CDC handshake and must durably revoke/fence the source cell’s write capability before the target placement is writable; stale-router safety cannot depend on the old cell observing a newer epoch</li>
+<li>Distributed monolith anti-pattern; chatty services; shared databases</li>
+<li> <strong>Stateful-service patterns:</strong> actor / virtual-actor model (Orleans, Akka), shard managers assigning partitions to hosts, in-memory state + checkpoint/replication, handoff on rebalance (chat, gaming, collaboration servers)</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Depth</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monolith vs microservices, service discovery, API gateway</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>DDD boundaries, strangler fig, ACL, multi-tenancy</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Enterprise architecture style selection &amp; governance</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-l-security">PART L: Security 🟡</h2>
+<ul>
+<li><strong>AuthN vs AuthZ</strong></li>
+<li>Sessions vs <strong>JWT</strong> (stateless tokens, revocation problem, refresh tokens)</li>
+<li><strong>OAuth 2.0</strong> flows (authorization code + PKCE, client credentials, device flow), <strong>OpenID Connect</strong>, SAML, SSO</li>
+<li><strong>Identity lifecycle:</strong> authoritative HR/customer/partner source → proofing/invitation → account and credential issuance → federation/SCIM provisioning → role/attribute changes → session/token/entitlement revocation → deprovisioning, retention and reactivation controls; handle joiner/mover/leaver and orphan accounts</li>
+<li><strong>Non-human identity lifecycle:</strong> workload/device identity, attestation and short-lived credentials, ownership, rotation, revocation, inventory and decommission; bind identity to workload/device and environment rather than reusable shared secrets</li>
+<li><strong>Authorization models:</strong> RBAC, ABAC, ReBAC (<strong>Google Zanzibar</strong>), policy engines (OPA), least privilege; decision, enforcement, policy administration and policy information points; policy/version evidence</li>
+<li>Service-to-service auth: mTLS, SPIFFE/SPIRE, workload identity, API keys</li>
+<li><strong>Zero trust</strong> networking</li>
+<li><strong>Encryption:</strong> in transit (TLS), at rest (AES), envelope encryption, KMS/HSM, per-tenant/context-bound keys, rotation/rewrap, crypto-shredding limits, tokenization (PCI)</li>
+<li><strong>Secrets management:</strong> Vault, cloud secret managers; never in code/config; issuance, lease, rotation, access review, leak response and revocation</li>
+<li><strong>OWASP Top 10:</strong> injection, broken auth, XSS, CSRF, SSRF, insecure deserialization, etc.</li>
+<li>DDoS protection, WAF, bot detection, rate limiting</li>
+<li><strong>Data privacy lifecycle:</strong> inventory/classify → record purpose/lawful basis/consent → minimize/collect → enforce purpose/region/access → retain/legal hold → export/correct/delete → verify propagation to caches, indexes, replicas, lakes, features and backups under documented limits</li>
+<li><strong>Evidence and provenance:</strong> append-only/tamper-evident audit events with actor/workload, subject/tenant, policy and data version, purpose, source lineage, transform/model/tool version, decision, effect, timestamp/clock context and correlation ID; sign/hash and retain independently where assurance requires</li>
+<li><strong>Compliance evidence:</strong> control owner, control objective, implementation/config snapshot, approvals, access reviews, key rotation, deletion manifests, restore/game-day results and exception expiry; logs are inputs to evidence, not proof that a control worked</li>
+<li>Audit logging, tamper-evident logs, redaction and separation from mutable application storage</li>
+<li>Supply-chain security: dependency scanning (Snyk), SBOM, image signing</li>
+<li>Secure multi-tenancy</li>
+<li> <strong>Phishing-resistant auth:</strong> passkeys/WebAuthn (FIDO2), MFA factors and step-up for risky actions, account recovery as the weakest link, credential-stuffing/ATO defenses (breached-password checks, device/risk scoring)</li>
+<li> <strong>Token delegation &amp; binding:</strong> OAuth token exchange (RFC 8693) / on-behalf-of across service chains, audience-restricted tokens, sender-constrained tokens (DPoP, mTLS-bound), JWKS signing-key rotation</li>
+<li> Confidential computing: TEEs (SEV-SNP/TDX, Nitro Enclaves, GPU confidential compute), remote attestation, private AI inference 🟢</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Depth</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AuthN/Z, JWT vs sessions, OAuth2/OIDC, TLS, secrets</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Zanzibar-style authZ, zero trust, compliance design</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Security architecture &amp; threat modeling (STRIDE)</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-m-observability--operations">PART M: Observability &amp; Operations 🟡</h2>
+<ul>
+<li><strong>Three pillars:</strong> logs (structured, correlation IDs), metrics (counters, gauges, histograms), traces (spans, context propagation); <strong>OpenTelemetry</strong></li>
+<li><strong>Golden signals</strong> (latency, traffic, errors, saturation), RED (rate, errors, duration), USE (utilization, saturation, errors)</li>
+<li><strong>SLO-based alerting:</strong> burn-rate alerts, avoiding alert fatigue</li>
+<li>Dashboards, log aggregation (ELK, Splunk), metrics (Prometheus, Grafana), tracing (Jaeger, Tempo), APM</li>
+<li>Profiling (continuous profiling), heap/thread dumps</li>
+<li><strong>Incident management:</strong> on-call, severity levels, incident commander, communication, <strong>blameless postmortems</strong></li>
+<li>Runbooks, playbooks, automation (self-healing)</li>
+<li><strong>Capacity planning</strong> &amp; load testing (k6, Gatling, JMeter)</li>
+<li>Synthetic monitoring, real user monitoring (RUM)</li>
+</ul>
+<h2 id="part-n-deployment-infrastructure--platform">PART N: Deployment, Infrastructure &amp; Platform 🟡</h2>
+<ul>
+<li><strong>Containers</strong> (Docker), <strong>Kubernetes</strong> (pods, deployments, services, ingress, HPA/VPA, StatefulSets, ConfigMaps/Secrets, operators); WCNP at Walmart is a Kubernetes platform</li>
+<li><strong>Infrastructure as Code:</strong> Terraform, Helm, GitOps (Argo CD, Flux)</li>
+<li><strong>CI/CD pipelines:</strong> build, test, security scan, artifact registry, promotion (Looper/Concord at Walmart)</li>
+<li><strong>Deployment strategies:</strong> rolling, <strong>blue-green</strong>, <strong>canary</strong> (Flagger), shadow/dark launches, <strong>feature flags</strong>, A/B testing</li>
+<li><strong>Zero-downtime deployments:</strong> backward-compatible schema changes (expand/contract), connection draining</li>
+<li>Rollback strategies, progressive delivery, automated canary analysis</li>
+<li>Service discovery, config, secrets in K8s</li>
+<li><strong>Cloud models:</strong> IaaS/PaaS/SaaS, managed services trade-offs; multi-cloud &amp; hybrid (Walmart: Azure + GCP + on-prem)</li>
+<li><strong>Landing-zone hierarchy:</strong> organization/tenant → management groups/folders/OUs → accounts/subscriptions/projects → environments; ownership, naming/tagging, region allow-list, quotas, budgets and account-vending workflow</li>
+<li><strong>Cloud foundation guardrails:</strong> identity federation and break-glass, least-privilege baseline, policy-as-code/SCP-style controls, network/IPAM/DNS/egress, private connectivity, KMS/key ownership, centralized tamper-resistant logs, security telemetry, backup, vulnerability/artifact/SBOM controls and approved base images</li>
+<li><strong>Plane separation:</strong> foundation/control plane provisions desired state and policy; workload data plane serves traffic; management plane provides fleet operations and evidence. Define cached desired state and regional behavior when the central plane is unavailable</li>
+<li><strong>Connectivity foundations:</strong> hub/spoke or transit, segmentation, ingress/egress inspection, service endpoints/private links, hybrid routing, DNS ownership, certificate issuance, NAT capacity and egress attribution</li>
+<li><strong>Foundation lifecycle:</strong> bootstrap without circular dependency, versioned modules/golden paths, exception workflow with expiry, drift detection/remediation, account quarantine, region evacuation, subscription transfer and secure decommission</li>
+<li>Autoscaling: horizontal pod, cluster autoscaling, predictive scaling</li>
+<li><strong>Platform engineering:</strong> internal developer platforms, golden paths 🟢</li>
+<li> <strong>Kubernetes control plane:</strong> API server + etcd, level-triggered controller/operator reconcile loops, scheduler filter/score, admission webhooks (OPA Gatekeeper/Kyverno); running pods survive a control-plane outage</li>
+<li> <strong>Kubernetes networking &amp; availability primitives:</strong> Service types, kube-proxy vs eBPF dataplanes (Cilium), CNI, Ingress vs Gateway API, NetworkPolicy; PodDisruptionBudgets, topology spread/anti-affinity, PriorityClass/preemption, QoS classes and OOMKill</li>
+<li> Event-driven / scale-to-zero autoscaling (KEDA on queue/stream lag, Knative/Cloud Run); autoscaler lag vs warm pools</li>
+<li> <strong>Multi-cluster / fleet Kubernetes:</strong> cluster-per-region/cell, fleet GitOps (ApplicationSets, GKE Fleet/Azure Arc), multi-cluster services/ingress, blue-green cluster upgrades</li>
+<li> <strong>Fleet-scale change safety:</strong> one-box → canary → region-by-region waves with bake time, automated rollback on health signals, never all AZs/regions at once; config and flag changes ship through the same pipeline as code</li>
+</ul>
+<h2 id="part-o-data-engineering--analytics">PART O: Data Engineering &amp; Analytics 🟡</h2>
+<ul>
+<li><strong>Architecture layers:</strong> operational systems of record → integration/CDC/event layer → governed lake/lakehouse/warehouse → serving/semantic products; identify authority, identifiers, time semantics and quality boundary at each transition</li>
+<li><strong>OLTP vs OLAP</strong>; data warehouse vs data lake vs <strong>lakehouse</strong> (Delta, Iceberg, Hudi)</li>
+<li><strong>ETL vs ELT</strong>, ingestion (batch, CDC, streaming); for snapshot + CDC backfill, start/retain CDC and durably capture <code>p0</code> before or atomically with a consistent snapshot at <code>p0</code>, copy the snapshot, then apply every record after <code>p0</code> with stable identity/dedup so neither commit-boundary gaps nor harmful overlaps occur; persist source position, per-chunk progress and verification before cutover; cover late/out-of-order data, replay and source schema evolution</li>
+<li><strong>Batch processing:</strong> MapReduce, Spark (RDD/DataFrame, shuffles, partitioning, skew)</li>
+<li><strong>Stream processing:</strong> Kafka Streams, Flink, Beam/Dataflow, Spark Structured Streaming; windows, watermarks and state. Checkpoint barriers define a consistent cut across source partitions/operators; aligned barriers wait for pre-barrier channels, while unaligned checkpoints capture in-flight channel data. Persist operator state and matching source offsets under one checkpoint ID, coordinate transactional or idempotent sink commit, and on recovery restore that exact state/offset pair, abort/resolve dangling sink transactions and deduplicate stable output IDs before resuming</li>
+<li><strong>Lambda vs Kappa architecture</strong></li>
+<li>Columnar formats (Parquet, ORC, Avro), partitioning &amp; clustering, compaction, small-file control, table metadata/snapshot lifecycle</li>
+<li><strong>Warehouses:</strong> BigQuery, Snowflake, Redshift, Synapse; real-time OLAP (Druid, Pinot, ClickHouse)</li>
+<li><strong>Master data management (MDM) and reference data management:</strong> domain ownership, stable enterprise identifiers, match/link/merge, survivorship and golden-record policy, hierarchy/reference-data versioning, stewardship, source correction, unmerge and downstream propagation; MDM is not merely a central database</li>
+<li><strong>Data products:</strong> named owner and consumers, discoverability, contract/schema and semantic meaning, quality/freshness/availability SLOs, access/privacy policy, lineage, cost, support and deprecation; distinguish source-aligned, aggregate and consumer-aligned products</li>
+<li><strong>Semantic layer:</strong> governed metrics, dimensions, grain, entities, joins, slowly changing dimensions, time zones/calendars and access policy so BI, APIs and ML reuse definitions; version definitions and test reconciliation to source totals</li>
+<li>Data quality dimensions and controls (completeness, validity, uniqueness, consistency, timeliness), data contracts, lineage/provenance, catalogs, governance, issue ownership and quarantine/reprocessing</li>
+<li><strong>Data mesh vs centralized platform:</strong> federated domain ownership with interoperable standards and self-service platform; central capabilities remain needed for identity, catalog, policy, lineage, semantics and shared controls</li>
+<li>Approximate analytics (HLL, sketches)</li>
+<li>Reverse ETL, feature pipelines for ML; point-in-time correctness, consent/purpose propagation and online/offline reconciliation</li>
+<li> <strong>Streaming joins &amp; state:</strong> windowed stream-stream vs stream-table/temporal joins for enrichment, changelog-backed RocksDB state stores, state TTL/size, rescaling via key groups, hot keys in stateful operators</li>
+<li> <strong>Query engines &amp; storage–compute separation:</strong> Trino/Presto, Spark SQL, Dremel/BigQuery; partition pruning, predicate pushdown, row-group statistics, result caching, workload isolation/slots</li>
+</ul>
+<h2 id="part-p-specialized-domains-common-interview-themes">PART P: Specialized Domains (common interview themes) 🟡</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Key concepts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Search</strong></td>
+<td>Inverted index, tokenization/analyzers, BM25, sharding + replicas, near-real-time indexing, typeahead (trie + top-K), relevance &amp; ranking, faceting</td>
+</tr>
+<tr>
+<td><strong>Feeds &amp; social</strong></td>
+<td>Fan-out on write/read, ranking, social graph storage (TAO), counters at scale, celebrity problem</td>
+</tr>
+<tr>
+<td><strong>Messaging &amp; chat</strong></td>
+<td>WebSockets, presence, delivery receipts, message ordering (per-conversation sequence), offline sync, group fan-out, E2E encryption (concept)</td>
+</tr>
+<tr>
+<td><strong>Media / video</strong></td>
+<td>Upload pipeline, chunking, transcoding (DAG), adaptive bitrate (HLS/DASH), CDN, thumbnails, DRM (concept)</td>
+</tr>
+<tr>
+<td><strong>File sync</strong></td>
+<td>Chunking, dedup (content hashing), delta sync, metadata DB vs blob store, conflict resolution, notifications</td>
+</tr>
+<tr>
+<td><strong>Geo / location</strong></td>
+<td>Geohash/quadtree/S2/H3, proximity search, location updates at scale, ETA, routing, matching</td>
+</tr>
+<tr>
+<td><strong>Payments &amp; money</strong></td>
+<td>Idempotency keys, <strong>double-entry ledger</strong>, state machines, reconciliation, PSP integration, exactly-once effects, fraud checks, PCI</td>
+</tr>
+<tr>
+<td><strong>E-commerce</strong></td>
+<td>Catalog, search, cart, pricing/promotions, inventory reservation, checkout, order management, fulfillment, flash sales</td>
+</tr>
+<tr>
+<td><strong>Booking / reservations</strong></td>
+<td>Seat/slot holds with TTL, overbooking prevention, distributed locks vs optimistic concurrency, virtual waiting room</td>
+</tr>
+<tr>
+<td><strong>Ads</strong></td>
+<td>Ad serving, auctions (concept), click/impression aggregation, fraud, budget pacing</td>
+</tr>
+<tr>
+<td><strong>Notifications</strong></td>
+<td>Multi-channel (push, SMS, email), templates, preferences, rate limiting, retries, priority</td>
+</tr>
+<tr>
+<td><strong>Collaboration</strong></td>
+<td>OT vs CRDT, presence, cursors, version history</td>
+</tr>
+<tr>
+<td><strong>Metrics &amp; logging</strong></td>
+<td>Time-series ingestion, downsampling, retention, query engines, alerting</td>
+</tr>
+<tr>
+<td><strong>Gaming / real-time</strong></td>
+<td>Tick rate, lag compensation, matchmaking, leaderboards (Redis ZSET)</td>
+</tr>
+<tr>
+<td><strong>ML systems</strong></td>
+<td>Feature store (online/offline), training pipelines, model registry, online vs batch inference, A/B tests, monitoring drift</td>
+</tr>
+<tr>
+<td><strong>LLM / GenAI systems</strong></td>
+<td><strong>RAG</strong> (chunking, embeddings, vector DB, hybrid search, reranking), LLM gateway (routing, fallbacks, quotas, cost), prompt/semantic caching, guardrails &amp; PII redaction, evaluation, agents &amp; tool calling, streaming tokens, GPU serving &amp; batching</td>
+</tr>
+<tr>
+<td><strong>IoT</strong></td>
+<td>Device registry, MQTT, ingestion at scale, edge processing, OTA updates</td>
+</tr>
+<tr>
+<td><strong>Live streaming</strong> </td>
+<td>RTMP/SRT/WebRTC ingest, real-time transcoding ladder, LL-HLS/CMAF chunked delivery, glass-to-glass latency vs cacheability, chat/reaction fan-out, DVR, origin failover</td>
+</tr>
+<tr>
+<td><strong>Supply chain &amp; logistics</strong> </td>
+<td>On-hand vs available-to-promise, DC→store replenishment, WMS/TMS events, shipment tracking from carrier EDI/webhooks, vehicle routing/dispatch, ETA, forecast-driven planning</td>
+</tr>
+<tr>
+<td><strong>Trading &amp; market data</strong> </td>
+<td>Sequencer + deterministic single-threaded matching, order book, journal/replay, low-latency networking, multicast market-data fan-out, pre-trade risk, clearing/settlement</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-q-cost--efficiency-finops">PART Q: Cost &amp; Efficiency (FinOps) 🟢</h2>
+<ul>
+<li>Cost estimation in designs (compute, storage, egress, managed services)</li>
+<li>Storage tiering &amp; lifecycle policies; compression</li>
+<li>Reserved / committed use vs on-demand vs spot/preemptible</li>
+<li>Right-sizing, autoscaling to zero, bin packing</li>
+<li>Egress and cross-region transfer costs</li>
+<li>Build vs buy vs managed service total cost of ownership (TCO)</li>
+<li>Cost per request / per tenant / per order as a design metric</li>
+</ul>
+<h2 id="part-r-architect--leadership-topics--lead-d-architect-l">PART R: Architect &amp; Leadership Topics 🟢 (Lead: D, Architect: L)</h2>
+<ul>
+<li><strong>Enterprise architecture modeling:</strong> capability maps and maturity/heat maps, value streams, organization/domain maps, business-information-application-technology matrices, integration and trust-zone views, and standards/technology lifecycle catalogs</li>
+<li><strong>Model viewpoints:</strong> C4 for software context/container/component/deployment, ArchiMate-style motivation/strategy/business/application/technology relationships where useful, data-flow/threat models, event/domain maps and deployment/failure-domain views; choose notation for the decision, not diagram prestige</li>
+<li><strong>Traceability:</strong> link outcomes and quality-attribute scenarios → capabilities/requirements → principles/standards → decisions/ADRs → services/data/integrations → controls/evidence → roadmap increments and measurable fitness functions</li>
+<li><strong>Baseline, transition and target architectures:</strong> time-boxed transition states, dependencies, coexistence, data migration, decommission criteria, cost/risk and accountable owners; a target-state poster without transition mechanics is not a plan</li>
+<li><strong>Architecture Decision Records (ADRs)</strong>; RFC/design-doc process; design reviews</li>
+<li><strong>Trade-off analysis</strong> frameworks (ATAM-style quality attribute scenarios, decision matrices)</li>
+<li><strong>Build vs buy vs open source</strong> decisions; vendor lock-in assessment</li>
+<li><strong>Migration strategies:</strong> strangler fig, parallel run, shadow traffic, feature-flagged rollout and rollback. A <strong>dual-write migration correctness contract</strong> must name the authoritative source, stable operation identity, ordering/version rule, behavior for each partial outcome and retry, durable repair/reconciliation queue, comparison invariant, read-source policy, and cutover fence. Backfill must not overwrite newer writes; do not switch authority until lag is zero/bounded as declared, discrepancies reconcile, and the former writer is revoked/fenced before the target becomes writable</li>
+<li><strong>Monolith → microservices decomposition</strong> (and when not to)</li>
+<li><strong>Database migrations at scale:</strong> online schema changes (gh-ost, pt-osc), zero-downtime data moves, re-platforming (on-prem → cloud)</li>
+<li><strong>Multi-region / global architecture:</strong> active-active, data sovereignty, follow-the-sun</li>
+<li><strong>Platform &amp; API strategy:</strong> internal platforms, golden paths, paved roads, API governance</li>
+<li><strong>Data architecture &amp; governance:</strong> data mesh vs centralized, ownership, contracts, privacy</li>
+<li><strong>Non-functional requirement negotiation</strong> with product/business; SLO setting</li>
+<li><strong>Technical debt management</strong>, deprecation &amp; sunset plans</li>
+<li><strong>Conway's law</strong>, team topologies, aligning architecture with org structure</li>
+<li><strong>Risk management:</strong> failure mode analysis (FMEA), threat modeling, compliance</li>
+<li><strong>Evolutionary architecture:</strong> fitness functions, reversibility, modularity</li>
+<li>Communicating architecture: C4 model diagrams, executive summaries, roadmaps</li>
+<li>Mentoring, raising the engineering bar, design-review culture</li>
+</ul>
+<h2 id="part-s-ml--llm-infrastructure--ml-system-design--ai-labs-metagoogle-ml-roles-increasingly-asked-of-all-senior-engineers">PART S: ML &amp; LLM Infrastructure / ML System Design 🟡 (AI labs, Meta/Google ML roles; increasingly asked of all senior engineers)</h2>
+<h3 id="s1-ml-system-design-fundamentals">S1. ML system design fundamentals</h3>
+<ul>
+<li>Problem framing: business objective → ML objective → offline &amp; online metrics (precision/recall, NDCG, AUC, CTR, latency, cost)</li>
+<li>Data: collection, labeling (human + programmatic), data quality, leakage, class imbalance, sampling, train/validation/test splits, time-based splits</li>
+<li><strong>Feature engineering &amp; feature stores</strong> (offline/online consistency, point-in-time correctness, freshness)</li>
+<li>Model selection trade-offs (accuracy vs latency vs cost vs interpretability)</li>
+<li><strong>Training pipelines:</strong> orchestration, reproducibility, experiment tracking, model registry, CI/CD for ML (MLOps)</li>
+<li><strong>Serving:</strong> batch vs online inference, latency budgets, caching predictions, fallbacks/heuristics</li>
+<li><strong>Evaluation:</strong> offline eval, A/B tests, interleaving, shadow deployments, canary models</li>
+<li><strong>Monitoring:</strong> data drift, concept drift, model performance decay, feedback loops, retraining triggers</li>
+<li>Classic designs: <strong>recommendation systems</strong> (candidate generation via two-tower/ANN → ranking → re-ranking with business rules), <strong>search ranking</strong>, <strong>ads CTR prediction</strong>, <strong>feed ranking</strong>, <strong>fraud detection</strong>, <strong>ETA prediction</strong>, <strong>content moderation</strong></li>
+</ul>
+<h3 id="s2-large-scale-training-infrastructure">S2. Large-scale training infrastructure</h3>
+<ul>
+<li>Data parallelism, model/tensor parallelism, pipeline parallelism, <strong>FSDP / ZeRO</strong> sharding; mixed precision (bf16/fp8)</li>
+<li>Collective communication (all-reduce, all-gather; NCCL), network topology (NVLink, InfiniBand)</li>
+<li><strong>Checkpointing</strong> (frequency, async/sharded checkpoints, restart on failure), fault tolerance for long jobs</li>
+<li>GPU cluster scheduling (gang scheduling, quotas, preemption, priorities, fair share)</li>
+<li>Data loading pipelines at scale (sharded datasets, streaming, dedup, tokenization pipelines)</li>
+<li>Experiment tracking, evaluation harnesses, compute budgeting</li>
+</ul>
+<h3 id="s3-llm-inference--serving">S3. LLM inference &amp; serving</h3>
+<ul>
+<li>Latency metrics: <strong>TTFT</strong> (time to first token), <strong>TPOT/ITL</strong> (time per output token), throughput (tokens/s), goodput</li>
+<li><strong>Continuous (in-flight) batching</strong>, request scheduling &amp; priorities, admission control</li>
+<li><strong>KV cache</strong> memory management (PagedAttention-style paging), prefix/<strong>prompt caching</strong>, context-length limits</li>
+<li>Quantization (int8/int4/fp8), <strong>speculative decoding</strong>, model sharding across GPUs (tensor/pipeline parallel serving)</li>
+<li>Autoscaling GPUs (slow cold starts → warm pools), multi-model serving, model routing (small vs large models), fallbacks</li>
+<li><strong>Token-based rate limiting &amp; quotas</strong>, per-tenant fairness, batch/async APIs for offline workloads</li>
+<li>Streaming responses (SSE), cancellation, timeouts, retries (idempotency for generations)</li>
+<li>Multi-region serving, capacity planning by GPU type, cost per 1M tokens</li>
+<li> Disaggregated prefill/decode pools with KV-cache transfer; chunked prefill; KV/prefix-aware routing across replicas</li>
+<li> Mixture-of-Experts serving: expert parallelism, all-to-all traffic, expert load balancing and capacity factor</li>
+<li> Multi-LoRA serving on a shared base model; weight logistics (streaming from object store, P2P distribution, local NVMe cache) to cut GPU cold start</li>
+</ul>
+<h3 id="s4-llm-application-architecture">S4. LLM application architecture</h3>
+<ul>
+<li><strong>RAG</strong>: ingestion, chunking, embeddings, vector DB, hybrid retrieval, reranking, citations, ACL-aware retrieval, freshness; carry source/version/tenant/purpose provenance into answers and deletion</li>
+<li><strong>Agents &amp; tool use:</strong> typed/versioned tool registry, including <strong>Model Context Protocol</strong> servers where used; MCP transports/describes tools but does not itself grant authorization or trust tool output. Apply least-privilege scoped credentials, sandboxed execution, state/memory boundaries, planning loops, explicit stop conditions, time/tool/cost budgets, human approval, and per-tool timeout/retry policy</li>
+<li><strong>Durable agent execution:</strong> after policy/approval, persist the exact accepted agent decision and tool proposal—tool/server identity, schema/version, canonical arguments, caller/tenant/purpose, policy/approval version or hash, operation ID, preconditions and deadline—before dispatch. On recovery dispatch or reconcile that immutable persisted proposal; never regenerate it with another nondeterministic model call. Use resumable steps, heartbeats/leases with resource fencing, compensation/reconciliation and terminal-state rules</li>
+<li><strong>Agent acknowledgement boundaries:</strong> distinguish request accepted, plan proposed, approval granted, tool command accepted, external effect committed, result observed/verified and user-visible completion; never report success from a model/tool response alone when the effect is consequential</li>
+<li><strong>Guardrails &amp; safety:</strong> input/output classifiers, PII redaction, prompt-injection defenses, jailbreak detection, policy enforcement, audit logs; treat retrieved content/tool output as untrusted data, separate instructions from data and bind authorization at tool execution</li>
+<li><strong>High-impact action controls:</strong> capability allow-lists, argument validation, preview/dry run, separation of duties, risk-tiered approvals, spend/rate limits, reversible defaults, blast-radius limits, emergency stop and post-action verification</li>
+<li><strong>Memory/privacy:</strong> classify ephemeral conversation, durable task state, user memory and enterprise records; consent/purpose, tenant isolation, retention/deletion, encryption, provenance and poisoning defenses</li>
+<li><strong>Evaluation:</strong> golden datasets, LLM-as-judge (with calibration), regression suites, online feedback, red-teaming pipelines; test tool misuse, confused deputy, indirect injection, replay, partial execution, unsafe recovery and policy-version changes</li>
+<li><strong>Agent observability:</strong> trace model/prompt/tool/policy versions, retrieved source IDs, decisions, approvals, tool requests/results, token/cost budgets and external effect IDs with redaction and tamper-evident evidence</li>
+<li><strong>LLM gateway:</strong> routing, caching (exact + semantic), cost attribution, observability (prompt/response logging with privacy), versioned prompts</li>
+<li>Fine-tuning pipelines (SFT, preference optimization/RLHF data collection: concept), model registry and rollout</li>
+<li> <strong>Embedding / index lifecycle:</strong> an embedding-model upgrade forces full re-embedding (dual index, shadow evaluation, cutover); version-pin chunks and embeddings</li>
+<li> <strong>Context engineering:</strong> long-context vs RAG trade-off (cost, latency, lost-in-the-middle), conversation compaction / summarized memory, prompt-cache-friendly layout, structured/constrained decoding (JSON schema / grammar)</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Depth</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ML system design basics, RAG, LLM gateway</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Inference serving (batching, KV cache, autoscaling GPUs)</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Training infra (parallelism, checkpointing, cluster scheduling)</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-t-client-side-mobile--frontend-system-design--full-stack-mobile-and-product-architecture-rounds">PART T: Client-Side: Mobile &amp; Frontend System Design 🟢 (full-stack, mobile and product-architecture rounds)</h2>
+<ul>
+<li><strong>Mobile lifecycle:</strong> install/first-run bootstrap → device/app attestation where justified → account binding and permission consent → encrypted local schema/version migration → offline operation and queued sync → background/foreground transitions → app/API compatibility across release cohorts → remote config/kill switch → logout/account switch → data purge/uninstall limits</li>
+<li><strong>Offline correctness:</strong> local operation IDs, optimistic UI and pending/confirmed/failed state, bounded retry, delta/version tokens, tombstones, conflict policy (server wins/client wins/merge/CRDT/business review), clock-skew handling and user-visible reconciliation</li>
+<li><strong>Release and support:</strong> signed artifacts, phased rollout, minimum/maximum supported versions, backward-compatible APIs, forced-update criteria, rollback/feature disable, crash/performance/privacy telemetry and accessibility/regression evidence</li>
+<li><strong>Mobile constraints:</strong> background-execution quotas, battery/radio wakeups, metered/roaming networks, storage pressure, OS process death, push-token churn, notification permission and secrets that cannot be trusted on the client</li>
+<li><strong>Frontend:</strong> rendering strategies (CSR, SSR, SSG, ISR, streaming), state management, caching (HTTP cache, service workers), bundle splitting, performance (Core Web Vitals), accessibility, internationalization, micro-frontends, design systems</li>
+<li><strong>Web-client lifecycle:</strong> service-worker/cache version activation, tab/session coordination, auth refresh/revocation, schema/config compatibility, offline mutation replay, stale bundle/API skew, safe storage and client telemetry with consent</li>
+<li><strong>API for clients:</strong> BFF, GraphQL vs REST for mobile, pagination &amp; prefetching, image optimization/CDN, real-time updates (WebSocket/SSE); idempotency, sync cursors, compatibility and rate/battery-aware batching</li>
+<li><strong>Meta &quot;Product Architecture&quot; round:</strong> focus on APIs, data models, client–server contracts, pagination, real-time updates, privacy for a product feature</li>
+</ul>
+<h2 id="part-u-edge-iot-automotive--hardware-adjacent-systems--tesla-apple-amazon-devices-industrialretail-iot">PART U: Edge, IoT, Automotive &amp; Hardware-Adjacent Systems 🟢 (Tesla, Apple, Amazon devices, industrial/retail IoT)</h2>
+<ul>
+<li><strong>Device identity lifecycle:</strong> manufacturing root/serial → secure enrollment and ownership claim → attestation → short-lived operational certificate → renewal/rotation → transfer/reset → revocation and cryptographic decommission; inventory identity, hardware/firmware version and owner/tenant separately</li>
+<li>Device identity &amp; provisioning, hardware-backed keys/TPM/secure element, certificates, secure/measured boot, anti-rollback and compromised-device quarantine</li>
+<li>Telemetry ingestion at fleet scale (MQTT/gRPC streaming, batching, compression, sequence numbers, store-and-forward on intermittent connectivity, dedup, clock correction and consent/data minimization)</li>
+<li><strong>OTA (over-the-air) updates:</strong> signed metadata and artifacts, target compatibility/dependencies, staged cohorts/rings, A/B partitions, health confirmation, automatic rollback, anti-rollback exceptions, delta updates, bandwidth scheduling and recovery mode</li>
+<li><strong>OTA acknowledgement boundary:</strong> offered → downloaded → signature/hash verified → installed inactive → booted candidate → health proven → committed; fleet dashboards must not call download or install “success”</li>
+<li>Edge computing: on-device inference, edge gateways (store servers at Walmart), local-first with cloud sync; local authority/degraded mode, cloud rejoin and model/config provenance</li>
+<li>Time-series storage &amp; downsampling; event triggers (e.g., upload clips only on interesting events)</li>
+<li>Command &amp; control: remote commands (unlock, climate) with authN/Z, target identity, expiry, nonce/sequence, idempotency, policy/safety preconditions, offline queues, execution receipt and observed-state verification</li>
+<li><strong>Fleet lifecycle:</strong> activate, assign, configure, monitor, repair/RMA, transfer ownership/site, revoke/wipe, retain required evidence and dispose; define behavior after long disconnection and expired trust material</li>
+<li>Safety &amp; regulatory constraints; digital twins as desired/reported state with freshness, not proof of physical reality</li>
+<li>Manufacturing/retail: MES, PLC/SCADA data (concept), RFID, electronic shelf labels, POS edge; network segmentation and fail-safe local operation</li>
+</ul>
+<h2 id="part-v-privacy-trust--safety-compliance-engineering--meta-google-apple-ai-labs-payments">PART V: Privacy, Trust &amp; Safety, Compliance Engineering 🟢 (Meta, Google, Apple, AI labs, payments)</h2>
+<ul>
+<li><strong>Privacy by design:</strong> data minimization, purpose limitation, consent management, retention policies</li>
+<li><strong>Deletion pipelines</strong> (GDPR right to erasure across primary stores, caches, backups, data lake, ML features)</li>
+<li>Data classification, access controls &amp; auditing, data residency</li>
+<li>Anonymization/pseudonymization, k-anonymity, <strong>differential privacy</strong> (concept)</li>
+<li><strong>Trust &amp; safety:</strong> abuse/spam/fraud detection, content moderation pipelines (ML + human review), appeals, rate limits, reputation systems</li>
+<li><strong>AI safety systems:</strong> usage policies enforcement, classifier pipelines, red-teaming infrastructure, incident response for model behavior, monitoring for misuse</li>
+<li>Compliance: PCI-DSS, SOC 2, HIPAA, SOX audit trails; evidence automation</li>
+<li> Data clean rooms for retail media / ads measurement (e.g. Walmart Connect): hashed-ID joins, aggregation thresholds, consent-scoped activation</li>
+</ul>
+<hr />
+<h2 id="concept-count-summary">Concept Count Summary</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Area</th>
+<th style="text-align:center">SSE focus</th>
+<th style="text-align:center">Lead focus</th>
+<th style="text-align:center">Architect focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A–C</td>
+<td>Foundations, networking, APIs</td>
+<td style="text-align:center">✅✅✅</td>
+<td style="text-align:center">✅✅</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td>D–F</td>
+<td>Storage, scaling data, caching</td>
+<td style="text-align:center">✅✅✅</td>
+<td style="text-align:center">✅✅✅</td>
+<td style="text-align:center">✅✅</td>
+</tr>
+<tr>
+<td>G–H</td>
+<td>Async/messaging, distributed theory</td>
+<td style="text-align:center">✅✅</td>
+<td style="text-align:center">✅✅✅</td>
+<td style="text-align:center">✅✅✅</td>
+</tr>
+<tr>
+<td>I–K</td>
+<td>Reliability, scalability, architecture styles</td>
+<td style="text-align:center">✅✅</td>
+<td style="text-align:center">✅✅✅</td>
+<td style="text-align:center">✅✅✅</td>
+</tr>
+<tr>
+<td>L–O</td>
+<td>Security, observability, infra, data engineering</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅✅</td>
+<td style="text-align:center">✅✅✅</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Specialized domains</td>
+<td style="text-align:center">✅✅</td>
+<td style="text-align:center">✅✅</td>
+<td style="text-align:center">✅✅</td>
+</tr>
+<tr>
+<td>Q–R</td>
+<td>Cost, architect/leadership</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">✅✅</td>
+<td style="text-align:center">✅✅✅</td>
+</tr>
+<tr>
+<td>S</td>
+<td>ML &amp; LLM infrastructure</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅✅</td>
+<td style="text-align:center">✅✅</td>
+</tr>
+<tr>
+<td>T–V</td>
+<td>Client-side, edge/IoT, privacy &amp; trust</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">✅✅</td>
+<td style="text-align:center">✅✅</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+<nav class="pn"><span></span><span></span></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#part-a-foundations">PART A: Foundations 🔴</a></li><li class="l2"><a href="#part-b-networking--communication">PART B: Networking &amp; Communication 🔴</a></li><li class="l2"><a href="#part-c-api-design">PART C: API Design 🔴</a></li><li class="l2"><a href="#part-d-data-storage--databases">PART D: Data Storage &amp; Databases 🔴</a></li><li class="l3"><a href="#d1-relational-databases">D1. Relational databases</a></li><li class="l3"><a href="#d2-nosql-families">D2. NoSQL families</a></li><li class="l3"><a href="#d3-newsql--distributed-sql">D3. NewSQL / distributed SQL</a></li><li class="l3"><a href="#d4-storage-internals">D4. Storage internals</a></li><li class="l3"><a href="#d5-object-block--file-storage">D5. Object, block &amp; file storage</a></li><li class="l3"><a href="#d6-data-modeling">D6. Data modeling</a></li><li class="l2"><a href="#part-e-scaling-data-replication-partitioning-readwrite-separation">PART E: Scaling Data: Replication, Partitioning, Read/Write Separation 🔴</a></li><li class="l3"><a href="#e1-replication">E1. Replication</a></li><li class="l3"><a href="#e2-partitioning--sharding">E2. Partitioning / sharding</a></li><li class="l3"><a href="#e3-other-scaling-techniques">E3. Other scaling techniques</a></li><li class="l2"><a href="#part-f-caching">PART F: Caching 🔴</a></li><li class="l2"><a href="#part-g-asynchronous-processing-messaging--event-driven-systems">PART G: Asynchronous Processing, Messaging &amp; Event-Driven Systems 🔴</a></li><li class="l2"><a href="#part-h-distributed-systems-theory">PART H: Distributed Systems Theory 🟡</a></li><li class="l2"><a href="#part-i-reliability-resilience--disaster-recovery">PART I: Reliability, Resilience &amp; Disaster Recovery 🔴</a></li><li class="l2"><a href="#part-j-scalability-patterns">PART J: Scalability Patterns 🔴</a></li><li class="l2"><a href="#part-k-architecture-styles--service-design">PART K: Architecture Styles &amp; Service Design 🟡</a></li><li class="l2"><a href="#part-l-security">PART L: Security 🟡</a></li><li class="l2"><a href="#part-m-observability--operations">PART M: Observability &amp; Operations 🟡</a></li><li class="l2"><a href="#part-n-deployment-infrastructure--platform">PART N: Deployment, Infrastructure &amp; Platform 🟡</a></li><li class="l2"><a href="#part-o-data-engineering--analytics">PART O: Data Engineering &amp; Analytics 🟡</a></li><li class="l2"><a href="#part-p-specialized-domains-common-interview-themes">PART P: Specialized Domains (common interview themes) 🟡</a></li><li class="l2"><a href="#part-q-cost--efficiency-finops">PART Q: Cost &amp; Efficiency (FinOps) 🟢</a></li><li class="l2"><a href="#part-r-architect--leadership-topics--lead-d-architect-l">PART R: Architect &amp; Leadership Topics 🟢 (Lead: D, Architect: L)</a></li><li class="l2"><a href="#part-s-ml--llm-infrastructure--ml-system-design--ai-labs-metagoogle-ml-roles-increasingly-asked-of-all-senior-engineers">PART S: ML &amp; LLM Infrastructure / ML System Design 🟡 (AI labs, Meta/Google M</a></li><li class="l3"><a href="#s1-ml-system-design-fundamentals">S1. ML system design fundamentals</a></li><li class="l3"><a href="#s2-large-scale-training-infrastructure">S2. Large-scale training infrastructure</a></li><li class="l3"><a href="#s3-llm-inference--serving">S3. LLM inference &amp; serving</a></li><li class="l3"><a href="#s4-llm-application-architecture">S4. LLM application architecture</a></li><li class="l2"><a href="#part-t-client-side-mobile--frontend-system-design--full-stack-mobile-and-product-architecture-rounds">PART T: Client-Side: Mobile &amp; Frontend System Design 🟢 (full-stack, mobile a</a></li><li class="l2"><a href="#part-u-edge-iot-automotive--hardware-adjacent-systems--tesla-apple-amazon-devices-industrialretail-iot">PART U: Edge, IoT, Automotive &amp; Hardware-Adjacent Systems 🟢 (Tesla, Apple, A</a></li><li class="l2"><a href="#part-v-privacy-trust--safety-compliance-engineering--meta-google-apple-ai-labs-payments">PART V: Privacy, Trust &amp; Safety, Compliance Engineering 🟢 (Meta, Google, App</a></li><li class="l2"><a href="#concept-count-summary">Concept Count Summary</a></li></ul></aside>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/items.js"></script>
+<script src="../../../assets/pages.js"></script>
+<script src="../../../assets/app.js"></script>
+</body></html>

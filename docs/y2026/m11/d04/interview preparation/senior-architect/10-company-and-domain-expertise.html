@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Company and Domain Expertise Dossier · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for Company and Domain Expertise Dossier.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="senior-architect/10-company-and-domain-expertise.html" data-root="../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html" class="active">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../index.html">Home</a> › Senior Architect Curriculum</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><h1 id="company-and-domain-expertise-dossier">Company and Domain Expertise Dossier</h1>
+<blockquote>
+<p><strong>Senior Architect Interview Pack</strong> · page 10/13<br />
+<a href="11-artifact-templates.html">Artifact templates →</a> · <a href="12-scenario-bank-and-exercises.html">Scenario bank →</a> · <a href="13-scoring-rubrics-and-readiness.html">Scoring and readiness →</a><br />
+Related foundations: <a href="../handbook/02-hld/14-cost-and-architect-leadership.html">architecture leadership</a> · <a href="../handbook/04-interview/02-company-guide.html">company research caution</a></p>
+</blockquote>
+<h2 id="purpose-and-truth-boundary">Purpose and truth boundary</h2>
+<p>Use this page to build a dated, evidence-backed view of a target company and its domain. It is a research method, <strong>not a statement of any company's current interview loop</strong>. Interview formats vary by role, level, team, location, and date. Treat candidate reports as leads, not facts; ask the recruiter to confirm anything that affects preparation.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> I distinguish verified role facts from inference and rumor.</li>
+<li class="task"><input type="checkbox" class="chk"> Every time-sensitive claim has an <code>as of</code> date and source.</li>
+<li class="task"><input type="checkbox" class="chk"> I can explain the domain without forcing a preferred technology.</li>
+<li class="task"><input type="checkbox" class="chk"> I have recruiter confirmation for the actual process I am entering.</li>
+<li class="task"><input type="checkbox" class="chk"> I can connect my evidence portfolio to the company's likely business problems.</li>
+</ul>
+<hr />
+<h2 id="1-the-dated-dossier-method">1. The dated dossier method</h2>
+<p>Create one dossier per role. Name it mentally or in your notes as:</p>
+<p><code>&lt;company&gt;-&lt;role&gt;-&lt;location&gt;-YYYY-MM-DD</code></p>
+<h3 id="step-1--freeze-the-research-date-and-scope">Step 1 — Freeze the research date and scope</h3>
+<pre><code class="language-text">Company:
+Role/title:
+Job requisition or URL:
+Team/product, if known:
+Location/time zone:
+Level under discussion:
+Dossier owner:
+Research started (YYYY-MM-DD):
+Last verified (YYYY-MM-DD):
+Interview window, if known:
+</code></pre>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Save or quote the job description with its retrieval date.</li>
+<li class="task"><input type="checkbox" class="chk"> Record the exact role, geography, and level; do not blend reports from unlike roles.</li>
+<li class="task"><input type="checkbox" class="chk"> Set a re-verification date: seven days before the first interview, or sooner if the process changes.</li>
+</ul>
+<h3 id="step-2--build-an-evidence-ledger">Step 2 — Build an evidence ledger</h3>
+<p>Use source quality and freshness, not repetition, to determine confidence.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Claim</th>
+<th>Source and link/reference</th>
+<th>Published/retrieved</th>
+<th>Scope match</th>
+<th style="text-align:center">Tier</th>
+<th style="text-align:center">Confidence</th>
+<th style="text-align:center">Needs verification?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S-01</td>
+<td>Example: product requires regional data isolation</td>
+<td>Official role description</td>
+<td>2026-10-21</td>
+<td>Exact role</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">High</td>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+</tr>
+<tr>
+<td>S-02</td>
+<td>Example: team uses event streaming</td>
+<td>Engineering article</td>
+<td>2026-08-10</td>
+<td>Same org, not necessarily team</td>
+<td style="text-align:center">B</td>
+<td style="text-align:center">Medium</td>
+<td style="text-align:center">[x]</td>
+</tr>
+<tr>
+<td>S-03</td>
+<td>Example: there may be a presentation</td>
+<td>Candidate report</td>
+<td>2025-11-04</td>
+<td>Different location</td>
+<td style="text-align:center">C</td>
+<td style="text-align:center">Low</td>
+<td style="text-align:center">[x]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Evidence tiers</strong></p>
+<ul>
+<li><strong>A — authoritative for this candidacy:</strong> recruiter or hiring-manager email, current role description, candidate instructions, official scheduling portal.</li>
+<li><strong>B — official but indirect:</strong> company engineering posts, public architecture talks, product/security/compliance documentation, annual reports.</li>
+<li><strong>C — anecdotal:</strong> recent candidate reports with a close role/location/level match.</li>
+<li><strong>D — inference:</strong> prep sites, unattributed lists, old reports, or deductions from technology choices. Use only as a question generator.</li>
+</ul>
+<p>Rules:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> A time-sensitive claim without a date is incomplete.</li>
+<li class="task"><input type="checkbox" class="chk"> Two C sources do not automatically become A.</li>
+<li class="task"><input type="checkbox" class="chk"> Absence of public evidence is recorded as <code>unknown</code>, not <code>no</code>.</li>
+<li class="task"><input type="checkbox" class="chk"> Conflicting claims are retained with scope and dates; the recruiter resolves process questions.</li>
+<li class="task"><input type="checkbox" class="chk"> I never present inferred scale, topology, vendors, or interview rounds as company facts.</li>
+</ul>
+<h3 id="step-3--make-a-one-page-company-brief">Step 3 — Make a one-page company brief</h3>
+<pre><code class="language-text">AS OF: YYYY-MM-DD
+
+BUSINESS
+- Customers and jobs-to-be-done:
+- Revenue/value mechanism:
+- Differentiators:
+- Current public priorities (dated sources):
+
+PRODUCT AND OPERATING MODEL
+- Product surfaces relevant to this role:
+- Regions/channels/tenants:
+- Availability or latency expectations supported by evidence:
+- Regulatory or contractual constraints:
+
+ENGINEERING SIGNALS
+- Publicly documented architecture or technologies:
+- Explicitly unknown details:
+- Recent incidents, migrations, launches, or papers:
+- Build/buy/platform signals:
+
+ROLE HYPOTHESIS — LABEL AS HYPOTHESIS
+- Problems this role may own:
+- Stakeholders and likely decision boundaries:
+- First 90-day questions:
+
+MY FIT
+- Three evidence-backed matches:
+- Two gaps and mitigation:
+- Two architecture stories to emphasize:
+- Why this company/team now:
+</code></pre>
+<h3 id="step-4--build-the-domain-model">Step 4 — Build the domain model</h3>
+<p>For the selected domain, fill all rows rather than listing fashionable components.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Lens</th>
+<th>Questions to answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actors</td>
+<td>Who initiates, approves, fulfills, audits, and supports the workflow?</td>
+</tr>
+<tr>
+<td>Money/value</td>
+<td>Where is value created, measured, settled, or lost?</td>
+</tr>
+<tr>
+<td>Source of truth</td>
+<td>Which system is authoritative for each state transition?</td>
+</tr>
+<tr>
+<td>Invariants</td>
+<td>What must never happen, even under retries and partitions?</td>
+</tr>
+<tr>
+<td>Critical flows</td>
+<td>What are the synchronous path, asynchronous aftermath, and reconciliation path?</td>
+</tr>
+<tr>
+<td>Scale</td>
+<td>Average/peak traffic, object count, payload, retention, growth, regional skew</td>
+</tr>
+<tr>
+<td>Quality attributes</td>
+<td>Availability, latency, durability, consistency, freshness, explainability, cost</td>
+</tr>
+<tr>
+<td>Failure modes</td>
+<td>Partial failure, duplication, stale state, hot keys, dependency outage, operator error</td>
+</tr>
+<tr>
+<td>Security/privacy</td>
+<td>Identities, trust boundaries, sensitive fields, abuse cases, retention/deletion</td>
+</tr>
+<tr>
+<td>Regulation</td>
+<td>Jurisdiction, audit, residency, segregation of duties, legal hold, accessibility</td>
+</tr>
+<tr>
+<td>Operations</td>
+<td>SLOs, telemetry, support model, runbooks, recovery objectives, capacity ownership</td>
+</tr>
+<tr>
+<td>Evolution</td>
+<td>Migration path, versioning, reversibility, deprecation, organization/team boundaries</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> State assumptions numerically and mark which ones must be validated.</li>
+<li class="task"><input type="checkbox" class="chk"> Name at least three invariants before choosing storage.</li>
+<li class="task"><input type="checkbox" class="chk"> Separate the transaction path from analytics, notifications, and reconciliation.</li>
+<li class="task"><input type="checkbox" class="chk"> Describe degradation and recovery, not just the happy path.</li>
+<li class="task"><input type="checkbox" class="chk"> Produce one artifact from <a href="11-artifact-templates.html">the template catalog</a> to prove depth.</li>
+</ul>
+<h3 id="step-5--convert-research-into-interview-hypotheses">Step 5 — Convert research into interview hypotheses</h3>
+<p>For each hypothesis, write a falsifiable question and a portable design story.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Hypothesis, not claim</th>
+<th>Question to test</th>
+<th>My relevant evidence</th>
+<th>Scenario rehearsal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The role may span multiple business units</td>
+<td>“Which decisions are owned by this role versus domain teams?”</td>
+<td>Standards adoption across four teams</td>
+<td><a href="12-scenario-bank-and-exercises.html#scenario-8-cloud-multi-tenant-platform">Cloud platform</a></td>
+</tr>
+<tr>
+<td>Reconciliation may matter as much as real-time processing</td>
+<td>“Where is authoritative state reconciled today?”</td>
+<td>Ledger repair program</td>
+<td><a href="12-scenario-bank-and-exercises.html#scenario-3-payment-ledger">Payment ledger</a></td>
+</tr>
+<tr>
+<td>Regional controls may constrain architecture</td>
+<td>“Which residency and failover boundaries are mandatory?”</td>
+<td>Regional isolation migration</td>
+<td><a href="12-scenario-bank-and-exercises.html#scenario-16-regulated-enterprise-modernization">Regulated modernization</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="step-6--re-verify-and-compress">Step 6 — Re-verify and compress</h3>
+<p>At T-7 days and T-1 day:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Re-open recruiter instructions and the current job description.</li>
+<li class="task"><input type="checkbox" class="chk"> Update <code>last verified</code>; strike stale assumptions rather than silently replacing them.</li>
+<li class="task"><input type="checkbox" class="chk"> Reduce the dossier to one page plus a source ledger.</li>
+<li class="task"><input type="checkbox" class="chk"> Select two domain scenarios and score them using the <a href="13-scoring-rubrics-and-readiness.html#2-system-design-scenario-rubric">weighted rubric</a>.</li>
+<li class="task"><input type="checkbox" class="chk"> Prepare five questions whose answers would materially change an architecture or role decision.</li>
+</ul>
+<hr />
+<h2 id="2-recruiter-verification-checklist">2. Recruiter-verification checklist</h2>
+<p>Send concise questions; do not ask the recruiter to disclose interview content. Record the answer, date, and whether it came from the recruiter, coordinator, or hiring manager.</p>
+<h3 id="role-and-scope">Role and scope</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> What level and scope are being considered, and is leveling still open?</li>
+<li class="task"><input type="checkbox" class="chk"> Is this an individual-contributor, people-leader, or hybrid architecture role?</li>
+<li class="task"><input type="checkbox" class="chk"> Which team/product and decision boundaries are in scope?</li>
+<li class="task"><input type="checkbox" class="chk"> Is the role expected to own strategy, delivery, governance, hands-on implementation, or a mix?</li>
+<li class="task"><input type="checkbox" class="chk"> Which location, travel, on-call, or time-zone expectations apply?</li>
+</ul>
+<h3 id="process--verify-never-assume">Process — verify; never assume</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> What stages are currently planned for <strong>this</strong> role and location?</li>
+<li class="task"><input type="checkbox" class="chk"> What is the expected duration and objective of each stage?</li>
+<li class="task"><input type="checkbox" class="chk"> Which stages involve system design, domain depth, coding, document review, presentation, or behavioral discussion?</li>
+<li class="task"><input type="checkbox" class="chk"> Is there a prepared presentation or portfolio deep dive? If yes, what prompt, duration, audience, and sharing format apply?</li>
+<li class="task"><input type="checkbox" class="chk"> Is any take-home work expected, and how will it be evaluated?</li>
+<li class="task"><input type="checkbox" class="chk"> Will design work use a shared whiteboard, document, diagramming tool, or conversation only?</li>
+<li class="task"><input type="checkbox" class="chk"> Are coding languages, libraries, internet access, notes, calculators, or AI tools restricted?</li>
+<li class="task"><input type="checkbox" class="chk"> Are accessibility accommodations or alternative tools available?</li>
+<li class="task"><input type="checkbox" class="chk"> Who is the point of contact if candidate instructions conflict?</li>
+</ul>
+<h3 id="evaluation-and-logistics">Evaluation and logistics</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Which competencies matter most at the target level?</li>
+<li class="task"><input type="checkbox" class="chk"> Should examples emphasize company-wide influence, multi-team execution, or deep domain ownership?</li>
+<li class="task"><input type="checkbox" class="chk"> Is domain-specific knowledge required on day one or learnable after joining?</li>
+<li class="task"><input type="checkbox" class="chk"> Are there confidentiality constraints on portfolio material?</li>
+<li class="task"><input type="checkbox" class="chk"> What time zone, video platform, contingency contact, and rescheduling policy apply?</li>
+<li class="task"><input type="checkbox" class="chk"> When should feedback or next steps normally be expected?</li>
+</ul>
+<h3 id="confirmation-record">Confirmation record</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+<th>Source/person</th>
+<th>Confirmed on</th>
+<th>Recheck by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planned stages</td>
+<td></td>
+<td></td>
+<td>YYYY-MM-DD</td>
+<td>YYYY-MM-DD</td>
+</tr>
+<tr>
+<td>Design medium</td>
+<td></td>
+<td></td>
+<td>YYYY-MM-DD</td>
+<td>YYYY-MM-DD</td>
+</tr>
+<tr>
+<td>Presentation/portfolio</td>
+<td></td>
+<td></td>
+<td>YYYY-MM-DD</td>
+<td>YYYY-MM-DD</td>
+</tr>
+<tr>
+<td>Tool and AI policy</td>
+<td></td>
+<td></td>
+<td>YYYY-MM-DD</td>
+<td>YYYY-MM-DD</td>
+</tr>
+<tr>
+<td>Target level/scope</td>
+<td></td>
+<td></td>
+<td>YYYY-MM-DD</td>
+<td>YYYY-MM-DD</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3-domain-dossiers">3. Domain dossiers</h2>
+<p>These are reusable domain lenses, not claims about a particular employer. In each interview, validate the business rules before selecting a design.</p>
+<h3 id="retail">Retail</h3>
+<p><strong>Core flows:</strong> discover → price/promotion → promise → order → reserve → pick/pack → fulfill → return/refund.</p>
+<p><strong>Architecture invariants</strong></p>
+<ul>
+<li>A customer sees a clear, explainable price and fulfillment promise.</li>
+<li>Inventory state distinguishes on-hand, reserved, available-to-promise, damaged, and in-transit stock.</li>
+<li>Retries do not create duplicate orders, reservations, discounts, or refunds.</li>
+<li>Store and e-commerce operations can degrade safely during dependency outages.</li>
+</ul>
+<p><strong>Design tensions:</strong> global catalog vs local assortment; fresh inventory vs checkout latency; promotion flexibility vs deterministic totals; central standards vs store autonomy; peak readiness vs steady-state cost.</p>
+<p><strong>Metrics:</strong> conversion, promise accuracy, substitution rate, oversell/cancel rate, inventory freshness, pick productivity, on-time-in-full, return rate, cost per order.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Model omnichannel inventory and reservation expiry.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain peak-event admission control and graceful degradation.</li>
+<li class="task"><input type="checkbox" class="chk"> Cover tax, promotions, returns, fraud, and reconciliation boundaries.</li>
+<li class="task"><input type="checkbox" class="chk"> Rehearse <a href="12-scenario-bank-and-exercises.html#scenario-1-omnichannel-inventory">Scenario 1</a> and <a href="12-scenario-bank-and-exercises.html#scenario-2-retail-pricing-and-promotions">Scenario 2</a>.</li>
+</ul>
+<h3 id="payments">Payments</h3>
+<p><strong>Core flows:</strong> credential/token → authorize → capture → clear/settle → ledger → reconcile → refund/dispute.</p>
+<p><strong>Architecture invariants</strong></p>
+<ul>
+<li>Money movement is represented by immutable, balanced entries with traceability.</li>
+<li>An idempotency key identifies a business intent, not merely an HTTP attempt.</li>
+<li>External provider state is reconciled; a timeout is not interpreted as failure.</li>
+<li>Sensitive payment data and signing keys remain inside defined trust boundaries.</li>
+</ul>
+<p><strong>Design tensions:</strong> authorization latency vs fraud depth; availability vs duplicate risk; strong ledger correctness vs asynchronous integrations; regional routing vs residency; build vs processor dependency.</p>
+<p><strong>Metrics:</strong> authorization rate, false-decline rate, p95/p99 latency, duplicate rate, unreconciled amount/age, loss rate, dispute rate, settlement timeliness.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Draw the transaction state machine and compensating paths.</li>
+<li class="task"><input type="checkbox" class="chk"> Separate payment orchestration, ledger, provider adapters, and reconciliation.</li>
+<li class="task"><input type="checkbox" class="chk"> Discuss PCI scope reduction, tokenization, key management, and auditability.</li>
+<li class="task"><input type="checkbox" class="chk"> Rehearse <a href="12-scenario-bank-and-exercises.html#scenario-3-payment-ledger">Scenario 3</a> and <a href="12-scenario-bank-and-exercises.html#scenario-4-payment-fraud-and-routing">Scenario 4</a>.</li>
+</ul>
+<h3 id="social">Social</h3>
+<p><strong>Core flows:</strong> identity/graph → create content → rank/distribute → engage → notify → moderate → delete/export.</p>
+<p><strong>Architecture invariants</strong></p>
+<ul>
+<li>Audience/privacy rules apply to every read path, cache, index, and derived view.</li>
+<li>Block, delete, and moderation decisions propagate within an explicit bounded delay.</li>
+<li>Ranking has fallbacks and cannot bypass safety policy.</li>
+<li>Abuse controls resist automated amplification and coordinated attacks.</li>
+</ul>
+<p><strong>Design tensions:</strong> fan-out-on-write vs fan-out-on-read; freshness vs ranking quality; engagement vs safety; global availability vs privacy controls; experimentation vs stable user experience.</p>
+<p><strong>Metrics:</strong> feed latency/freshness, delivery lag, engagement quality, harmful-content prevalence, report response time, privacy propagation lag, notification fatigue.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Model celebrity fan-out and hot partitions.</li>
+<li class="task"><input type="checkbox" class="chk"> Include policy enforcement, appeals, and audit evidence.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain deletion through caches, indexes, lakes, and backups.</li>
+<li class="task"><input type="checkbox" class="chk"> Rehearse <a href="12-scenario-bank-and-exercises.html#scenario-5-social-feed">Scenario 5</a> and <a href="12-scenario-bank-and-exercises.html#scenario-6-private-social-messaging">Scenario 6</a>.</li>
+</ul>
+<h3 id="cloud-platform">Cloud platform</h3>
+<p><strong>Core flows:</strong> authenticate → authorize → declare desired state → validate quota/policy → schedule/provision → observe/reconcile → bill/deprovision.</p>
+<p><strong>Architecture invariants</strong></p>
+<ul>
+<li>Tenant identity, authorization, and isolation are enforced at every control and data boundary.</li>
+<li>Control-plane commands are idempotent and converge toward desired state.</li>
+<li>Regional data-plane failures do not require a globally synchronous dependency for safe operation.</li>
+<li>Every privileged action is attributable and auditable.</li>
+</ul>
+<p><strong>Design tensions:</strong> global control plane vs regional autonomy; shared efficiency vs cell isolation; API stability vs platform evolution; golden paths vs escape hatches; consistency vs availability.</p>
+<p><strong>Metrics:</strong> provisioning success/latency, reconciliation lag, blast radius, noisy-neighbor events, quota errors, API compatibility, unit cost, developer adoption.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Separate control plane, data plane, and management plane.</li>
+<li class="task"><input type="checkbox" class="chk"> Define tenant isolation tests and blast-radius cells.</li>
+<li class="task"><input type="checkbox" class="chk"> Address API versioning, quotas, metering, and deprovisioning.</li>
+<li class="task"><input type="checkbox" class="chk"> Rehearse <a href="12-scenario-bank-and-exercises.html#scenario-7-cloud-control-plane">Scenario 7</a> and <a href="12-scenario-bank-and-exercises.html#scenario-8-cloud-multi-tenant-platform">Scenario 8</a>.</li>
+</ul>
+<h3 id="media-streaming">Media streaming</h3>
+<p><strong>Core flows:</strong> ingest → transcode/package → origin → CDN → playback authorization → adaptive delivery → QoE telemetry.</p>
+<p><strong>Architecture invariants</strong></p>
+<ul>
+<li>A bad rendition or manifest can be isolated and rolled back.</li>
+<li>Entitlements and geographic rights are enforced without making every segment request globally synchronous.</li>
+<li>Player adaptation tolerates bandwidth changes and CDN/origin failures.</li>
+<li>Live-stream delay and recovery objectives are explicit.</li>
+</ul>
+<p><strong>Design tensions:</strong> latency vs compression efficiency; precompute vs just-in-time packaging; cache hit ratio vs personalization/DRM; multi-CDN resilience vs cost; telemetry detail vs privacy.</p>
+<p><strong>Metrics:</strong> video start time, rebuffer ratio, playback failure, bitrate, live latency, cache hit ratio, origin egress, transcode backlog, cost per viewing hour.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Estimate bandwidth and CDN egress before choosing components.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain multi-CDN steering and origin protection.</li>
+<li class="task"><input type="checkbox" class="chk"> Include DRM/key rotation and entitlement boundaries.</li>
+<li class="task"><input type="checkbox" class="chk"> Rehearse <a href="12-scenario-bank-and-exercises.html#scenario-9-global-video-streaming">Scenario 9</a> and <a href="12-scenario-bank-and-exercises.html#scenario-10-enterprise-event-streaming">Scenario 10</a>.</li>
+</ul>
+<h3 id="logistics">Logistics</h3>
+<p><strong>Core flows:</strong> order/load → plan → tender/assign → pick up → track → predict ETA → deliver → prove → settle/exception.</p>
+<p><strong>Architecture invariants</strong></p>
+<ul>
+<li>Package/load identity and custody changes are traceable.</li>
+<li>Duplicate or out-of-order device events do not corrupt current state.</li>
+<li>Route decisions respect capacity, time windows, labor, vehicle, and legal constraints.</li>
+<li>Dispatch continues in a defined degraded mode when maps, optimization, or connectivity fail.</li>
+</ul>
+<p><strong>Design tensions:</strong> optimal routes vs fast decisions; global planning vs local dispatch; telemetry freshness vs device/network cost; immutable event history vs corrected operational state.</p>
+<p><strong>Metrics:</strong> on-time delivery, ETA error, route miles, utilization, dwell time, scan completeness, exception age, cost per stop, failed delivery rate.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Separate planning horizons from real-time dispatch.</li>
+<li class="task"><input type="checkbox" class="chk"> Model geospatial indexing, late events, and offline devices.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain human override and decision auditability.</li>
+<li class="task"><input type="checkbox" class="chk"> Rehearse <a href="12-scenario-bank-and-exercises.html#scenario-11-last-mile-dispatch">Scenario 11</a> and <a href="12-scenario-bank-and-exercises.html#scenario-12-supply-chain-control-tower">Scenario 12</a>.</li>
+</ul>
+<h3 id="aillm">AI/LLM</h3>
+<p><strong>Core flows:</strong> onboard model/data → evaluate → deploy → route prompt/context → infer/tool-call → filter → observe → improve/retire.</p>
+<p><strong>Architecture invariants</strong></p>
+<ul>
+<li>Tenant data, prompts, retrieved documents, and model outputs obey explicit use and retention policies.</li>
+<li>Tool calls are authorized, constrained, observable, and reversible where possible.</li>
+<li>Model/version/prompt/policy context is recorded for reproducibility without leaking secrets.</li>
+<li>Quality and safety regressions block or roll back deployment through defined gates.</li>
+</ul>
+<p><strong>Design tensions:</strong> quality vs latency/cost; shared batching vs tenant isolation; context size vs relevance; availability vs safety dependency; rapid model change vs reproducibility; autonomy vs human approval.</p>
+<p><strong>Metrics:</strong> time to first token, tokens/second, end-to-end latency, quality/safety evaluation pass rate, groundedness, tool failure rate, GPU utilization, cost per successful task, cache hit rate.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Separate deterministic platform controls from probabilistic model behavior.</li>
+<li class="task"><input type="checkbox" class="chk"> Define evaluation slices, shadow/canary release, and rollback criteria.</li>
+<li class="task"><input type="checkbox" class="chk"> Threat-model prompt injection, data exfiltration, unsafe tool use, and model supply chain.</li>
+<li class="task"><input type="checkbox" class="chk"> Rehearse <a href="12-scenario-bank-and-exercises.html#scenario-13-llm-inference-gateway">Scenario 13</a> and <a href="12-scenario-bank-and-exercises.html#scenario-14-enterprise-rag-and-evaluation">Scenario 14</a>.</li>
+</ul>
+<h3 id="regulated-enterprise">Regulated enterprise</h3>
+<p><strong>Core flows:</strong> onboard identity/consent → create/update record → approve → exchange → retain → audit → disclose/delete when legally permitted.</p>
+<p><strong>Architecture invariants</strong></p>
+<ul>
+<li>Purpose, consent, authorization, and segregation of duties govern access.</li>
+<li>Required records are immutable or tamper-evident, versioned, and attributable.</li>
+<li>Residency, retention, legal hold, deletion, and backup behavior are explicit.</li>
+<li>Business continuity meets documented recovery objectives and manual procedures.</li>
+</ul>
+<p><strong>Design tensions:</strong> standardization vs jurisdictional variation; least privilege vs operational usability; immutable audit vs data minimization; modernization speed vs validation; centralized governance vs domain accountability.</p>
+<p><strong>Metrics:</strong> unauthorized-access attempts, control coverage, audit evidence lead time, recovery test results, policy propagation, data-quality defects, access-review completion, change failure rate.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Identify the applicable control owner instead of claiming legal conclusions.</li>
+<li class="task"><input type="checkbox" class="chk"> Map data classes, purposes, jurisdictions, and retention policies.</li>
+<li class="task"><input type="checkbox" class="chk"> Include maker-checker approval, break-glass access, and evidence generation.</li>
+<li class="task"><input type="checkbox" class="chk"> Rehearse <a href="12-scenario-bank-and-exercises.html#scenario-15-regulated-records-exchange">Scenario 15</a> and <a href="12-scenario-bank-and-exercises.html#scenario-16-regulated-enterprise-modernization">Scenario 16</a>.</li>
+</ul>
+<hr />
+<h2 id="4-cross-domain-comparison-grid">4. Cross-domain comparison grid</h2>
+<p>Use this to test whether domain language changes your architecture rather than merely renaming services.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Primary correctness object</th>
+<th>Characteristic peak</th>
+<th>Typical hard boundary</th>
+<th>Reconciliation question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retail</td>
+<td>order, price, inventory reservation</td>
+<td>promotions/seasonal events</td>
+<td>channel/store/region</td>
+<td>Does order, tender, stock, and fulfillment agree?</td>
+</tr>
+<tr>
+<td>Payments</td>
+<td>money movement and ledger entry</td>
+<td>merchant/event bursts</td>
+<td>PCI/provider/jurisdiction</td>
+<td>Does internal state match processor and settlement?</td>
+</tr>
+<tr>
+<td>Social</td>
+<td>audience-authorized content/view</td>
+<td>viral fan-out</td>
+<td>privacy/safety/region</td>
+<td>Did graph, index, cache, and policy converge?</td>
+</tr>
+<tr>
+<td>Cloud</td>
+<td>desired and observed resource state</td>
+<td>fleet or tenant automation</td>
+<td>tenant/cell/region</td>
+<td>Did provisioned state converge to declared state?</td>
+</tr>
+<tr>
+<td>Streaming</td>
+<td>playable rendition/session</td>
+<td>live premiere</td>
+<td>rights/CDN/region</td>
+<td>Did ingest, manifest, entitlement, and QoE agree?</td>
+</tr>
+<tr>
+<td>Logistics</td>
+<td>custody and route execution</td>
+<td>dispatch cutoff/weather</td>
+<td>depot/carrier/region</td>
+<td>Do scans, telemetry, proof, and settlement agree?</td>
+</tr>
+<tr>
+<td>AI/LLM</td>
+<td>versioned request, policy, output, tool action</td>
+<td>batch or interactive demand</td>
+<td>tenant/model/tool trust</td>
+<td>Can result and policy path be reproduced/evaluated?</td>
+</tr>
+<tr>
+<td>Regulated enterprise</td>
+<td>authorized record and audit event</td>
+<td>filing/benefit/market deadlines</td>
+<td>jurisdiction/data class</td>
+<td>Does operational state match evidence and retention rules?</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> I can explain why each domain's source of truth differs.</li>
+<li class="task"><input type="checkbox" class="chk"> I can describe a compensating/reconciliation process in every domain.</li>
+<li class="task"><input type="checkbox" class="chk"> I can articulate one ethical or safety concern beyond basic security.</li>
+<li class="task"><input type="checkbox" class="chk"> I can compare domain-specific unit economics.</li>
+</ul>
+<hr />
+<h2 id="5-interview-day-domain-brief">5. Interview-day domain brief</h2>
+<p>Complete this on one page from memory.</p>
+<pre><code class="language-text">DOMAIN / COMPANY / AS-OF DATE:
+
+1. Customer and business outcome:
+2. Actors and trust boundaries:
+3. Three non-negotiable invariants:
+4. Critical write path:
+5. Critical read/decision path:
+6. Source(s) of truth and reconciliation:
+7. Peak scale assumptions and unit economics:
+8. Top three failure modes and degraded modes:
+9. Security, privacy, safety, and regulatory constraints:
+10. Evolution/migration and organization implications:
+11. What is verified / inferred / still unknown:
+12. Five questions for the interviewer:
+</code></pre>
+<h3 id="completion-gate">Completion gate</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Dossier has <code>started</code>, <code>last verified</code>, and source dates.</li>
+<li class="task"><input type="checkbox" class="chk"> All interview-process statements are recruiter-confirmed or labeled unknown.</li>
+<li class="task"><input type="checkbox" class="chk"> At least three authoritative or official sources support the company brief.</li>
+<li class="task"><input type="checkbox" class="chk"> Eight domain lenses have been reviewed; the target domain has a completed model.</li>
+<li class="task"><input type="checkbox" class="chk"> Two scenarios have been attempted and logged in the <a href="13-scoring-rubrics-and-readiness.html#6-mock-interview-log">mock log</a>.</li>
+<li class="task"><input type="checkbox" class="chk"> Portfolio examples are sanitized according to the <a href="13-scoring-rubrics-and-readiness.html#5-evidence-portfolio-requirements">evidence requirements</a>.</li>
+<li class="task"><input type="checkbox" class="chk"> Final artifacts use the templates in <a href="11-artifact-templates.html">11-artifact-templates.md</a>.</li>
+</ul>
+</article>
+<nav class="pn"><a href="09-incident-leadership-and-tradeoff-judgment.html">← Incident Leadership and Trade-off Judgment</a><a href="11-artifact-templates.html">Architect Artifact Templates →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#purpose-and-truth-boundary">Purpose and truth boundary</a></li><li class="l2"><a href="#1-the-dated-dossier-method">1. The dated dossier method</a></li><li class="l3"><a href="#step-1--freeze-the-research-date-and-scope">Step 1 — Freeze the research date and scope</a></li><li class="l3"><a href="#step-2--build-an-evidence-ledger">Step 2 — Build an evidence ledger</a></li><li class="l3"><a href="#step-3--make-a-one-page-company-brief">Step 3 — Make a one-page company brief</a></li><li class="l3"><a href="#step-4--build-the-domain-model">Step 4 — Build the domain model</a></li><li class="l3"><a href="#step-5--convert-research-into-interview-hypotheses">Step 5 — Convert research into interview hypotheses</a></li><li class="l3"><a href="#step-6--re-verify-and-compress">Step 6 — Re-verify and compress</a></li><li class="l2"><a href="#2-recruiter-verification-checklist">2. Recruiter-verification checklist</a></li><li class="l3"><a href="#role-and-scope">Role and scope</a></li><li class="l3"><a href="#process--verify-never-assume">Process — verify; never assume</a></li><li class="l3"><a href="#evaluation-and-logistics">Evaluation and logistics</a></li><li class="l3"><a href="#confirmation-record">Confirmation record</a></li><li class="l2"><a href="#3-domain-dossiers">3. Domain dossiers</a></li><li class="l3"><a href="#retail">Retail</a></li><li class="l3"><a href="#payments">Payments</a></li><li class="l3"><a href="#social">Social</a></li><li class="l3"><a href="#cloud-platform">Cloud platform</a></li><li class="l3"><a href="#media-streaming">Media streaming</a></li><li class="l3"><a href="#logistics">Logistics</a></li><li class="l3"><a href="#aillm">AI/LLM</a></li><li class="l3"><a href="#regulated-enterprise">Regulated enterprise</a></li><li class="l2"><a href="#4-cross-domain-comparison-grid">4. Cross-domain comparison grid</a></li><li class="l2"><a href="#5-interview-day-domain-brief">5. Interview-day domain brief</a></li><li class="l3"><a href="#completion-gate">Completion gate</a></li></ul></aside>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/items.js"></script>
+<script src="../assets/pages.js"></script>
+<script src="../assets/app.js"></script>
+</body></html>

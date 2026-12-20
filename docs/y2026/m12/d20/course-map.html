@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Map: Course Modules → Roadmaps</title>
+<link rel="stylesheet" href="assets/roadmap.css">
+<style>
+  .st{display:inline-block;font-size:12px;padding:2px 9px;border-radius:10px;font-weight:600;white-space:nowrap}
+  .st.covered{background:var(--green);color:#fff}
+  .st.added{background:var(--blue-soft);color:#1e40af}
+  .st.update{background:var(--yellow);color:#6b5900}
+  .st.meta{background:#eee;color:#555}
+  td a.lnk{color:var(--green);font-weight:600;white-space:nowrap}
+  td a.lnk:hover{text-decoration:underline}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .filters button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 14px;cursor:pointer;font-family:inherit;font-size:14px}
+  .filters button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+  tr.hide{display:none}
+</style>
+</head>
+<body>
+<script src="assets/roadmap.js"></script>
+<script>
+/* [#, module, lessons, time, optional?, links [[href,label]], status, note] */
+const P = "python.html#", ML = "machine-learning.html#", DL = "deep-learning.html#", GA = "generative-ai.html#", RG = "rag.html#", AG = "agentic-ai-roadmap.html#";
+const MODULES = [
+  [1, "How to connect with mentors and resolve doubts", 1, "46min", 0, [], "meta", "Course logistics."],
+  [2, "How to learn from this course", 1, "46min", 0, [[P + "rules", "How to Learn"]], "meta", "Each roadmap has a How to Learn page."],
+  [3, "Introduction", 2, "1hr 32min", 0, [["index.html", "Roadmap home"]], "meta", "Overview only."],
+  [4, "Deep Dive in Python", 28, "21hr 29min", 1, [[P + "stage-1", "Python 1"], [P + "stage-2", "Python 2"]], "covered", "Optional in the course. Skim it; your Java background makes most of it fast. The roadmap adds tooling, testing and async (Python 3–4)."],
+  [5, "Object Oriented Programming", 8, "6hr 8min", 0, [[P + "stage-2", "Python 2"]], "covered", "The roadmap adds dataclasses, typing and Pydantic."],
+  [6, "Streamlit in Python", 1, "46min", 0, [[P + "stage-6", "Python 6"], [P + "stage-9", "Python 9"]], "covered", "Used again for every GenAI app UI."],
+  [7, "NumPy", 4, "3hr 4min", 0, [[P + "stage-5", "Python 5"]], "covered", ""],
+  [8, "Pandas", 9, "6hr 54min", 0, [[P + "stage-5", "Python 5"]], "covered", "The roadmap adds Polars as optional."],
+  [9, "Matplotlib", 8, "6hr 8min", 0, [[P + "stage-6", "Python 6"]], "covered", ""],
+  [10, "Seaborn", 7, "5hr 22min", 0, [[P + "stage-6", "Python 6"]], "covered", ""],
+  [11, "Why data science knowledge for an AI engineer", 1, "46min", 0, [[ML + "home", "ML home"]], "meta", "Motivation only."],
+  [12, "Machine Learning", 40, "30hr 42min", 0, [[ML + "stage-1", "ML 1–7"], [ML + "stage-8", "ML 8"], [ML + "ref-models", "Model catalog"]], "covered", "The roadmap goes further: RL, time series, recommenders, interpretability and MLOps (ML 9–13)."],
+  [13, "Natural Language Processing", 20, "15hr 21min", 0, [[ML + "stage-14", "ML 14: Classic NLP"]], "added", "New stage: preprocessing, stemming/lemmatization, BoW, n-grams, TF-IDF, Word2Vec, text classifiers."],
+  [14, "Deep Learning", 4, "3hr 4min", 0, [[DL + "stage-1", "DL 1"]], "covered", ""],
+  [15, "Fundamentals for training deep learning models", 10, "7hr 41min", 0, [[DL + "stage-1", "DL 1"], [DL + "stage-2", "DL 2"]], "covered", "Activations, losses, backprop, optimizers, initialization."],
+  [16, "Improving performance of a model", 11, "8hr 27min", 0, [[DL + "stage-4", "DL 4"]], "covered", "Dropout, batch norm, early stopping, LR schedules, hyperparameter tuning."],
+  [17, "ANN project implementation", 13, "9hr 59min", 0, [[DL + "stage-1", "DL 1 projects"]], "added", "Added: ANN churn classifier + Streamlit, salary regression, tuning study (DL 4)."],
+  [18, "Pretraining and transfer learning in GenAI models", 4, "3hr 4min", 0, [[DL + "stage-11", "DL 11"], [GA + "stage-1", "GenAI 1"]], "covered", "Added a transfer-learning shoot-out project."],
+  [19, "Simple RNN in-depth intuition", 10, "7hr 41min", 0, [[DL + "stage-6", "DL 6"]], "covered", ""],
+  [20, "Deep learning project with Simple RNN", 8, "6hr 8min", 0, [[DL + "stage-6", "DL 6 projects"]], "added", "Added: Simple RNN IMDB sentiment app."],
+  [21, "LSTM and GRU in-depth intuition", 5, "3hr 50min", 0, [[DL + "stage-6", "DL 6"]], "covered", ""],
+  [22, "LSTM next-word prediction project", 6, "4hr 36min", 0, [[DL + "stage-6", "DL 6 projects"]], "added", "Added: LSTM / GRU next-word predictor (Hamlet)."],
+  [23, "Bidirectional RNN in-depth intuition", 2, "1hr 32min", 0, [[DL + "stage-6", "DL 6"]], "covered", "Added a BiLSTM comparison project."],
+  [24, "Transformers and ChatGPT evolution", 14, "10hr 45min", 0, [[DL + "stage-7", "DL 7"], [GA + "stage-1", "GenAI 1"]], "covered", "The roadmap also has you build a GPT from scratch."],
+  [25, "Introduction to GenAI and LLM models", 6, "4hr 36min", 0, [[GA + "stage-1", "GenAI 1"]], "covered", ""],
+  [26, "Introduction to LangChain for GenAI", 2, "1hr 32min", 0, [[GA + "stage-4", "GenAI 4"]], "added", "New stage: LangChain Essentials."],
+  [27, "Getting started with LangChain and OpenAI", 2, "1hr 32min", 0, [[GA + "stage-3", "GenAI 3"], [GA + "stage-4", "GenAI 4"]], "added", ""],
+  [28, "Important components and modules in LangChain", 21, "16hr 7min", 0, [[GA + "stage-4", "GenAI 4"]], "added", "Loaders, splitters, embeddings, vector stores, retrievers, parsers."],
+  [29, "OpenAI, Ollama and creating RAG", 7, "5hr 22min", 0, [[GA + "stage-3", "GenAI 3"], [GA + "stage-6", "GenAI 6"], [RG + "stage-1", "RAG roadmap"]], "covered", "The RAG roadmap goes much deeper (hybrid search, reranking, evals)."],
+  [30, "Building basic LLM apps using LCEL", 12, "9hr 13min", 0, [[GA + "stage-4", "GenAI 4"]], "added", ""],
+  [31, "Chatbots with conversation history", 4, "3hr 4min", 0, [[GA + "stage-4", "GenAI 4"]], "update", "Use RunnableWithMessageHistory or LangGraph checkpointers, not ConversationBufferMemory."],
+  [32, "Conversational Q&A chatbot with message history", 1, "46min", 0, [[GA + "stage-7", "GenAI 7"]], "added", ""],
+  [33, "End-to-end Q&A chatbot GenAI app", 3, "2hr 18min", 0, [[GA + "stage-7", "GenAI 7"]], "added", ""],
+  [34, "RAG document Q&A with Groq API and Llama 3", 2, "1hr 32min", 0, [[GA + "stage-7", "GenAI 7"]], "update", "Llama 3 is dated; use a current open model on Groq."],
+  [35, "Conversational chat with PDF and message history", 2, "1hr 32min", 0, [[GA + "stage-7", "GenAI 7"], [RG + "stage-2", "RAG 2"]], "added", ""],
+  [36, "AI agents and search engine with LangChain tools", 7, "5hr 22min", 0, [[GA + "stage-7", "GenAI 7"], [AG + "stage-4", "Agents 4–5"]], "update", "Course uses legacy agent types; build with create_agent (LangChain 1.x) or LangGraph."],
+  [37, "Chat with SQL DB (SQL toolkit, agent types)", 4, "3hr 4min", 0, [[GA + "stage-7", "GenAI 7"], [AG + "stage-5", "Agents 5"]], "update", "Use a LangGraph / create_agent SQL agent with a read-only database user."],
+  [38, "Text summarization with LangChain", 3, "2hr 18min", 0, [[GA + "stage-7", "GenAI 7"]], "added", "Stuff vs map-reduce vs refine."],
+  [39, "Text-to-math problem solver", 2, "1hr 32min", 0, [[GA + "stage-7", "GenAI 7"]], "update", "LLMMathChain is deprecated; use a calculator / Python tool."],
+  [40, "Hugging Face and LangChain integration", 2, "1hr 32min", 0, [[GA + "stage-4", "GenAI 4"]], "added", "Use the langchain-huggingface package."],
+  [41, "PDF query RAG with LangChain and AstraDB", 2, "1hr 32min", 0, [[GA + "stage-7", "GenAI 7"], [RG + "stage-5", "RAG 5"]], "added", ""],
+  [42, "Working with Code Llama in Ollama", 2, "1hr 32min", 0, [[GA + "stage-7", "GenAI 7"]], "update", "Code Llama is dated; try a newer open code model in Ollama."],
+  [43, "Deployment of GenAI apps", 2, "1hr 32min", 0, [[GA + "stage-7", "GenAI 7"], [GA + "stage-11", "GenAI 11"], [P + "stage-9", "Python 9"]], "covered", "The roadmap adds Docker, CI, monitoring and LLMOps."],
+];
+
+const BEYOND = [
+  ["LangGraph, multi-agent systems, MCP and A2A", [[AG + "stage-5", "Agents 5–7"]]],
+  ["Evaluation & observability (golden sets, LLM-as-judge, tracing)", [[AG + "stage-10", "Agents 10"], [GA + "stage-10", "GenAI 10"]]],
+  ["Production RAG: hybrid search, reranking, GraphRAG, RAG evals", [[RG + "home", "RAG roadmap"]]],
+  ["Fine-tuning: LoRA, QLoRA, DPO, GRPO", [[GA + "stage-8", "GenAI 8"], [AG + "stage-13", "Agents 13"]]],
+  ["AI security: prompt injection, OWASP LLM Top 10, guardrails", [[AG + "stage-12", "Agents 12"], [GA + "stage-12", "GenAI 12"]]],
+  ["CNNs, autoencoders, GANs, diffusion, GNNs, deep RL", [[DL + "stage-5", "DL 5"], [DL + "stage-8", "DL 8–13"]]],
+  ["Classic ML depth: RL, time series, recommenders, MLOps", [[ML + "stage-9", "ML 9–13"]]],
+  ["Model training & infrastructure: GPUs, distributed training, vLLM, Kubernetes", [["ai-infra-cloud.html#home", "AI Infra & Cloud"]]],
+  ["Cloud AI services on AWS, GCP and Azure", [["ai-infra-cloud.html#aws", "Cloud pages"]]],
+  ["Portfolio projects for top tech companies", [["portfolio.html", "Portfolio"]]],
+];
+
+const STATUS = { covered: ["✅ Covered", "Already in the roadmaps"], added: ["➕ Added", "Added to the roadmaps for this course"], update: ["⚠️ Update", "Covered, but write it the modern way"], meta: ["— Course info", "No technical content"] };
+
+(function () {
+  const esc = RM_esc, $ = (s) => document.querySelector(s);
+  document.title = "Course Map";
+  document.body.innerHTML = RM_shell("coursemap", true);
+  const mins = (t) => { const h = /(\d+)hr/.exec(t), m = /(\d+)min/.exec(t); return (h ? +h[1] * 60 : 0) + (m ? +m[1] : 0); };
+  const totalMin = MODULES.reduce((a, m) => a + mins(m[3]), 0);
+  const count = (k) => MODULES.filter((m) => m[6] === k).length;
+  const links = (ls) => ls.map(([h, l]) => `<a class="lnk" href="${h}">${esc(l)}</a>`).join("<br>");
+  const st = (k) => `<span class="st ${k}">${STATUS[k][0]}</span>`;
+
+  $("#main").innerHTML = `
+    <h1>Course Map</h1>
+    <div class="hero">
+      <div class="l"><h3>📚 Your course → these roadmaps</h3>
+        <p>Every one of the course's <b>${MODULES.length} modules</b> mapped to the roadmap stage that covers it, with what was added and what's outdated.</p>
+        <p><b>How to use it:</b> watch a module, then do the matching stage's <b>★ must-build projects</b>. For ⚠️ modules, learn the idea from the course but write the code the modern way.</p></div>
+      <div class="r"><div class="eyebrow">Coverage</div><h3>All modules covered</h3>
+        <div class="stat"><div><b>${MODULES.length}</b>modules</div><div><b>${Math.floor(totalMin / 60)}h ${totalMin % 60}m</b>of video</div>
+          <div><b>${count("covered")}</b>already covered</div><div><b>${count("added")}</b>added</div><div><b>${count("update")}</b>outdated in course</div></div></div>
+    </div>
+    <h2>Module by Module</h2>
+    <div class="filters">${[["all", "All"], ...Object.entries(STATUS).map(([k, v]) => [k, v[0]])].map(([k, l]) => `<button data-f="${k}" class="${k === "all" ? "on" : ""}">${l}</button>`).join("")}</div>
+    <table class="w3" id="mods"><tr><th style="width:40px">#</th><th>Course module</th><th style="width:110px">Length</th><th style="width:150px">Where in roadmap</th><th style="width:120px">Status</th><th>Notes</th></tr>
+    ${MODULES.map((m) => `<tr data-k="${m[6]}"><td>${String(m[0]).padStart(2, "0")}</td><td><b>${esc(m[1])}</b>${m[4] ? ' <span class="st meta">Optional</span>' : ""}</td><td style="font-size:14px">${m[2]} lesson${m[2] > 1 ? "s" : ""}<br>${m[3]}</td><td>${links(m[5]) || "—"}</td><td>${st(m[6])}</td><td style="font-size:14px;color:#444">${esc(m[7])}</td></tr>`).join("")}</table>
+
+    <h2>Outdated in the Course → Use Instead</h2>
+    <table class="w3"><tr><th>Course teaches</th><th>Use instead (2026)</th><th>Why</th></tr>
+      <tr><td><b>LLMChain, SequentialChain</b></td><td>LCEL: <code class="api">prompt | model | parser</code></td><td>Legacy chains are deprecated.</td></tr>
+      <tr><td><b>ConversationBufferMemory</b> and other memory classes</td><td>RunnableWithMessageHistory, or LangGraph checkpointers</td><td>Old memory classes are deprecated; LangGraph persists state properly.</td></tr>
+      <tr><td><b>initialize_agent / AgentType</b></td><td><code class="api">create_agent</code> (LangChain 1.x) or LangGraph</td><td>Legacy agent executors are deprecated.</td></tr>
+      <tr><td><b>LLMMathChain</b></td><td>A calculator / Python tool via tool calling</td><td>Deprecated, and LLMs are bad at arithmetic.</td></tr>
+      <tr><td><b>SQL toolkit with agent types</b></td><td>LangGraph SQL agent + read-only DB user + query checks</td><td>Safer and debuggable.</td></tr>
+      <tr><td><b>LangServe</b></td><td>FastAPI (or LangGraph deployment for agents)</td><td>LangServe is in maintenance mode.</td></tr>
+      <tr><td><b>Llama 3, Code Llama</b></td><td>Current open models on Groq / Ollama</td><td>Newer models are much better at the same size.</td></tr>
+      <tr><td><b>TensorFlow / Keras</b> (DL modules)</td><td>PyTorch (roadmap default); Keras is fine while following the course</td><td>Concepts transfer; PyTorch dominates GenAI work and jobs.</td></tr></table>
+    <div class="note yellow"><b>Check your installed version</b>LangChain changes fast. Before copying course code, check the current docs and pin versions in <code class="api">requirements.txt</code>.</div>
+
+    <h2>What the Course Doesn't Cover (the Roadmaps Do)</h2>
+    <p>The course gets you to "I can build GenAI apps". These are needed for senior or big-tech AI engineer roles:</p>
+    <table class="w3"><tr><th>Area</th><th style="width:220px">Where</th></tr>
+      ${BEYOND.map(([a, ls]) => `<tr><td><b>${esc(a)}</b></td><td>${links(ls)}</td></tr>`).join("")}
+      <tr><td><b>Interview prep: data structures & algorithms, system design</b></td><td style="color:#a00">Not in these roadmaps. Add 5–6 hrs/week in the last 4–5 months.</td></tr></table>
+
+    <h2>Suggested Order</h2>
+    <div class="example"><div class="inner"><div class="path">
+      <a href="python.html">Course 4–10 + Python</a><span>→</span><a href="machine-learning.html">Course 11–13 + ML</a><span>→</span><a href="deep-learning.html">Course 14–24 + DL 1–7</a><span>→</span><a href="generative-ai.html">Course 25–43 + GenAI 1–7</a><span>→</span><a href="rag.html">RAG</a><span>→</span><a href="agentic-ai-roadmap.html">AI Agents</a><span>→</span><a href="ai-infra-cloud.html">AI Infra & Cloud</a></div></div></div>
+    <div class="note yellow"><b>Important</b>Never use Walmart data, code or API keys in personal projects. At work, use approved tools, models and the approved LLM gateway (Element AI) only.</div>`;
+
+  document.querySelectorAll(".filters button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".filters button").forEach((x) => x.classList.toggle("on", x === b));
+    document.querySelectorAll("#mods tr[data-k]").forEach((tr) => tr.classList.toggle("hide", b.dataset.f !== "all" && tr.dataset.k !== b.dataset.f));
+  }));
+})();
+</script>
+</body>
+</html>

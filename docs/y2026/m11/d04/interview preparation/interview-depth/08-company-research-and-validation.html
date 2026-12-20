@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Company Research and Validation · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for Company Research and Validation.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="interview-depth/08-company-research-and-validation.html" data-root="../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html" class="active">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../index.html">Home</a> › Interview Depth &amp; Specialist Tracks</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><h1 id="company-research-and-validation">Company Research and Validation</h1>
+<p><a href="index.html">Depth index</a> · <a href="../handbook/04-interview/02-company-guide.html">Existing company guide</a> · <a href="02-behavioral-model-answers-and-scoring.html">Behavioral scoring</a> · <a href="07-specialized-rounds-track.html">Specialist matrix</a></p>
+<blockquote>
+<p><strong>Evidence rule:</strong> this page does not claim that any company currently uses a particular interview loop. Company processes vary by role, level, team, location, and date. Any loop, round count, duration, scoring emphasis, or coding environment is <strong>recruiter confirmation required</strong> unless a dated first-party source explicitly states it for the exact role.</p>
+</blockquote>
+<p>Prepared: <strong>2026-10-21</strong>. Source links below are starting points and must be re-opened near the interview; a URL’s presence is not proof that its content has remained unchanged.</p>
+<h2 id="evidence-labels">Evidence labels</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Meaning</th>
+<th>Allowed use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F1</strong></td>
+<td>Dated first-party job post, recruiter email, candidate packet, official interview page</td>
+<td>Quote narrowly with date, role, location</td>
+</tr>
+<tr>
+<td><strong>F2</strong></td>
+<td>First-party engineering/product/values source</td>
+<td>Infer domain preparation, not interview format</td>
+</tr>
+<tr>
+<td><strong>S1</strong></td>
+<td>Recent named secondary report or candidate report</td>
+<td>Generate questions/hypotheses only</td>
+</tr>
+<tr>
+<td><strong>S2</strong></td>
+<td>Undated/anonymous aggregator</td>
+<td>Weak signal; never state as fact</td>
+</tr>
+<tr>
+<td><strong>RC</strong></td>
+<td>Recruiter confirmation required</td>
+<td>Any unverified loop detail</td>
+</tr>
+</tbody>
+</table></div>
+<p>Candidate reports can indicate possibilities, not policy. Record contradictory evidence rather than averaging it into false certainty.</p>
+<h2 id="reusable-dated-dossier-template">Reusable dated dossier template</h2>
+<pre><code class="language-markdown"># &lt;Company&gt; — &lt;Role/Level/Location&gt;
+
+- Dossier updated: YYYY-MM-DD
+- Interview window: YYYY-MM-DD to YYYY-MM-DD
+- Recruiter/contact:
+- Job URL and requisition ID:
+- Candidate packet version/date:
+
+## 1. Role facts
+| Claim | Exact source/quote | Label | Published/accessed | Confidence | Recheck date |
+|---|---|---|---|---|---|
+
+## 2. Interview format
+| Question | Recruiter response (exact wording) | Confirmed date |
+|---|---|---|
+| Number/type/length of rounds? | RC | |
+| Coding language/editor/execution? | RC | |
+| Design flavor and expected scope? | RC | |
+| Behavioral/values themes? | RC | |
+| Domain, presentation, take-home, debugging, or review? | RC | |
+| Evaluation level and accommodations? | RC | |
+
+## 3. Company/product/technical context
+- Customer and product surfaces (F1/F2 citations):
+- Public technical themes (F2 citations):
+- Role’s likely problems from job post (F1):
+- Do not infer proprietary architecture from public marketing.
+
+## 4. Preparation map
+- Must: directly supported by role/confirmed format.
+- Should: domain-adjacent high-transfer practice.
+- Optional: weak-signal candidate reports.
+- Explicit non-goals:
+
+## 5. Evidence-backed motivation
+- Why this role/company based on public work and my experience:
+- Two specific questions whose answers could change my interest:
+- No flattery, guessed strategy, or confidential claims.
+
+## 6. Practice and gaps
+| Exercise | Score/date | Gap | Next action |
+|---|---:|---|---|
+
+## 7. Day-before validation
+- [ ] Re-open job post/candidate packet.
+- [ ] Reconfirm schedule, timezone, medium, and interviewers if provided.
+- [ ] Confirm allowed language/tools and whether code runs.
+- [ ] Mark every unresolved process statement RC.
+- [ ] Prepare accessibility/accommodation needs.
+</code></pre>
+<h2 id="recruiter-confirmation-script">Recruiter confirmation script</h2>
+<blockquote>
+<p>To prepare for this specific <code>&lt;role, level, location&gt;</code>, could you confirm the current stages and what each evaluates; expected language/editor and whether code runs; whether design is product, frontend, backend, data, ML, or infrastructure oriented; whether there is a domain, debugging, code-review, presentation, or take-home component; and anything the interview team recommends candidates review? I understand formats can vary, so I will treat your guidance for this requisition as authoritative as of <code>&lt;date&gt;</code>.</p>
+</blockquote>
+<p>Also ask what <strong>not</strong> to prepare. Store the response as F1 evidence; do not generalize it to other teams.</p>
+<h2 id="dossier-use-policy">Dossier use policy</h2>
+<p>For every company below:</p>
+<ul>
+<li><strong>Safe fact:</strong> first-party sources identify products, principles, or public engineering work.</li>
+<li><strong>Not established here:</strong> current rounds, counts, difficulty, exact question frequency, or level-specific scoring.</li>
+<li><strong>Required action:</strong> validate the exact role with recruiter (RC).</li>
+</ul>
+<hr />
+<h2 id="primary-generic-preparation-dossiers">Primary generic preparation dossiers</h2>
+<p>These dossiers are intentionally generic. “Practice” means a defensible domain exercise, not a prediction of an interview question.</p>
+<h2 id="bytedance--tiktok">ByteDance / TikTok</h2>
+<p><strong>Public context to research:</strong> large-scale content products, recommendation/discovery, creator/advertising ecosystems, global delivery, trust and safety. Start with TikTok’s company/careers material [1] and ByteDance’s careers site [2]; use job-specific pages as F1.</p>
+<p><strong>Practice map</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> DSA under time plus clean production coding.</li>
+<li class="task"><input type="checkbox" class="chk"> Design a short-video feed: ranking boundary, media pipeline/CDN, counters, moderation, privacy, regional resilience.</li>
+<li class="task"><input type="checkbox" class="chk"> For frontend/mobile: feed performance, prefetching, playback, battery/data, experimentation.</li>
+<li class="task"><input type="checkbox" class="chk"> For data/ML: event-time pipelines, feature freshness, evaluation, feedback loops, abuse resistance.</li>
+<li class="task"><input type="checkbox" class="chk"> Behavioral stories: global collaboration, speed versus quality, safety escalation.</li>
+</ul>
+<p><strong>RC:</strong> entity/location, coding environment, language, design flavor, domain/ML round, bilingual expectations, and policy/security constraints.</p>
+<h2 id="airbnb">Airbnb</h2>
+<p><strong>Public context:</strong> two-sided marketplace, search/discovery, reservations/payments, trust, and travel host/guest experiences. Use Airbnb’s engineering/technical publication [3], careers [4], and current job post.</p>
+<p><strong>Practice map</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Design availability/search with geo, filters, ranking, caches, and stale inventory.</li>
+<li class="task"><input type="checkbox" class="chk"> Model reservation concurrency, idempotent booking/payment, cancellation, and reconciliation.</li>
+<li class="task"><input type="checkbox" class="chk"> Frontend: SEO/product pages, image performance, date/locale/currency, accessibility.</li>
+<li class="task"><input type="checkbox" class="chk"> Data: marketplace metrics, experimentation and network effects without causal overclaim.</li>
+<li class="task"><input type="checkbox" class="chk"> Behavioral: host/guest trade-offs, belonging/inclusion, incident or trust decision.</li>
+</ul>
+<p><strong>RC:</strong> whether the role uses coding, architecture, product/frontend design, data/ML, or cross-functional rounds and their current format.</p>
+<h2 id="doordash">DoorDash</h2>
+<p><strong>Public context:</strong> three-sided local-commerce logistics involving consumers, merchants, and couriers; marketplace, dispatch, geo, and operational systems. Research the official engineering blog [5] and careers pages [6].</p>
+<p><strong>Practice map</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Design dispatch: location updates, matching objective, batching, ETA, fairness, failure recovery.</li>
+<li class="task"><input type="checkbox" class="chk"> Design merchant order flow with retries, tablets/webhooks, cancellation, and reconciliation.</li>
+<li class="task"><input type="checkbox" class="chk"> SQL: delivery funnel, lateness cohorts, marketplace metric definitions.</li>
+<li class="task"><input type="checkbox" class="chk"> Mobile: intermittent networks, background location, battery/privacy.</li>
+<li class="task"><input type="checkbox" class="chk"> Behavioral: operational incident, stakeholder incentives, local optimization versus marketplace health.</li>
+</ul>
+<p><strong>RC:</strong> role-specific domain emphasis, coding/machine-coding environment, SQL expectation, and current round sequence.</p>
+<h2 id="snowflake">Snowflake</h2>
+<p><strong>Public context:</strong> cloud data platform, warehouses/analytics, data sharing/governance, storage and execution. Use official architecture/product documentation [7], engineering blog [8], and role posting.</p>
+<p><strong>Practice map</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> SQL track through plans, windows, transactions, and warehouse-specific cost reasoning.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain columnar storage, partition pruning, distributed joins, caching, concurrency, isolation.</li>
+<li class="task"><input type="checkbox" class="chk"> Design multi-tenant query execution or metadata/catalog service with workload isolation.</li>
+<li class="task"><input type="checkbox" class="chk"> Systems roles: C++/Java, memory, concurrency, storage/network performance.</li>
+<li class="task"><input type="checkbox" class="chk"> Behavioral: deep debugging, customer data correctness, long-term technical investment.</li>
+</ul>
+<p><strong>RC:</strong> systems versus SQL/data depth, coding language, architecture round, and any presentation or domain deep dive.</p>
+<h2 id="cloudflare">Cloudflare</h2>
+<p><strong>Public context:</strong> network edge services including CDN, DNS, security, and compute. Use Cloudflare Learning Center [9], technical blog [10], careers/job sources.</p>
+<p><strong>Practice map</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Networking: DNS, TCP/UDP, TLS, HTTP, routing, proxies, DDoS controls.</li>
+<li class="task"><input type="checkbox" class="chk"> Design globally distributed configuration, rate limiting, or edge cache with regional autonomy.</li>
+<li class="task"><input type="checkbox" class="chk"> SRE: partial failures, overload, traffic shifts, observability at cardinality/scale.</li>
+<li class="task"><input type="checkbox" class="chk"> Security: threat model, abuse, key/certificate rotation, tenant isolation.</li>
+<li class="task"><input type="checkbox" class="chk"> Systems: performance, memory safety, concurrency; role language from job post.</li>
+</ul>
+<p><strong>RC:</strong> networking/domain depth, command-line/practical exercise, coding language, and location/team-specific process.</p>
+<h2 id="bloomberg">Bloomberg</h2>
+<p><strong>Public context:</strong> financial data, news, analytics, terminals, low-latency and enterprise systems. Use Bloomberg company/technology pages [11] and careers listings [12].</p>
+<p><strong>Practice map</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> DSA, object/data modeling, concurrency, correctness.</li>
+<li class="task"><input type="checkbox" class="chk"> Design market-data ingestion: ordering, timestamps, backpressure, replay, entitlement.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain precision, calendars/time zones, auditability, and stale-data indicators.</li>
+<li class="task"><input type="checkbox" class="chk"> C++/systems only if the role requires it; otherwise follow the posting.</li>
+<li class="task"><input type="checkbox" class="chk"> Behavioral: customer-facing reliability and decisions under data uncertainty.</li>
+</ul>
+<p><strong>RC:</strong> business-unit domain, language, finance knowledge expectation, terminal/product exercise, and all loop details.</p>
+<h2 id="palantir">Palantir</h2>
+<p><strong>Public context:</strong> software platforms and role categories spanning product, infrastructure, and customer-facing deployment. Use official product pages [13], careers/job descriptions [14], and first-party technical writing where relevant.</p>
+<p><strong>Practice map</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Ambiguous data integration: schemas, lineage, permissions, audit, incremental ingestion.</li>
+<li class="task"><input type="checkbox" class="chk"> Design an operational workflow, not only storage; include human decisions and access controls.</li>
+<li class="task"><input type="checkbox" class="chk"> For forward-deployed roles: discovery, API integration, SQL, debugging, customer communication.</li>
+<li class="task"><input type="checkbox" class="chk"> For platform roles: distributed systems, developer tooling, multi-tenancy.</li>
+<li class="task"><input type="checkbox" class="chk"> Behavioral: ownership in ambiguity, ethical/access-control trade-offs, field learning into reusable product.</li>
+</ul>
+<p><strong>RC:</strong> role family (software, infrastructure, forward-deployed, etc.), travel/customer component, decomposition/learning format, coding tools, and current stages.</p>
+<h2 id="coinbase">Coinbase</h2>
+<p><strong>Public context:</strong> crypto/financial products with custody, trading, payments, compliance, and high security requirements. Research official company/careers [15], engineering publication [16], and role post.</p>
+<p><strong>Practice map</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Ledger design: double entry, immutability, reconciliation, idempotency.</li>
+<li class="task"><input type="checkbox" class="chk"> Security: account takeover, secrets/keys, least privilege, audit, incident response.</li>
+<li class="task"><input type="checkbox" class="chk"> Design price/order or transfer workflow with consistency and degraded dependencies.</li>
+<li class="task"><input type="checkbox" class="chk"> SQL: balances derived from entries; never update balance without reconciliation model.</li>
+<li class="task"><input type="checkbox" class="chk"> Behavioral: regulated/high-stakes judgment, customer asset protection, transparent incident ownership.</li>
+</ul>
+<p><strong>RC:</strong> crypto domain expectation, coding/design/security emphasis, remote/location process, and current company-value evaluation. Do not infer interview content from product risk.</p>
+<h2 id="shopify">Shopify</h2>
+<p><strong>Public context:</strong> commerce platform for merchants, storefronts, checkout, payments, extensibility and developer ecosystem. Use Shopify engineering [17], developer documentation [18], and current job page.</p>
+<p><strong>Practice map</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Design multi-tenant checkout/catalog under flash-sale skew and extension failures.</li>
+<li class="task"><input type="checkbox" class="chk"> API/webhooks: versions, idempotency, rate limits, partner retries.</li>
+<li class="task"><input type="checkbox" class="chk"> Frontend: storefront performance, themes/extensions, accessibility, SEO.</li>
+<li class="task"><input type="checkbox" class="chk"> Data: merchant isolation, order consistency, analytics freshness.</li>
+<li class="task"><input type="checkbox" class="chk"> Behavioral: merchant impact, platform compatibility, independent remote execution where relevant to posting.</li>
+</ul>
+<p><strong>RC:</strong> craft/domain exercise, pair/take-home, language/framework, current work model and stages.</p>
+<h2 id="reddit">Reddit</h2>
+<p><strong>Public context:</strong> communities, conversations, voting, moderation, content ranking, ads. Use Reddit engineering [19], company/careers [20], and role listing.</p>
+<p><strong>Practice map</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Design post/comment trees, voting counters, feeds, hot-key mitigation.</li>
+<li class="task"><input type="checkbox" class="chk"> Trust/safety and moderation workflows with appeals/audit.</li>
+<li class="task"><input type="checkbox" class="chk"> Frontend/mobile: deep comment virtualization, realtime updates, media performance.</li>
+<li class="task"><input type="checkbox" class="chk"> Data/ML: ranking feedback, community-level cohorts, experiment guardrails.</li>
+<li class="task"><input type="checkbox" class="chk"> Behavioral: user/community trade-offs and handling contentious product decisions.</li>
+</ul>
+<p><strong>RC:</strong> product versus infrastructure design, domain round, coding language, and current loop.</p>
+<h2 id="pinterest">Pinterest</h2>
+<p><strong>Public context:</strong> visual discovery, search/recommendation, boards, media, ads. Use Pinterest engineering [21], careers [22], and job posting.</p>
+<p><strong>Practice map</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Design visual feed/search: media storage/transforms/CDN, ranking boundary, dedup.</li>
+<li class="task"><input type="checkbox" class="chk"> ML/data: embeddings, candidate generation/ranking, feature freshness, evaluation and diversity.</li>
+<li class="task"><input type="checkbox" class="chk"> Frontend/mobile: masonry layout, image loading, CLS, caching, accessibility.</li>
+<li class="task"><input type="checkbox" class="chk"> Ads measurement/privacy and creator/content integrity as role-relevant.</li>
+<li class="task"><input type="checkbox" class="chk"> Behavioral: experimentation, quality versus engagement, cross-functional influence.</li>
+</ul>
+<p><strong>RC:</strong> ML/domain depth, system/product/frontend design flavor, and all current format details.</p>
+<h2 id="dropbox">Dropbox</h2>
+<p><strong>Public context:</strong> file storage, sync, sharing, collaboration, and content workflows. Use Dropbox technical blog [23], product/help architecture material as appropriate [24], and job post.</p>
+<p><strong>Practice map</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Design sync: chunking, hashes, manifests, deltas, conflict resolution, offline, retries.</li>
+<li class="task"><input type="checkbox" class="chk"> Sharing/permissions, link security, audit, deletion and recovery.</li>
+<li class="task"><input type="checkbox" class="chk"> Metadata scale, hot folders, notifications, multi-device consistency.</li>
+<li class="task"><input type="checkbox" class="chk"> Desktop/client: filesystem events, partial sync, resource bounds, upgrades.</li>
+<li class="task"><input type="checkbox" class="chk"> Behavioral: integrity incident, migration, cross-client compatibility.</li>
+</ul>
+<p><strong>RC:</strong> client/systems/backend emphasis, language, domain round, coding execution and current stages.</p>
+<h2 id="github">GitHub</h2>
+<p><strong>Public context:</strong> source hosting, collaboration, Actions, packages, security and developer tools. Use GitHub engineering [25], product documentation [26], careers/current Microsoft-owned job source [27].</p>
+<p><strong>Practice map</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Design repository metadata, pull-request notifications, code search, or CI scheduler.</li>
+<li class="task"><input type="checkbox" class="chk"> Git concepts: content addressing, DAG, refs, merge at role-relevant level.</li>
+<li class="task"><input type="checkbox" class="chk"> Multi-tenant Actions: isolation, secrets, untrusted code, quotas, logs/artifacts.</li>
+<li class="task"><input type="checkbox" class="chk"> Developer experience: API/CLI design, backward compatibility, rate limits.</li>
+<li class="task"><input type="checkbox" class="chk"> Behavioral: open-source/community collaboration, security disclosure, developer empathy.</li>
+</ul>
+<p><strong>RC:</strong> employer/entity, product area, remote/location terms, coding/design/domain format, and whether Git internals are expected.</p>
+<h2 id="walmart-global-tech">Walmart Global Tech</h2>
+<p><strong>Public context:</strong> omnichannel retail at very large scale: physical stores and clubs (Walmart, Sam's Club), e-commerce, third-party Marketplace, Walmart+ membership, pickup and delivery, advertising, pharmacy/health, supply chain and fulfillment automation, associate-facing (store/DC) technology and international markets. Engineering hubs span the US and India; confirm the team's location on the requisition. Use the Walmart Global Tech site and engineering blog plus careers [41]. Search the blog for cloud-native platform/Kubernetes, event streaming, NoSQL at scale, inventory, pricing, search, observability and holiday/peak readiness, and record each post's date. Public posts are F2: they inform domain practice, not interview content.</p>
+<p><strong>Practice map</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Inventory availability across stores, DCs and Marketplace sellers: reservation vs oversell, eventual consistency between store systems and online, reconciliation (<code>11</code> §5–6, <code>14</code> §7 reservation ledger).</li>
+<li class="task"><input type="checkbox" class="chk"> Order management: explicit order state machine, idempotent payment/refund, split shipments, grocery substitutions and cancellations (<code>12</code> §10, <code>14</code> §3).</li>
+<li class="task"><input type="checkbox" class="chk"> Peak events (holiday/deal drops): admission control and queueing, load shedding, cache warming, capacity headroom, change freezes, feature flags (<code>06</code>).</li>
+<li class="task"><input type="checkbox" class="chk"> Pricing and promotions: rule evaluation, propagation to stores and online, displayed-vs-charged consistency, audit trail.</li>
+<li class="task"><input type="checkbox" class="chk"> Catalog/item setup from suppliers and sellers: ingestion, data quality, MDM, EDI/AS2 partner flows (<code>11</code> §9–10).</li>
+<li class="task"><input type="checkbox" class="chk"> Java/Spring Boot services, Kafka consumers, NoSQL partition-key design, Kubernetes deployment basics (<code>12</code> §5.6, §11.6; <code>06</code> Kubernetes). Candidate reports (S2) often mention these; treat that as a hypothesis.</li>
+<li class="task"><input type="checkbox" class="chk"> LLD/machine-coding: runnable OOD for retail entities (cart, coupon engine, inventory, slot booking) plus DSA medium (see <code>sd/lld</code>).</li>
+<li class="task"><input type="checkbox" class="chk"> Behavioral: map stories to Walmart's values (respect for the individual, service to the customer, strive for excellence, act with integrity); customer/associate impact; cost-consciousness at scale; collaboration across US–India time zones.</li>
+</ul>
+<p><strong>RC:</strong> title/level mapping (for example Software Engineer III, Senior, Staff, Principal), number and order of DSA/LLD/HLD rounds, hiring-manager/leadership round content, language and whether code executes, domain team (supply chain, marketplace, fintech/payments, stores, search, data/ML), hybrid/location terms.</p>
+<hr />
+<h2 id="compact-dossiers-for-thin-existing-company-groups">Compact dossiers for thin existing company groups</h2>
+<p>These extend the companies already referenced in the <a href="../handbook/04-interview/02-company-guide.html">existing company guide</a>. They are preparation directions only; all loop details remain RC.</p>
+<h2 id="google--meta--microsoft--amazon">Google / Meta / Microsoft / Amazon</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Company</th>
+<th>First-party research</th>
+<th>Generic preparation—not loop fact</th>
+<th>RC focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google</td>
+<td>Careers and engineering/research publications [28]</td>
+<td>DSA transfer, distributed systems, product/privacy; role-specific domain</td>
+<td>exact coding/design/behavioral structure and level</td>
+</tr>
+<tr>
+<td>Meta</td>
+<td>Careers and engineering [29]</td>
+<td>feed/social graph, product design, experimentation, integrity, scale</td>
+<td>product vs systems design, language/tools, current stages</td>
+</tr>
+<tr>
+<td>Microsoft</td>
+<td>Careers and engineering/product docs [30]</td>
+<td>cloud/enterprise, APIs, OOD, collaboration, security</td>
+<td>org/team process, AA or any named round only if recruiter confirms</td>
+</tr>
+<tr>
+<td>Amazon/AWS</td>
+<td>Jobs, Leadership Principles, Builders’ Library [31]</td>
+<td>operational design, customer impact, behavioral evidence, distributed systems</td>
+<td>current LP/technical balance, role-specific rounds</td>
+</tr>
+</tbody>
+</table></div>
+<p>Do not copy remembered company-tag problem lists into “facts.” Use them only as practice selection and record source/date.</p>
+<h2 id="apple--netflix">Apple / Netflix</h2>
+<ul>
+<li><strong>Apple:</strong> research the exact product/team via job post and official developer/security material [32]. Practice client-device constraints, privacy, performance, cross-functional quality if role-relevant. <strong>RC:</strong> secrecy limits, product/domain expectations, language, current format.</li>
+<li><strong>Netflix:</strong> use Netflix TechBlog and jobs/culture sources [33]. Practice media delivery, personalization, resilience, experimentation, and senior ownership where relevant. <strong>RC:</strong> team autonomy means role-specific process must be confirmed.</li>
+</ul>
+<h2 id="anthropic--openai">Anthropic / OpenAI</h2>
+<p>Use official research, safety, product, and careers sources [34][35]. Practice Python/production coding, ML/LLM systems, evaluation, safety/abuse, and clear reasoning according to the job post. Do not infer current interview tasks from public model research. <strong>RC:</strong> coding environment, research/domain presentation, system-design flavor, permitted tools, and all stages.</p>
+<h2 id="tesla--nvidia">Tesla / NVIDIA</h2>
+<ul>
+<li><strong>Tesla:</strong> role post and official engineering/product material [36]; practice embedded/robotics/data/manufacturing only when aligned to role.</li>
+<li><strong>NVIDIA:</strong> official developer architecture/documentation and careers [37]; practice C++/CUDA/performance/ML infrastructure only when required.</li>
+</ul>
+<p><strong>RC:</strong> hardware access, domain depth, language, whiteboard/practical format, and team-specific stages.</p>
+<h2 id="uber--stripe--databricks">Uber / Stripe / Databricks</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Company</th>
+<th>Public source</th>
+<th>Generic focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uber</td>
+<td>Engineering [38]</td>
+<td>geo, marketplace, realtime, mobile, reliability</td>
+</tr>
+<tr>
+<td>Stripe</td>
+<td>Engineering/docs [39]</td>
+<td>APIs, payments, ledgers, idempotency, integration, developer experience</td>
+</tr>
+<tr>
+<td>Databricks</td>
+<td>Engineering/product docs [40]</td>
+<td>distributed data, Spark/lakehouse, SQL, storage/compute, ML platform</td>
+</tr>
+</tbody>
+</table></div>
+<p>All named practical round types sometimes associated with these companies are <strong>RC</strong>, not asserted here.</p>
+<h2 id="linkedin">LinkedIn</h2>
+<ul>
+<li><strong>LinkedIn:</strong> use official engineering and careers [42]. Practice graph/feed/search, messaging, experimentation, data platforms, privacy.</li>
+</ul>
+<p><strong>RC:</strong> team/location, coding language, design flavor, domain and current stages.</p>
+<hr />
+<h2 id="company-mock-construction">Company-mock construction</h2>
+<p>Only after recruiter confirmation:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Convert each confirmed round into one mock with matching time and medium.</li>
+<li class="task"><input type="checkbox" class="chk"> Choose questions by competency, not leaked exact prompts.</li>
+<li class="task"><input type="checkbox" class="chk"> Map each round to a rubric in this folder.</li>
+<li class="task"><input type="checkbox" class="chk"> Keep one changing-constraint follow-up.</li>
+<li class="task"><input type="checkbox" class="chk"> Record evidence date and retire stale assumptions.</li>
+</ul>
+<p>Example:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Confirmed competency</th>
+<th>Mock</th>
+<th>Rubric</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coding, executable, 45 min</td>
+<td>unseen problem + tests</td>
+<td><a href="01-solution-methodology-and-worked-answer-standard.html#worked-answer-scoring-rubric">Worked-answer rubric</a></td>
+</tr>
+<tr>
+<td>Behavioral, influence</td>
+<td>3 prompts + probes</td>
+<td><a href="02-behavioral-model-answers-and-scoring.html#per-answer-rubric">Per-answer rubric</a></td>
+</tr>
+<tr>
+<td>Frontend architecture</td>
+<td>one role-relevant scenario</td>
+<td><a href="05-frontend-system-design-track.html#evaluation-rubric">Frontend rubric</a></td>
+</tr>
+<tr>
+<td>Production/SRE</td>
+<td>incident + design</td>
+<td><a href="06-sre-production-engineering-track.html#sre-rubric">SRE rubric</a></td>
+</tr>
+<tr>
+<td>SQL/data</td>
+<td>query + plan + metric definition</td>
+<td><a href="03-sql-interview-track.html">SQL track</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="validation-checklist-and-exit-criteria">Validation checklist and exit criteria</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Dossier has role, level, location, requisition, and update date.</li>
+<li class="task"><input type="checkbox" class="chk"> Every loop statement is F1 with narrow scope or marked RC.</li>
+<li class="task"><input type="checkbox" class="chk"> At least two F2 sources inform domain questions, not speculative architecture.</li>
+<li class="task"><input type="checkbox" class="chk"> Secondary reports are dated and treated as hypotheses.</li>
+<li class="task"><input type="checkbox" class="chk"> Contradictions are visible.</li>
+<li class="task"><input type="checkbox" class="chk"> Recruiter has confirmed language, tools, rounds, and design/domain scope.</li>
+<li class="task"><input type="checkbox" class="chk"> Preparation has explicit non-goals.</li>
+<li class="task"><input type="checkbox" class="chk"> “Why company/role?” cites real public work and a genuine experience match.</li>
+<li class="task"><input type="checkbox" class="chk"> Questions to interviewers seek information rather than show off research.</li>
+<li class="task"><input type="checkbox" class="chk"> Dossier is revalidated within seven days of the interview.</li>
+</ul>
+<hr />
+<h2 id="first-party-source-directory">First-party source directory</h2>
+<p>Directory assembled on <strong>2026-10-21</strong> as a first-party research queue; these links were not used to assert current interview-loop details. Open and date-check each source before relying on it. Dynamic careers pages may change; archive or quote the exact job post separately.</p>
+<ol>
+<li>TikTok, “About”: https://www.tiktok.com/about and Careers: https://careers.tiktok.com/</li>
+<li>ByteDance Careers: https://jobs.bytedance.com/en/</li>
+<li>Airbnb Tech Blog: https://medium.com/airbnb-engineering</li>
+<li>Airbnb Careers: https://careers.airbnb.com/</li>
+<li>DoorDash Engineering: https://careersatdoordash.com/engineering-blog/</li>
+<li>DoorDash Careers: https://careersatdoordash.com/</li>
+<li>Snowflake Documentation, architecture overview: https://docs.snowflake.com/en/user-guide/intro-key-concepts</li>
+<li>Snowflake Engineering Blog: https://www.snowflake.com/en/engineering-blog/</li>
+<li>Cloudflare Learning Center: https://www.cloudflare.com/learning/</li>
+<li>Cloudflare Blog: https://blog.cloudflare.com/</li>
+<li>Bloomberg Technology: https://www.bloomberg.com/company/values/tech-at-bloomberg/</li>
+<li>Bloomberg Careers: https://www.bloomberg.com/company/careers/</li>
+<li>Palantir Products: https://www.palantir.com/platforms/</li>
+<li>Palantir Careers: https://www.palantir.com/careers/</li>
+<li>Coinbase About/Careers: https://www.coinbase.com/about and https://www.coinbase.com/careers</li>
+<li>Coinbase Engineering: https://www.coinbase.com/blog/engineering</li>
+<li>Shopify Engineering: https://shopify.engineering/</li>
+<li>Shopify Developer Documentation: https://shopify.dev/docs</li>
+<li>Reddit Engineering: https://www.reddit.com/r/RedditEng/</li>
+<li>Reddit Careers: https://www.redditinc.com/careers</li>
+<li>Pinterest Engineering: https://medium.com/pinterest-engineering</li>
+<li>Pinterest Careers: https://www.pinterestcareers.com/</li>
+<li>Dropbox Tech Blog: https://dropbox.tech/</li>
+<li>Dropbox Help Center: https://help.dropbox.com/</li>
+<li>GitHub Engineering: https://github.blog/engineering/</li>
+<li>GitHub Documentation: https://docs.github.com/</li>
+<li>GitHub Careers: https://www.github.careers/</li>
+<li>Google Careers: https://www.google.com/about/careers/applications/ and Research: https://research.google/</li>
+<li>Meta Careers: https://www.metacareers.com/ and Engineering: https://engineering.fb.com/</li>
+<li>Microsoft Careers: https://careers.microsoft.com/ and Engineering: https://www.microsoft.com/en-us/research/</li>
+<li>Amazon Jobs: https://www.amazon.jobs/ ; Leadership Principles: https://www.amazon.jobs/content/en/our-workplace/leadership-principles ; Builders’ Library: https://aws.amazon.com/builders-library/</li>
+<li>Apple Careers: https://www.apple.com/careers/us/ and Developer: https://developer.apple.com/</li>
+<li>Netflix TechBlog: https://netflixtechblog.com/ and Jobs/Culture: https://jobs.netflix.com/culture</li>
+<li>Anthropic Careers: https://www.anthropic.com/careers and Research: https://www.anthropic.com/research</li>
+<li>OpenAI Careers: https://openai.com/careers/ and Research: https://openai.com/research/</li>
+<li>Tesla Careers: https://www.tesla.com/careers</li>
+<li>NVIDIA Careers: https://www.nvidia.com/en-us/about-nvidia/careers/ and Developer: https://developer.nvidia.com/</li>
+<li>Uber Engineering: https://www.uber.com/blog/engineering/</li>
+<li>Stripe Engineering: https://stripe.com/blog/engineering and Docs: https://docs.stripe.com/</li>
+<li>Databricks Engineering: https://www.databricks.com/blog/category/engineering and Docs: https://docs.databricks.com/</li>
+<li>Walmart Global Tech: https://tech.walmart.com/ and Careers: https://careers.walmart.com/technology</li>
+<li>LinkedIn Engineering: https://www.linkedin.com/blog/engineering and Careers: https://careers.linkedin.com/</li>
+</ol>
+<h3 id="citation-quality-notes">Citation quality notes</h3>
+<ul>
+<li>Medium-hosted official publications can move or change ownership; verify publisher identity.</li>
+<li>Product documentation is evidence of public interfaces/concepts, not internal implementation or interview content.</li>
+<li>Careers homepages are not a substitute for preserving the exact requisition.</li>
+<li>If a source has no publication date, record access date and label it F2 rather than presenting it as a recent announcement.</li>
+</ul>
+</article>
+<nav class="pn"><a href="07-specialized-rounds-track.html">← Specialized Rounds Track</a><a href="09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#evidence-labels">Evidence labels</a></li><li class="l2"><a href="#reusable-dated-dossier-template">Reusable dated dossier template</a></li><li class="l2"><a href="#recruiter-confirmation-script">Recruiter confirmation script</a></li><li class="l2"><a href="#dossier-use-policy">Dossier use policy</a></li><li class="l2"><a href="#primary-generic-preparation-dossiers">Primary generic preparation dossiers</a></li><li class="l2"><a href="#bytedance--tiktok">ByteDance / TikTok</a></li><li class="l2"><a href="#airbnb">Airbnb</a></li><li class="l2"><a href="#doordash">DoorDash</a></li><li class="l2"><a href="#snowflake">Snowflake</a></li><li class="l2"><a href="#cloudflare">Cloudflare</a></li><li class="l2"><a href="#bloomberg">Bloomberg</a></li><li class="l2"><a href="#palantir">Palantir</a></li><li class="l2"><a href="#coinbase">Coinbase</a></li><li class="l2"><a href="#shopify">Shopify</a></li><li class="l2"><a href="#reddit">Reddit</a></li><li class="l2"><a href="#pinterest">Pinterest</a></li><li class="l2"><a href="#dropbox">Dropbox</a></li><li class="l2"><a href="#github">GitHub</a></li><li class="l2"><a href="#walmart-global-tech">Walmart Global Tech</a></li><li class="l2"><a href="#compact-dossiers-for-thin-existing-company-groups">Compact dossiers for thin existing company groups</a></li><li class="l2"><a href="#google--meta--microsoft--amazon">Google / Meta / Microsoft / Amazon</a></li><li class="l2"><a href="#apple--netflix">Apple / Netflix</a></li><li class="l2"><a href="#anthropic--openai">Anthropic / OpenAI</a></li><li class="l2"><a href="#tesla--nvidia">Tesla / NVIDIA</a></li><li class="l2"><a href="#uber--stripe--databricks">Uber / Stripe / Databricks</a></li><li class="l2"><a href="#linkedin">LinkedIn</a></li><li class="l2"><a href="#company-mock-construction">Company-mock construction</a></li><li class="l2"><a href="#validation-checklist-and-exit-criteria">Validation checklist and exit criteria</a></li><li class="l2"><a href="#first-party-source-directory">First-party source directory</a></li><li class="l3"><a href="#citation-quality-notes">Citation quality notes</a></li></ul></aside>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/items.js"></script>
+<script src="../assets/pages.js"></script>
+<script src="../assets/app.js"></script>
+</body></html>

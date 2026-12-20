@@ -1,0 +1,3436 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dsa/07-sse-lead-architect-syllabus.md · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for dsa/07-sse-lead-architect-syllabus.md.">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="sources/dsa/07-sse-lead-architect-syllabus.html" data-root="../../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../../index.html">Home</a> › Original sources</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><div class="refnote">📚 <b>Reference copy.</b> Study and tick progress on the main pages — <a href="../../data-structures/index.html">Data Structures</a> · <a href="../../algorithms/01-foundations.html">Algorithms</a> · <a href="../../system-design/hld/01-framework-estimation-foundations.html">HLD</a> · <a href="../../system-design/lld/01-oop-solid-uml.html">LLD</a> · <a href="../../plan/index.html">6-Month Plan</a>. Ticks on this page are not counted in your totals.</div>
+<h1 id="dsa--algorithms-syllabus-for-sse-lead--staff-and-architect--principal-roles">DSA + Algorithms Syllabus for SSE, Lead / Staff, and Architect / Principal Roles</h1>
+<blockquote>
+<p><code>01-topics-and-subtopics.md</code> is the <strong>coding-interview DSA syllabus</strong> (Parts A–M).
+This file adds what senior roles need on top of it:</p>
+<ol>
+<li>Depth expected per role</li>
+<li>A broad operation/complexity reference for interview-relevant data structures</li>
+<li>A prioritized catalog of named algorithms worth knowing</li>
+<li><strong>Part N: algorithms used inside real systems</strong> (architect level)</li>
+<li>Choosing a data structure from requirements, senior interview question bank, study split</li>
+</ol>
+</blockquote>
+<p>Depth legend: <strong>I</strong> = implement from scratch in an interview · <strong>E</strong> = explain internals, complexity &amp; trade-offs on a whiteboard · <strong>A</strong> = apply/choose correctly in a design discussion · — = not expected</p>
+<hr />
+<h2 id="1-what-each-role-is-tested-on">1. What Each Role Is Tested On</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>SSE / Senior (L5, SDE III, E5)</th>
+<th>Lead / Staff (L6, Principal SDE, E6)</th>
+<th>Architect / Principal (L7+, Distinguished)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coding rounds</td>
+<td>2–4 rounds, Medium–Hard, optimal + clean, <strong>same bar as everyone</strong></td>
+<td>1–3 rounds, Medium–Hard; follow-ups about scale, concurrency, extensibility</td>
+<td>0–2 rounds (often 1); code quality, abstractions, design-in-code</td>
+</tr>
+<tr>
+<td>DSA depth</td>
+<td>Core 🔴/🟡 topics in A–J at <strong>I</strong>; K7 at <strong>I</strong>; other K topics at stated I/E/awareness depth</td>
+<td>Core A–J at <strong>I</strong>; K at its per-topic I/E depth; Part L at <strong>E</strong></td>
+<td>A–G core at <strong>I</strong> (still must code); K–L–N at their per-topic <strong>E/A</strong> depth</td>
+</tr>
+<tr>
+<td>Follow-up style</td>
+<td>&quot;Optimize it&quot;, &quot;edge cases&quot;, &quot;complexity&quot;</td>
+<td>&quot;1 TB of data?&quot;, &quot;stream?&quot;, &quot;thread-safe?&quot;, &quot;distributed?&quot;</td>
+<td>&quot;What would you do in production?&quot;, &quot;trade-offs?&quot;, &quot;failure modes?&quot;, &quot;cost?&quot;</td>
+</tr>
+<tr>
+<td>System design</td>
+<td>1 round (standard: URL shortener, feed, chat)</td>
+<td>1–2 rounds (deep: storage engine, scheduler, global system)</td>
+<td>2+ rounds incl. domain/architecture review; consistency models, multi-region, migrations</td>
+</tr>
+<tr>
+<td>LLD / OOD</td>
+<td>Often 1 round</td>
+<td>Sometimes</td>
+<td>Rarely standalone; folded into design</td>
+</tr>
+<tr>
+<td>Behavioral / leadership</td>
+<td>Ownership, conflict, delivery</td>
+<td>Influence without authority, cross-team scope, mentoring, technical direction</td>
+<td>Org-wide strategy, multi-year roadmaps, build-vs-buy, risk, cost</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Key truth:</strong> at Google / Meta / Microsoft the <strong>coding bar does not drop with seniority</strong>. A Staff or Architect candidate who fails a Medium usually fails the loop. Seniority adds requirements; it doesn't remove any.</p>
+<h3 id="recommended-time-split-while-preparing">Recommended time split while preparing</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th style="text-align:right">DSA coding</th>
+<th style="text-align:right">Systems algorithms (Part L + N)</th>
+<th style="text-align:right">System design</th>
+<th style="text-align:right">LLD</th>
+<th style="text-align:right">Behavioral</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSE</td>
+<td style="text-align:right">55%</td>
+<td style="text-align:right">10%</td>
+<td style="text-align:right">20%</td>
+<td style="text-align:right">7%</td>
+<td style="text-align:right">8%</td>
+</tr>
+<tr>
+<td>Lead / Staff</td>
+<td style="text-align:right">40%</td>
+<td style="text-align:right">15%</td>
+<td style="text-align:right">30%</td>
+<td style="text-align:right">5%</td>
+<td style="text-align:right">10%</td>
+</tr>
+<tr>
+<td>Architect / Principal</td>
+<td style="text-align:right">25%</td>
+<td style="text-align:right">20%</td>
+<td style="text-align:right">35%</td>
+<td style="text-align:right">5%</td>
+<td style="text-align:right">15%</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-data-structure-master-reference-operation-complexity">2. Data Structure Master Reference (operation complexity)</h2>
+<p>Typical bounds unless a row says worst-case, expected or amortized. <code>n</code> = elements, <code>L</code> = key length, <code>k</code> = reported results, <code>B</code> = external-memory block/page capacity. State representation assumptions before quoting a bound.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Data structure</th>
+<th>Access</th>
+<th>Search</th>
+<th>Insert</th>
+<th>Delete</th>
+<th>Notes / when to use</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Static array</td>
+<td>O(1)</td>
+<td>O(n)</td>
+<td>—</td>
+<td>—</td>
+<td>Cache-friendly, fixed size</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Dynamic array (<code>ArrayList</code>)</td>
+<td>O(1)</td>
+<td>O(n)</td>
+<td>O(1) amortized end / O(n) middle</td>
+<td>O(n)</td>
+<td>Default list</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Singly / doubly linked list</td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>O(1) after known predecessor / at known DLL node</td>
+<td>O(1) after known predecessor / at known DLL node</td>
+<td>SLL arbitrary-node deletion normally needs predecessor; LRU, queues, splicing</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Stack / Queue / Deque</td>
+<td>O(1) ends</td>
+<td>O(n)</td>
+<td>O(1) amortized array / O(1) linked</td>
+<td>O(1)</td>
+<td><code>ArrayDeque</code>; define underflow/capacity</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Monotonic stack / deque</td>
+<td>O(1) amortized per pushed element</td>
+<td>—</td>
+<td>O(1) amortized</td>
+<td>O(1) amortized</td>
+<td>Each element enters/exits once; next-greater and sliding extrema</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Circular buffer (ring)</td>
+<td>O(1)</td>
+<td>O(n)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>Bounded queues, logs, metrics</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Hash table</td>
+<td>—</td>
+<td>O(1) expected / O(n) worst</td>
+<td>O(1) expected amortized / O(n) worst</td>
+<td>O(1) expected / O(n) worst</td>
+<td>Equality/hash, load-factor, resize and collision strategy matter</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Direct-address table / bitmap / <code>BitSet</code></td>
+<td>O(1) bit</td>
+<td>O(1)</td>
+<td>O(1) set</td>
+<td>O(1) clear</td>
+<td>Bounded universe; <code>U</code> bits; word-parallel set operations</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Unbalanced BST</td>
+<td>O(h)</td>
+<td>O(h)</td>
+<td>O(h)</td>
+<td>O(h)</td>
+<td>h = height: O(log n) balanced, O(n) degenerate</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td><code>LinkedHashMap</code></td>
+<td>—</td>
+<td>O(1) expected</td>
+<td>O(1) expected amortized</td>
+<td>O(1) expected</td>
+<td>Insertion/access order → LRU</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>LRU / LFU cache</td>
+<td>O(1) expected lookup</td>
+<td>O(1) expected</td>
+<td>O(1) expected</td>
+<td>O(1) expected eviction</td>
+<td>LRU = map + DLL; LFU = map + frequency buckets and tie-breaking order</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Balanced BST (RB / AVL) <code>TreeMap</code></td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+<td>Ordered keys, floor/ceil, range</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Order-statistic tree</td>
+<td>O(log n) select</td>
+<td>O(log n) / rank</td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+<td>Balanced BST + maintained subtree sizes</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Ordered multiset / bag</td>
+<td>—</td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+<td><code>TreeMap&lt;K,count&gt;</code>; rank/select needs augmentation</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Binary heap (<code>PriorityQueue</code>)</td>
+<td>O(1) peek</td>
+<td>O(n) arbitrary</td>
+<td>O(log n)</td>
+<td>O(log n) poll; O(n) arbitrary</td>
+<td>O(n) bottom-up heapify; Top-K, scheduling, Dijkstra</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Indexed heap</td>
+<td>O(1) peek</td>
+<td>O(1) expected by key with index map</td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+<td>decrease-key O(log n); swaps must update key→index map</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Fibonacci heap</td>
+<td>O(1) peek</td>
+<td>—</td>
+<td>O(1)</td>
+<td>O(log n) amortized</td>
+<td>Theory: O(1) decrease-key</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Trie</td>
+<td>—</td>
+<td>O(L)</td>
+<td>O(L)</td>
+<td>O(L)</td>
+<td>Prefix search, routing</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Radix / Patricia tree</td>
+<td>—</td>
+<td>O(L)</td>
+<td>O(L)</td>
+<td>O(L)</td>
+<td>IP routing, compact tries</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Segment tree</td>
+<td>—</td>
+<td>O(log n) range query</td>
+<td>O(log n) update</td>
+<td>—</td>
+<td>O(n) build/space; associative merge + identity; lazy tags compose</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Fenwick tree (BIT)</td>
+<td>—</td>
+<td>O(log n) prefix</td>
+<td>O(log n) update</td>
+<td>—</td>
+<td>O(n) build/space; arbitrary ranges need invertibility</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Sparse table</td>
+<td>—</td>
+<td>O(1) idempotent RMQ</td>
+<td>— (static)</td>
+<td>—</td>
+<td>O(n log n) preprocessing/space; generic associative query O(log n)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Union-Find (DSU)</td>
+<td>—</td>
+<td>~O(α(n))</td>
+<td>~O(α(n))</td>
+<td>—</td>
+<td>Connectivity, Kruskal</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Skip list</td>
+<td>—</td>
+<td>O(log n) expected / O(n) worst</td>
+<td>O(log n) expected / O(n) worst</td>
+<td>O(log n) expected / O(n) worst</td>
+<td>Concurrent ordered maps, Redis ZSET</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Treap / Splay</td>
+<td>—</td>
+<td>O(log n) expected / amortized</td>
+<td>O(log n) expected / amortized</td>
+<td>O(log n) expected / amortized</td>
+<td>Treap randomized; splay self-adjusting; O(n) single/worst path possible</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>B-Tree / B+ Tree</td>
+<td>—</td>
+<td>O(log_B n) disk reads</td>
+<td>O(log_B n)</td>
+<td>O(log_B n)</td>
+<td>DB indexes, filesystems</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>LSM Tree</td>
+<td>—</td>
+<td>O(levels + runs checked), improved by Bloom filters</td>
+<td>Memtable O(log n) CPU + WAL/fsync; flush/compaction amortized</td>
+<td>tombstone + compaction</td>
+<td>Write/read/space amplification depends on leveled vs tiered policy</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Bloom filter</td>
+<td>—</td>
+<td>O(k), false positives</td>
+<td>O(k)</td>
+<td>✗ (use counting/cuckoo)</td>
+<td>&quot;Definitely not present&quot; checks</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Count-Min Sketch</td>
+<td>—</td>
+<td>O(d) estimate</td>
+<td>O(d)</td>
+<td>—</td>
+<td>Approximate frequency</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>HyperLogLog</td>
+<td>—</td>
+<td>O(m) estimate unless cached</td>
+<td>O(1) update</td>
+<td>—</td>
+<td>Distinct counts; merge O(m); error ≈ 1.04/√m</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Inverted index</td>
+<td>—</td>
+<td>O(postings)</td>
+<td>O(terms)</td>
+<td>lazy</td>
+<td>Full-text search</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Graph: adjacency list</td>
+<td>—</td>
+<td>O(deg(u)) edge test, or expected O(1) with neighbor hash set</td>
+<td>O(1) amortized edge append</td>
+<td>O(deg(u))</td>
+<td>Θ(V+E) storage; sparse graphs; neighbor iteration Θ(deg(u))</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Graph: adjacency matrix</td>
+<td>O(1) edge</td>
+<td>O(1) edge</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>Θ(V²) storage; dense graphs, Floyd-Warshall</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Graph: edge list / CSR-CSC</td>
+<td>—</td>
+<td>O(E) edge-list test</td>
+<td>append O(1) / CSR rebuild</td>
+<td>O(E) / CSR rebuild</td>
+<td>Edge sorting/scans; CSR is compact/static with sequential neighbor scans</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Interval tree</td>
+<td>—</td>
+<td>O(log n + k)</td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+<td>Overlap queries (calendars)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>K-D tree</td>
+<td>—</td>
+<td>O(log n) average NN, O(n) worst</td>
+<td>O(log n) average</td>
+<td>O(log n) average</td>
+<td>Low-dimensional nearest neighbor; degrades with dimension/skew</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Quadtree</td>
+<td>—</td>
+<td>data-dependent</td>
+<td>data-dependent</td>
+<td>data-dependent</td>
+<td>Spatial subdivision; bounds depend on distribution/depth policy</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>R-tree</td>
+<td>—</td>
+<td>O(log n + k) typical, O(n) worst</td>
+<td>O(log n) typical</td>
+<td>O(log n) typical</td>
+<td>Bounding-box spatial index; overlap hurts pruning</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Merkle tree</td>
+<td>—</td>
+<td>O(log n) proof</td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+<td>Integrity, anti-entropy</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Rope</td>
+<td>O(log n) typical</td>
+<td>—</td>
+<td>O(log n) edit/concat</td>
+<td>O(log n) edit</td>
+<td>Tree of chunks; balancing and chunk size matter</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Gap buffer</td>
+<td>O(1) near cursor / O(n) move</td>
+<td>—</td>
+<td>O(1) amortized near gap</td>
+<td>O(1) near gap</td>
+<td>Local text editing; moving the gap costs O(n)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Persistent segment tree</td>
+<td>O(log n)</td>
+<td>O(log n) query</td>
+<td>O(log n) new nodes</td>
+<td>O(log n) new nodes</td>
+<td>Version root per update; structural sharing</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>HAMT / persistent vector / immutable queue</td>
+<td>O(log₍b₎ n) / O(1) indexed / O(1) amortized ends</td>
+<td>Structure-specific</td>
+<td>Copied path / O(1) amortized</td>
+<td>Copied path / O(1) amortized</td>
+<td>Wide tries or two-list queue; retention can pin old graphs</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Rank/select bitvector</td>
+<td>O(1) typical</td>
+<td>O(1) rank/select</td>
+<td>static or rebuild</td>
+<td>static or rebuild</td>
+<td>Succinct-index primitive; space near bitvector entropy/bound</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Elias–Fano / LOUDS / wavelet tree</td>
+<td>Structure-specific</td>
+<td>O(1)-O(log σ)</td>
+<td>Usually static/build-time</td>
+<td>Usually static</td>
+<td>Compressed monotone sequences, tree topology, range rank/select</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Roaring bitmap</td>
+<td>O(1) container lookup</td>
+<td>Container-dependent</td>
+<td>Container-dependent</td>
+<td>Container-dependent</td>
+<td>Array/bitmap/run containers; fast compressed set operations</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Consistent / rendezvous hashing</td>
+<td>—</td>
+<td>O(log V) ring / O(N) HRW</td>
+<td>Membership rebuild/update</td>
+<td>Membership rebuild/update</td>
+<td>Shard placement, bounded remapping, replica selection</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Hierarchical timing wheel</td>
+<td>—</td>
+<td>O(1) typical schedule/cancel/tick</td>
+<td>O(1) typical</td>
+<td>O(1) typical</td>
+<td>Timers; resolution, cascade and cleanup contracts</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Concurrent map / blocking queue</td>
+<td>—</td>
+<td>O(1) expected / O(1) ends</td>
+<td>O(1) expected / may block</td>
+<td>O(1) expected / may block</td>
+<td>Linearization, shutdown, fairness and memory model matter</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Lock-free queue/stack; work-stealing deque</td>
+<td>—</td>
+<td>—</td>
+<td>O(1) expected CAS retries</td>
+<td>O(1) expected CAS retries</td>
+<td>Progress, ABA, ordering and reclamation assumptions</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>HNSW vector index</td>
+<td>—</td>
+<td>Approximate; graph search depends on <code>efSearch</code></td>
+<td>Build/update depends on <code>M</code>,<code>efConstruction</code></td>
+<td>Deletion often lazy/repairing</td>
+<td>High recall/low latency, memory-heavy</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>IVF-PQ vector index</td>
+<td>—</td>
+<td>Approximate; probes × code scans</td>
+<td>Train/build + list insertion</td>
+<td>Policy-dependent</td>
+<td>Compression/recall trade-off via centroids, PQ and <code>nprobe</code></td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Open-addressing hash table</td>
+<td>—</td>
+<td>O(1) expected / O(n) worst</td>
+<td>O(1) expected amortized</td>
+<td>O(1) expected (tombstone)</td>
+<td>Cache-friendly probing; load ≤ ~0.5–0.7; tombstones and rehash policy matter</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Cuckoo hash table</td>
+<td>—</td>
+<td>O(1) worst (2 probes)</td>
+<td>O(1) expected amortized; rehash on cycle</td>
+<td>O(1)</td>
+<td>Constant-time lookups; low max load for two tables; insertion failure triggers rebuild</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Min-max heap / double-ended PQ</td>
+<td>O(1) min and max</td>
+<td>O(n) arbitrary</td>
+<td>O(log n)</td>
+<td>O(log n) min/max</td>
+<td>Both ends of a priority order; alternative: two heaps + lazy delete or <code>TreeMap</code></td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>d-ary heap</td>
+<td>O(1) peek</td>
+<td>O(n) arbitrary</td>
+<td>O(log_d n)</td>
+<td>O(d log_d n) poll</td>
+<td>Shallower tree, fewer sift-ups; good when decrease-key/insert dominate</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Binomial / pairing heap</td>
+<td>O(1) peek (cached)</td>
+<td>—</td>
+<td>O(1) amortized</td>
+<td>O(log n) amortized</td>
+<td>Fast meld; pairing heap is the practical decrease-key heap</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Implicit treap</td>
+<td>O(log n) expected by index</td>
+<td>O(log n) expected</td>
+<td>O(log n) expected at index</td>
+<td>O(log n) expected</td>
+<td>Sequence with insert/delete/reverse at any index via split/merge</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Ternary search tree / DAWG / FST</td>
+<td>—</td>
+<td>O(L + log σ) TST; O(L) automaton</td>
+<td>O(L + log σ) TST; FST usually static</td>
+<td>O(L + log σ) TST</td>
+<td>Memory-lean string dictionaries; FST shares prefixes and suffixes</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Suffix array + LCP / suffix automaton</td>
+<td>—</td>
+<td>O(m log n) SA search; O(m) automaton</td>
+<td>Static build O(n log n) or O(n)</td>
+<td>Static</td>
+<td>Substring queries, distinct substrings, longest repeats</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Aho–Corasick automaton</td>
+<td>—</td>
+<td>O(text + matches)</td>
+<td>Build O(total pattern length · σ) or with failure links</td>
+<td>Rebuild</td>
+<td>Multi-pattern matching (filters, intrusion detection)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Sqrt decomposition</td>
+<td>O(1)</td>
+<td>O(√n) range query</td>
+<td>O(1)–O(√n) update</td>
+<td>O(√n) rebuild</td>
+<td>Simple alternative to segment trees; Mo's algorithm for offline queries</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Van Emde Boas / y-fast trie</td>
+<td>—</td>
+<td>O(log log U)</td>
+<td>O(log log U)</td>
+<td>O(log log U)</td>
+<td>Integer keys from a bounded universe U; vEB needs O(U) space</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Link-cut tree</td>
+<td>—</td>
+<td>O(log n) amortized path query</td>
+<td>O(log n) amortized link</td>
+<td>O(log n) amortized cut</td>
+<td>Dynamic forests: connectivity and path aggregates under link/cut</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Count sketch / quantile sketch (KLL, t-digest)</td>
+<td>—</td>
+<td>Approximate estimate / rank</td>
+<td>O(1)–O(log) update</td>
+<td>—</td>
+<td>Two-sided frequency error; mergeable quantiles with rank- or value-error guarantees</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Cuckoo / quotient / XOR filter</td>
+<td>—</td>
+<td>O(1) with false positives</td>
+<td>O(1) expected (static for XOR)</td>
+<td>Cuckoo/quotient support delete</td>
+<td>Bloom alternatives: deletion, better space at low FPR, cache locality</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Adaptive radix tree (ART)</td>
+<td>—</td>
+<td>O(L)</td>
+<td>O(L)</td>
+<td>O(L)</td>
+<td>In-memory database index; adaptive node sizes 4/16/48/256</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Bε-tree / fractal tree</td>
+<td>—</td>
+<td>O(log_B N) I/Os</td>
+<td>O((log_B N)/B^(1−ε)) amortized I/Os</td>
+<td>Buffered like insert</td>
+<td>Write-optimized index between B+ tree and LSM</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Column store + zone maps</td>
+<td>O(1) by row id within a column</td>
+<td>Scan with block skipping</td>
+<td>Batch append</td>
+<td>Delete bitmap / compaction</td>
+<td>Analytical scans: compression, vectorized execution, min/max pruning</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Copy-on-write array / immutable snapshot</td>
+<td>O(1)</td>
+<td>O(n)</td>
+<td>O(n) copy</td>
+<td>O(n) copy</td>
+<td>Read-mostly concurrent collections, snapshot iteration</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Striped counter (<code>LongAdder</code>)</td>
+<td>O(cells) read</td>
+<td>—</td>
+<td>O(1) add with low contention</td>
+<td>—</td>
+<td>High-contention counters; reads are not atomic snapshots</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3-prioritized-catalog-of-named-algorithms">3. Prioritized Catalog of Named Algorithms</h2>
+<h3 id="31-searching">3.1 Searching</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Complexity</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear search</td>
+<td>O(n)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Binary search (+ lower/upper bound, on answer)</td>
+<td>O(log n)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Exponential (galloping) search</td>
+<td>O(log i)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Ternary search (unimodal)</td>
+<td>O(log n)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Interpolation search</td>
+<td>O(log log n) avg</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Jump search</td>
+<td>O(√n)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Fractional cascading</td>
+<td>O(log n + k)</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32-sorting--selection">3.2 Sorting &amp; Selection</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Time</th>
+<th>Space</th>
+<th style="text-align:center">Stable</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bubble / Selection / Insertion</td>
+<td>O(n²)</td>
+<td>O(1)</td>
+<td style="text-align:center">B/I yes</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Shell sort</td>
+<td>~O(n^1.3)</td>
+<td>O(1)</td>
+<td style="text-align:center">no</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Merge sort</td>
+<td>O(n log n)</td>
+<td>O(n)</td>
+<td style="text-align:center">yes</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Quick sort (Lomuto, Hoare, 3-way, randomized)</td>
+<td>O(n log n) avg, O(n²) worst</td>
+<td>O(log n)</td>
+<td style="text-align:center">no</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Heap sort</td>
+<td>O(n log n)</td>
+<td>O(1)</td>
+<td style="text-align:center">no</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Introsort (quick → heap fallback)</td>
+<td>O(n log n) worst</td>
+<td>O(log n)</td>
+<td style="text-align:center">no</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>TimSort (Java objects, Python)</td>
+<td>O(n log n), O(n) on runs</td>
+<td>O(n)</td>
+<td style="text-align:center">yes</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Dual-pivot quicksort (Java primitives)</td>
+<td>O(n log n) avg</td>
+<td>O(log n)</td>
+<td style="text-align:center">no</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Counting sort</td>
+<td>O(n + k)</td>
+<td>O(n + k) stable output (O(k) counts-only)</td>
+<td style="text-align:center">yes</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Radix sort (LSD / MSD)</td>
+<td>O(d(n + b))</td>
+<td>O(n + b)</td>
+<td style="text-align:center">yes</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Bucket sort</td>
+<td>O(n) avg</td>
+<td>O(n)</td>
+<td style="text-align:center">yes* (if each bucket sort is stable)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Cycle sort / cyclic sort</td>
+<td>O(n²) / O(n)</td>
+<td>O(1)</td>
+<td style="text-align:center">no</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Pancake sort</td>
+<td>O(n²)</td>
+<td>O(1)</td>
+<td style="text-align:center">no</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Topological sort (Kahn / DFS)</td>
+<td>O(V + E)</td>
+<td>O(V)</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td><strong>External merge sort</strong> (k-way merge)</td>
+<td>O(N log N) I/O-aware</td>
+<td>disk</td>
+<td style="text-align:center">yes</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Quickselect</td>
+<td>O(n) avg</td>
+<td>O(1)</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Median of medians</td>
+<td>O(n) worst</td>
+<td>O(log n)</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Heap-based top-K</td>
+<td>O(n log k)</td>
+<td>O(k)</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Sample sort / TeraSort (distributed) </td>
+<td>O(n log n / p) + shuffle</td>
+<td>O(n)</td>
+<td style="text-align:center">no</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="33-string-algorithms">3.3 String Algorithms</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Complexity</th>
+<th>Use</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Naive matching</td>
+<td>O(nm)</td>
+<td>Baseline</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>KMP (prefix function)</td>
+<td>O(n + m)</td>
+<td>Single-pattern search</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Z-algorithm</td>
+<td>O(n + m)</td>
+<td>Pattern search, borders</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Rabin–Karp (rolling hash)</td>
+<td>O(n + m) avg</td>
+<td>Multi-length search, dedup</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Boyer–Moore / Horspool</td>
+<td>sublinear avg</td>
+<td><code>grep</code>, editors</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Aho–Corasick</td>
+<td>O(n + m + z)</td>
+<td>Multi-pattern (filters, IDS, profanity)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Manacher</td>
+<td>O(n)</td>
+<td>All palindromes</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Suffix array + LCP (Kasai)</td>
+<td>O(n log n) / O(n)</td>
+<td>Substring queries</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Suffix tree (Ukkonen) / suffix automaton</td>
+<td>O(n)</td>
+<td>Advanced substring problems</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Booth's minimal rotation</td>
+<td>O(n)</td>
+<td>Canonical rotation</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Edit distance (Levenshtein / Damerau)</td>
+<td>O(nm)</td>
+<td>Fuzzy match, spell check</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Myers diff</td>
+<td>O((n + m)·D)</td>
+<td><code>git diff</code>, text diff</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Longest common subsequence</td>
+<td>O(nm)</td>
+<td>Diff basis</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Trie / radix tree</td>
+<td>O(L) per op</td>
+<td>Autocomplete, routing</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Shunting-yard / recursive descent</td>
+<td>O(n)</td>
+<td>Expression parsing</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Regex → NFA → DFA (Thompson)</td>
+<td>O(nm) / O(n)</td>
+<td>Regex engines</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Soundex / Metaphone / n-gram</td>
+<td>O(n)</td>
+<td>Phonetic / fuzzy search</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="34-graph-traversal--structure">3.4 Graph Traversal &amp; Structure</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Complexity</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BFS (single, multi-source, level order)</td>
+<td>O(V + E)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>DFS (recursive / iterative, 3-color)</td>
+<td>O(V + E)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Bidirectional BFS</td>
+<td>O(b^(d/2))</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Iterative deepening DFS</td>
+<td>O(b^d)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Flood fill</td>
+<td>O(V)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Cycle detection (undirected / directed / functional)</td>
+<td>O(V + E)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Bipartite check</td>
+<td>O(V + E)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Topological sort (Kahn, DFS, lexicographic)</td>
+<td>O(V + E)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Connected components (DFS / DSU)</td>
+<td>O(V + E)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Kosaraju / Tarjan SCC</td>
+<td>O(V + E)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Tarjan bridges &amp; articulation points</td>
+<td>O(V + E)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Hierholzer (Euler path/circuit)</td>
+<td>O(E)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Tree diameter / center (2× BFS)</td>
+<td>O(V)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>LCA: binary lifting / Euler + RMQ</td>
+<td>O(log n) / O(1) query</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Graph coloring (greedy, Welsh–Powell)</td>
+<td>O(V + E)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Transitive closure / reduction</td>
+<td>O(V³) or O(V·E)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Deadlock detection (wait-for graph cycle)</td>
+<td>O(V + E)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="35-shortest-paths">3.5 Shortest Paths</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Complexity</th>
+<th>Constraint</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BFS</td>
+<td>O(V + E)</td>
+<td>Unweighted</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>0-1 BFS</td>
+<td>O(V + E)</td>
+<td>Weights 0/1</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Dijkstra (binary heap)</td>
+<td>O((V + E) log V)</td>
+<td>Non-negative</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Bellman–Ford</td>
+<td>O(VE)</td>
+<td>Negative edges, K-hop limit, cycle detection</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>SPFA</td>
+<td>O(VE) worst</td>
+<td>Negative edges (faster avg)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Floyd–Warshall</td>
+<td>O(V³)</td>
+<td>All pairs, small V</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Johnson's</td>
+<td>O(V E log V)</td>
+<td>All pairs, sparse, negative edges</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>DAG shortest/longest path</td>
+<td>O(V + E)</td>
+<td>DAG</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>A*</td>
+<td>depends on heuristic</td>
+<td>Good admissible heuristic</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Yen's K shortest paths</td>
+<td>O(K·V·(E + V log V))</td>
+<td>Alternatives (routing)</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Contraction hierarchies / ALT</td>
+<td>fast queries after preprocessing</td>
+<td>Road networks (maps)</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="36-minimum-spanning-tree--flow--matching">3.6 Minimum Spanning Tree &amp; Flow &amp; Matching</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Complexity</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kruskal (sort + DSU)</td>
+<td>O(E log E)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Prim (heap)</td>
+<td>O(E log V)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Borůvka</td>
+<td>O(E log V)</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">— (parallel MST)</td>
+</tr>
+<tr>
+<td>Ford–Fulkerson / Edmonds–Karp</td>
+<td>O(V E²)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Dinic</td>
+<td>O(V² E)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Min-cost flow (successive shortest augmenting paths + potentials)</td>
+<td>augmentation-dependent</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Max-flow min-cut theorem</td>
+<td>—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Global min-cut (Karger/Karger–Stein, Stoer–Wagner)</td>
+<td>algorithm-dependent</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Directed minimum arborescence (Chu–Liu/Edmonds)</td>
+<td>O(VE) basic</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Hopcroft–Karp (bipartite matching)</td>
+<td>O(E √V)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Hungarian (assignment)</td>
+<td>O(n³)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Stable marriage (Gale–Shapley)</td>
+<td>O(n²)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>2-SAT via SCC</td>
+<td>O(V + E)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="37-tree-algorithms">3.7 Tree Algorithms</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pre / in / post / level-order (recursive + iterative)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Morris traversal</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Construct from traversals, serialize/deserialize</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>BST insert/delete/validate/successor</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>AVL rotations, Red-Black insert rules</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>B-Tree / B+ Tree split &amp; merge</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Heapify (O(n)), sift up/down</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Tree DP &amp; rerooting</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Euler tour flattening, HLD, centroid decomposition</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Huffman tree construction</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Merkle tree build / proof</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="38-dynamic-programming--named-classics">3.8 Dynamic Programming — named classics</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Algorithm / problem</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fibonacci / climbing stairs / house robber</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Kadane (1D, circular, 2D)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>0/1, unbounded, bounded knapsack</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Coin change (min coins, ways)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>LIS (O(n²), O(n log n) patience)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>LCS, edit distance, SCS</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Matrix chain multiplication / interval DP</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Optimal BST</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Egg dropping</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Rod cutting</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Word break / regex / wildcard</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Bitmask DP / TSP (Held–Karp O(n²·2ⁿ))</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Digit DP</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Game theory (minimax, Sprague–Grundy)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Viterbi (HMM decoding)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Bellman–Ford &amp; Floyd–Warshall (DP view)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Matrix exponentiation for recurrences</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Knuth / D&amp;C / convex hull trick optimizations</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Seam carving / DTW (dynamic time warping)</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Join ordering in query optimizers (Selinger DP)</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Weighted interval scheduling (sort by end + binary search previous compatible) </td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Hirschberg linear-space alignment </td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Word wrap / minimum raggedness (Knuth–Plass idea) </td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="39-greedy--named-classics">3.9 Greedy — named classics</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Activity selection / interval scheduling</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Fractional knapsack</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Huffman coding</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Job sequencing with deadlines</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Kruskal / Prim / Dijkstra (as greedy)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Minimum platforms / meeting rooms</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Gas station, jump game, candy</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Bin packing heuristics (First-Fit, Best-Fit, First-Fit-Decreasing)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Set cover greedy approximation</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Exchange-argument &amp; matroid proofs</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Interval covering (farthest reach) and interval partitioning (max depth) </td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Scheduling rules: SPT, Smith's ratio, EDD, Moore–Hodgson </td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="310-number-theory--math">3.10 Number Theory &amp; Math</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Euclid GCD, LCM, Extended Euclid</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Binary exponentiation, modular inverse (Fermat)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Sieve of Eratosthenes, SPF sieve, segmented sieve</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Prime factorization (trial division), Miller–Rabin (concept)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Chinese Remainder Theorem</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>nCr mod p, Pascal, Lucas theorem</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Inclusion–exclusion, pigeonhole, Catalan</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Newton's method, bisection</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Fast Fourier Transform (concept)</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Gaussian elimination (concept)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Euler's totient (single value and sieve) </td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Divisor enumeration O(√n) and harmonic sieve O(n log n) </td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="311-computational-geometry">3.11 Computational Geometry</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cross product orientation, segment intersection</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Convex hull (Graham scan, Andrew monotone chain)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Shoelace polygon area, point-in-polygon (ray casting)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Closest pair (D&amp;C O(n log n))</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Sweep line (rectangle union, skyline)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Haversine distance (geo)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Geohash / Quadtree / S2 / H3 indexing</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Polar-angle sort, rotating calipers </td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="312-randomized-streaming--probabilistic">3.12 Randomized, Streaming &amp; Probabilistic</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fisher–Yates shuffle</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Reservoir sampling (Algorithm R)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Weighted random (prefix sum + binary search, alias method)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Randomized quicksort / quickselect</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Bloom filter (sizing: m = −n ln p / (ln 2)²)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Count-Min Sketch</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>HyperLogLog</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Misra–Gries / Space-Saving (heavy hitters)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Quantile sketches: t-digest, KLL, GK</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>MinHash + LSH (similarity / dedup)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>SimHash (near-duplicate documents)</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Monte Carlo vs Las Vegas</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Skip list</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="313-bit-manipulation">3.13 Bit Manipulation</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Set/clear/toggle/check; <code>x &amp; (x-1)</code>, <code>x &amp; -x</code></td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>XOR tricks, Gray code, popcount (Brian Kernighan)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Subset &amp; submask enumeration</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Bitsets for set ops / bitmap indexes</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Roaring bitmaps (concept)</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="314-compression-encoding--integrity">3.14 Compression, Encoding &amp; Integrity</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run-length encoding</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Huffman coding</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>LZ77 / LZ78 / LZW</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>DEFLATE (gzip, zip) = LZ77 + Huffman</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Snappy / LZ4 / Zstd (speed vs ratio trade-off)</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>Delta encoding, varint / zig-zag (Protobuf), dictionary encoding (Parquet)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Gorilla (time-series XOR float compression)</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Base64 / Base62 (URL shortener)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>CRC32 / checksums / Adler-32</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Rabin fingerprint, content-defined chunking (dedup backup)</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>rsync rolling checksum</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="315-hashing--cryptography-concept-level--know-when-to-use">3.15 Hashing &amp; Cryptography (concept level — know when to use)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Non-crypto hashes: MurmurHash, xxHash, FNV, polynomial</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Crypto hashes: SHA-256, SHA-3 (MD5/SHA-1 = broken)</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>HMAC (message authentication, JWT HS256)</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Password hashing: bcrypt, scrypt, Argon2 (+ salt)</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Symmetric: AES-GCM</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Asymmetric: RSA, ECC (ECDSA, Ed25519), Diffie–Hellman / ECDHE</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>TLS 1.3 handshake, certificates, mTLS</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Consistent hashing / rendezvous hashing (see N3)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="part-n--algorithms-inside-real-systems-lead--architect-level">PART N — ALGORITHMS INSIDE REAL SYSTEMS (Lead / Architect level)</h2>
+<blockquote>
+<p>Interviewers at senior levels ask: <em>&quot;How does X actually work?&quot;</em>, <em>&quot;Why did you pick that?&quot;</em>, <em>&quot;What breaks at 10× scale?&quot;</em>. Each item below: know <strong>how it works, its complexity / cost, the trade-off, and one real system that uses it</strong>.</p>
+</blockquote>
+<h3 id="n1-distributed-consensus--coordination">N1. Distributed Consensus &amp; Coordination</h3>
+<ul>
+<li><strong>Paxos</strong> (basic / Multi-Paxos), <strong>Raft</strong> (leader election, log replication, safety, membership changes) — etcd, Consul, CockroachDB, Kafka KRaft</li>
+<li><strong>ZAB</strong> — ZooKeeper</li>
+<li>Leader election: Bully, Ring, lease-based leader election (lease + fencing tokens)</li>
+<li>Distributed locks: Redlock debate, ZooKeeper ephemeral sequential nodes, fencing tokens</li>
+<li>Failure detection: heartbeats, timeouts, <strong>phi-accrual detector</strong> (Cassandra, Akka), <strong>SWIM gossip</strong> (Consul / memberlist)</li>
+<li><strong>Gossip / epidemic protocols</strong> — membership, state dissemination</li>
+<li><strong>Quorums</strong>: R + W &gt; N, sloppy quorum, hinted handoff (Dynamo-style)</li>
+<li>Clocks: <strong>Lamport timestamps</strong>, <strong>vector clocks</strong>, version vectors, <strong>hybrid logical clocks</strong> (CockroachDB), TrueTime (Spanner, concept)</li>
+<li><strong>CRDTs</strong>: G-Counter, PN-Counter, G-Set, OR-Set, LWW-Register, RGA (collaborative editing)
+<ul>
+<li>State-based merge must be associative, commutative and idempotent; operation-based CRDTs require causal/reliable delivery rules and deduplication appropriate to the design</li>
+<li>Trace concurrent add/remove or edit operations; explain version vectors/dots, tombstone or causal-metadata growth, safe garbage collection and what convergence does <strong>not</strong> guarantee about business invariants</li>
+</ul>
+</li>
+<li><strong>Operational Transformation</strong> (Google Docs-style collaboration)</li>
+<li>Byzantine fault tolerance: PBFT (concept)</li>
+<li>Theory: <strong>FLP impossibility</strong>, <strong>CAP</strong>, <strong>PACELC</strong>, linearizability vs sequential vs causal vs eventual consistency</li>
+</ul>
+<h3 id="n2-distributed-transactions--messaging-semantics">N2. Distributed Transactions &amp; Messaging Semantics</h3>
+<ul>
+<li><strong>Two-Phase Commit (2PC)</strong>, Three-Phase Commit (3PC) — blocking problem</li>
+<li><strong>Saga</strong> pattern (orchestration vs choreography), compensating transactions</li>
+<li><strong>Transactional outbox</strong>, change data capture (CDC, Debezium)</li>
+<li><strong>Idempotency keys</strong>, deduplication windows</li>
+<li>At-most-once / at-least-once / <strong>exactly-once</strong> (idempotent producer + transactions in Kafka)</li>
+<li>Ordering guarantees: per-partition ordering, sequence numbers</li>
+<li>Distributed snapshots: <strong>Chandy–Lamport</strong> (Flink checkpointing)</li>
+</ul>
+<h3 id="n3-partitioning-sharding--load-balancing">N3. Partitioning, Sharding &amp; Load Balancing</h3>
+<ul>
+<li>Range partitioning vs hash partitioning vs directory-based sharding; hot-spot mitigation (salting, splitting)</li>
+<li><strong>Consistent hashing</strong> with virtual nodes (Dynamo, Cassandra) — implement with <code>TreeMap</code></li>
+<li><strong>Rendezvous (HRW) hashing</strong>, <strong>Jump consistent hash</strong> (Google), <strong>Maglev hashing</strong> (Google LB)</li>
+<li>Rebalancing strategies: fixed partitions, dynamic split/merge</li>
+<li>Load-balancing algorithms: round robin, weighted RR, least connections, least response time, IP hash, <strong>power of two choices</strong>, EWMA-based</li>
+<li>Global: GeoDNS, anycast, latency-based routing</li>
+</ul>
+<h3 id="n4-storage-engines--databases">N4. Storage Engines &amp; Databases</h3>
+<ul>
+<li><strong>B+ Tree</strong> index: trace point/range search, leaf split, separator propagation, root growth, redistribution/merge and linked-leaf scan; connect page size, fan-out, fill factor and clustered/secondary/covering indexes to I/O cost</li>
+<li><strong>LSM tree</strong>: trace WAL + memtable write, point/range/tombstone lookup, flush and compaction; compare size-tiered, leveled and time-window policies through read/write/space amplification and Bloom-filter behavior</li>
+<li><strong>Write-ahead log (WAL)</strong>, fsync, group commit, checkpoints, <strong>ARIES</strong> recovery (concept)</li>
+<li>Concurrency control: <strong>2PL</strong> (strict, deadlock handling), <strong>MVCC</strong>, <strong>optimistic concurrency control</strong>, snapshot isolation, serializable snapshot isolation; isolation anomalies (dirty read, non-repeatable read, phantom, write skew)</li>
+<li>Query processing: <strong>nested loop join, hash join, sort-merge join, broadcast join, shuffle join</strong>; cost-based optimizer; join ordering (DP); predicate pushdown</li>
+<li>Index types: B-tree, hash, bitmap, <strong>inverted</strong>, GiST / R-tree (spatial), <strong>HNSW / IVF</strong> (vector), bloom index</li>
+<li>Columnar storage (Parquet, ORC, BigQuery Capacitor): column pruning, dictionary + RLE encoding, zone maps</li>
+<li>Replication: leader–follower (sync/async/semi-sync), multi-leader (conflict resolution), leaderless (read repair, anti-entropy with <strong>Merkle trees</strong>)</li>
+<li>Time-series storage: Gorilla compression, downsampling, retention</li>
+</ul>
+<h3 id="n5-caching-algorithms">N5. Caching Algorithms</h3>
+<ul>
+<li>Eviction: <strong>LRU</strong>, <strong>LFU</strong>, FIFO, <strong>CLOCK / second chance</strong>, <strong>2Q</strong>, <strong>ARC</strong>, <strong>W-TinyLFU</strong> (Caffeine — Java's best-in-class cache), random eviction, TTL</li>
+<li>Patterns: cache-aside, read-through, write-through, write-back, write-around</li>
+<li>Problems: <strong>cache stampede / thundering herd</strong> (request coalescing / single-flight, probabilistic early expiration, locks), hot keys (local cache + replication), cache penetration (Bloom filter / negative caching), cache avalanche (TTL jitter)</li>
+<li>Consistency: invalidation strategies, versioned keys, lease-based (Facebook memcache paper)</li>
+<li>CDN caching: edge, origin shield, cache keys, purge</li>
+</ul>
+<h3 id="n6-rate-limiting-resilience--traffic-control">N6. Rate Limiting, Resilience &amp; Traffic Control</h3>
+<ul>
+<li>Rate limiting: <strong>token bucket</strong>, <strong>leaky bucket</strong>, fixed window, <strong>sliding window log</strong>, <strong>sliding window counter</strong>, GCRA; distributed rate limiting (Redis + Lua, local + global quotas)</li>
+<li><strong>Circuit breaker</strong> (closed → open → half-open state machine)</li>
+<li><strong>Retry with exponential backoff + jitter</strong>, retry budgets</li>
+<li><strong>Backpressure</strong>, bounded queues, load shedding, admission control</li>
+<li>Bulkheads, timeouts, deadline propagation</li>
+<li>Health checking and outlier ejection (Envoy)</li>
+</ul>
+<h3 id="n7-stream-processing--big-data">N7. Stream Processing &amp; Big Data</h3>
+<ul>
+<li><strong>MapReduce</strong> (map, shuffle/sort, reduce, combiners); Spark DAG / lineage</li>
+<li><strong>External sort</strong>, k-way merge, sort-merge for joins at scale</li>
+<li>Windowing: <strong>tumbling, sliding, session</strong> windows; <strong>watermarks</strong>; late / out-of-order events</li>
+<li>Exactly-once stream processing (checkpointing, two-phase commit sinks)</li>
+<li><strong>Top-K / trending</strong> at scale: local heap per shard → global merge; Count-Min + heap; Space-Saving</li>
+<li><strong>Distinct counts</strong>: HyperLogLog (BigQuery <code>APPROX_COUNT_DISTINCT</code>)</li>
+<li><strong>Quantiles / percentiles</strong>: t-digest, KLL, HDR Histogram (latency p99)</li>
+<li>Sampling: reservoir, stratified, head vs tail-based (tracing)</li>
+<li>Dedup: Bloom filters, MinHash/LSH, SimHash</li>
+<li>Data skew handling: salting keys, two-stage aggregation</li>
+</ul>
+<h3 id="n8-id-generation-time--ordering">N8. ID Generation, Time &amp; Ordering</h3>
+<ul>
+<li><strong>Snowflake IDs</strong> (timestamp + machine + sequence), <strong>UUID v4 vs v7</strong>, ULID, KSUID</li>
+<li>Database sequences, hi-lo / range allocation, ticket servers</li>
+<li>Clock skew, NTP, monotonic vs wall clocks, logical clocks (see N1)</li>
+</ul>
+<h3 id="n9-search-ranking--recommendation">N9. Search, Ranking &amp; Recommendation</h3>
+<ul>
+<li><strong>Inverted index</strong> construction; posting-list compression (delta + varint, PForDelta); skip pointers; intersection algorithms</li>
+<li>Scoring: <strong>TF-IDF</strong>, <strong>BM25</strong>; <strong>PageRank</strong> (power iteration)</li>
+<li>Autocomplete: trie + top-K per node, prefix caching</li>
+<li>Fuzzy search: Levenshtein automata, <strong>BK-tree</strong>, n-gram indexes, phonetic matching</li>
+<li>Recommendation: collaborative filtering (user-user, item-item), matrix factorization (concept), cold-start strategies</li>
+<li>Learning-to-rank, A/B testing basics (statistical significance)</li>
+</ul>
+<h3 id="n10-vector-search--ai-era-algorithms-increasingly-asked-in-20252026">N10. Vector Search &amp; AI-Era Algorithms (increasingly asked in 2025–2026)</h3>
+<ul>
+<li>Embeddings; similarity metrics: cosine, dot product, L2</li>
+<li>Exact kNN (brute force, heap top-K) vs <strong>Approximate Nearest Neighbor</strong>:
+<ul>
+<li><strong>HNSW</strong>: layered proximity graph; <code>M</code> controls degree/memory, <code>efConstruction</code> build quality/cost and <code>efSearch</code> recall/latency; discuss filtered search, insertion, lazy deletion/repair, persistence and rebuilds</li>
+<li><strong>IVF / IVF-PQ</strong>: train centroids, assign vectors to inverted lists, probe <code>nprobe</code> lists, and optionally encode residuals/subvectors with PQ codebooks; discuss training drift, updates/deletes, memory and reranking exact candidates</li>
+<li>LSH, ScaNN, DiskANN (concept)</li>
+</ul>
+</li>
+<li>Recall vs latency vs memory trade-offs</li>
+<li><strong>RAG retrieval pipeline</strong>: chunking strategies, hybrid search (BM25 + vectors), reranking, reciprocal rank fusion</li>
+<li>Tokenization (<strong>BPE</strong>, WordPiece), context windows, attention cost O(n²) (concept)</li>
+<li>Semantic caching, LLM request batching, rate limits (token-based)</li>
+<li>k-means, k-NN classification (concept)</li>
+</ul>
+<h3 id="n11-geo-routing--logistics-very-relevant-to-walmart-supply-chain--delivery">N11. Geo, Routing &amp; Logistics (very relevant to Walmart supply chain / delivery)</h3>
+<ul>
+<li>Spatial indexes: <strong>geohash, quadtree, S2 cells, H3 hexagons, R-tree</strong></li>
+<li>Nearest-store / nearby-driver search; haversine distance</li>
+<li>Route planning: Dijkstra, A*, bidirectional Dijkstra, contraction hierarchies (concept)</li>
+<li><strong>TSP / Vehicle Routing Problem (VRP)</strong> heuristics: nearest neighbor, 2-opt / 3-opt, Clarke–Wright savings, simulated annealing, genetic algorithms (concept)</li>
+<li><strong>Bin packing</strong> (truck / container load planning), <strong>knapsack</strong> (capacity planning)</li>
+<li><strong>Assignment / matching</strong> (orders ↔ drivers): Hungarian, greedy batching, min-cost flow (concept)</li>
+<li>Inventory &amp; forecasting basics: EOQ, moving averages, exponential smoothing (concept)</li>
+<li>Linear programming / integer programming (concept — OR-Tools)</li>
+</ul>
+<h3 id="n12-scheduling--resource-allocation">N12. Scheduling &amp; Resource Allocation</h3>
+<ul>
+<li>OS CPU scheduling: FCFS, SJF/SRTF, Round Robin, priority, <strong>MLFQ</strong>, Linux <strong>CFS</strong> (red-black tree of vruntime)</li>
+<li>Job / workflow scheduling: <strong>DAG + topological sort</strong> (Airflow, build systems like Bazel/Gradle), critical path method</li>
+<li>Delayed / scheduled jobs: min-heap, <strong>hierarchical timing wheels</strong> (Kafka, Netty), delay queues</li>
+<li>Cluster scheduling: bin packing (Kubernetes scheduler: filter + score), fairness (DRF — dominant resource fairness), preemption</li>
+<li>Deadlock: <strong>Banker's algorithm</strong>, wait-for graph cycle detection, lock ordering</li>
+<li>Work stealing (Java ForkJoinPool)</li>
+</ul>
+<h3 id="n13-operating-system--memory-algorithms">N13. Operating System &amp; Memory Algorithms</h3>
+<ul>
+<li>Page replacement: FIFO, <strong>LRU</strong>, <strong>Clock</strong>, Optimal (Belady), working set</li>
+<li>Memory allocation: first-fit, best-fit, <strong>buddy allocator</strong>, <strong>slab allocator</strong>, free lists, arenas</li>
+<li><strong>Garbage collection</strong>: reference counting, mark-sweep, mark-compact, copying, <strong>generational</strong>, tri-color marking, G1, ZGC / Shenandoah (concept), GC pauses vs throughput</li>
+<li>Virtual memory, TLB, page tables; copy-on-write</li>
+<li>Synchronization primitives: mutex, spinlock, semaphore, monitors, RW locks, <strong>CAS</strong>, memory barriers, Java Memory Model (happens-before)</li>
+<li>I/O models: blocking, non-blocking, epoll / kqueue, reactor vs proactor</li>
+</ul>
+<h3 id="n14-networking-algorithms">N14. Networking Algorithms</h3>
+<ul>
+<li>TCP: sliding window, flow control, <strong>congestion control</strong> (slow start, AIMD, CUBIC, BBR concept), Nagle</li>
+<li>Routing: <strong>link-state (Dijkstra — OSPF)</strong>, <strong>distance-vector (Bellman–Ford — RIP)</strong>, path-vector (BGP)</li>
+<li><strong>Longest prefix match</strong> (trie / radix tree) for IP routing</li>
+<li>HTTP/2 multiplexing, HTTP/3 / QUIC (concept), connection pooling, keep-alive</li>
+<li>DNS resolution &amp; caching; anycast</li>
+</ul>
+<h3 id="n15-diff-sync--versioning">N15. Diff, Sync &amp; Versioning</h3>
+<ul>
+<li><strong>Myers diff</strong> (Git), patience diff</li>
+<li><strong>Three-way merge</strong>, conflict detection</li>
+<li><strong>rsync</strong> rolling checksum, content-defined chunking</li>
+<li>Git internals: content-addressable storage (SHA), Merkle DAG of commits/trees</li>
+<li>Event sourcing &amp; snapshots; schema evolution (Avro / Protobuf compatibility)</li>
+</ul>
+<h3 id="n16-observability--operations-algorithms">N16. Observability &amp; Operations Algorithms</h3>
+<ul>
+<li>Percentiles: HDR Histogram, t-digest — never average latencies</li>
+<li>Moving averages: SMA, <strong>EWMA</strong> (load balancers, alerting)</li>
+<li>Anomaly detection: z-score, EWMA bands, seasonal decomposition (concept)</li>
+<li>Sampling for tracing (head-based, tail-based, adaptive)</li>
+<li>SLO math: error budgets, burn rates</li>
+<li>Capacity planning: Little's Law (L = λW), queueing basics (M/M/1 intuition, utilization vs latency curve)</li>
+</ul>
+<hr />
+<h2 id="4-requirement--data-structure--algorithm-architects-decision-table">4. Requirement → Data Structure / Algorithm (architect's decision table)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Choose</th>
+<th>Why / trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIFO / LIFO / both ends</td>
+<td>Queue / stack / deque (<code>ArrayDeque</code>)</td>
+<td>O(1) amortized end operations; choose semantics explicitly</td>
+</tr>
+<tr>
+<td>Bounded-universe membership / fast set algebra</td>
+<td>Bitmap / <code>BitSet</code></td>
+<td><code>U</code> bits; word-parallel union/intersection; poor for huge sparse universes</td>
+</tr>
+<tr>
+<td>Duplicate ordered values, min/max, predecessor/successor</td>
+<td>Ordered multiset (<code>TreeMap&lt;K,count&gt;</code>)</td>
+<td>O(log n); rank/select needs augmentation</td>
+</tr>
+<tr>
+<td>Static range aggregate</td>
+<td>Prefix sums; sparse table for idempotent RMQ</td>
+<td>O(1) query after preprocessing; immutable input</td>
+</tr>
+<tr>
+<td>Dynamic prefix/range sums</td>
+<td>Fenwick tree</td>
+<td>Smaller/simpler than segment tree; operation needs suitable inverse</td>
+</tr>
+<tr>
+<td>Dynamic general range query/update</td>
+<td>Segment tree</td>
+<td>O(log n); more memory/code; lazy tags for range updates</td>
+</tr>
+<tr>
+<td>Interval overlap / stabbing queries</td>
+<td>Sweep line offline; interval tree online</td>
+<td>Endpoint contract and event tie-order are part of correctness</td>
+</tr>
+<tr>
+<td>Prefix / longest-prefix lookup</td>
+<td>Trie / radix tree</td>
+<td>O(L); alphabet and memory representation matter</td>
+</tr>
+<tr>
+<td>Top-K once / repeated / streaming</td>
+<td>Sort, quickselect, size-k heap, bucket count, or sketch</td>
+<td>Choose by ordering need, key domain, memory and exactness</td>
+</tr>
+<tr>
+<td>Incremental connectivity without deletions</td>
+<td>DSU</td>
+<td>Near-constant amortized; cannot enumerate paths or handle arbitrary deletions directly</td>
+</tr>
+<tr>
+<td>Graph traversal/path witness</td>
+<td>BFS/DFS + parent map</td>
+<td>O(V+E); DSU answers connectivity only</td>
+</tr>
+<tr>
+<td>Shortest path</td>
+<td>BFS / 0-1 BFS / DAG relaxation / Dijkstra / Bellman–Ford / Floyd–Warshall / Johnson / A*</td>
+<td>Choose from edge weights, DAG property, source/query count and heuristic</td>
+</tr>
+<tr>
+<td>Contiguous subarray condition</td>
+<td>Sliding window only for repairable monotone validity; otherwise prefix map/other</td>
+<td>Negative values commonly invalidate sum-window assumptions</td>
+</tr>
+<tr>
+<td>O(1) lookup by key</td>
+<td>Hash map</td>
+<td>No ordering; resize cost; worst-case collisions</td>
+</tr>
+<tr>
+<td>Ordered keys, range scans, floor/ceil</td>
+<td>Balanced BST / skip list / B+ Tree</td>
+<td>O(log n); B+ Tree for disk</td>
+</tr>
+<tr>
+<td>Write-heavy storage</td>
+<td>LSM tree</td>
+<td>Fast writes; read amplification; compaction cost</td>
+</tr>
+<tr>
+<td>Read-heavy with range queries on disk</td>
+<td>B+ Tree</td>
+<td>Predictable reads; write amplification</td>
+</tr>
+<tr>
+<td>&quot;Is this key definitely absent?&quot;</td>
+<td>Bloom filter</td>
+<td>Tiny memory; false positives</td>
+</tr>
+<tr>
+<td>Count distinct over billions</td>
+<td>HyperLogLog</td>
+<td>~1–2% error in KBs</td>
+</tr>
+<tr>
+<td>Frequency of items in a stream</td>
+<td>Count-Min Sketch (+ heap for top-K)</td>
+<td>Overestimates only</td>
+</tr>
+<tr>
+<td>p50/p99 latency over a stream</td>
+<td>t-digest / HDR Histogram</td>
+<td>Mergeable across nodes</td>
+</tr>
+<tr>
+<td>Recent N items / sliding metrics</td>
+<td>Ring buffer</td>
+<td>Fixed memory</td>
+</tr>
+<tr>
+<td>Cache with bounded memory</td>
+<td>LRU (<code>LinkedHashMap</code>) / W-TinyLFU (Caffeine)</td>
+<td>LRU is simple; W-TinyLFU gets better hit rate</td>
+</tr>
+<tr>
+<td>Distribute keys across nodes with minimal remap</td>
+<td>Consistent / rendezvous hashing</td>
+<td>Virtual nodes for balance</td>
+</tr>
+<tr>
+<td>Detect divergence between replicas</td>
+<td>Merkle tree</td>
+<td>O(log n) comparison</td>
+</tr>
+<tr>
+<td>Full-text search</td>
+<td>Inverted index + BM25</td>
+<td>Index build/update cost</td>
+</tr>
+<tr>
+<td>Semantic / similarity search</td>
+<td>HNSW / IVF-PQ</td>
+<td>Recall vs memory vs latency</td>
+</tr>
+<tr>
+<td>Nearby entities on a map</td>
+<td>Geohash / S2 / H3 / quadtree</td>
+<td>Edge-of-cell handling</td>
+</tr>
+<tr>
+<td>Task dependencies / build order</td>
+<td>DAG + topological sort</td>
+<td>Cycle detection needed</td>
+</tr>
+<tr>
+<td>Scheduled / delayed tasks at scale</td>
+<td>Timing wheel / min-heap</td>
+<td>Timing wheel O(1) for many timers</td>
+</tr>
+<tr>
+<td>Unique sortable IDs without coordination</td>
+<td>Snowflake / UUIDv7 / ULID</td>
+<td>Clock skew handling</td>
+</tr>
+<tr>
+<td>Collaborative editing</td>
+<td>CRDT / OT</td>
+<td>CRDT simpler to make distributed; OT needs a central server</td>
+</tr>
+<tr>
+<td>Exactly-once side effects</td>
+<td>Idempotency key + dedup store / outbox</td>
+<td>Storage + TTL for keys</td>
+</tr>
+<tr>
+<td>Rate limiting per user</td>
+<td>Token bucket (Redis)</td>
+<td>Allows bursts; distributed sync cost</td>
+</tr>
+<tr>
+<td>Leader / config coordination</td>
+<td>Raft-based store (etcd / ZooKeeper)</td>
+<td>Needs a majority quorum</td>
+</tr>
+<tr>
+<td>Versioned data / time travel</td>
+<td>MVCC / persistent DS / append-only log</td>
+<td>Garbage-collecting old versions</td>
+</tr>
+<tr>
+<td>O(1) insert, delete and uniform random element</td>
+<td>Array + hash map (swap with last)</td>
+<td>Random access needs a dense array; duplicates need index sets</td>
+</tr>
+<tr>
+<td>Undo / redo, back / forward navigation</td>
+<td>Two stacks (or a persistent / versioned structure)</td>
+<td>New action clears the redo stack; bound history memory</td>
+</tr>
+<tr>
+<td>Next greater / smaller element, histogram areas</td>
+<td>Monotonic stack</td>
+<td>O(n) amortized; strictness decides duplicate handling</td>
+</tr>
+<tr>
+<td>Sliding-window max / min</td>
+<td>Monotonic deque (two-stack aggregation for other associative ops)</td>
+<td>O(1) amortized per element; deque needs comparability</td>
+</tr>
+<tr>
+<td>Dynamic rank / k-th smallest</td>
+<td>Order-statistic tree or Fenwick over compressed values</td>
+<td>O(log n); Java <code>TreeMap</code> has no rank</td>
+</tr>
+<tr>
+<td>Sequence edits by index (insert / delete / reverse)</td>
+<td>Rope / implicit treap / indexable skip list</td>
+<td>O(log n) per edit; more constant overhead than arrays</td>
+</tr>
+<tr>
+<td>Text-editor buffer</td>
+<td>Gap buffer / piece table / rope</td>
+<td>Locality vs undo vs large-file cost</td>
+</tr>
+<tr>
+<td>Multi-pattern text matching</td>
+<td>Aho–Corasick automaton</td>
+<td>Linear in text + matches; rebuild when patterns change</td>
+</tr>
+<tr>
+<td>Membership with deletes, tiny memory</td>
+<td>Counting Bloom / cuckoo filter</td>
+<td>Deletion support; capacity limits and false positives remain</td>
+</tr>
+<tr>
+<td>Set operations on large integer-id sets</td>
+<td>Roaring bitmap</td>
+<td>Compressed, fast AND/OR; dense small universes may prefer a plain bitset</td>
+</tr>
+<tr>
+<td>LCA / ancestor queries on a static tree</td>
+<td>Binary lifting or Euler tour + sparse table</td>
+<td>O(log n) vs O(1) per query after preprocessing</td>
+</tr>
+<tr>
+<td>Connectivity with deletions</td>
+<td>Offline reverse-time DSU, rollback DSU, or link-cut trees</td>
+<td>Plain DSU cannot delete edges</td>
+</tr>
+<tr>
+<td>Low-dimensional nearest neighbor</td>
+<td>K-d tree / ball tree</td>
+<td>Degrades toward linear scan as dimension grows; use ANN indexes beyond ~20 dims</td>
+</tr>
+<tr>
+<td>High-contention counter</td>
+<td><code>LongAdder</code> / striped counters</td>
+<td>Fast writes; reads sum cells and are not linearizable snapshots</td>
+</tr>
+<tr>
+<td>Read-mostly shared collection</td>
+<td>Copy-on-write or immutable snapshot behind a <code>volatile</code> reference</td>
+<td>Cheap reads; every write copies</td>
+</tr>
+<tr>
+<td>Ordered concurrent map</td>
+<td><code>ConcurrentSkipListMap</code></td>
+<td>Lock-free ordered access; higher memory than <code>TreeMap</code></td>
+</tr>
+<tr>
+<td>Analytical scans over a few columns</td>
+<td>Column store + zone maps + compression</td>
+<td>Fast scans; point updates are expensive</td>
+</tr>
+<tr>
+<td>Peer-to-peer key lookup without a coordinator</td>
+<td>DHT (Chord / Kademlia)</td>
+<td>O(log n) hops; churn handling and replication needed</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="5-senior-level-coding-question-bank-dsa--systems-flavor">5. Senior-Level Coding Question Bank (DSA + systems flavor)</h2>
+<p>These are &quot;coding rounds with a senior twist&quot;. Practice each in Java, then answer the follow-ups.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Core DSA</th>
+<th>Senior follow-ups</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>LRU / LFU cache (LC <a class="lcref d2" data-lc="146" href="https://leetcode.com/problems/lru-cache/" target="_blank" rel="noopener" title="LRU Cache · Medium">146</a>, <a class="lcref d3" data-lc="460" href="https://leetcode.com/problems/lfu-cache/" target="_blank" rel="noopener" title="LFU Cache · Hard">460</a>)</td>
+<td>HashMap + DLL</td>
+<td>Thread-safe? TTL? Distributed? Sharded locks? W-TinyLFU?</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Rate limiter (token bucket / sliding window)</td>
+<td>Queue / counters</td>
+<td>Distributed (Redis)? Per-user + global? Clock skew?</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Consistent hashing ring</td>
+<td><code>TreeMap.ceilingKey</code></td>
+<td>Virtual nodes, node removal, replication factor</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Bloom filter</td>
+<td>BitSet + k hashes</td>
+<td>Sizing math, deletion (counting BF), false-positive rate</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Key-value store with TTL + snapshots (LC <a class="lcref d2" data-lc="981" href="https://leetcode.com/problems/time-based-key-value-store/" target="_blank" rel="noopener" title="Time Based Key-Value Store · Medium">981</a>, <a class="lcref d2" data-lc="1146" href="https://leetcode.com/problems/snapshot-array/" target="_blank" rel="noopener" title="Snapshot Array · Medium">1146</a>)</td>
+<td>HashMap + TreeMap / heap</td>
+<td>Expiry strategy (lazy vs active), persistence (WAL)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>In-memory DB with <code>BEGIN / COMMIT / ROLLBACK</code> (nested)</td>
+<td>Stack of maps</td>
+<td>Isolation, MVCC, memory overhead</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Top-K frequent / trending in a stream (LC <a class="lcref d2" data-lc="347" href="https://leetcode.com/problems/top-k-frequent-elements/" target="_blank" rel="noopener" title="Top K Frequent Elements · Medium">347</a>, <a class="lcref d2" data-lc="692" href="https://leetcode.com/problems/top-k-frequent-words/" target="_blank" rel="noopener" title="Top K Frequent Words · Medium">692</a>)</td>
+<td>Heap + map</td>
+<td>Sliding time window, sharding, Count-Min, Space-Saving</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Median / p99 of a stream (LC <a class="lcref d3" data-lc="295" href="https://leetcode.com/problems/find-median-from-data-stream/" target="_blank" rel="noopener" title="Find Median from Data Stream · Hard">295</a>)</td>
+<td>Two heaps</td>
+<td>Bounded memory → t-digest; merge across hosts</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Merge K sorted files of 100 GB (LC <a class="lcref d3" data-lc="23" href="https://leetcode.com/problems/merge-k-sorted-lists/" target="_blank" rel="noopener" title="Merge k Sorted Lists · Hard">23</a>)</td>
+<td>k-way merge with heap</td>
+<td>External sort, I/O buffering, parallelism</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Web crawler (LC <a class="lcref d2" data-lc="1242" href="https://leetcode.com/problems/web-crawler-multithreaded/" target="_blank" rel="noopener" title="Web Crawler Multithreaded · Medium · Premium">1242</a> P)</td>
+<td>BFS + visited set</td>
+<td>Multithreaded, politeness, dedup with Bloom, distributed frontier</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Task scheduler / job DAG executor (LC <a class="lcref d2" data-lc="207" href="https://leetcode.com/problems/course-schedule/" target="_blank" rel="noopener" title="Course Schedule · Medium">207</a>, <a class="lcref d2" data-lc="210" href="https://leetcode.com/problems/course-schedule-ii/" target="_blank" rel="noopener" title="Course Schedule II · Medium">210</a>, <a class="lcref d2" data-lc="621" href="https://leetcode.com/problems/task-scheduler/" target="_blank" rel="noopener" title="Task Scheduler · Medium">621</a>)</td>
+<td>Topological sort + heap</td>
+<td>Parallel execution, retries, failure handling, critical path</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Delayed job scheduler</td>
+<td>Min-heap + worker thread</td>
+<td>Timing wheel, persistence, at-least-once delivery</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Snowflake ID generator</td>
+<td>Bit packing</td>
+<td>Clock rollback, sequence overflow, multi-DC</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Autocomplete / typeahead (LC <a class="lcref d3" data-lc="642" href="https://leetcode.com/problems/design-search-autocomplete-system/" target="_blank" rel="noopener" title="Design Search Autocomplete System · Hard · Premium">642</a> P, <a class="lcref d2" data-lc="1268" href="https://leetcode.com/problems/search-suggestions-system/" target="_blank" rel="noopener" title="Search Suggestions System · Medium">1268</a>)</td>
+<td>Trie + top-K per node</td>
+<td>Updates, ranking, sharding by prefix, caching</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Bounded blocking queue / producer–consumer (LC <a class="lcref d2" data-lc="1188" href="https://leetcode.com/problems/design-bounded-blocking-queue/" target="_blank" rel="noopener" title="Design Bounded Blocking Queue · Medium · Premium">1188</a> P)</td>
+<td>Locks + conditions</td>
+<td>Fairness, <code>ArrayBlockingQueue</code> vs <code>LinkedBlockingQueue</code>, lock-free</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Hit counter / logger (LC <a class="lcref d2" data-lc="362" href="https://leetcode.com/problems/design-hit-counter/" target="_blank" rel="noopener" title="Design Hit Counter · Medium · Premium">362</a> P, <a class="lcref d1" data-lc="359" href="https://leetcode.com/problems/logger-rate-limiter/" target="_blank" rel="noopener" title="Logger Rate Limiter · Easy · Premium">359</a> P)</td>
+<td>Circular buffer</td>
+<td>High concurrency, multi-host aggregation</td>
+</tr>
+<tr>
+<td>17</td>
+<td>File system / path trie (LC <a class="lcref d3" data-lc="588" href="https://leetcode.com/problems/design-in-memory-file-system/" target="_blank" rel="noopener" title="Design In-Memory File System · Hard · Premium">588</a> P, <a class="lcref d2" data-lc="1166" href="https://leetcode.com/problems/design-file-system/" target="_blank" rel="noopener" title="Design File System · Medium · Premium">1166</a> P)</td>
+<td>Trie</td>
+<td>Permissions, concurrency, persistence</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Detect cycles in microservice dependencies</td>
+<td>DFS 3-color / Tarjan SCC</td>
+<td>Report all cycles, incremental updates</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Nearest K stores / drivers (LC <a class="lcref d2" data-lc="973" href="https://leetcode.com/problems/k-closest-points-to-origin/" target="_blank" rel="noopener" title="K Closest Points to Origin · Medium">973</a>)</td>
+<td>Heap / quickselect</td>
+<td>Geohash / S2 index, moving objects, sharding</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Dedup near-duplicate documents / products</td>
+<td>Hashing, MinHash</td>
+<td>LSH banding, threshold tuning, scale</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Text diff (LC <a class="lcref d2" data-lc="1143" href="https://leetcode.com/problems/longest-common-subsequence/" target="_blank" rel="noopener" title="Longest Common Subsequence · Medium">1143</a> / Myers)</td>
+<td>LCS / DP</td>
+<td>Myers O(ND), large files, three-way merge</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Interval booking / calendar (LC <a class="lcref d2" data-lc="729" href="https://leetcode.com/problems/my-calendar-i/" target="_blank" rel="noopener" title="My Calendar I · Medium">729</a>, <a class="lcref d2" data-lc="731" href="https://leetcode.com/problems/my-calendar-ii/" target="_blank" rel="noopener" title="My Calendar II · Medium">731</a>, <a class="lcref d3" data-lc="732" href="https://leetcode.com/problems/my-calendar-iii/" target="_blank" rel="noopener" title="My Calendar III · Hard">732</a>)</td>
+<td>TreeMap / segment tree</td>
+<td>Multi-resource, distributed locking, overbooking</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Order matching engine (buy/sell book)</td>
+<td>Two heaps / TreeMaps</td>
+<td>Price-time priority, latency, persistence</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Elevator / parking lot (LLD + algorithms)</td>
+<td>Heaps, state machines</td>
+<td>Scheduling policy (SCAN/LOOK), extensibility</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Inventory reservation with concurrent orders</td>
+<td>Hash map + locks / CAS</td>
+<td>Oversell prevention, optimistic locking, Saga</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6-back-of-the-envelope-numbers-memorize--used-in-every-senior-design-round">6. Back-of-the-Envelope Numbers (memorize — used in every senior design round) </h2>
+<h3 id="latency-order-of-magnitude-exact-values-vary-by-hardware-generation">Latency (order of magnitude; exact values vary by hardware generation)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Approx. latency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1 cache reference</td>
+<td>~1 ns</td>
+</tr>
+<tr>
+<td>Branch mispredict</td>
+<td>~3–5 ns</td>
+</tr>
+<tr>
+<td>L2 cache reference</td>
+<td>~4–7 ns</td>
+</tr>
+<tr>
+<td>Mutex lock/unlock (uncontended)</td>
+<td>~20–25 ns</td>
+</tr>
+<tr>
+<td>Main memory reference</td>
+<td>~100 ns</td>
+</tr>
+<tr>
+<td>Compress 1 KB (Snappy/LZ4)</td>
+<td>~2–3 µs</td>
+</tr>
+<tr>
+<td>Send 1 KB over 1 Gbps network</td>
+<td>~10 µs</td>
+</tr>
+<tr>
+<td>Random 4 KB read from SSD</td>
+<td>~20–150 µs</td>
+</tr>
+<tr>
+<td>Read 1 MB sequentially from memory</td>
+<td>~10–250 µs</td>
+</tr>
+<tr>
+<td>Round trip within same datacenter</td>
+<td>~0.5 ms</td>
+</tr>
+<tr>
+<td>Read 1 MB sequentially from SSD</td>
+<td>~0.2–1 ms</td>
+</tr>
+<tr>
+<td>HDD seek</td>
+<td>~10 ms</td>
+</tr>
+<tr>
+<td>Read 1 MB sequentially from HDD</td>
+<td>~5–20 ms</td>
+</tr>
+<tr>
+<td>Round trip US ↔ Europe</td>
+<td>~70–150 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Takeaways:</strong> memory ≫ SSD ≫ network ≫ disk seek; avoid cross-region round trips on the hot path; batch and compress over the network.</p>
+<h3 id="powers-of-two--sizes">Powers of two &amp; sizes</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Power</th>
+<th>Exact</th>
+<th>Approx</th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2^10</td>
+<td>1,024</td>
+<td>10^3</td>
+<td>1 KB</td>
+</tr>
+<tr>
+<td>2^20</td>
+<td>1,048,576</td>
+<td>10^6</td>
+<td>1 MB</td>
+</tr>
+<tr>
+<td>2^30</td>
+<td></td>
+<td>10^9</td>
+<td>1 GB</td>
+</tr>
+<tr>
+<td>2^40</td>
+<td></td>
+<td>10^12</td>
+<td>1 TB</td>
+</tr>
+<tr>
+<td>2^50</td>
+<td></td>
+<td>10^15</td>
+<td>1 PB</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sizes: <code>int</code> 4 B · <code>long</code>/<code>double</code> 8 B · UUID 16 B · Java object header ~12–16 B · Java <code>Integer</code> ~16 B · <code>HashMap</code> entry ~32–48 B · avg tweet/message ~100–300 B · image ~200 KB–2 MB · 1 min HD video ~50–100 MB.</p>
+<h3 id="traffic-conversions">Traffic conversions</h3>
+<ul>
+<li>1 day = 86,400 s (≈ 10^5 s for mental math, which underestimates QPS by ~14%) → 1 M requests/day ≈ <strong>~12 QPS</strong> (≈ 10 with 10^5); 100 M/day ≈ ~1,200 QPS</li>
+<li>Peak ≈ 2–3× average (more for flash sales / events like Black Friday)</li>
+<li>Read:write ratio for typical social/e-commerce reads: 10:1 to 100:1</li>
+</ul>
+<h3 id="availability-nines">Availability (&quot;nines&quot;)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Availability</th>
+<th>Downtime / year</th>
+<th>Downtime / month</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>99%</td>
+<td>~3.65 days</td>
+<td>~7.3 h</td>
+</tr>
+<tr>
+<td>99.9%</td>
+<td>~8.77 h</td>
+<td>~43.8 min</td>
+</tr>
+<tr>
+<td>99.99%</td>
+<td>~52.6 min</td>
+<td>~4.4 min</td>
+</tr>
+<tr>
+<td>99.999%</td>
+<td>~5.26 min</td>
+<td>~26 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Serial dependencies multiply availability (0.999 × 0.999 ≈ 0.998); redundancy improves it (1 − (1 − a)²).</p>
+<h3 id="queueing">Queueing</h3>
+<ul>
+<li><strong>Little's Law:</strong> L = λ · W (items in system = arrival rate × time in system)</li>
+<li>Latency grows sharply as utilization → 100% (keep hot resources ≲ 70–80%)</li>
+</ul>
+<hr />
+<h2 id="7-must-read-resources-for-senior-roles">7. Must-Read Resources for Senior Roles</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Resource</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DSA (depth)</td>
+<td><em>Algorithms</em> — Sedgewick &amp; Wayne (Java) · <em>Introduction to Algorithms</em> (CLRS) · <em>The Algorithm Design Manual</em> — Skiena</td>
+</tr>
+<tr>
+<td>Distributed systems &amp; storage</td>
+<td><strong>Designing Data-Intensive Applications</strong> — Kleppmann (#1 must-read) · <em>Database Internals</em> — Petrov</td>
+</tr>
+<tr>
+<td>System design interviews</td>
+<td><em>System Design Interview</em> Vol 1 &amp; 2 — Alex Xu · <em>Machine Learning System Design Interview</em> (for AI-heavy roles)</td>
+</tr>
+<tr>
+<td>Concurrency (Java)</td>
+<td><strong>Java Concurrency in Practice</strong> — Goetz</td>
+</tr>
+<tr>
+<td>Papers (architect level)</td>
+<td>Google: MapReduce, GFS, Bigtable, Spanner, Chubby, Maglev · Amazon Dynamo · Raft (&quot;In Search of an Understandable Consensus Algorithm&quot;) · Kafka · Facebook memcache scaling · HyperLogLog in practice · HNSW</td>
+</tr>
+<tr>
+<td>OS &amp; networking</td>
+<td><em>Operating Systems: Three Easy Pieces</em> (free) · <em>Computer Networking: A Top-Down Approach</em></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="8-readiness-checklist-by-role">8. Readiness Checklist by Role</h2>
+<p><strong>SSE / Senior</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> All 🔴 + 🟡 topics in <code>01-topics-and-subtopics.md</code> at <strong>I</strong> level</li>
+<li class="task"><input type="checkbox" class="chk"> 400+ problems; unseen Medium ≤ 25 min; Hard ≤ 45 min ~50%</li>
+<li class="task"><input type="checkbox" class="chk"> Can implement: LRU, LFU, Trie, DSU, Heap, Dijkstra, Segment tree, Bloom filter, token bucket, consistent hashing</li>
+<li class="task"><input type="checkbox" class="chk"> Explain B+ Tree vs LSM, Bloom filter, HyperLogLog, consistent hashing</li>
+<li class="task"><input type="checkbox" class="chk"> 1 solid system-design framework + 8 practiced designs</li>
+</ul>
+<p><strong>Lead / Staff</strong> (everything above, plus)</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Every coding answer comes with scale / concurrency / failure follow-ups (Section 5)</li>
+<li class="task"><input type="checkbox" class="chk"> Part N sections N1–N7 at <strong>E</strong> level; can draw Raft, LSM compaction, MVCC, a consistent hashing ring</li>
+<li class="task"><input type="checkbox" class="chk"> Can compare algorithms quantitatively (memory, latency, error rate, cost)</li>
+<li class="task"><input type="checkbox" class="chk"> 15+ practiced system designs including storage engine, scheduler, rate limiter, distributed cache, search</li>
+<li class="task"><input type="checkbox" class="chk"> Leadership stories: cross-team influence, technical direction, mentoring, handling incidents</li>
+</ul>
+<p><strong>Architect / Principal</strong> (everything above, plus)</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Part N (N1–N16) at <strong>E/A</strong> level, with real-system examples and failure modes</li>
+<li class="task"><input type="checkbox" class="chk"> Consistency models, CAP/PACELC, multi-region active-active, data migration strategies</li>
+<li class="task"><input type="checkbox" class="chk"> Capacity estimation fluency (QPS, storage, bandwidth, cost) in &lt; 5 min</li>
+<li class="task"><input type="checkbox" class="chk"> Can justify build vs buy and technology choices with trade-off matrices</li>
+<li class="task"><input type="checkbox" class="chk"> Still passes a Medium coding round cleanly (keep 3–4 problems/week going)</li>
+</ul>
+</article>
+<nav class="pn"><span></span><span></span></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#1-what-each-role-is-tested-on">1. What Each Role Is Tested On</a></li><li class="l3"><a href="#recommended-time-split-while-preparing">Recommended time split while preparing</a></li><li class="l2"><a href="#2-data-structure-master-reference-operation-complexity">2. Data Structure Master Reference (operation complexity)</a></li><li class="l2"><a href="#3-prioritized-catalog-of-named-algorithms">3. Prioritized Catalog of Named Algorithms</a></li><li class="l3"><a href="#31-searching">3.1 Searching</a></li><li class="l3"><a href="#32-sorting--selection">3.2 Sorting &amp; Selection</a></li><li class="l3"><a href="#33-string-algorithms">3.3 String Algorithms</a></li><li class="l3"><a href="#34-graph-traversal--structure">3.4 Graph Traversal &amp; Structure</a></li><li class="l3"><a href="#35-shortest-paths">3.5 Shortest Paths</a></li><li class="l3"><a href="#36-minimum-spanning-tree--flow--matching">3.6 Minimum Spanning Tree &amp; Flow &amp; Matching</a></li><li class="l3"><a href="#37-tree-algorithms">3.7 Tree Algorithms</a></li><li class="l3"><a href="#38-dynamic-programming--named-classics">3.8 Dynamic Programming — named classics</a></li><li class="l3"><a href="#39-greedy--named-classics">3.9 Greedy — named classics</a></li><li class="l3"><a href="#310-number-theory--math">3.10 Number Theory &amp; Math</a></li><li class="l3"><a href="#311-computational-geometry">3.11 Computational Geometry</a></li><li class="l3"><a href="#312-randomized-streaming--probabilistic">3.12 Randomized, Streaming &amp; Probabilistic</a></li><li class="l3"><a href="#313-bit-manipulation">3.13 Bit Manipulation</a></li><li class="l3"><a href="#314-compression-encoding--integrity">3.14 Compression, Encoding &amp; Integrity</a></li><li class="l3"><a href="#315-hashing--cryptography-concept-level--know-when-to-use">3.15 Hashing &amp; Cryptography (concept level — know when to use)</a></li><li class="l2"><a href="#part-n--algorithms-inside-real-systems-lead--architect-level">PART N — ALGORITHMS INSIDE REAL SYSTEMS (Lead / Architect level)</a></li><li class="l3"><a href="#n1-distributed-consensus--coordination">N1. Distributed Consensus &amp; Coordination</a></li><li class="l3"><a href="#n2-distributed-transactions--messaging-semantics">N2. Distributed Transactions &amp; Messaging Semantics</a></li><li class="l3"><a href="#n3-partitioning-sharding--load-balancing">N3. Partitioning, Sharding &amp; Load Balancing</a></li><li class="l3"><a href="#n4-storage-engines--databases">N4. Storage Engines &amp; Databases</a></li><li class="l3"><a href="#n5-caching-algorithms">N5. Caching Algorithms</a></li><li class="l3"><a href="#n6-rate-limiting-resilience--traffic-control">N6. Rate Limiting, Resilience &amp; Traffic Control</a></li><li class="l3"><a href="#n7-stream-processing--big-data">N7. Stream Processing &amp; Big Data</a></li><li class="l3"><a href="#n8-id-generation-time--ordering">N8. ID Generation, Time &amp; Ordering</a></li><li class="l3"><a href="#n9-search-ranking--recommendation">N9. Search, Ranking &amp; Recommendation</a></li><li class="l3"><a href="#n10-vector-search--ai-era-algorithms-increasingly-asked-in-20252026">N10. Vector Search &amp; AI-Era Algorithms (increasingly asked in 2025–2026)</a></li><li class="l3"><a href="#n11-geo-routing--logistics-very-relevant-to-walmart-supply-chain--delivery">N11. Geo, Routing &amp; Logistics (very relevant to Walmart supply chain / deliv</a></li><li class="l3"><a href="#n12-scheduling--resource-allocation">N12. Scheduling &amp; Resource Allocation</a></li><li class="l3"><a href="#n13-operating-system--memory-algorithms">N13. Operating System &amp; Memory Algorithms</a></li><li class="l3"><a href="#n14-networking-algorithms">N14. Networking Algorithms</a></li><li class="l3"><a href="#n15-diff-sync--versioning">N15. Diff, Sync &amp; Versioning</a></li><li class="l3"><a href="#n16-observability--operations-algorithms">N16. Observability &amp; Operations Algorithms</a></li><li class="l2"><a href="#4-requirement--data-structure--algorithm-architects-decision-table">4. Requirement → Data Structure / Algorithm (architect&#x27;s decision table)</a></li><li class="l2"><a href="#5-senior-level-coding-question-bank-dsa--systems-flavor">5. Senior-Level Coding Question Bank (DSA + systems flavor)</a></li><li class="l2"><a href="#6-back-of-the-envelope-numbers-memorize--used-in-every-senior-design-round">6. Back-of-the-Envelope Numbers (memorize — used in every senior design round)</a></li><li class="l3"><a href="#latency-order-of-magnitude-exact-values-vary-by-hardware-generation">Latency (order of magnitude; exact values vary by hardware generation)</a></li><li class="l3"><a href="#powers-of-two--sizes">Powers of two &amp; sizes</a></li><li class="l3"><a href="#traffic-conversions">Traffic conversions</a></li><li class="l3"><a href="#availability-nines">Availability (&quot;nines&quot;)</a></li><li class="l3"><a href="#queueing">Queueing</a></li><li class="l2"><a href="#7-must-read-resources-for-senior-roles">7. Must-Read Resources for Senior Roles</a></li><li class="l2"><a href="#8-readiness-checklist-by-role">8. Readiness Checklist by Role</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/items.js"></script>
+<script src="../../assets/pages.js"></script>
+<script src="../../assets/app.js"></script>
+</body></html>

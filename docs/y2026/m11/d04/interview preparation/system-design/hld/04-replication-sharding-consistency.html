@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Replication, Sharding &amp; Consistency · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for Replication, Sharding &amp; Consistency.">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="system-design/hld/04-replication-sharding-consistency.html" data-root="../../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>System Design · HLD</summary><ul>
+<li><a href="01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html" class="active">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../../index.html">Home</a> › System Design · HLD</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><h1 id="replication-sharding--consistency">Replication, Sharding &amp; Consistency</h1>
+<p>🔗 <strong>Related pages:</strong> <a href="../../data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures</a></p>
+<h2 id="topics-on-this-page">🧭 Topics on this page</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">✓</th>
+<th>Topic</th>
+<th style="text-align:center">Priority</th>
+<th style="text-align:center">Subtopics</th>
+<th style="text-align:center">Problems</th>
+<th>Planner weeks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="u:hld01:E"></td>
+<td><a href="#part-e-scaling-data-replication-partitioning-readwrite-separation">PART E: Scaling Data: Replication, Partitioning, Read/Write Separation</a></td>
+<td style="text-align:center">🔴</td>
+<td style="text-align:center">29</td>
+<td style="text-align:center">—</td>
+<td>📅 <a href="../../plan/month-2/week-05.html">W05</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How to study this page:</strong> read each topic’s subtopics → tick what you can explain <em>and</em> implement → solve the listed problems → write the templates from memory → answer the senior questions aloud. Re-solve misses on day 1 / 3 / 7 / 21.</p>
+<p class="legend"><b>Legend</b> 🔴 must-know · 🟡 should-know · 🟢 advanced · Depth per role: <b>K</b> know the basics · <b>D</b> discuss/apply in depth with trade-offs · <b>L</b> lead: design, critique, set standards · Tier: T1 core · T2 common · T3 senior/specialist</p>
+<h2 id="concepts">Concepts</h2>
+<h3 id="part-e-scaling-data-replication-partitioning-readwrite-separation">PART E: Scaling Data: Replication, Partitioning, Read/Write Separation 🔴</h3>
+<p><sub>🔴 29 subtopics · 📅 <a href="../../plan/month-2/week-05.html">W05</a></sub></p>
+<div class="scard" data-card="hld01:E">
+<div class="sc-idea"><span class="sc-k">💡 Key idea</span> Replication copies data for availability and read scale; partitioning splits it for write and storage scale. The hard parts are lag semantics, safe failover with fencing, a shard key that spreads load, and moving data live without losing writes.</div>
+<div class="sc-grid">
+<div><div class="sc-h">🔎 Recognise it when</div><ul><li>Read-heavy, staleness tolerable → read replicas; route read-your-writes to primary or by LSN</li><li>Data or write rate exceeds one node → hash-shard on a high-cardinality key</li><li>Stay writable through node failures without a leader → leaderless quorum with R+W&gt;N</li><li>One celebrity key melts a shard → salt or split the key, cache it</li><li>Adding nodes reshuffles everything → consistent hashing with virtual nodes</li></ul></div>
+<div><div class="sc-h">⚠️ Pitfalls</div><ul><li>Promoting a replica without fencing the old primary → split brain with two writers</li><li>Ignoring lag: user updates a profile, then reads the old value from a replica</li><li>Low-cardinality or monotonic shard key (timestamp) → one hot shard</li><li>Treating replicas as backups; deletes and corruption replicate too</li></ul></div>
+</div>
+<div class="sc-cx"><span class="sc-k">⏱ Remember</span> Quorum overlap needs R+W&gt;N (typical N=3, R=W=2); hash mod N remaps most keys on resize, consistent hashing ~1/N; with async replication, failover can lose up to the replication lag.</div>
+<pre class="diagram" aria-label="Diagram">N=3 replicas, W=2, R=2   (R+W = 4 &gt; N = 3)
+
+write v2 ─▶ [A: v2] [B: v2] [C: v1]   ack after 2
+read     ─▶ [A: v2]         [C: v1]   ask 2
+                 │
+                 └─ overlap guarantees v2 is seen;
+                    read repair then fixes C</pre>
+<details class="quiz"><summary>🧠 Quiz me — answer aloud, then reveal</summary><ol><li><details><summary>R+W&gt;N holds. Is the system linearizable?</summary><p>Not necessarily. Sloppy quorums, hinted handoff, last-write-wins on concurrent writes, and partially failed writes can still return stale or reordered results. Overlap only ensures a read contacts some replica holding the latest acknowledged write.</p></details></li><li><details><summary>How do you guarantee read-your-writes with asynchronous read replicas?</summary><p>Return the commit LSN/version to the client and route its reads to a replica that has applied at least that position, falling back to the primary. Simpler: read from the primary for a short window after a write; pinning to one replica gives only monotonic reads.</p></details></li><li><details><summary>How do you reshard a live table without losing writes?</summary><p>Start CDC and record position p0, take a consistent snapshot at p0, copy it, then apply changes after p0 idempotently. Verify checksums, quiesce and fence the source&#x27;s write capability, make the target writable, publish routing, and keep rollback until reconciled.</p></details></li></ol></details>
+</div>
+<p><strong>E1. Replication</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <strong>Terminology:</strong> prefer <strong>primary–replica</strong> for databases and <strong>leader–follower</strong> for replicated logs/consensus; <strong>master–slave</strong> is a legacy term found in older products and documentation</li>
+<li class="task"><input type="checkbox" class="chk"> Single-primary (synchronous, asynchronous, semi-synchronous), multi-primary/multi-leader, leaderless (Dynamo-style quorums), cascading and cross-region replicas</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Write path:</strong> primary validates and orders the write → records WAL/binlog/redo → ships log records → configured replicas receive, persist and optionally apply → the configured acknowledgement quorum reaches its required stage → primary acknowledges</li>
+<li class="task"><input type="checkbox" class="chk"> Physical/block replication vs logical/row replication vs statement replication; snapshot/bootstrap plus continuous catch-up</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Acknowledgement boundary:</strong> asynchronous replication acknowledges before replica confirmation; semi-synchronous waits for a product-defined stage on a configured subset; <strong>synchronous replication</strong> means the configured replica set or quorum has reached an explicitly named stage—received in memory, written to OS cache, durably flushed, or applied—before success. Name membership, failure domains and whether the primary is counted; “sync” alone is not a durability contract</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Replication lag</strong> problems: stale reads, read-your-writes, monotonic reads, consistent-prefix reads; measure wall-clock lag and log position/LSN</li>
+<li class="task"><input type="checkbox" class="chk"> Read routing: primary-only, round-robin replicas, sticky/session routing, version-token/LSN routing, bounded-staleness checks, primary fallback</li>
+<li class="task"><input type="checkbox" class="chk"> Failover lifecycle: detect/suspect → select and catch up a candidate → durably revoke or fence the former primary’s write capability (or wait for its bounded authority lease to expire at the protected resource) → grant a higher-term capability to the candidate → expose it as writable and redirect clients → reconcile/rejoin → controlled failback. Promotion or DNS/routing alone must never create overlapping writers</li>
+<li class="task"><input type="checkbox" class="chk"> Planned switchover vs unplanned failover; split brain, witness/quorum, fencing tokens, promotion safety, retained-log capacity</li>
+<li class="task"><input type="checkbox" class="chk"> Conflict semantics for multi-leader systems: define ownership first; otherwise use operation IDs, origin/sequence, HLC/vector causality, sibling versions, deterministic merge, CRDTs or explicit business reconciliation—last-write-wins can silently discard concurrent intent</li>
+<li class="task"><input type="checkbox" class="chk"> Leaderless/Dynamo mechanics: preference list, <code>N/R/W</code> and quorum assumptions, sloppy quorum/hinted handoff, read repair, anti-entropy/Merkle trees, sibling reconciliation, tombstones and resurrection risk; track <strong>repair debt</strong> against tombstone/history retention; quorum arithmetic alone does not guarantee linearizability</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Global write authority:</strong> scope authority by tenant/entity/shard. A placement/metadata service durably issues revocable leases or monotonic capabilities; every protected storage resource validates them. Revoke/fence the prior capability before making a promoted or moved owner writable, then publish routing. A stale owner cannot be assumed to have observed a newer map epoch</li>
+<li class="task"><input type="checkbox" class="chk"> Read replicas for scaling reads; replica routing and overload control</li>
+<li class="task"><input type="checkbox" class="chk"> Distinguish <strong>replication, high availability, disaster recovery, and backup</strong>: replicated corruption or deletion is not a restorable backup</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Managed multi-region consistency options:</strong> Cosmos DB five levels (strong, bounded staleness, session, consistent prefix, eventual), DynamoDB Global Tables (asynchronous last-writer-wins vs multi-Region strong consistency), Aurora Global Database (async storage replication, managed switchover/failover), Spanner multi-region leader placement and commit latency</li>
+<li class="task"><input type="checkbox" class="chk"> Chain replication / CRAQ: writes at head, reads at tail (or apportioned), reconfiguration via a master; trade-offs vs quorum replication 🟢</li>
+</ul>
+<p><strong>E2. Partitioning / sharding</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Range vs hash vs <strong>consistent hashing</strong> vs directory/lookup-based sharding; geo-sharding</li>
+<li class="task"><input type="checkbox" class="chk"> Choosing a <strong>shard key</strong>: cardinality, distribution, query patterns</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Hot spots / celebrity problem:</strong> key salting, splitting hot partitions, caching</li>
+<li class="task"><input type="checkbox" class="chk"> Rebalancing: fixed number of partitions, dynamic splitting, consistent hashing with virtual nodes</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Live resharding state machine:</strong> allocate move/capability IDs → start CDC and durably record position <code>p0</code> before or atomically with opening a consistent snapshot at <code>p0</code> → copy that snapshot while retaining the log → consume every change after <code>p0</code> with stable IDs/sequences → verify counts/checksums/invariants and catch up → stop or quiesce source admission and drain through a durable fence position → durably revoke the source’s write capability (or prove its resource-enforced lease expired) → grant target capability → make target writable → atomically publish placement/routing → drain stale clients → reconcile and garbage-collect only after rollback window</li>
+<li class="task"><input type="checkbox" class="chk"> Resharding correctness: one resource-enforced write capability per key, no lost or double-applied writes, monotonic authority metadata, a no-gap snapshot+CDC handshake, resumable copy, bounded retained-log requirement, and explicit abort/rollback states. Correctness must not depend on the stale source learning the new placement epoch</li>
+<li class="task"><input type="checkbox" class="chk"> Secondary indexes: local (scatter-gather) vs global (term-partitioned)</li>
+<li class="task"><input type="checkbox" class="chk"> Cross-shard queries, joins &amp; transactions; coordinator failure, partial results and live-move interaction</li>
+<li class="task"><input type="checkbox" class="chk"> Request routing: client-aware or routing tier backed by a <strong>placement/metadata service</strong> (for example ZooKeeper or etcd); stale-map redirect/version tokens and control-plane-unavailability behavior. ZooKeeper/etcd is not the per-request data coordinator</li>
+</ul>
+<p><strong>E3. Other scaling techniques</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <strong>CQRS</strong> (separate read and write models)</li>
+<li class="task"><input type="checkbox" class="chk"> Materialized views, precomputed aggregates</li>
+<li class="task"><input type="checkbox" class="chk"> Federation / functional partitioning (split DB by domain)</li>
+<li class="task"><input type="checkbox" class="chk"> Archival &amp; tiered storage (hot / warm / cold)</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Depth</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Replication types, read replicas, sharding basics, shard key</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Rebalancing, global secondary indexes, resharding live</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+<tr>
+<td>Multi-region replication topologies &amp; conflict strategy</td>
+<td style="text-align:center">K</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">L</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>🧪 Practice problems for this part</strong> (<a href="15-problem-bank.html">problem bank</a>):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">✓</th>
+<th style="text-align:right">#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th>Breakdown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:5"></td>
+<td style="text-align:right">5</td>
+<td>Key-value store (Dynamo-style)</td>
+<td style="text-align:center">T1</td>
+<td>P3</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:12"></td>
+<td style="text-align:right">12</td>
+<td>Distributed file system (GFS / HDFS)</td>
+<td style="text-align:center">T3</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:69"></td>
+<td style="text-align:right">69</td>
+<td>Jira / issue tracker</td>
+<td style="text-align:center">T2</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trade-offs">Trade-offs</h2>
+<h4 id="11-cap-theorem-as-interviewers-expect-it">1.1 CAP theorem (as interviewers expect it)</h4>
+<p><sub>📅 <a href="../../plan/month-2/week-05.html">W05</a></sub></p>
+<ul>
+<li>When a <strong>network partition</strong> happens, a distributed data system must choose between <strong>Consistency</strong> (every read sees the latest write, or errors) and <strong>Availability</strong> (every request gets a non-error response, maybe stale).</li>
+<li>Partitions are not optional, so the real choice is <strong>CP vs AP during partitions</strong>, decided <strong>per operation</strong> (many real systems are formally neither C nor A; see <code>01</code> Part H).</li>
+<li><strong>CP:</strong> bank balances, inventory decrements, leader election (etcd, ZooKeeper, Spanner).</li>
+<li><strong>AP:</strong> shopping cart, social feed, likes counter, DNS (Dynamo, Cassandra with low consistency levels).</li>
+</ul>
+<h4 id="12-pacelc">1.2 PACELC</h4>
+<p><sub>📅 <a href="../../plan/month-2/week-05.html">W05</a></sub></p>
+<ul>
+<li><strong>If Partition → A or C; Else → Latency or Consistency.</strong> Even without failures, strong consistency costs latency (cross-replica coordination).</li>
+<li>Example: DynamoDB/Cassandra = PA/EL; Spanner = PC/EC.</li>
+</ul>
+<h4 id="13-strong-vs-eventual-consistency">1.3 Strong vs eventual consistency</h4>
+<p><sub>📅 <a href="../../plan/month-2/week-05.html">W05</a></sub></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Strong (linearizable)</th>
+<th>Eventual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Guarantees</td>
+<td>Reads see latest committed write</td>
+<td>Replicas converge eventually</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Higher latency, lower availability, coordination</td>
+<td>Low latency, highly available</td>
+</tr>
+<tr>
+<td>Use</td>
+<td>Payments, inventory, unique usernames, locks</td>
+<td>Feeds, counters, recommendations, analytics</td>
+</tr>
+<tr>
+<td>Middle ground</td>
+<td>Read-your-writes, monotonic reads, causal consistency, bounded staleness</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="14-quorums-n-r-w">1.4 Quorums: N, R, W</h4>
+<p><sub>📅 <a href="../../plan/month-2/week-05.html">W05</a></sub></p>
+<ul>
+<li>R + W &gt; N ⇒ reads overlap the latest write (strong-ish).</li>
+<li>W = N (slow writes, fast reads), R = 1 (fast reads), or W = R = majority (balanced).</li>
+<li>Sloppy quorum + hinted handoff trades consistency for availability.</li>
+</ul>
+<h4 id="31-vertical-vs-horizontal-scaling">3.1 Vertical vs horizontal scaling</h4>
+<p><sub>📅 <a href="../../plan/month-2/week-05.html">W05</a></sub></p>
+<ul>
+<li><strong>Vertical:</strong> simple, no distribution complexity; hard ceiling, single point of failure.</li>
+<li><strong>Horizontal:</strong> near-linear scale, fault tolerant; needs stateless services, partitioning, coordination.</li>
+<li>Start vertical for databases where possible; scale out stateless tiers first.</li>
+</ul>
+<h4 id="32-stateless-vs-stateful-services">3.2 Stateless vs stateful services</h4>
+<p><sub>📅 <a href="../../plan/month-2/week-05.html">W05</a></sub></p>
+<ul>
+<li><strong>Stateless:</strong> any instance can serve any request → easy autoscaling, LB anywhere. Move state to DB/cache/session store.</li>
+<li><strong>Stateful:</strong> needed for WebSocket connections, game servers, stream processors; requires sticky routing, partition ownership, state migration on failover.</li>
+</ul>
+<h4 id="33-range-vs-hash-vs-consistent-hashing-sharding">3.3 Range vs hash vs consistent hashing (sharding)</h4>
+<p><sub>📅 <a href="../../plan/month-2/week-05.html">W05</a></sub></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Pros</th>
+<th>Cons</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Range</td>
+<td>Efficient range scans</td>
+<td>Hot spots on sequential keys</td>
+<td>Bigtable, HBase, time-ordered data</td>
+</tr>
+<tr>
+<td>Hash (mod N)</td>
+<td>Even distribution</td>
+<td>Range queries scatter; resharding moves most keys</td>
+<td>Simple sharded MySQL</td>
+</tr>
+<tr>
+<td>Consistent hashing</td>
+<td>Minimal data movement when nodes change</td>
+<td>Needs virtual nodes for balance</td>
+<td>Dynamo, Cassandra, caches</td>
+</tr>
+<tr>
+<td>Directory/lookup</td>
+<td>Flexible placement, easy moves</td>
+<td>Extra lookup hop, directory is critical</td>
+<td>Tenant → shard maps</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="34-shard-key-selection">3.4 Shard key selection</h4>
+<p><sub>📅 <a href="../../plan/month-2/week-05.html">W05</a></sub></p>
+<ul>
+<li>High cardinality, even distribution, aligned with the main query (avoid cross-shard queries for the hot path).</li>
+<li>Example: chat messages → <code>conversation_id</code>; orders → <code>customer_id</code> (customer view) but analytics needs a separate store.</li>
+</ul>
+<h4 id="36-read-replicas-vs-caching">3.6 Read replicas vs caching</h4>
+<p><sub>📅 <a href="../../plan/month-2/week-05.html">W05</a></sub></p>
+<ul>
+<li>Replicas: full query flexibility, replication lag, costlier.</li>
+<li>Cache: microsecond reads for hot keys, invalidation complexity. Usually <strong>both</strong>.</li>
+</ul>
+<h4 id="37-primaryreplica--leaderfollower-replication">3.7 Primary–replica / leader–follower replication</h4>
+<p><sub>📅 <a href="../../plan/month-2/week-05.html">W05</a></sub></p>
+<ul>
+<li><strong>Terminology:</strong> use <strong>primary–replica</strong> for databases and <strong>leader–follower</strong> for replicated logs. <strong>Master–slave</strong> is a legacy term that may appear in older documentation; clarify its modern equivalent instead of assuming identical semantics.</li>
+<li><strong>Mechanism:</strong> the primary orders writes and appends WAL/binlog/redo; replicas receive and replay records. Physical replication copies storage-level changes; logical replication copies rows/events and supports selective replication or heterogeneous consumers.</li>
+<li><strong>Async:</strong> primary acknowledges without waiting for a replica—lowest latency and best write availability, but a failover can lose acknowledged writes. <strong>Semi-sync:</strong> waits for at least one replica-defined receive/flush stage—smaller loss window at added tail latency. <strong>Sync:</strong> waits for the configured durable replica quorum—lowest RPO, but cross-region latency and replica failure can block writes.</li>
+<li><strong>Lag-safe reads:</strong> route correctness-sensitive reads to the primary, keep a user/session sticky after writes, propagate a commit version/LSN and choose a caught-up replica, or enforce bounded staleness with primary fallback. Round-robin replicas alone do not guarantee read-your-writes or monotonic reads.</li>
+<li><strong>Safe failover:</strong> detect failure → establish one authority → select the most advanced eligible replica → promote → redirect clients → fence the former primary → reconcile/rejoin replicas → fail back deliberately. Without quorum/witness and fencing, a partition can create split brain and divergent writes.</li>
+<li><strong>Do not conflate goals:</strong> read replicas scale reads; HA reduces outage; cross-region replication supports DR; point-in-time backups recover from operator error, corruption, or ransomware. Replication can copy bad writes immediately and is not a backup.</li>
+</ul>
+<h2 id="algorithms-inside-real-systems">Algorithms inside real systems</h2>
+<h4 id="n3-partitioning-sharding--load-balancing">N3. Partitioning, Sharding &amp; Load Balancing</h4>
+<p><sub>📅 <a href="../../plan/month-4/week-14.html">W14</a></sub></p>
+<ul>
+<li>Range partitioning vs hash partitioning vs directory-based sharding; hot-spot mitigation (salting, splitting)</li>
+<li><strong>Consistent hashing</strong> with virtual nodes (Dynamo, Cassandra) — implement with <code>TreeMap</code></li>
+<li><strong>Rendezvous (HRW) hashing</strong>, <strong>Jump consistent hash</strong> (Google), <strong>Maglev hashing</strong> (Google LB)</li>
+<li>Rebalancing strategies: fixed partitions, dynamic split/merge</li>
+<li>Load-balancing algorithms: round robin, weighted RR, least connections, least response time, IP hash, <strong>power of two choices</strong>, EWMA-based</li>
+<li>Global: GeoDNS, anycast, latency-based routing</li>
+</ul>
+<h2 id="self-check-before-moving-on">✅ Self-check before moving on</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Explain CAP/PACELC + quorum math (N, R, W)</li>
+</ul>
+<h2 id="source-notes-reference">📎 Source notes (reference)</h2>
+<details><summary>From `sd/hld/02-core-concepts-and-tradeoffs.md`</summary>
+<p><strong>HLD: Core Concepts to Understand &amp; Key Trade-offs</strong></p>
+<blockquote>
+<p>Interviewers grade <strong>reasoning</strong>, not diagrams. For every choice say: <em>&quot;I pick X over Y because of requirement Z; the cost is W, and I mitigate it with V.&quot;</em>
+Each entry below covers what it is, when to pick each side, and a real example.</p>
+</blockquote>
+<p><strong>1. Consistency &amp; Availability</strong></p>
+<p><strong>3. Scaling Choices</strong></p>
+</details>
+</article>
+<nav class="pn"><a href="03-storage-and-databases.html">← Storage &amp; Databases</a><a href="05-caching.html">Caching →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#topics-on-this-page">🧭 Topics on this page</a></li><li class="l2"><a href="#concepts">Concepts</a></li><li class="l3"><a href="#part-e-scaling-data-replication-partitioning-readwrite-separation">PART E: Scaling Data: Replication, Partitioning, Read/Write Separation 🔴</a></li><li class="l2"><a href="#trade-offs">Trade-offs</a></li><li class="l2"><a href="#algorithms-inside-real-systems">Algorithms inside real systems</a></li><li class="l2"><a href="#self-check-before-moving-on">✅ Self-check before moving on</a></li><li class="l2"><a href="#source-notes-reference">📎 Source notes (reference)</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/items.js"></script>
+<script src="../../assets/pages.js"></script>
+<script src="../../assets/app.js"></script>
+</body></html>

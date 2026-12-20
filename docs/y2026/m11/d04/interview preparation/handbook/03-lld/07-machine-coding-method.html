@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interview Method, Machine Coding &amp; Worked Example (Parking Lot) · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for Interview Method, Machine Coding &amp; Worked Example (Parking Lot).">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="handbook/03-lld/07-machine-coding-method.html" data-root="../../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../../index.html">Home</a> › Handbook</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><div class="refnote">📚 <b>Reference copy.</b> Study and tick progress on the main pages — <a href="../../data-structures/index.html">Data Structures</a> · <a href="../../algorithms/01-foundations.html">Algorithms</a> · <a href="../../system-design/hld/01-framework-estimation-foundations.html">HLD</a> · <a href="../../system-design/lld/01-oop-solid-uml.html">LLD</a> · <a href="../../plan/index.html">6-Month Plan</a>. Ticks on this page are not counted in your totals.</div>
+<h1 id="interview-method-machine-coding--worked-example-parking-lot">Interview Method, Machine Coding &amp; Worked Example (Parking Lot)</h1>
+<blockquote>
+<p><strong>Low-Level Design</strong> · page 7/8 · <a href="index.html">Module index</a> · <a href="../index.html">Handbook home</a> · <a href="../00-topic-map.html">Topic map</a><br />
+<a href="06-extensibility-java-senior.html">← Extensibility, Java Specifics &amp; Senior LLD</a> · <a href="08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns) →</a></p>
+</blockquote>
+<p>🔗 <strong>Related pages:</strong> <a href="08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)</a> · <a href="../04-interview/04-practical-rounds.html">Practical &amp; Specialized Rounds</a></p>
+<h2 id="topics-on-this-page">🧭 Topics on this page</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">✓</th>
+<th>Topic</th>
+<th style="text-align:center">Priority</th>
+<th style="text-align:center">Subtopics</th>
+<th style="text-align:center">Problems</th>
+<th>Planner weeks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk"></td>
+<td><a href="#part-n-machine-coding-round-skills--common-at-indianus-product-companies-walmart-uber-flipkart-swiggy-atlassian">PART N: Machine-Coding Round Skills  (common at Indian/US product companies, Walmart, Uber, Flipkart, Swiggy, Atlassian)</a></td>
+<td style="text-align:center">🔴</td>
+<td style="text-align:center">10</td>
+<td style="text-align:center">—</td>
+<td>📅 <a href="../../plan/month-4/week-15.html">W15</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How to study this page:</strong> read each topic’s subtopics → tick what you can explain <em>and</em> implement → solve the listed problems → write the templates from memory → answer the senior questions aloud. Re-solve misses on day 1 / 3 / 7 / 21.</p>
+<h2 id="concepts">Concepts</h2>
+<h3 id="part-n-machine-coding-round-skills--common-at-indianus-product-companies-walmart-uber-flipkart-swiggy-atlassian">PART N: Machine-Coding Round Skills 🔴 (common at Indian/US product companies, Walmart, Uber, Flipkart, Swiggy, Atlassian)</h3>
+<p><sub>🔴 10 subtopics · 📅 <a href="../../plan/month-4/week-15.html">W15</a></sub></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> 90–120 min: <strong>working, runnable, modular code</strong> with in-memory storage</li>
+<li class="task"><input type="checkbox" class="chk"> Time plan: requirements (10) → models/interfaces (15) → core flow (45) → extensions + tests/demo (20) → buffer (10)</li>
+<li class="task"><input type="checkbox" class="chk"> Driver/<code>main</code> demo or tests showing flows; meaningful console output</li>
+<li class="task"><input type="checkbox" class="chk"> Handle invalid inputs &amp; edge cases; custom exceptions</li>
+<li class="task"><input type="checkbox" class="chk"> Clean package structure (<code>model</code>, <code>service</code>, <code>repository</code>, <code>strategy</code>, <code>exception</code>)</li>
+<li class="task"><input type="checkbox" class="chk"> Prioritize: correctness → extensibility → concurrency → polish</li>
+<li class="task"><input type="checkbox" class="chk"> Explain the design while coding; be ready for live extension requests</li>
+<li class="task"><input type="checkbox" class="chk"> Input-driven harness: parse commands from stdin/file into Command objects (Flipkart/Swiggy style); exact output format; reject bad commands without crashing the run</li>
+<li class="task"><input type="checkbox" class="chk"> Ruthless scoping: list MVP vs stretch features up front; keep code compiling at every step; checkpoint commits; stub external services with in-memory fakes; JDK only unless frameworks are allowed</li>
+<li class="task"><input type="checkbox" class="chk"> Progressive multi-level rounds (CodeSignal style): pick data structures that survive later levels — see <code>interview-guide/03</code> §1</li>
+</ul>
+<p><strong>🧪 Practice problems for this part</strong> (<a href="08-problem-bank.html">problem bank</a>):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">✓</th>
+<th style="text-align:right">#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th>Breakdown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:59"></td>
+<td style="text-align:right">59</td>
+<td>Stock Exchange Order Book (matching engine)</td>
+<td style="text-align:center">T2</td>
+<td>L12</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:22"></td>
+<td style="text-align:right">22</td>
+<td>Online Auction</td>
+<td style="text-align:center">T2</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:41"></td>
+<td style="text-align:right">41</td>
+<td>Thread Pool (implement your own)</td>
+<td style="text-align:center">T2</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:42"></td>
+<td style="text-align:right">42</td>
+<td>Connection Pool</td>
+<td style="text-align:center">T2</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:108"></td>
+<td style="text-align:right">108</td>
+<td>Spreadsheet (Excel) with formulas </td>
+<td style="text-align:center">T2</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="framework--worked-example">Framework &amp; worked example</h2>
+<h4 id="1-lld-interview-framework-4560-min-design-round">1. LLD Interview Framework (45–60 min design round)</h4>
+<p><sub>📅 <a href="../../plan/month-1/week-01.html">W01</a></sub></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Time</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Clarify requirements</td>
+<td>5 min</td>
+<td>Core use cases, actors, scale of objects, what's out of scope. Write 5–8 bullet requirements.</td>
+</tr>
+<tr>
+<td>2. Identify entities</td>
+<td>5 min</td>
+<td>Noun/verb analysis → classes, enums, value objects. Mark <strong>what varies</strong> (future extension axes).</td>
+</tr>
+<tr>
+<td>3. Relationships &amp; class diagram</td>
+<td>10 min</td>
+<td>Associations, composition, inheritance; key attributes &amp; methods only.</td>
+</tr>
+<tr>
+<td>4. Key flows</td>
+<td>5 min</td>
+<td>Walk 1–2 sequence flows (e.g., park → unpark) to validate the model.</td>
+</tr>
+<tr>
+<td>5. Patterns &amp; extensibility</td>
+<td>5 min</td>
+<td>Apply patterns where variation exists (Strategy, State, Factory, Observer); justify each.</td>
+</tr>
+<tr>
+<td>6. Code the core</td>
+<td>15–20 min</td>
+<td>Interfaces first, then core service, then 1–2 implementations. Clean, compilable code.</td>
+</tr>
+<tr>
+<td>7. Concurrency, edge cases, follow-ups</td>
+<td>5–10 min</td>
+<td>Thread safety, invalid inputs, extensions the interviewer asks for.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="machine-coding-round-90120-min">Machine-coding round (90–120 min)</h4>
+<p><sub>📅 <a href="../../plan/month-1/week-02.html">W02</a></sub></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Time</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirements + models</td>
+<td>15 min</td>
+<td>Enums, records, interfaces</td>
+</tr>
+<tr>
+<td>Core services</td>
+<td>45 min</td>
+<td>Working main flow with in-memory repositories</td>
+</tr>
+<tr>
+<td>Extensions</td>
+<td>20 min</td>
+<td>Strategies, validations, custom exceptions</td>
+</tr>
+<tr>
+<td>Demo/tests</td>
+<td>15 min</td>
+<td><code>main</code> driver or unit tests covering happy path + edge cases</td>
+</tr>
+<tr>
+<td>Buffer/refactor</td>
+<td>10–15 min</td>
+<td>Naming, package structure, remove duplication</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="evaluation-checklist-what-interviewers-score">Evaluation checklist (what interviewers score)</h4>
+<p><sub>📅 <a href="../../plan/month-1/week-02.html">W02</a></sub></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Requirements clarified; scope controlled</li>
+<li class="task"><input type="checkbox" class="chk"> Right entities; responsibilities well-assigned (SRP, Information Expert)</li>
+<li class="task"><input type="checkbox" class="chk"> Interfaces for things that vary; no giant <code>switch</code> on types</li>
+<li class="task"><input type="checkbox" class="chk"> Patterns used <strong>where justified</strong> (not pattern-stuffing)</li>
+<li class="task"><input type="checkbox" class="chk"> Encapsulation: no public mutable fields; invariants enforced</li>
+<li class="task"><input type="checkbox" class="chk"> Code compiles/runs; readable naming; small methods</li>
+<li class="task"><input type="checkbox" class="chk"> Edge cases and validation; custom exceptions</li>
+<li class="task"><input type="checkbox" class="chk"> Thread safety where shared state exists</li>
+<li class="task"><input type="checkbox" class="chk"> Easy to extend for the follow-up asked live</li>
+<li class="task"><input type="checkbox" class="chk"> (Lead+) Testability (Clock/ID injection), persistence mapping, API design quality</li>
+</ul>
+<h4 id="red-flags">Red flags</h4>
+<p><sub>📅 <a href="../../plan/month-1/week-02.html">W02</a></sub></p>
+<ul>
+<li>God class (<code>ParkingLotManager</code> does everything)</li>
+<li>Inheritance for code reuse instead of composition</li>
+<li>Getters/setters for every field, anemic models with all logic in one service</li>
+<li><code>instanceof</code> chains / type switches instead of polymorphism</li>
+<li>Ignoring concurrency when two users can act on the same object</li>
+<li>Spending 30 min on UML and never writing code</li>
+</ul>
+<h4 id="21-requirements-clarified">2.1 Requirements (clarified)</h4>
+<p><sub>📅 <a href="../../plan/month-1/week-02.html">W02</a></sub></p>
+<ol>
+<li>Multiple floors; each floor has spots of type SMALL, MEDIUM, LARGE.</li>
+<li>Vehicles: MOTORCYCLE (fits any spot), CAR (MEDIUM/LARGE), TRUCK (LARGE only).</li>
+<li>On entry: allocate a spot and issue a ticket; reject if full or the vehicle is already parked.</li>
+<li>On exit: free the spot and compute the fee by vehicle type and duration (hourly, rounded up, min 1 hour).</li>
+<li>Show available spots per type.</li>
+<li>Multiple gates operate concurrently: <strong>no two vehicles may get the same spot</strong>.</li>
+<li>Extensible: new allocation strategies (nearest, spread load), new pricing (flat, weekend), new vehicle types.</li>
+</ol>
+<h4 id="22-entities--responsibilities">2.2 Entities &amp; responsibilities</h4>
+<p><sub>📅 <a href="../../plan/month-1/week-02.html">W02</a></sub></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VehicleType</code>, <code>SpotType</code> (enums)</td>
+<td>Types; <code>SpotType.fits(VehicleType)</code> encapsulates compatibility</td>
+</tr>
+<tr>
+<td><code>Vehicle</code> (record)</td>
+<td>Value object: plate + type</td>
+</tr>
+<tr>
+<td><code>ParkingSpot</code></td>
+<td>Identity, type, <strong>atomic occupancy</strong> (<code>tryOccupy</code>, <code>release</code>)</td>
+</tr>
+<tr>
+<td><code>ParkingFloor</code></td>
+<td>Holds spots of one floor</td>
+</tr>
+<tr>
+<td><code>Ticket</code>, <code>Receipt</code> (records)</td>
+<td>Immutable records of entry and exit</td>
+</tr>
+<tr>
+<td><code>SpotAllocationStrategy</code></td>
+<td>Strategy: choose and claim a spot</td>
+</tr>
+<tr>
+<td><code>FeeStrategy</code></td>
+<td>Strategy: compute fee</td>
+</tr>
+<tr>
+<td><code>ParkingLot</code></td>
+<td>Facade/service: park, unpark, availability; owns active tickets</td>
+</tr>
+<tr>
+<td><code>ParkingFullException</code>, <code>InvalidTicketException</code></td>
+<td>Domain errors</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="23-class-diagram-text">2.3 Class diagram (text)</h4>
+<p><sub>📅 <a href="../../plan/month-1/week-02.html">W02</a></sub></p>
+<pre><code>ParkingLot ◆── ParkingFloor ◆── ParkingSpot ──&gt; SpotType
+    │──&gt; SpotAllocationStrategy  &lt;|── NearestFirstAllocation
+    │──&gt; FeeStrategy             &lt;|── HourlyFeeStrategy
+    │──&gt; Clock (injected for testability)
+    └── activeTickets: Map&lt;String, Ticket&gt;
+Ticket ──&gt; Vehicle, ParkingSpot      Receipt ──&gt; Ticket
+</code></pre>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> 2.4 Code (Java 17+, compiled and tested)
+<sub>📅 <a href="../../plan/month-1/week-02.html">W02</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">import java.time.*;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.*;
+
+enum VehicleType { MOTORCYCLE, CAR, TRUCK }
+
+enum SpotType {
+    SMALL(EnumSet.of(VehicleType.MOTORCYCLE)),
+    MEDIUM(EnumSet.of(VehicleType.MOTORCYCLE, VehicleType.CAR)),
+    LARGE(EnumSet.allOf(VehicleType.class));
+
+    private final Set&lt;VehicleType&gt; allowed;
+    SpotType(Set&lt;VehicleType&gt; allowed) { this.allowed = allowed; }
+    boolean fits(VehicleType type) { return allowed.contains(type); }
+}
+
+record Vehicle(String plate, VehicleType type) {
+    Vehicle {
+        Objects.requireNonNull(plate, &quot;plate&quot;);
+        Objects.requireNonNull(type, &quot;type&quot;);
+    }
+}
+
+final class ParkingSpot {
+    private final String id;
+    private final int floor;
+    private final SpotType type;
+    private final AtomicReference&lt;Vehicle&gt; occupant = new AtomicReference&lt;&gt;();
+
+    ParkingSpot(String id, int floor, SpotType type) { this.id = id; this.floor = floor; this.type = type; }
+
+    boolean tryOccupy(Vehicle v) { return type.fits(v.type()) &amp;&amp; occupant.compareAndSet(null, v); }  // atomic claim
+    void release() { occupant.set(null); }
+    boolean isFree() { return occupant.get() == null; }
+    String id() { return id; }
+    int floor() { return floor; }
+    SpotType type() { return type; }
+}
+
+final class ParkingFloor {
+    private final int number;
+    private final List&lt;ParkingSpot&gt; spots;
+    ParkingFloor(int number, List&lt;ParkingSpot&gt; spots) { this.number = number; this.spots = List.copyOf(spots); }
+    int number() { return number; }
+    List&lt;ParkingSpot&gt; spots() { return spots; }
+}
+
+record Ticket(String id, Vehicle vehicle, ParkingSpot spot, Instant entryTime) {}
+record Receipt(Ticket ticket, Instant exitTime, long feeCents) {}
+
+class ParkingFullException extends RuntimeException { ParkingFullException(String m) { super(m); } }
+class InvalidTicketException extends RuntimeException { InvalidTicketException(String m) { super(m); } }
+
+interface SpotAllocationStrategy {
+    /** Finds AND atomically claims a spot, or returns empty. */
+    Optional&lt;ParkingSpot&gt; allocate(List&lt;ParkingFloor&gt; floors, Vehicle vehicle);
+}
+
+final class NearestFirstAllocation implements SpotAllocationStrategy {
+    public Optional&lt;ParkingSpot&gt; allocate(List&lt;ParkingFloor&gt; floors, Vehicle vehicle) {
+        for (ParkingFloor floor : floors)
+            for (ParkingSpot spot : floor.spots())
+                if (spot.isFree() &amp;&amp; spot.tryOccupy(vehicle)) return Optional.of(spot);
+        return Optional.empty();
+    }
+}
+
+interface FeeStrategy { long feeCents(VehicleType type, Duration parked); }
+
+final class HourlyFeeStrategy implements FeeStrategy {
+    private final Map&lt;VehicleType, Long&gt; centsPerHour;
+    HourlyFeeStrategy(Map&lt;VehicleType, Long&gt; centsPerHour) { this.centsPerHour = Map.copyOf(centsPerHour); }
+    public long feeCents(VehicleType type, Duration parked) {
+        long hours = Math.max(1, (parked.toSeconds() + 3599) / 3600); // round up to whole hours, min 1 hour
+        Long rate = centsPerHour.get(type);
+        if (rate == null) throw new IllegalArgumentException(&quot;No rate for &quot; + type);
+        return hours * rate;
+    }
+}
+
+final class ParkingLot {
+    private final List&lt;ParkingFloor&gt; floors;
+    private final SpotAllocationStrategy allocation;
+    private final FeeStrategy fees;
+    private final Clock clock;
+    private final Map&lt;String, Ticket&gt; activeTickets = new ConcurrentHashMap&lt;&gt;();
+    private final Set&lt;String&gt; parkedPlates = ConcurrentHashMap.newKeySet();
+    private final AtomicLong ticketSeq = new AtomicLong();
+
+    ParkingLot(List&lt;ParkingFloor&gt; floors, SpotAllocationStrategy allocation, FeeStrategy fees, Clock clock) {
+        this.floors = List.copyOf(floors);
+        this.allocation = allocation;
+        this.fees = fees;
+        this.clock = clock;
+    }
+
+    Ticket park(Vehicle vehicle) {
+        if (!parkedPlates.add(vehicle.plate()))
+            throw new IllegalStateException(&quot;Vehicle already parked: &quot; + vehicle.plate());
+        Optional&lt;ParkingSpot&gt; spot = allocation.allocate(floors, vehicle);
+        if (spot.isEmpty()) {
+            parkedPlates.remove(vehicle.plate());
+            throw new ParkingFullException(&quot;No spot available for &quot; + vehicle.type());
+        }
+        Ticket ticket = new Ticket(&quot;T-&quot; + ticketSeq.incrementAndGet(), vehicle, spot.get(), clock.instant());
+        activeTickets.put(ticket.id(), ticket);
+        return ticket;
+    }
+
+    Receipt unpark(String ticketId) {
+        Ticket ticket = activeTickets.remove(ticketId);        // atomic: a ticket can be used only once
+        if (ticket == null) throw new InvalidTicketException(&quot;Unknown or used ticket: &quot; + ticketId);
+        Instant exit = clock.instant();
+        long fee = fees.feeCents(ticket.vehicle().type(), Duration.between(ticket.entryTime(), exit));
+        ticket.spot().release();
+        parkedPlates.remove(ticket.vehicle().plate());
+        return new Receipt(ticket, exit, fee);
+    }
+
+    Map&lt;SpotType, Long&gt; availability() {
+        Map&lt;SpotType, Long&gt; free = new EnumMap&lt;&gt;(SpotType.class);
+        for (SpotType t : SpotType.values()) free.put(t, 0L);
+        for (ParkingFloor f : floors)
+            for (ParkingSpot s : f.spots())
+                if (s.isFree()) free.merge(s.type(), 1L, Long::sum);
+        return free;
+    }
+}
+
+/** Test clock you can advance: makes fee logic deterministic. */
+final class MutableClock extends Clock {
+    private Instant now;
+    MutableClock(Instant start) { this.now = start; }
+    void advance(Duration d) { now = now.plus(d); }
+    public ZoneId getZone() { return ZoneOffset.UTC; }
+    public Clock withZone(ZoneId zone) { return this; }
+    public Instant instant() { return now; }
+}
+
+public class ParkingLotDemo {
+    static List&lt;ParkingFloor&gt; buildFloors(int floorCount, int small, int medium, int large) {
+        List&lt;ParkingFloor&gt; floors = new ArrayList&lt;&gt;();
+        for (int f = 0; f &lt; floorCount; f++) {
+            List&lt;ParkingSpot&gt; spots = new ArrayList&lt;&gt;();
+            for (int i = 0; i &lt; small; i++) spots.add(new ParkingSpot(f + &quot;-S&quot; + i, f, SpotType.SMALL));
+            for (int i = 0; i &lt; medium; i++) spots.add(new ParkingSpot(f + &quot;-M&quot; + i, f, SpotType.MEDIUM));
+            for (int i = 0; i &lt; large; i++) spots.add(new ParkingSpot(f + &quot;-L&quot; + i, f, SpotType.LARGE));
+            floors.add(new ParkingFloor(f, spots));
+        }
+        return floors;
+    }
+
+    public static void main(String[] args) throws Exception {
+        MutableClock clock = new MutableClock(Instant.parse(&quot;2026-10-21T09:00:00Z&quot;));
+        FeeStrategy fees = new HourlyFeeStrategy(Map.of(
+                VehicleType.MOTORCYCLE, 100L, VehicleType.CAR, 250L, VehicleType.TRUCK, 500L));
+        ParkingLot lot = new ParkingLot(buildFloors(2, 1, 2, 1), new NearestFirstAllocation(), fees, clock);
+
+        Ticket car = lot.park(new Vehicle(&quot;KA-01-1234&quot;, VehicleType.CAR));
+        Ticket truck = lot.park(new Vehicle(&quot;KA-02-9999&quot;, VehicleType.TRUCK));
+        System.out.println(&quot;Car at &quot; + car.spot().id() + &quot;, truck at &quot; + truck.spot().id());
+        System.out.println(&quot;Available: &quot; + lot.availability());
+
+        clock.advance(Duration.ofMinutes(125));                 // 2h05m → billed 3 hours
+        Receipt r = lot.unpark(car.id());
+        System.out.println(&quot;Car fee (cents): &quot; + r.feeCents());
+        if (r.feeCents() != 750) throw new AssertionError(&quot;expected 750&quot;);
+
+        try { lot.unpark(car.id()); throw new AssertionError(&quot;double unpark must fail&quot;); }
+        catch (InvalidTicketException expected) { System.out.println(&quot;Rejected reused ticket ✔&quot;); }
+
+        // Concurrency: 50 threads race for 6 car-capable spots (2 floors × (2 MEDIUM + 1 LARGE)) in a fresh lot
+        ParkingLot raceLot = new ParkingLot(buildFloors(2, 1, 2, 1), new NearestFirstAllocation(), fees, clock);
+        ExecutorService pool = Executors.newFixedThreadPool(16);
+        CountDownLatch start = new CountDownLatch(1);
+        AtomicInteger success = new AtomicInteger();
+        Set&lt;String&gt; claimedSpots = ConcurrentHashMap.newKeySet();
+        List&lt;Future&lt;?&gt;&gt; futures = new ArrayList&lt;&gt;();
+        for (int i = 0; i &lt; 50; i++) {
+            final int n = i;
+            futures.add(pool.submit(() -&gt; {
+                start.await();
+                try {
+                    Ticket t = raceLot.park(new Vehicle(&quot;CAR-&quot; + n, VehicleType.CAR));
+                    if (!claimedSpots.add(t.spot().id())) throw new AssertionError(&quot;Spot double-booked: &quot; + t.spot().id());
+                    success.incrementAndGet();
+                } catch (ParkingFullException ignored) { }
+                return null;
+            }));
+        }
+        start.countDown();
+        for (Future&lt;?&gt; f : futures) f.get();
+        pool.shutdown();
+        System.out.println(&quot;Concurrent parks succeeded: &quot; + success.get() + &quot; (expected 6)&quot;);
+        if (success.get() != 6) throw new AssertionError(&quot;expected 6&quot;);
+    }
+}
+</code></pre>
+</details>
+<h4 id="25-design-decisions-to-explain">2.5 Design decisions to explain</h4>
+<p><sub>📅 <a href="../../plan/month-1/week-02.html">W02</a></sub></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SpotType.fits()</code> in the enum</td>
+<td>Compatibility rules live with the data (Information Expert); adding a type = one enum change</td>
+</tr>
+<tr>
+<td><code>AtomicReference</code> per spot + CAS</td>
+<td>Lock-free, per-spot granularity → gates never block each other; no double allocation</td>
+</tr>
+<tr>
+<td>Allocation strategy <strong>claims</strong> the spot</td>
+<td>Find + claim must be atomic as one step, otherwise race conditions creep in</td>
+</tr>
+<tr>
+<td><code>activeTickets.remove()</code> on unpark</td>
+<td>Atomic single-use tickets</td>
+</tr>
+<tr>
+<td><code>Clock</code> injection</td>
+<td>Deterministic tests for fee logic</td>
+</tr>
+<tr>
+<td>Strategies via constructor injection</td>
+<td>Open/Closed: new pricing/allocation without touching <code>ParkingLot</code></td>
+</tr>
+<tr>
+<td>Money as <code>long</code> cents</td>
+<td>Avoid floating-point errors</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="26-follow-ups-to-prepare">2.6 Follow-ups to prepare</h4>
+<p><sub>📅 <a href="../../plan/month-1/week-02.html">W02</a></sub></p>
+<ul>
+<li><strong>EV spots with charging:</strong> new <code>SpotType</code> + <code>ChargingSession</code>; fee = parking + energy (decorate <code>FeeStrategy</code>).</li>
+<li><strong>Reservations:</strong> <code>Reservation</code> with time window; allocation checks reservations; hold expiry.</li>
+<li><strong>Display boards:</strong> Observer: spots publish <code>SpotFreed/SpotTaken</code> events; boards subscribe.</li>
+<li><strong>Payments:</strong> <code>PaymentProcessor</code> interface (Adapter per provider); unpark flow becomes <code>calculate → pay → release</code>.</li>
+<li><strong>Persistence:</strong> tables <code>spot(id, floor, type, occupant_plate, version)</code>; claim via <code>UPDATE ... WHERE occupant IS NULL</code> (optimistic).</li>
+<li><strong>Distributed lots/gates:</strong> spot claims via DB conditional writes or Redis <code>SET NX</code>; tickets in a shared store.</li>
+</ul>
+<h4 id="3-template-skeleton-for-any-lld-problem">3. Template Skeleton for Any LLD Problem</h4>
+<p><sub>📅 <a href="../../plan/month-1/week-02.html">W02</a></sub></p>
+<pre><code>model/        → entities, value objects (records), enums
+service/      → use-case orchestration (BookingService, ParkingService)
+strategy/     → interfaces + implementations for things that vary
+repository/   → interfaces + in-memory implementations (ConcurrentHashMap)
+exception/    → domain exceptions
+observer/     → events, listeners (if notifications are needed)
+Main / Demo   → driver showing flows and edge cases
+</code></pre>
+<p><strong>Steps when coding:</strong> enums &amp; records → interfaces (strategies, repositories) → service with core flow → implementations → validations/exceptions → concurrency → demo.</p>
+<h2 id="what-interviewers-probe-by-level">What interviewers probe by level</h2>
+<h4 id="part-3-what-interviewers-probe-by-level">Part 3: What Interviewers Probe (by level)</h4>
+<p><sub>📅 <a href="../../plan/month-6/week-25.html">W25</a></sub></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>They look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSE</td>
+<td>Correct entities and relationships, SOLID, appropriate patterns (not forced), clean runnable code, edge cases, basic thread safety</td>
+</tr>
+<tr>
+<td>Lead / Staff</td>
+<td>Extensibility under changing requirements, concurrency correctness, API design quality, testability, trade-offs between designs, mapping LLD to persistence/HLD</td>
+</tr>
+<tr>
+<td>Architect</td>
+<td>Framework/library design, module boundaries, standards, reviewing a flawed design, evolution &amp; backward compatibility</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="self-check-before-moving-on">✅ Self-check before moving on</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Working machine-coded solution in 90 min with tests</li>
+</ul>
+<h2 id="source-notes-reference">📎 Source notes (reference)</h2>
+<details><summary>From `sd/lld/04-interview-framework-and-worked-example.md`</summary>
+<p><strong>LLD: Interview Framework + Worked Example (Parking Lot, Java)</strong></p>
+<p><strong>2. Worked Example: Parking Lot</strong></p>
+</details>
+</article>
+<nav class="pn"><span></span><span></span></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#topics-on-this-page">🧭 Topics on this page</a></li><li class="l2"><a href="#concepts">Concepts</a></li><li class="l3"><a href="#part-n-machine-coding-round-skills--common-at-indianus-product-companies-walmart-uber-flipkart-swiggy-atlassian">PART N: Machine-Coding Round Skills 🔴 (common at Indian/US product companies, Wa</a></li><li class="l2"><a href="#framework--worked-example">Framework &amp; worked example</a></li><li class="l2"><a href="#what-interviewers-probe-by-level">What interviewers probe by level</a></li><li class="l2"><a href="#self-check-before-moving-on">✅ Self-check before moving on</a></li><li class="l2"><a href="#source-notes-reference">📎 Source notes (reference)</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/items.js"></script>
+<script src="../../assets/pages.js"></script>
+<script src="../../assets/app.js"></script>
+</body></html>

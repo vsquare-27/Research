@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scenario Bank and Architect Exercises · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for Scenario Bank and Architect Exercises.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="senior-architect/12-scenario-bank-and-exercises.html" data-root="../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html" class="active">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../index.html">Home</a> › Senior Architect Curriculum</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><h1 id="scenario-bank-and-architect-exercises">Scenario Bank and Architect Exercises</h1>
+<blockquote>
+<p><strong>Senior Architect Interview Pack</strong> · page 12/13<br />
+<a href="11-artifact-templates.html">← Artifact templates</a> · <a href="10-company-and-domain-expertise.html">Company/domain dossier</a> · <a href="13-scoring-rubrics-and-readiness.html">Scoring and readiness →</a></p>
+</blockquote>
+<h2 id="how-to-run-a-staged-mock">How to run a staged mock</h2>
+<p>These 18 scenarios are domain practice, not claims about any company's interview questions or process. Each scenario has three reveals. The candidate should not see later stages in advance.</p>
+<p><strong>Default format: 55 minutes + 10 minutes feedback</strong></p>
+<ol>
+<li><strong>Stage A — frame and baseline (0–15 min):</strong> interviewer gives only Stage A. Candidate clarifies outcome, actors, scope, invariants, scale, and NFRs.</li>
+<li><strong>Stage B — scale or constraint (15–35 min):</strong> reveal after the candidate commits to a baseline. Candidate revises explicitly rather than pretending the design already covered it.</li>
+<li><strong>Stage C — failure and influence (35–50 min):</strong> inject an incident, migration, regulatory, cost, or organizational constraint.</li>
+<li><strong>Synthesis (50–55 min):</strong> candidate states decisions, trade-offs, unresolved risks, and next evidence needed.</li>
+<li><strong>Feedback:</strong> score with the <a href="13-scoring-rubrics-and-readiness.html#2-system-design-scenario-rubric">system-design rubric</a> and record the attempt in the <a href="13-scoring-rubrics-and-readiness.html#6-mock-interview-log">mock log</a>.</li>
+</ol>
+<p>Candidate rules:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Ask only questions that could change the design; state a reasonable assumption when data is unavailable.</li>
+<li class="task"><input type="checkbox" class="chk"> Keep requirements, estimates, decisions, and open risks visible.</li>
+<li class="task"><input type="checkbox" class="chk"> Narrate one normal flow and one failure/reconciliation flow.</li>
+<li class="task"><input type="checkbox" class="chk"> Discuss security, privacy, reliability, cost, operability, and organizational ownership.</li>
+<li class="task"><input type="checkbox" class="chk"> Prefer explicit trade-offs and staged evolution to a “perfect” final diagram.</li>
+</ul>
+<p>Interviewer rules:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Do not supply all constraints at once.</li>
+<li class="task"><input type="checkbox" class="chk"> Reward a justified revision when new information arrives.</li>
+<li class="task"><input type="checkbox" class="chk"> Probe one weak dimension deeply rather than collecting buzzwords.</li>
+<li class="task"><input type="checkbox" class="chk"> Distinguish a missing detail from a dangerous invariant violation.</li>
+<li class="task"><input type="checkbox" class="chk"> Use the listed prompts selectively; do not turn them into trivia.</li>
+</ul>
+<hr />
+<h2 id="retail">Retail</h2>
+<p><a id="scenario-1-omnichannel-inventory"></a></p>
+<h3 id="scenario-1--omnichannel-inventory">Scenario 1 — Omnichannel inventory</h3>
+<p><strong>Architect brief:</strong> Design available-to-promise inventory for stores, distribution centers, pickup, delivery, and shipping.</p>
+<p><strong>Stage A — baseline</strong></p>
+<p>A retailer needs a common availability service for product pages, cart, and checkout. Store systems can publish stock changes, and customers may reserve inventory during checkout.</p>
+<ul>
+<li>Expected discovery: stock states; reservation lifecycle; authoritative systems; freshness by channel; read/write and store counts; peak-event behavior; oversell tolerance.</li>
+<li>Deliverable: context diagram, reservation state machine, read/write path, and initial SLOs.</li>
+</ul>
+<p><strong>Stage B — scale/constraint reveal</strong></p>
+<p>A promotion creates a 25× spike. Some stores lose connectivity for 45 minutes, and the e-commerce channel must continue selling without creating unbounded oversell.</p>
+<ul>
+<li>Candidate should evolve: per-location sequencing/deduplication; bounded staleness; safety stock or channel allocation; lease/expiry semantics; hot-SKU protection; queue/backpressure; offline reconciliation.</li>
+</ul>
+<p><strong>Stage C — failure/influence reveal</strong></p>
+<p>After launch, stale reservations cause cancellations. Store operations wants longer holds; digital wants shorter holds; finance wants fewer lost sales. Propose a safe correction and decision process.</p>
+<ul>
+<li>Candidate should cover: evidence by cohort, temporary mitigation, policy ownership, experiment, exception handling, customer remedy, rollout/rollback, and shared outcome metrics.</li>
+</ul>
+<p><strong>Interviewer prompts</strong></p>
+<ul>
+<li>Which system is authoritative for on-hand, reserved, and available-to-promise?</li>
+<li>What does checkout do when the inventory service times out after a reservation may have succeeded?</li>
+<li>How are duplicate/out-of-order store events handled?</li>
+<li>Which state may be eventually consistent, and which invariant may not?</li>
+<li>How would you migrate channels without a dangerous dual-write period?</li>
+</ul>
+<p><strong>Red flags</strong></p>
+<ul>
+<li>Treats a cache count as the ledger of stock without reconciliation.</li>
+<li>Uses distributed locking across every store and checkout path without availability analysis.</li>
+<li>Omits reservation expiry, idempotency, or customer-impact handling.</li>
+<li>Optimizes oversell to zero without discussing lost sales, offline stores, or business policy.</li>
+<li>Gives technology names but no state transitions or ownership boundaries.</li>
+</ul>
+<p><a id="scenario-2-retail-pricing-and-promotions"></a></p>
+<h3 id="scenario-2--retail-pricing-and-promotions">Scenario 2 — Retail pricing and promotions</h3>
+<p><strong>Architect brief:</strong> Create a pricing platform that produces explainable totals across web, mobile, point of sale, and partner channels.</p>
+<p><strong>Stage A — baseline</strong></p>
+<p>The platform supports base price, local price, member price, coupons, tax inputs, and promotion stacking. A quoted checkout total must be reproducible.</p>
+<ul>
+<li>Expected discovery: rule ownership/precedence; quote validity; jurisdiction/channel differences; audit/explanation; latency; effective dating; experiment boundaries.</li>
+<li>Deliverable: domain model, deterministic evaluation flow, quote/version contract, and governance model.</li>
+</ul>
+<p><strong>Stage B — scale/constraint reveal</strong></p>
+<p>Marketing needs changes within five minutes across 20 regions, but point-of-sale devices can be offline. A rule error could affect millions of transactions.</p>
+<ul>
+<li>Candidate should evolve: versioned immutable rule bundles; signed snapshots; staged publication; canary/simulation; last-known-good behavior; regional distribution; kill switches.</li>
+</ul>
+<p><strong>Stage C — failure/influence reveal</strong></p>
+<p>A promotion unexpectedly stacks with a local discount. Legal and finance disagree about whether to honor displayed prices. Explain technical containment and how architecture supports the accountable business decision.</p>
+<ul>
+<li>Candidate should cover: freeze/rollback, affected-transaction identification, immutable evidence, communication paths, compensation workflow, policy owner, and post-incident control improvement.</li>
+</ul>
+<p><strong>Interviewer prompts</strong></p>
+<ul>
+<li>Where is money rounded, in which currency, and under which rule version?</li>
+<li>How do cart previews differ from binding quotes?</li>
+<li>How are precedence conflicts detected before publication?</li>
+<li>Can an old device calculate a valid price during network loss?</li>
+<li>What is the deprecation strategy for partner APIs?</li>
+</ul>
+<p><strong>Red flags</strong></p>
+<ul>
+<li>Stores executable arbitrary rules with no sandbox, review, or resource limits.</li>
+<li>Cannot reproduce why a customer received a total.</li>
+<li>Treats tax/legal policy as an engineer-owned assumption.</li>
+<li>Pushes every evaluation through one global service despite offline requirements.</li>
+<li>Has no blast-radius controls for rule publication.</li>
+</ul>
+<hr />
+<h2 id="payments">Payments</h2>
+<p><a id="scenario-3-payment-ledger"></a></p>
+<h3 id="scenario-3--payment-ledger">Scenario 3 — Payment ledger</h3>
+<p><strong>Architect brief:</strong> Design payment orchestration and a double-entry ledger for marketplace transactions, refunds, fees, and seller payouts.</p>
+<p><strong>Stage A — baseline</strong></p>
+<p>A marketplace accepts card payments through multiple processors. It needs a financial source of truth and merchant-visible status.</p>
+<ul>
+<li>Expected discovery: authorization/capture/settlement semantics; currencies; idempotency; immutable entries; pending vs posted; processor callbacks; reconciliation; audit.</li>
+<li>Deliverable: state machine, ledger entries, API/event contracts, and correctness invariants.</li>
+</ul>
+<p><strong>Stage B — scale/constraint reveal</strong></p>
+<p>A processor times out after receiving requests, then sends duplicated and out-of-order webhooks. Daily settlement files can disagree with real-time status.</p>
+<ul>
+<li>Candidate should evolve: business-level idempotency; provider attempt IDs; inbox/outbox; monotonic transition rules; suspense accounts; reconciliation workflow; manual exception queue.</li>
+</ul>
+<p><strong>Stage C — failure/influence reveal</strong></p>
+<p>A defect applied one fee twice for 0.2% of transactions over six hours. Provide containment, correction, customer communication inputs, and prevention without editing history.</p>
+<ul>
+<li>Candidate should cover: stop/feature flag; scoped query; compensating entries; approvals; replay safety; evidence; incident roles; control and test changes.</li>
+</ul>
+<p><strong>Interviewer prompts</strong></p>
+<ul>
+<li>What is the source of truth: payment state, ledger, processor, or bank settlement?</li>
+<li>When does an API return success if capture status is unknown?</li>
+<li>How do you prove entries balance by currency and legal entity?</li>
+<li>How are corrections represented and approved?</li>
+<li>What data is kept outside the card-data environment?</li>
+</ul>
+<p><strong>Red flags</strong></p>
+<ul>
+<li>Updates or deletes posted ledger history.</li>
+<li>Equates a network timeout with a failed payment.</li>
+<li>Claims exactly-once delivery instead of defining idempotent business effects.</li>
+<li>Ignores reconciliation, currency precision, or accounting ownership.</li>
+<li>Logs sensitive payment data without a scope-minimization plan.</li>
+</ul>
+<p><a id="scenario-4-payment-fraud-and-routing"></a></p>
+<h3 id="scenario-4--payment-fraud-and-routing">Scenario 4 — Payment fraud and routing</h3>
+<p><strong>Architect brief:</strong> Design real-time fraud decisions and processor routing while protecting conversion and explainability.</p>
+<p><strong>Stage A — baseline</strong></p>
+<p>At authorization time, the system may approve, decline, or request step-up verification. It also selects among processors based on eligibility, performance, and cost.</p>
+<ul>
+<li>Expected discovery: decision latency; features and freshness; false positive/negative costs; rules vs model; fallback; jurisdiction; reason codes; feedback labels.</li>
+<li>Deliverable: decision pipeline, feature contract, policy boundaries, and evaluation measures.</li>
+</ul>
+<p><strong>Stage B — scale/constraint reveal</strong></p>
+<p>The model service becomes slow during a flash sale, and attackers adapt to a published rule. Some regions prohibit particular data transfers.</p>
+<ul>
+<li>Candidate should evolve: deadline budget; deterministic fallback tiers; circuit breaker; regional features/models; policy engine; velocity counters; adversarial monitoring.</li>
+</ul>
+<p><strong>Stage C — failure/influence reveal</strong></p>
+<p>A new model reduces fraud loss but increases false declines for a vulnerable customer cohort. Product wants full rollout. Lead the decision.</p>
+<ul>
+<li>Candidate should cover: segmented evidence; holdout/canary; fairness and legal review; harm threshold; human appeal; rollback; accountable risk acceptance; alternative controls.</li>
+</ul>
+<p><strong>Interviewer prompts</strong></p>
+<ul>
+<li>How do delayed chargebacks become labels without corrupting online features?</li>
+<li>What happens when the feature store returns partial or stale data?</li>
+<li>Is routing allowed to retry another processor after an ambiguous result?</li>
+<li>How are rules/models/versioned decisions audited?</li>
+<li>Which objective is optimized, and who sets its weights?</li>
+</ul>
+<p><strong>Red flags</strong></p>
+<ul>
+<li>Optimizes only approval rate or fraud dollars.</li>
+<li>Allows retry routing that can double-authorize.</li>
+<li>Uses sensitive attributes without purpose/access/governance analysis.</li>
+<li>Provides no safe fallback when the model is unavailable.</li>
+<li>Treats model explainability as a generic dashboard rather than decision evidence.</li>
+</ul>
+<hr />
+<h2 id="social">Social</h2>
+<p><a id="scenario-5-social-feed"></a></p>
+<h3 id="scenario-5--social-feed">Scenario 5 — Social feed</h3>
+<p><strong>Architect brief:</strong> Design a personalized home feed with privacy, ranking, moderation, and high-fan-out publishers.</p>
+<p><strong>Stage A — baseline</strong></p>
+<p>Users follow people and communities. The feed mixes recent posts and ranked recommendations; audience choices include public, followers, groups, and custom exclusions.</p>
+<ul>
+<li>Expected discovery: freshness/latency; graph scale; pull/push/hybrid fan-out; ranking stages; audience check; edit/delete; abuse controls.</li>
+<li>Deliverable: write/read flow, fan-out policy, cache/index model, and privacy enforcement points.</li>
+</ul>
+<p><strong>Stage B — scale/constraint reveal</strong></p>
+<p>A publisher with 100 million followers posts during a global event. Ranking is partially unavailable and a block must take effect quickly.</p>
+<ul>
+<li>Candidate should evolve: hybrid fan-out; celebrity pull path; partition strategy; candidate fallback; read-time authorization; block tombstones/invalidation; load shedding.</li>
+</ul>
+<p><strong>Stage C — failure/influence reveal</strong></p>
+<p>A privacy bug exposed a small number of group posts through a stale search index. Propose response and long-term architecture changes.</p>
+<ul>
+<li>Candidate should cover: disable affected path; identify audience and exposure; privacy incident escalation; deletion/invalidation proof; centralized policy decision or shared library; propagation SLO and testing.</li>
+</ul>
+<p><strong>Interviewer prompts</strong></p>
+<ul>
+<li>Which filters happen before and after ranking?</li>
+<li>How do blocks and deletions propagate to caches, search, notifications, and data lakes?</li>
+<li>How does the system avoid a single hot celebrity partition?</li>
+<li>What is the safe feed when recommendations fail?</li>
+<li>How are experiments prevented from bypassing privacy/safety policy?</li>
+</ul>
+<p><strong>Red flags</strong></p>
+<ul>
+<li>Applies privacy only when content is created, not when it is read.</li>
+<li>Fan-outs every post to every follower synchronously.</li>
+<li>Has no degraded feed or overload controls.</li>
+<li>Confuses engagement with user or safety value.</li>
+<li>Treats deletion as a single database operation.</li>
+</ul>
+<p><a id="scenario-6-private-social-messaging"></a></p>
+<h3 id="scenario-6--private-social-messaging">Scenario 6 — Private social messaging</h3>
+<p><strong>Architect brief:</strong> Design multi-device direct and group messaging with offline delivery, abuse controls, and optional end-to-end encryption.</p>
+<p><strong>Stage A — baseline</strong></p>
+<p>Users expect ordered conversations, delivery/read state, attachments, device synchronization, and notification controls.</p>
+<ul>
+<li>Expected discovery: threat model; ordering scope; identity/device keys; group membership; retention; offline queues; attachment lifecycle; metadata.</li>
+<li>Deliverable: message envelope, conversation sequence model, sync protocol, and trust boundaries.</li>
+</ul>
+<p><strong>Stage B — scale/constraint reveal</strong></p>
+<p>Large groups reach 100,000 members, devices reconnect after weeks, and key rotation must follow membership changes.</p>
+<ul>
+<li>Candidate should evolve: sender keys or scalable group strategy; bounded history sync; membership epochs; per-conversation ordering; backpressure; attachment CDN authorization.</li>
+</ul>
+<p><strong>Stage C — failure/influence reveal</strong></p>
+<p>Safety wants content scanning while privacy requires end-to-end encryption. Frame options without claiming a purely technical resolution.</p>
+<ul>
+<li>Candidate should cover: explicit product/policy decision; metadata and user-report controls; client-side possibilities and risks; abuse rate controls; transparency; jurisdictional review; residual risk.</li>
+</ul>
+<p><strong>Interviewer prompts</strong></p>
+<ul>
+<li>What ordering guarantee exists across devices and conversations?</li>
+<li>How is a removed device prevented from reading future messages?</li>
+<li>What metadata remains visible and how is it minimized?</li>
+<li>How are duplicate sends and notification retries handled?</li>
+<li>How does account recovery interact with encryption guarantees?</li>
+</ul>
+<p><strong>Red flags</strong></p>
+<ul>
+<li>Claims global total order for all messages without need or cost analysis.</li>
+<li>Calls transport encryption end-to-end encryption.</li>
+<li>Ignores metadata, backup, account recovery, or key-loss behavior.</li>
+<li>Proposes hidden content access while still claiming strong end-to-end guarantees.</li>
+<li>Has no spam/abuse strategy because content is private.</li>
+</ul>
+<hr />
+<h2 id="cloud-platform">Cloud platform</h2>
+<p><a id="scenario-7-cloud-control-plane"></a></p>
+<h3 id="scenario-7--cloud-control-plane">Scenario 7 — Cloud control plane</h3>
+<p><strong>Architect brief:</strong> Design a regional compute provisioning control plane with declarative APIs and reconciliation.</p>
+<p><strong>Stage A — baseline</strong></p>
+<p>Tenants submit desired compute instances, networks, and policies. Provisioning is asynchronous and must expose status.</p>
+<ul>
+<li>Expected discovery: desired vs observed state; resource identity; state machine; idempotent commands; quotas; authorization; controller leases; API lifecycle.</li>
+<li>Deliverable: control/data plane boundaries, reconciliation loop, resource schema, and SLOs.</li>
+</ul>
+<p><strong>Stage B — scale/constraint reveal</strong></p>
+<p>One region receives 20× create requests after an outage. The global identity dependency is degraded, and retries produce command storms.</p>
+<ul>
+<li>Candidate should evolve: admission control/quotas; durable work queues; exponential backoff/jitter; per-tenant fairness; cached bounded credentials or fail-safe policy; regional autonomy; overload SLO.</li>
+</ul>
+<p><strong>Stage C — failure/influence reveal</strong></p>
+<p>A controller bug deletes resources whose status was stale. Design containment and a safer delivery/governance model across dozens of service teams.</p>
+<ul>
+<li>Candidate should cover: stop reconciliation; deletion protection/two-phase intent; scoped repair; controller invariants; dry run; canary cells; policy/fitness tests; ownership and incident learning.</li>
+</ul>
+<p><strong>Interviewer prompts</strong></p>
+<ul>
+<li>How is single-writer behavior achieved per resource without one global leader?</li>
+<li>What happens if provisioning succeeds but status persistence fails?</li>
+<li>Which dependencies may be regional, and which are global?</li>
+<li>How are quotas reserved and released through retries?</li>
+<li>How does API version conversion preserve desired state?</li>
+</ul>
+<p><strong>Red flags</strong></p>
+<ul>
+<li>Makes the control plane a synchronous chain into the data plane.</li>
+<li>Retries unboundedly with no idempotency or fairness.</li>
+<li>Lets stale observed state authorize destructive actions.</li>
+<li>Requires the global control plane for existing workloads to continue serving.</li>
+<li>Omits tenant audit and privileged-operation controls.</li>
+</ul>
+<p><a id="scenario-8-cloud-multi-tenant-platform"></a></p>
+<h3 id="scenario-8--cloud-multi-tenant-platform">Scenario 8 — Cloud multi-tenant platform</h3>
+<p><strong>Architect brief:</strong> Design a shared application platform for hundreds of internal teams with self-service deployment, secrets, policy, and cost allocation.</p>
+<p><strong>Stage A — baseline</strong></p>
+<p>Teams need a golden path for service deployment across regions while central platform teams enforce baseline controls.</p>
+<ul>
+<li>Expected discovery: tenancy model; paved road vs escape hatch; deployment contract; identity/secrets; resource isolation; ownership; metering; adoption.</li>
+<li>Deliverable: platform capabilities, tenant boundaries, service contract, and roadmap.</li>
+</ul>
+<p><strong>Stage B — scale/constraint reveal</strong></p>
+<p>A noisy tenant exhausts a shared dependency. Some teams need stricter residency and others require custom runtimes.</p>
+<ul>
+<li>Candidate should evolve: cells/pools; quotas and fair scheduling; tiered isolation; regional policy; extension points; workload classes; unit cost.</li>
+</ul>
+<p><strong>Stage C — failure/influence reveal</strong></p>
+<p>Leadership mandates migration in six months, but product teams distrust the platform after previous outages. Propose an achievable adoption strategy.</p>
+<ul>
+<li>Candidate should cover: segment workloads; lighthouse teams; reliability evidence; compatibility tooling; migration funding; SLO/shared responsibility; opt-out exception; decommission incentives and measures.</li>
+</ul>
+<p><strong>Interviewer prompts</strong></p>
+<ul>
+<li>Which responsibilities remain with application teams?</li>
+<li>How is tenant isolation continuously tested?</li>
+<li>How do you measure platform value beyond onboarding count?</li>
+<li>When is a dedicated cell justified?</li>
+<li>How are standards versioned and exceptions retired?</li>
+</ul>
+<p><strong>Red flags</strong></p>
+<ul>
+<li>Treats mandate as adoption strategy.</li>
+<li>Builds every possible feature before validating a golden path.</li>
+<li>Has no chargeback/showback or cost-per-tenant visibility.</li>
+<li>Promises perfect isolation on fully shared resources.</li>
+<li>Centralizes ownership so application teams cannot diagnose their workloads.</li>
+</ul>
+<hr />
+<h2 id="media-and-event-streaming">Media and event streaming</h2>
+<p><a id="scenario-9-global-video-streaming"></a></p>
+<h3 id="scenario-9--global-video-streaming">Scenario 9 — Global video streaming</h3>
+<p><strong>Architect brief:</strong> Design on-demand and live video delivery with adaptive bitrate, rights enforcement, and multi-CDN resilience.</p>
+<p><strong>Stage A — baseline</strong></p>
+<p>Content is ingested, transcoded into renditions, packaged, protected, and delivered worldwide to varied devices.</p>
+<ul>
+<li>Expected discovery: audience/concurrency; start-time and rebuffer goals; live delay; catalog/asset sizes; device formats; DRM; rights; cost.</li>
+<li>Deliverable: media pipeline, manifest/segment flow, entitlement boundary, and bandwidth estimate.</li>
+</ul>
+<p><strong>Stage B — scale/constraint reveal</strong></p>
+<p>A live final attracts 20 million concurrent viewers; one CDN degrades in two countries and origin capacity is limited.</p>
+<ul>
+<li>Candidate should evolve: prepositioning; multi-CDN steering using QoE; origin shield; signed manifests/tokens; failover reserve; regional load shedding; player fallback.</li>
+</ul>
+<p><strong>Stage C — failure/influence reveal</strong></p>
+<p>A bad encoder rollout corrupts one rendition and increases rebuffering. Explain detection, automated containment, and release strategy.</p>
+<ul>
+<li>Candidate should cover: rendition-level QoE; synthetic playback; canary content/device cohorts; manifest removal; last-known-good artifacts; rollback; post-event reconciliation and learning.</li>
+</ul>
+<p><strong>Interviewer prompts</strong></p>
+<ul>
+<li>Estimate aggregate edge bandwidth and origin miss traffic.</li>
+<li>How are entitlement and DRM enforced without a central call per segment?</li>
+<li>How does the player select and switch renditions?</li>
+<li>What if QoE telemetry is delayed or biased?</li>
+<li>How are content takedown and rights expiry propagated?</li>
+</ul>
+<p><strong>Red flags</strong></p>
+<ul>
+<li>Routes all video bytes through application servers.</li>
+<li>Omits bandwidth/egress estimation.</li>
+<li>Treats CDN health as HTTP 200 without player QoE.</li>
+<li>Uses one irreversible encoder rollout for all assets/devices.</li>
+<li>Ignores rights, DRM/key lifecycle, or geographic restrictions.</li>
+</ul>
+<p><a id="scenario-10-enterprise-event-streaming"></a></p>
+<h3 id="scenario-10--enterprise-event-streaming">Scenario 10 — Enterprise event streaming</h3>
+<p><strong>Architect brief:</strong> Design a governed event-streaming backbone for hundreds of producer and consumer teams.</p>
+<p><strong>Stage A — baseline</strong></p>
+<p>The platform provides topics/streams, schemas, replay, access control, observability, and onboarding across regions.</p>
+<ul>
+<li>Expected discovery: workload classes; throughput/retention; ordering; delivery semantics; tenancy; ownership; schema evolution; data classification.</li>
+<li>Deliverable: platform boundary, topic/data contract, partition strategy, and governance model.</li>
+</ul>
+<p><strong>Stage B — scale/constraint reveal</strong></p>
+<p>A producer emits a breaking schema and a consumer creates severe lag. A few tenants dominate network and storage.</p>
+<ul>
+<li>Candidate should evolve: compatibility gates; quotas; tiered retention; lag isolation; dead-letter/quarantine policy; showback; producer/consumer responsibility model.</li>
+</ul>
+<p><strong>Stage C — failure/influence reveal</strong></p>
+<p>The company must replicate selected streams to another jurisdiction, but some records cannot leave their origin. Define architecture and governance.</p>
+<ul>
+<li>Candidate should cover: classification tags; deny-by-default replication policy; regional clusters; field minimization/tokenization where approved; lineage/evidence; accountable data owner; exception expiry.</li>
+</ul>
+<p><strong>Interviewer prompts</strong></p>
+<ul>
+<li>What is the ordering boundary, and how are partition counts evolved?</li>
+<li>Who owns an event after it is published?</li>
+<li>How do consumers replay without harming production?</li>
+<li>How are deletion and retention handled in immutable logs and derived stores?</li>
+<li>How does disaster recovery avoid duplicate side effects?</li>
+</ul>
+<p><strong>Red flags</strong></p>
+<ul>
+<li>Advertises exactly-once end to end without consumer effect semantics.</li>
+<li>Lets the platform team own every domain schema.</li>
+<li>Replicates all data globally by default.</li>
+<li>Has no defense against hot partitions, poison records, or replay storms.</li>
+<li>Retains everything forever without purpose or cost analysis.</li>
+</ul>
+<hr />
+<h2 id="logistics">Logistics</h2>
+<p><a id="scenario-11-last-mile-dispatch"></a></p>
+<h3 id="scenario-11--last-mile-dispatch">Scenario 11 — Last-mile dispatch</h3>
+<p><strong>Architect brief:</strong> Design route planning and real-time dispatch for drivers, orders, time windows, and live exceptions.</p>
+<p><strong>Stage A — baseline</strong></p>
+<p>Orders are assigned to vehicles and sequenced into routes. Driver devices send location and delivery events and may be intermittently offline.</p>
+<ul>
+<li>Expected discovery: planning horizon; constraints; optimization objective; event freshness; manual override; proof of delivery; privacy; map dependency.</li>
+<li>Deliverable: batch/online boundaries, route state model, telemetry path, and dispatch SLOs.</li>
+</ul>
+<p><strong>Stage B — scale/constraint reveal</strong></p>
+<p>A storm closes roads while telemetry becomes sparse. Dispatchers need useful recommendations within 60 seconds, even if not globally optimal.</p>
+<ul>
+<li>Candidate should evolve: incremental/local re-optimization; confidence scores; stale-location semantics; cached maps; regional autonomy; human override; graceful objective relaxation.</li>
+</ul>
+<p><strong>Stage C — failure/influence reveal</strong></p>
+<p>A model favors efficiency but repeatedly gives one depot unrealistic routes. Operations rejects the tool. Lead recovery of trust and architecture.</p>
+<ul>
+<li>Candidate should cover: explain constraints/objective; depot slices; shadow decisions; dispatcher feedback; override audit; local configuration governance; outcome experiment; phased adoption.</li>
+</ul>
+<p><strong>Interviewer prompts</strong></p>
+<ul>
+<li>Which decisions require optimization versus deterministic rules?</li>
+<li>How do late and out-of-order device events affect route state?</li>
+<li>What happens when maps or geocoding is unavailable?</li>
+<li>How are labor and safety constraints made non-negotiable?</li>
+<li>How is location data minimized and retained?</li>
+</ul>
+<p><strong>Red flags</strong></p>
+<ul>
+<li>Blocks dispatch waiting for a globally optimal answer.</li>
+<li>Lets a model violate hard safety/legal constraints.</li>
+<li>Assumes continuous device connectivity.</li>
+<li>Measures route miles only and ignores on-time/customer/driver outcomes.</li>
+<li>Treats operator overrides as failure rather than evidence.</li>
+</ul>
+<p><a id="scenario-12-supply-chain-control-tower"></a></p>
+<h3 id="scenario-12--supply-chain-control-tower">Scenario 12 — Supply-chain control tower</h3>
+<p><strong>Architect brief:</strong> Design an event-driven view of purchase orders, shipments, facilities, inventory, ETA, and exceptions across partners.</p>
+<p><strong>Stage A — baseline</strong></p>
+<p>Partners send APIs, EDI, files, and events with inconsistent identifiers and quality. Users need current status and an audit trail.</p>
+<ul>
+<li>Expected discovery: canonical semantics; identity resolution; event time; source precedence; corrections; lineage; quality SLOs; partner onboarding.</li>
+<li>Deliverable: ingestion boundary, canonical event model, current-state projection, lineage, and exception workflow.</li>
+</ul>
+<p><strong>Stage B — scale/constraint reveal</strong></p>
+<p>A major partner resends a week of events out of order. ETA predictions must continue while current state is being repaired.</p>
+<ul>
+<li>Candidate should evolve: immutable raw zone; idempotent normalization; event-time watermarks; versioned projections; replay isolation; confidence/freshness labels; reconciliation.</li>
+</ul>
+<p><strong>Stage C — failure/influence reveal</strong></p>
+<p>Business leaders want one “global truth,” while regional teams follow different processes and definitions. Propose a federated operating model.</p>
+<ul>
+<li>Candidate should cover: shared core vocabulary; domain-owned extensions; data product owners; contract/version governance; quality scorecards; dispute/decision forum; staged convergence.</li>
+</ul>
+<p><strong>Interviewer prompts</strong></p>
+<ul>
+<li>Is the event log or current projection the source of truth?</li>
+<li>How are conflicting partner updates resolved and explained?</li>
+<li>How do replay and backfill avoid duplicate business actions?</li>
+<li>What does an ETA mean when source events are stale?</li>
+<li>How is partner data access segmented?</li>
+</ul>
+<p><strong>Red flags</strong></p>
+<ul>
+<li>Forces all partners to migrate before delivering value.</li>
+<li>Overwrites raw history during correction.</li>
+<li>Presents uncertain predictions as facts.</li>
+<li>Defines a canonical model centrally without domain ownership.</li>
+<li>Couples analytics replay to operational side effects.</li>
+</ul>
+<hr />
+<h2 id="aillm">AI/LLM</h2>
+<p><a id="scenario-13-llm-inference-gateway"></a></p>
+<h3 id="scenario-13--llm-inference-gateway">Scenario 13 — LLM inference gateway</h3>
+<p><strong>Architect brief:</strong> Design a multi-tenant gateway for model routing, streaming responses, quotas, safety policy, and cost controls.</p>
+<p><strong>Stage A — baseline</strong></p>
+<p>Applications call several hosted and self-managed models. The platform authenticates tenants, applies policy, routes requests, and records usage.</p>
+<ul>
+<li>Expected discovery: workloads and latency; token limits; tenant/model policy; streaming; provider contracts; privacy/retention; quotas; availability; unit cost.</li>
+<li>Deliverable: request path, policy/routing layers, usage model, and SLOs.</li>
+</ul>
+<p><strong>Stage B — scale/constraint reveal</strong></p>
+<p>GPU capacity is scarce, a provider rate-limits traffic, and one tenant submits huge contexts. Interactive and batch workloads compete.</p>
+<ul>
+<li>Candidate should evolve: token-aware admission; workload classes; weighted fair queues; batching; context/prompt caching with privacy boundaries; fallback model policy; budget limits; backpressure.</li>
+</ul>
+<p><strong>Stage C — failure/influence reveal</strong></p>
+<p>A policy service outage conflicts with the availability target, and fallback models have different safety/quality profiles. Define safe degraded behavior and decision ownership.</p>
+<ul>
+<li>Candidate should cover: policy-specific fail-closed/open matrix; locally cached signed policy; low-risk allowlist; no silent model substitution; user-visible degradation; risk owner; testing and expiry.</li>
+</ul>
+<p><strong>Interviewer prompts</strong></p>
+<ul>
+<li>What is the quota unit: requests, input/output tokens, GPU time, money, or combinations?</li>
+<li>How is cancellation propagated to stop wasted generation?</li>
+<li>Which request/response data may be logged or cached?</li>
+<li>How are model, prompt, and policy versions tied to an output?</li>
+<li>How do you test tenant isolation under batching and caching?</li>
+</ul>
+<p><strong>Red flags</strong></p>
+<ul>
+<li>Sizes only by requests per second and ignores token distributions.</li>
+<li>Caches prompts across tenants without purpose/isolation analysis.</li>
+<li>Silently routes to a weaker or unsafe model.</li>
+<li>Treats model output as deterministic and correct.</li>
+<li>Omits tool-call authorization, cancellation, and cost attribution.</li>
+</ul>
+<p><a id="scenario-14-enterprise-rag-and-evaluation"></a></p>
+<h3 id="scenario-14--enterprise-rag-and-evaluation">Scenario 14 — Enterprise RAG and evaluation</h3>
+<p><strong>Architect brief:</strong> Design retrieval-augmented generation over enterprise documents with access control, citations, evaluation, and deletion.</p>
+<p><strong>Stage A — baseline</strong></p>
+<p>Employees ask questions over documents from multiple repositories. Answers should cite sources and obey source permissions.</p>
+<ul>
+<li>Expected discovery: corpus/change rate; identity/ACL semantics; chunking/indexing; freshness; quality measures; sensitive data; no-answer behavior; feedback.</li>
+<li>Deliverable: ingestion/index and query paths, authorization points, evaluation suite, and lineage.</li>
+</ul>
+<p><strong>Stage B — scale/constraint reveal</strong></p>
+<p>Permissions change frequently, deleted documents persist in embeddings, and malicious text attempts prompt injection through retrieved content.</p>
+<ul>
+<li>Candidate should evolve: security trimming at retrieval and answer time; ACL version/freshness; deletion tombstones and index rebuild; content provenance; instruction/data separation; tool allowlists; no-answer policy.</li>
+</ul>
+<p><strong>Stage C — failure/influence reveal</strong></p>
+<p>A pilot improves speed but gives confident wrong guidance in one regulated workflow. The sponsor wants broader release based on average quality.</p>
+<ul>
+<li>Candidate should cover: risk-tier use cases; slice-based eval; block high-impact workflow; human verification; calibrated citations; rollout gate; independent control owner; measured remediation.</li>
+</ul>
+<p><strong>Interviewer prompts</strong></p>
+<ul>
+<li>How do source ACLs propagate to chunks, caches, and generated answers?</li>
+<li>What offline and online metrics represent usefulness and harm?</li>
+<li>How are evaluation sets versioned and protected from contamination?</li>
+<li>What does deletion mean for logs, embeddings, caches, and backups?</li>
+<li>How can users challenge or correct an answer?</li>
+</ul>
+<p><strong>Red flags</strong></p>
+<ul>
+<li>Uses vector similarity as authorization.</li>
+<li>Reports one aggregate accuracy score with no critical slices.</li>
+<li>Considers citations proof that the answer is supported.</li>
+<li>Has no prompt-injection or exfiltration threat model.</li>
+<li>Releases directly to high-impact decisions with no human or policy control.</li>
+</ul>
+<hr />
+<h2 id="regulated-enterprise">Regulated enterprise</h2>
+<p><a id="scenario-15-regulated-records-exchange"></a></p>
+<h3 id="scenario-15--regulated-records-exchange">Scenario 15 — Regulated records exchange</h3>
+<p><strong>Architect brief:</strong> Design exchange of sensitive records among institutions with consent, purpose, audit, correction, and break-glass access.</p>
+<p><strong>Stage A — baseline</strong></p>
+<p>Organizations submit and retrieve records through APIs and batch channels. Requirements vary by jurisdiction and record class.</p>
+<ul>
+<li>Expected discovery: subject/entity identity; consent/purpose; data owner; residency; retention; correction; audit evidence; availability and emergency access.</li>
+<li>Deliverable: trust boundaries, authorization model, record lifecycle, and evidence trail.</li>
+</ul>
+<p><strong>Stage B — scale/constraint reveal</strong></p>
+<p>A regional outage occurs during an emergency. Clinicians/operators require selected records, but the authorization policy service is unreachable.</p>
+<ul>
+<li>Candidate should evolve: pre-established regional policy/cache; minimum emergency dataset; break-glass with reason/approval; immutable audit; post-access review; explicit fail-safe matrix; DR.</li>
+</ul>
+<p><strong>Stage C — failure/influence reveal</strong></p>
+<p>An audit finds support staff had broader access than necessary. Remediate across technology, process, and governance.</p>
+<ul>
+<li>Candidate should cover: immediate restriction; access/log review; notification owner; role/attribute redesign; privileged access management; periodic recertification; segregation; evidence and effectiveness testing.</li>
+</ul>
+<p><strong>Interviewer prompts</strong></p>
+<ul>
+<li>Who can grant, revoke, override, and audit access?</li>
+<li>How are consent, legal basis, and purpose represented?</li>
+<li>How are corrections made without erasing required history?</li>
+<li>Which controls apply to administrators and support tools?</li>
+<li>How do backups obey retention, legal hold, and deletion rules?</li>
+</ul>
+<p><strong>Red flags</strong></p>
+<ul>
+<li>Uses a broad “admin” role as the operational solution.</li>
+<li>Claims encryption alone establishes compliance.</li>
+<li>Designs break-glass with no review, expiry, or audit.</li>
+<li>Assumes one jurisdiction's policy globally.</li>
+<li>Makes legal conclusions without assigning accountable experts.</li>
+</ul>
+<p><a id="scenario-16-regulated-enterprise-modernization"></a></p>
+<h3 id="scenario-16--regulated-enterprise-modernization">Scenario 16 — Regulated enterprise modernization</h3>
+<p><strong>Architect brief:</strong> Modernize a critical mainframe/legacy system to a cloud-based architecture without losing correctness, evidence, or continuity.</p>
+<p><strong>Stage A — baseline</strong></p>
+<p>The legacy system processes critical records and batch settlements. Documentation is incomplete, but its outputs feed dozens of consumers.</p>
+<ul>
+<li>Expected discovery: business capabilities; hidden contracts; source of truth; batch calendar; data quality; RTO/RPO; audit/validation; skills; decommission goal.</li>
+<li>Deliverable: current-state map, target seams, migration increments, and risk register.</li>
+</ul>
+<p><strong>Stage B — scale/constraint reveal</strong></p>
+<p>A fixed regulatory deadline requires new functionality before full migration. Dual writes are technically possible but historically diverged.</p>
+<ul>
+<li>Candidate should evolve: strangler by capability; change-data capture or outbox where feasible; immutable comparison; single source of truth by phase; shadow reads; reconciliation; regulatory evidence.</li>
+</ul>
+<p><strong>Stage C — failure/influence reveal</strong></p>
+<p>Executives want a “big bang” to realize license savings this fiscal year; operators warn rollback would take days. Present a decision recommendation.</p>
+<ul>
+<li>Candidate should cover: quantified risk/options; reversible milestones; parallel-run cost vs outage exposure; explicit irreversible point; rehearsal and exit criteria; accountable risk acceptance; savings realization after decommission.</li>
+</ul>
+<p><strong>Interviewer prompts</strong></p>
+<ul>
+<li>How do you discover undocumented behavior and consumers?</li>
+<li>What is authoritative during each migration phase?</li>
+<li>How are controls validated, not merely copied?</li>
+<li>How do you prevent migration and backfill load from harming production?</li>
+<li>What proves the legacy system can be decommissioned?</li>
+</ul>
+<p><strong>Red flags</strong></p>
+<ul>
+<li>Starts by rewriting everything from scratch.</li>
+<li>Uses indefinite dual writes with no conflict model.</li>
+<li>Migrates data without invariant-based reconciliation.</li>
+<li>Counts target launch as success while the legacy cost remains.</li>
+<li>Treats executive pressure or operator caution as something to ignore rather than evidence to resolve.</li>
+</ul>
+<h2 id="cross-cutting-organization-and-governance">Cross-cutting organization and governance</h2>
+<p><a id="scenario-17-tech-debt-and-org-boundary-reset"></a></p>
+<h3 id="scenario-17--tech-debt-and-org-boundary-reset">Scenario 17 — Tech-debt and org-boundary reset</h3>
+<p><strong>Architect brief:</strong> A 250-engineer product org has slowing delivery and rising incidents. Leadership asks you for a plan that funds debt reduction and fixes ownership without stopping feature work.</p>
+<p><strong>Stage A — baseline</strong></p>
+<p>Lead time has doubled over two years. Twelve teams change a shared &quot;core&quot; service weekly, and on-call for it rotates across teams.</p>
+<ul>
+<li>Expected discovery: where lead time is lost; co-change across team boundaries; incident attribution; error-budget state; cognitive load per team; which outcomes are blocked.</li>
+<li>Deliverable: debt register with principal/interest ranges, ownership map, and first-quarter allocation proposal.</li>
+</ul>
+<p><strong>Stage B — scale/constraint reveal</strong></p>
+<p>Finance caps the debt investment at 20% of capacity, and two VPs each claim ownership of the core service.</p>
+<ul>
+<li>Candidate should evolve: rank by interest and payback; contain before rewrite; split the core along high-co-change seams; assign one owning team with X-as-a-Service contracts; error-budget policy that reprioritizes automatically; staged reorg tied to migration milestones.</li>
+</ul>
+<p><strong>Stage C — failure/influence reveal</strong></p>
+<p>One quarter in, feature velocity dips further and a VP proposes cancelling the program.</p>
+<ul>
+<li>Candidate should cover: leading indicators promised in Stage A; honest attribution (J-curve versus wrong bet); stop/continue criteria; renegotiated scope; disagree-and-commit if overruled, with recorded reversal trigger.</li>
+</ul>
+<p><strong>Interviewer prompts</strong></p>
+<ul>
+<li>How did you convert debt into business units leadership accepts?</li>
+<li>Which boundaries changed, and why will Conway's law not undo them?</li>
+<li>What would make you stop the program?</li>
+</ul>
+<p><strong>Red flags</strong></p>
+<ul>
+<li>&quot;Rewrite the core&quot; with no containment or payback analysis.</li>
+<li>Reorg memo with no on-call, contract, or migration plan.</li>
+<li>Debt measured only by static-analysis scores.</li>
+<li>No leading indicator before the program is challenged.</li>
+</ul>
+<hr />
+<p><a id="scenario-18-enterprise-genai-governance"></a></p>
+<h3 id="scenario-18--enterprise-genai-adoption-governance">Scenario 18 — Enterprise GenAI adoption governance</h3>
+<p><strong>Architect brief:</strong> Forty teams are integrating LLM features using three providers directly. Design the governance and platform architecture that enables safe, cost-controlled adoption.</p>
+<p><strong>Stage A — baseline</strong></p>
+<p>Use cases range from internal summarization to customer-facing support answers. There is no inventory, and keys are embedded in services.</p>
+<ul>
+<li>Expected discovery: use-case inventory; risk tiers; data classes flowing to providers; provider terms; eval practices; cost run-rate; existing incidents.</li>
+<li>Deliverable: AI gateway and registry design, risk-tier policy, eval gate, and adoption plan.</li>
+</ul>
+<p><strong>Stage B — scale/constraint reveal</strong></p>
+<p>A regulator inquiry asks which customer decisions use AI, and the cost of one provider triples after a pricing change.</p>
+<ul>
+<li>Candidate should evolve: inventory with decision impact; audit trail of model/prompt versions per decision; human oversight for high tier; multi-provider routing with eval parity; per-tenant metering and budgets; exit plan.</li>
+</ul>
+<p><strong>Stage C — failure/influence reveal</strong></p>
+<p>A customer-facing assistant gives harmful guidance in one segment. The product sponsor cites a 92% average quality score and resists rollback.</p>
+<ul>
+<li>Candidate should cover: worst-slice gating; immediate containment (disable segment, fallback); incident classification; evidence-based decision with an accountable risk owner; eval-suite expansion; communication.</li>
+</ul>
+<p><strong>Interviewer prompts</strong></p>
+<ul>
+<li>What is enforced by deterministic controls versus model behavior?</li>
+<li>How do you stop teams bypassing the gateway?</li>
+<li>How do you answer the regulator within days, not months?</li>
+</ul>
+<p><strong>Red flags</strong></p>
+<ul>
+<li>Policy PDF with no enforcement point.</li>
+<li>One aggregate accuracy metric.</li>
+<li>Model trusted to enforce authorization or data boundaries.</li>
+<li>No provider exit or cost-control plan.</li>
+</ul>
+<hr />
+<h2 id="six-annotated-answer-outlines">Six annotated answer outlines</h2>
+<p>The outlines demonstrate reasoning order, not a single correct architecture. Annotation tags map to the <a href="13-scoring-rubrics-and-readiness.html#2-system-design-scenario-rubric">scenario rubric</a>: <strong>[F] framing</strong>, <strong>[Q] quantification</strong>, <strong>[D] design/correctness</strong>, <strong>[R] reliability/operations</strong>, <strong>[S] security/governance</strong>, <strong>[T] trade-offs/evolution</strong>, <strong>[C] communication/influence</strong>.</p>
+<h3 id="outline-a--scenario-1-omnichannel-inventory">Outline A — Scenario 1: omnichannel inventory</h3>
+<ol>
+<li><strong>Frame the promise. [F]</strong> “The customer outcome is a trustworthy fulfillment promise, not a globally exact count at every read.” Clarify channels, hold duration, cancellation tolerance, and peak event.</li>
+<li><strong>Name invariants. [D]</strong> A reservation is uniquely tied to order/location/SKU; committed quantity cannot be consumed twice; expiry/release is idempotent; every channel action is reconcilable.</li>
+<li><strong>Quantify. [Q]</strong> Estimate locations × SKUs, inventory events/sec, product-page reads, checkout reservations, hot-SKU skew, and acceptable staleness. Label figures as assumptions.</li>
+<li><strong>Separate truth and projection. [D]</strong> Location inventory owners publish sequenced facts; a durable inventory/reservation authority owns sellable state; read-optimized availability projections serve browse traffic.</li>
+<li><strong>Walk the critical flow. [D]</strong> Checkout sends an idempotent reserve command, receives reservation ID/expiry, then order confirmation consumes it. An ambiguous timeout is queried by idempotency key, not blindly retried.</li>
+<li><strong>Handle disconnected stores. [R]</strong> Last-known state is confidence-labeled; policy applies safety stock/channel allocation or marks unavailable. Reconnect uses sequence gaps, replay, and physical-count reconciliation.</li>
+<li><strong>Control peaks. [R]</strong> Partition by location/SKU with hot-key mitigation, reserve checkout capacity, rate-limit browse refresh, degrade exact counts to availability bands, and protect source-of-truth writes.</li>
+<li><strong>Resolve policy tension. [C/T]</strong> Present oversell vs lost-sale curves by hold cohort; have the accountable commerce/operations owner choose bounded policy; canary by locations and retain rollback.</li>
+<li><strong>Close. [T]</strong> State SLOs, unresolved assumptions, migration phases, and tests for duplicate/expiry/disconnect cases.</li>
+</ol>
+<p><strong>Why this scores well:</strong> it begins with a business promise, makes reservation semantics concrete, protects correctness while allowing stale reads, and treats hold duration as business policy supported by evidence.</p>
+<p><strong>Common downgrade:</strong> proposing “Kafka + Redis + database” before identifying authority, state transitions, or disconnected-store policy.</p>
+<h3 id="outline-b--scenario-3-payment-ledger">Outline B — Scenario 3: payment ledger</h3>
+<ol>
+<li><strong>Frame and constrain. [F/S]</strong> Clarify legal entities, currencies, payment lifecycle, audit/retention, volume, provider contracts, and card-data boundary.</li>
+<li><strong>State invariants. [D]</strong> Posted journal is append-only; entries balance per transaction/currency/legal entity; amounts use fixed precision; business intent has one idempotency key; corrections are compensating entries.</li>
+<li><strong>Model states. [D]</strong> Separate orchestration status from accounting state and external settlement. Define pending/posted/reversed and allowed transitions.</li>
+<li><strong>Design boundaries. [D]</strong> Payment API → orchestration/state machine → provider adapter; transactional outbox publishes facts; ledger consumes authorized business facts; reconciliation compares provider/settlement/ledger.</li>
+<li><strong>Ambiguous result. [R]</strong> Record provider attempt before call, mark unknown after timeout, poll/consume callback, suppress duplicate attempts, and expose pending status rather than false failure.</li>
+<li><strong>Duplicate/out-of-order input. [D/R]</strong> Inbox dedup by provider event ID plus semantic transition guard; preserve raw payload evidence; quarantine invalid transitions.</li>
+<li><strong>Fee defect response. [R/S]</strong> Disable rule, scope affected entries, obtain financial approval, post linked compensation, verify balances, notify downstream owners, and preserve original history.</li>
+<li><strong>Operate and prove. [R]</strong> Monitor unbalanced attempts, aged pending state, unreconciled amounts, duplicate suppression, and settlement lag; define runbooks and segregation of duties.</li>
+<li><strong>Close alternatives. [T]</strong> Explain why a general mutable order table cannot be the financial ledger and identify build/buy boundaries.</li>
+</ol>
+<p><strong>Why this scores well:</strong> it avoids confusing processor status with internal accounting truth and makes uncertain network outcomes and correction auditable.</p>
+<p><strong>Common downgrade:</strong> promising exactly-once callbacks or editing ledger rows after an error.</p>
+<h3 id="outline-c--scenario-5-social-feed">Outline C — Scenario 5: social feed</h3>
+<ol>
+<li><strong>Frame. [F]</strong> Clarify active users, graph distribution, post/read ratio, freshness, audience semantics, deletion/block propagation, ranking availability, and safety goals.</li>
+<li><strong>Estimate and identify skew. [Q]</strong> Derive feed reads/sec and post fan-out; explicitly model ordinary users versus celebrity publishers.</li>
+<li><strong>Choose hybrid fan-out. [D/T]</strong> Fan out ordinary posts asynchronously into candidate inboxes; fetch celebrity/recommended candidates on read; rank/merge with bounded work.</li>
+<li><strong>Authorize twice where needed. [S/D]</strong> Creation limits candidate distribution, but read-time policy checks current graph/block/group state. Caches carry audience/policy version and short bounded validity.</li>
+<li><strong>Layer ranking. [D]</strong> Candidate generation → cheap filtering/policy → feature hydration → ranking → final safety/privacy filter. Chronological following-only feed is the degraded path.</li>
+<li><strong>Peak and failure. [R]</strong> Isolate hot publishers, cap per-source candidates, use backpressure and cache, degrade recommendation freshness, and protect block/delete propagation.</li>
+<li><strong>Privacy incident. [S/R]</strong> Disable stale index path, identify exposure via audit, invalidate/tombstone, invoke privacy response, and add propagation SLO plus cross-store deletion tests.</li>
+<li><strong>Measure responsibly. [C]</strong> Include user value, feed latency/freshness, harmful prevalence, privacy propagation, and fatigue—not engagement alone.</li>
+<li><strong>Close. [T]</strong> Compare push/pull costs and explain thresholds that could change the hybrid policy.</li>
+</ol>
+<p><strong>Why this scores well:</strong> privacy is a dynamic read-path invariant, not a one-time content flag, and ranking has a safe fallback.</p>
+<p><strong>Common downgrade:</strong> synchronous fan-out to every follower or a final cache that can bypass current audience policy.</p>
+<h3 id="outline-d--scenario-7-cloud-control-plane">Outline D — Scenario 7: cloud control plane</h3>
+<ol>
+<li><strong>Frame planes and contract. [F/D]</strong> The API accepts declarative desired state and returns a resource ID/operation status; it does not block until infrastructure exists.</li>
+<li><strong>Model resource state. [D]</strong> Spec, observed status, generation, conditions, deletion timestamp/finalizers, and monotonic operation records. Authorization and quota apply to intent.</li>
+<li><strong>Reconcile. [D]</strong> Sharded controllers lease resource keys, compare desired/observed state, execute idempotent provider operations, and persist status. Work queues coalesce duplicate changes.</li>
+<li><strong>Quantify. [Q]</strong> Estimate create bursts, fleet size, reconcile frequency, regional queue depth, provider rate limits, and convergence SLO.</li>
+<li><strong>Protect overload. [R]</strong> Per-tenant quotas/fair queues, admission limits, retry budgets with jitter, circuit breakers, and reserved capacity for recovery/deletion.</li>
+<li><strong>Bound global dependency. [S/R]</strong> Validate identity at admission; use short-lived verifiable credentials or pre-defined emergency policy regionally. Existing workloads/data plane continue if global control dependencies fail.</li>
+<li><strong>Prevent destructive stale action. [S/D]</strong> Two-phase deletion, explicit generation checks, deletion protection, dry-run impact, and high-risk approval. Stale status alone never authorizes delete.</li>
+<li><strong>Release safely. [T]</strong> Simulation against recorded resources, invariant/property tests, controller canary by cell, automatic halt on destructive deltas, and reversible rollout.</li>
+<li><strong>Close ownership. [C]</strong> Define API, regional controller, provider adapter, and tenant responsibilities plus audit and SLO escalation.</li>
+</ol>
+<p><strong>Why this scores well:</strong> it uses convergence instead of synchronous orchestration and gives destructive actions stronger proof than ordinary updates.</p>
+<p><strong>Common downgrade:</strong> a global synchronous workflow whose retries amplify every regional outage.</p>
+<h3 id="outline-e--scenario-9-global-video-streaming">Outline E — Scenario 9: global video streaming</h3>
+<ol>
+<li><strong>Frame quality and rights. [F]</strong> Clarify live/VOD mix, concurrency, geography, devices, start-time/rebuffer/live-delay targets, entitlement, DRM, and content takedown.</li>
+<li><strong>Estimate bandwidth. [Q]</strong> <code>20M viewers × assumed average 5 Mb/s ≈ 100 Tb/s</code> at the edge; state rendition mix and units. Use cache-hit assumption to estimate origin/shield traffic and egress cost.</li>
+<li><strong>Media pipeline. [D]</strong> Ingest mezzanine → validated transcode renditions → package manifests/segments → origin shield → CDNs. Immutable versioned assets permit rollback.</li>
+<li><strong>Playback. [D/S]</strong> Playback service verifies entitlement and returns short-lived signed manifest/token plus DRM license path; edge validates without central call per segment.</li>
+<li><strong>Multi-CDN. [R/T]</strong> Pre-allocate capacity, steer by region/ISP/device QoE and health, preserve session stability, and keep origin shield from seeing the whole failover surge.</li>
+<li><strong>Player resilience. [R]</strong> Adaptive bitrate uses buffer/bandwidth, falls back across renditions/CDNs, and reports startup/rebuffer/error telemetry with privacy controls.</li>
+<li><strong>Bad rendition. [R]</strong> Synthetic and cohort QoE identify rendition/version; remove it from manifests, use last known good, stop rollout, and retain unaffected renditions.</li>
+<li><strong>Trade-offs. [T]</strong> Explain live latency vs segment size/compression/cache efficiency and multi-CDN reserve vs cost.</li>
+<li><strong>Close. [C]</strong> Summarize capacity assumptions, launch gates, rights expiry propagation, and game-day evidence.</li>
+</ol>
+<p><strong>Why this scores well:</strong> the order-of-magnitude bandwidth check drives CDN/origin decisions, while player QoE rather than infrastructure-only health controls routing.</p>
+<p><strong>Common downgrade:</strong> no bandwidth math or a central entitlement request for every media segment.</p>
+<h3 id="outline-f--scenario-13-llm-inference-gateway">Outline F — Scenario 13: LLM inference gateway</h3>
+<ol>
+<li><strong>Frame workloads and trust. [F/S]</strong> Separate interactive, batch, agent/tool, and sensitive-data workloads. Clarify retention, model/provider eligibility, quality/safety tier, and tenant isolation.</li>
+<li><strong>Quantify in tokens. [Q]</strong> Model input/output token distributions, time to first token, tokens/sec, concurrency, GPU/provider quotas, cancellation rate, and cost per successful task—not just RPS.</li>
+<li><strong>Layer the request path. [D]</strong> Authenticate/authorize → validate and classify → token/cost admission → policy → model routing → inference stream → output/tool policy → usage/audit. Preserve correlation and version IDs.</li>
+<li><strong>Schedule fairly. [D/R]</strong> Separate workload classes, weighted fair queue by tenant, max context/output, batching only among compatible isolation/model classes, and reserved interactive capacity.</li>
+<li><strong>Route transparently. [T]</strong> Eligibility filter precedes latency/cost optimization. A fallback model is used only if policy and caller permit it; response exposes selected model/version.</li>
+<li><strong>Handle overload. [R]</strong> Backpressure with retry-after, budget/queue deadlines, cancellation propagation, batch deferral, provider circuit breaker, and no unbounded internal retries.</li>
+<li><strong>Cache safely. [S/T]</strong> Exact/prefix cache keys include tenant, model, prompt/policy version, and approved data-use class; sensitive classes may disable cache. Encrypt and expire entries.</li>
+<li><strong>Policy outage. [S/R]</strong> Risk-tier matrix: prohibited/high-impact fail closed; low-risk routes may use a signed, fresh-enough local policy bundle; clearly degrade and alert. Risk owner approves bounds/expiry.</li>
+<li><strong>Evaluate and operate. [R/C]</strong> Quality/safety slices, canary/shadow model releases, cost/latency dashboards, tool-action audit, leakage tests, and rollback by model/prompt/policy version.</li>
+</ol>
+<p><strong>Why this scores well:</strong> deterministic controls surround probabilistic models, token economics inform capacity, and fallback never silently weakens safety or quality.</p>
+<p><strong>Common downgrade:</strong> generic API-gateway design that ignores tokens, streaming cancellation, model eligibility, output policy, and tenant-safe caching.</p>
+<hr />
+<h2 id="exercise-variants">Exercise variants</h2>
+<p>Apply one variant to any scenario after the baseline design.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <strong>Cost cut:</strong> reduce run-rate by 35% without violating tier-1 SLOs.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Residency:</strong> one jurisdiction prohibits raw data and support access from leaving the region.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Acquisition:</strong> merge a second platform with conflicting identifiers and contracts.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Vendor exit:</strong> a critical managed service must be replaceable within nine months.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>10× event:</strong> a planned launch raises demand 10× for two hours.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Control failure:</strong> audit evidence is incomplete for a privileged operation.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Org constraint:</strong> only two of six dependent teams can prioritize the migration this quarter.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Unknown state:</strong> a dependency timeout leaves the business result ambiguous.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Deletion:</strong> a subject requests deletion across primary, derived, cached, and backup data.</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Executive challenge:</strong> explain recommendation, cost, risk, and alternatives in three minutes without technology jargon.</li>
+</ul>
+<h2 id="completion-checklist">Completion checklist</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> All 16 scenarios have at least one written or spoken attempt.</li>
+<li class="task"><input type="checkbox" class="chk"> At least eight scenarios were run blind with another person revealing stages.</li>
+<li class="task"><input type="checkbox" class="chk"> Every domain has at least one attempt scoring <code>≥ 3.0/4.0</code>.</li>
+<li class="task"><input type="checkbox" class="chk"> All six annotated outlines were repeated from a blank page, not memorized word for word.</li>
+<li class="task"><input type="checkbox" class="chk"> At least four variants were applied to previously attempted scenarios.</li>
+<li class="task"><input type="checkbox" class="chk"> Each weak attempt produced one targeted artifact from <a href="11-artifact-templates.html">11-artifact-templates.md</a>.</li>
+<li class="task"><input type="checkbox" class="chk"> Scores and remediation are recorded in <a href="13-scoring-rubrics-and-readiness.html">13-scoring-rubrics-and-readiness.md</a>.</li>
+</ul>
+</article>
+<nav class="pn"><a href="11-artifact-templates.html">← Architect Artifact Templates</a><a href="13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#how-to-run-a-staged-mock">How to run a staged mock</a></li><li class="l2"><a href="#retail">Retail</a></li><li class="l3"><a href="#scenario-1--omnichannel-inventory">Scenario 1 — Omnichannel inventory</a></li><li class="l3"><a href="#scenario-2--retail-pricing-and-promotions">Scenario 2 — Retail pricing and promotions</a></li><li class="l2"><a href="#payments">Payments</a></li><li class="l3"><a href="#scenario-3--payment-ledger">Scenario 3 — Payment ledger</a></li><li class="l3"><a href="#scenario-4--payment-fraud-and-routing">Scenario 4 — Payment fraud and routing</a></li><li class="l2"><a href="#social">Social</a></li><li class="l3"><a href="#scenario-5--social-feed">Scenario 5 — Social feed</a></li><li class="l3"><a href="#scenario-6--private-social-messaging">Scenario 6 — Private social messaging</a></li><li class="l2"><a href="#cloud-platform">Cloud platform</a></li><li class="l3"><a href="#scenario-7--cloud-control-plane">Scenario 7 — Cloud control plane</a></li><li class="l3"><a href="#scenario-8--cloud-multi-tenant-platform">Scenario 8 — Cloud multi-tenant platform</a></li><li class="l2"><a href="#media-and-event-streaming">Media and event streaming</a></li><li class="l3"><a href="#scenario-9--global-video-streaming">Scenario 9 — Global video streaming</a></li><li class="l3"><a href="#scenario-10--enterprise-event-streaming">Scenario 10 — Enterprise event streaming</a></li><li class="l2"><a href="#logistics">Logistics</a></li><li class="l3"><a href="#scenario-11--last-mile-dispatch">Scenario 11 — Last-mile dispatch</a></li><li class="l3"><a href="#scenario-12--supply-chain-control-tower">Scenario 12 — Supply-chain control tower</a></li><li class="l2"><a href="#aillm">AI/LLM</a></li><li class="l3"><a href="#scenario-13--llm-inference-gateway">Scenario 13 — LLM inference gateway</a></li><li class="l3"><a href="#scenario-14--enterprise-rag-and-evaluation">Scenario 14 — Enterprise RAG and evaluation</a></li><li class="l2"><a href="#regulated-enterprise">Regulated enterprise</a></li><li class="l3"><a href="#scenario-15--regulated-records-exchange">Scenario 15 — Regulated records exchange</a></li><li class="l3"><a href="#scenario-16--regulated-enterprise-modernization">Scenario 16 — Regulated enterprise modernization</a></li><li class="l2"><a href="#cross-cutting-organization-and-governance">Cross-cutting organization and governance</a></li><li class="l3"><a href="#scenario-17--tech-debt-and-org-boundary-reset">Scenario 17 — Tech-debt and org-boundary reset</a></li><li class="l3"><a href="#scenario-18--enterprise-genai-adoption-governance">Scenario 18 — Enterprise GenAI adoption governance</a></li><li class="l2"><a href="#six-annotated-answer-outlines">Six annotated answer outlines</a></li><li class="l3"><a href="#outline-a--scenario-1-omnichannel-inventory">Outline A — Scenario 1: omnichannel inventory</a></li><li class="l3"><a href="#outline-b--scenario-3-payment-ledger">Outline B — Scenario 3: payment ledger</a></li><li class="l3"><a href="#outline-c--scenario-5-social-feed">Outline C — Scenario 5: social feed</a></li><li class="l3"><a href="#outline-d--scenario-7-cloud-control-plane">Outline D — Scenario 7: cloud control plane</a></li><li class="l3"><a href="#outline-e--scenario-9-global-video-streaming">Outline E — Scenario 9: global video streaming</a></li><li class="l3"><a href="#outline-f--scenario-13-llm-inference-gateway">Outline F — Scenario 13: LLM inference gateway</a></li><li class="l2"><a href="#exercise-variants">Exercise variants</a></li><li class="l2"><a href="#completion-checklist">Completion checklist</a></li></ul></aside>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/items.js"></script>
+<script src="../assets/pages.js"></script>
+<script src="../assets/app.js"></script>
+</body></html>

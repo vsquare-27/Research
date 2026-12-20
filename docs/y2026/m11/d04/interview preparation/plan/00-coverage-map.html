@@ -1,0 +1,4138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coverage Map: every source item → week · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for Coverage Map: every source item → week.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="plan/00-coverage-map.html" data-root="../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="00-coverage-map.html" data-page="plan/00-coverage-map.html" class="active">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../index.html">Home</a> › 6-Month Plan</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><div class="refnote">📚 <b>Reference copy.</b> Study and tick progress on the main pages — <a href="../data-structures/index.html">Data Structures</a> · <a href="../algorithms/01-foundations.html">Algorithms</a> · <a href="../system-design/hld/01-framework-estimation-foundations.html">HLD</a> · <a href="../system-design/lld/01-oop-solid-uml.html">LLD</a> · <a href="../plan/index.html">6-Month Plan</a>. Ticks on this page are not counted in your totals.</div>
+<h1 id="coverage-map-every-source-item--week">Coverage Map: every source item → week</h1>
+<p><a href="index.html">Plan home</a></p>
+<blockquote>
+<p>Generated by parsing the source files (headings, problem tables, LC numbers) and checking each item against the schedule. <strong>Inventory: 834 items + 1095 unique LC problems. Unscheduled: 0 items, 0 LC problems.</strong></p>
+</blockquote>
+<h2 id="planner-reference-audit-diagnostic-not-a-verbatim-embedding-guarantee">Planner reference audit (diagnostic, not a verbatim-embedding guarantee)</h2>
+<blockquote>
+<p>Checked automatically: normalized non-blank source lines were searched across <code>organised/</code>. <strong>7949/7950 lines matched (100.0%).</strong> This confirms broad reference coverage, but some scheduled HLD/LLD problems appear by identity while their complete metadata remains in the source problem banks.</p>
+</blockquote>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Source file</th>
+<th style="text-align:right">Content lines</th>
+<th style="text-align:right">Matched somewhere in planner</th>
+<th style="text-align:center"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dsa/01-topics-and-subtopics.md</code></td>
+<td style="text-align:right">889</td>
+<td style="text-align:right">889</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td><code>dsa/02-step-by-step-plan.md</code></td>
+<td style="text-align:right">182</td>
+<td style="text-align:right">181</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td><code>dsa/03-patterns-cheatsheet.md</code></td>
+<td style="text-align:right">131</td>
+<td style="text-align:right">131</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td><code>dsa/04-java-templates.md</code></td>
+<td style="text-align:right">1910</td>
+<td style="text-align:right">1910</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td><code>dsa/05-interview-strategy.md</code></td>
+<td style="text-align:right">84</td>
+<td style="text-align:right">84</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td><code>dsa/06-progress-tracker.md</code></td>
+<td style="text-align:right">116</td>
+<td style="text-align:right">116</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td><code>dsa/07-sse-lead-architect-syllabus.md</code></td>
+<td style="text-align:right">572</td>
+<td style="text-align:right">572</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td><code>dsa/08-python-quick-reference.md</code></td>
+<td style="text-align:right">275</td>
+<td style="text-align:right">275</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td><code>sd/hld/01-topics-and-subtopics.md</code></td>
+<td style="text-align:right">489</td>
+<td style="text-align:right">489</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td><code>sd/hld/02-core-concepts-and-tradeoffs.md</code></td>
+<td style="text-align:right">206</td>
+<td style="text-align:right">206</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td><code>sd/hld/03-problems.md</code></td>
+<td style="text-align:right">399</td>
+<td style="text-align:right">399</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td><code>sd/hld/04-interview-framework-estimation.md</code></td>
+<td style="text-align:right">141</td>
+<td style="text-align:right">141</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td><code>sd/hld/05-progress-tracker.md</code></td>
+<td style="text-align:right">83</td>
+<td style="text-align:right">83</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td><code>sd/lld/01-topics-and-subtopics.md</code></td>
+<td style="text-align:right">331</td>
+<td style="text-align:right">331</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td><code>sd/lld/02-design-patterns-catalog.md</code></td>
+<td style="text-align:right">676</td>
+<td style="text-align:right">676</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td><code>sd/lld/03-problems.md</code></td>
+<td style="text-align:right">396</td>
+<td style="text-align:right">396</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td><code>sd/lld/04-interview-framework-and-worked-example.md</code></td>
+<td style="text-align:right">256</td>
+<td style="text-align:right">256</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td><code>sd/lld/05-progress-tracker.md</code></td>
+<td style="text-align:right">99</td>
+<td style="text-align:right">99</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td><code>interview-guide/01-company-specific-guide.md</code></td>
+<td style="text-align:right">88</td>
+<td style="text-align:right">88</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td><code>interview-guide/02-behavioral-and-leadership.md</code></td>
+<td style="text-align:right">94</td>
+<td style="text-align:right">94</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td><code>interview-guide/03-practical-and-specialized-rounds.md</code></td>
+<td style="text-align:right">342</td>
+<td style="text-align:right">342</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td><code>README.md</code></td>
+<td style="text-align:right">87</td>
+<td style="text-align:right">87</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td><code>dsa/README.md</code></td>
+<td style="text-align:right">58</td>
+<td style="text-align:right">58</td>
+<td style="text-align:center">✅</td>
+</tr>
+<tr>
+<td><code>sd/README.md</code></td>
+<td style="text-align:right">46</td>
+<td style="text-align:right">46</td>
+<td style="text-align:center">✅</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="summary-item-level">Summary (item level)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th style="text-align:right">Items</th>
+<th style="text-align:center">Scheduled</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DSA syllabus — <code>dsa/01</code> (Parts A–N)</td>
+<td style="text-align:right">81</td>
+<td style="text-align:center">81/81 ✅</td>
+</tr>
+<tr>
+<td>DSA weekly plan — <code>dsa/02</code></td>
+<td style="text-align:right">40</td>
+<td style="text-align:center">40/40 ✅</td>
+</tr>
+<tr>
+<td>Patterns cheatsheet — <code>dsa/03</code></td>
+<td style="text-align:right">4</td>
+<td style="text-align:center">4/4 ✅</td>
+</tr>
+<tr>
+<td>Java templates — <code>dsa/04</code> (78)</td>
+<td style="text-align:right">78</td>
+<td style="text-align:center">78/78 ✅</td>
+</tr>
+<tr>
+<td>Interview strategy — <code>dsa/05</code></td>
+<td style="text-align:right">8</td>
+<td style="text-align:center">8/8 ✅</td>
+</tr>
+<tr>
+<td>SSE/Lead/Architect syllabus — <code>dsa/07</code></td>
+<td style="text-align:right">62</td>
+<td style="text-align:center">62/62 ✅</td>
+</tr>
+<tr>
+<td>Python quick reference — <code>dsa/08</code></td>
+<td style="text-align:right">28</td>
+<td style="text-align:center">28/28 ✅</td>
+</tr>
+<tr>
+<td>HLD syllabus — <code>sd/hld/01</code> (Parts A–V)</td>
+<td style="text-align:right">22</td>
+<td style="text-align:center">22/22 ✅</td>
+</tr>
+<tr>
+<td>HLD trade-offs — <code>sd/hld/02</code></td>
+<td style="text-align:right">46</td>
+<td style="text-align:center">46/46 ✅</td>
+</tr>
+<tr>
+<td>HLD problems — <code>sd/hld/03</code> (149 + P1–P37)</td>
+<td style="text-align:right">188</td>
+<td style="text-align:center">188/188 ✅</td>
+</tr>
+<tr>
+<td>HLD framework — <code>sd/hld/04</code></td>
+<td style="text-align:right">10</td>
+<td style="text-align:center">10/10 ✅</td>
+</tr>
+<tr>
+<td>LLD syllabus — <code>sd/lld/01</code> (Parts A–P)</td>
+<td style="text-align:right">16</td>
+<td style="text-align:center">16/16 ✅</td>
+</tr>
+<tr>
+<td>LLD patterns — <code>sd/lld/02</code></td>
+<td style="text-align:right">62</td>
+<td style="text-align:center">62/62 ✅</td>
+</tr>
+<tr>
+<td>LLD problems — <code>sd/lld/03</code> (111 + L1–L31)</td>
+<td style="text-align:right">143</td>
+<td style="text-align:center">143/143 ✅</td>
+</tr>
+<tr>
+<td>LLD framework &amp; worked example — <code>sd/lld/04</code></td>
+<td style="text-align:right">11</td>
+<td style="text-align:center">11/11 ✅</td>
+</tr>
+<tr>
+<td>Company guide — <code>interview-guide/01</code></td>
+<td style="text-align:right">17</td>
+<td style="text-align:center">17/17 ✅</td>
+</tr>
+<tr>
+<td>Behavioral &amp; leadership — <code>interview-guide/02</code></td>
+<td style="text-align:right">9</td>
+<td style="text-align:center">9/9 ✅</td>
+</tr>
+<tr>
+<td>Practical &amp; specialized rounds — <code>interview-guide/03</code></td>
+<td style="text-align:right">9</td>
+<td style="text-align:center">9/9 ✅</td>
+</tr>
+<tr>
+<td>LeetCode problems (<code>dsa/01</code> ∪ <code>dsa/02</code>)</td>
+<td style="text-align:right">1095</td>
+<td style="text-align:center">1095/1095 ✅</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="dsa-syllabus--dsa01-parts-an">DSA syllabus — <code>dsa/01</code> (Parts A–N)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Week(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1 Complexity Analysis</td>
+<td><a href="month-1/week-01.html">W01</a></td>
+</tr>
+<tr>
+<td>A2 Language Mastery (Java)</td>
+<td><a href="month-1/week-01.html">W01</a></td>
+</tr>
+<tr>
+<td>A3 Math Basics</td>
+<td><a href="month-1/week-01.html">W01</a></td>
+</tr>
+<tr>
+<td>A4 Recursion Basics</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>B1 Arrays</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>B2 Hashing</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>B3 Prefix Sum &amp; Difference Array</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>B4 Two Pointers</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>B5 Sliding Window</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>B6 Strings</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>B7 Parsing &amp; Expression Evaluation (Google/Microsoft love these)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>B8 Linked List</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>B9 Stack</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>B10 Monotonic Stack</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>B11 Queue &amp; Deque</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>C1 Binary Search</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>C2 Sorting</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>C3 Intervals &amp; Sweep Line</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>D1 Backtracking</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>D2 Divide &amp; Conquer</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>D3 Meet in the Middle</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>D4 Algorithmic Techniques Toolbox (cross-cutting tricks seen in hard problems)</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>D5 Handling Intractable (NP-hard) Problems (expected discussion at Lead/Architect level)</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>D6 Parallel &amp; Concurrent Algorithms</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>E1 Binary Tree Basics</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>E2 Binary Tree — Path &amp; Ancestor Problems</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>E3 N-ary &amp; General Trees</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>E4 Binary Search Tree</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>E5 Self-Balancing &amp; Multiway Search Trees (theory questions for SSE / systems roles)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>E6 Heap / Priority Queue</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>E7 Trie (Prefix Tree)</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>E8 Spatial &amp; Special-Purpose Trees</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>E9 Advanced Tree Techniques</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>F1 Graph Representation &amp; Traversal</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>F2 Cycle Detection &amp; Bipartite</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>F3 Topological Sort</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>F4 Union-Find (Disjoint Set Union)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>F5 Shortest Paths</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>F6 Minimum Spanning Tree</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>F7 Advanced Graphs</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>G0 DP Fundamentals</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>G1 1D DP</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>G2 2D Grid DP</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>G3 Knapsack Family</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>G4 String DP (two sequences)</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>G5 Palindrome DP</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>G6 LIS Family</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>G7 Stock Buy/Sell &amp; State Machine DP</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>G8 Interval / Partition DP (MCM style)</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>G9 Tree DP</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>G10 DP on Graphs / DAG</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>G11 Bitmask DP</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>G12 Digit DP</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>G13 Probability / Expected Value DP</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>G14 Counting / Combinatorial DP</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>G15 Game Theory DP (Google favorite)</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>G16 Classic Hard DP Puzzles</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>G17 DP Optimizations</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>H GREEDY</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>I BIT MANIPULATION</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>J1 Number Theory (expanded)</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>J2 Combinatorics</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>J3 Probability &amp; Randomized Algorithms</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>J4 Matrix &amp; Simulation</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>J5 Number / Misc Problems</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>J6 Computational Geometry (expanded)</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>K1 Segment Tree</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>K2 Fenwick Tree (Binary Indexed Tree)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>K3 Sparse Table &amp; RMQ</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>K4 Ordered Structures</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>K5 String Algorithms</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>K6 Persistent &amp; Functional Data Structures</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>K7 Data-Structure Design (very common at Microsoft/Meta/Amazon)</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>K8 Exotic, Succinct &amp; Compressed Structures — &quot;know they exist&quot; (concept only, almost never coded in interviews)</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>L1 Probabilistic Data Structures</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>L2 Storage &amp; Index Structures</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>L3 Distributed / Networking Structures</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>L4 Big-Data Algorithm Patterns</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>L5 Concurrency &amp; Thread-Safe Data Structures (Microsoft / Google / infra roles)</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>M INTERVIEW-ADJACENT (often asked alongside DSA)</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>N Role-Specific Add-ons</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="dsa-weekly-plan--dsa02">DSA weekly plan — <code>dsa/02</code></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Week(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S12</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>S13</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>S14</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>S15</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>S16</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>S17</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>S18</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>S19</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>S20</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>S21</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>S22</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>S23</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>S24+</td>
+<td><a href="month-6/week-24.html">W24</a>, <a href="month-6/week-25.html">W25</a>, <a href="month-6/week-26.html">W26</a></td>
+</tr>
+<tr>
+<td>W1</td>
+<td><a href="month-1/week-01.html">W01</a></td>
+</tr>
+<tr>
+<td>W2</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>W3</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>W4</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>W5</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>W6</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>W7</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>W8</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>W9</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>W10</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>W11</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>W12</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>W13</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>W14</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>W15</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>W16</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>W17</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>W18</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>W19</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>W20</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>W21a</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>W21b</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>W22</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>W23</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>W23.5</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>p9a</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>p9b</td>
+<td><a href="month-6/week-26.html">W26</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="patterns-cheatsheet--dsa03">Patterns cheatsheet — <code>dsa/03</code></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Week(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§1 Constraint → Expected Complexity (assume ~10^8 simple ops/sec)</td>
+<td><a href="month-1/week-01.html">W01</a></td>
+</tr>
+<tr>
+<td>§2 Keyword / Signal → Pattern</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>§3 &quot;I'm stuck&quot; Checklist (run through in order)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>§4 Common Bugs to Watch</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="java-templates--dsa04-78">Java templates — <code>dsa/04</code> (78)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Week(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 Binary Search — lower bound (first index with <code>a[i] &gt;= target</code>)</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>T2 Binary Search on Answer</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>T3 Sliding Window (variable size)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>T4 Prefix Sum + HashMap (count subarrays with sum k)</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>T5 Monotonic Stack (next greater element to the right)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>T6 Monotonic Deque (sliding window maximum)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>T7 Linked List — reverse</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>T8 Backtracking</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>T9 Tree DFS returning info + global answer (e.g., diameter / max path sum)</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>T10 Iterative Inorder</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>T11 BFS (grid, shortest path, multi-source ready)</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>T12 Topological Sort (Kahn's)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>T13 Union-Find</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>T14 Dijkstra</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>T15 Trie — lowercase <code>a</code>–<code>z</code>, duplicates and deletion</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>T16 DP — top-down memo → bottom-up (Coin Change example)</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>T17 0/1 Knapsack (1D, iterate capacity backwards)</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>T18 LIS in O(n log n)</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>T19 Fenwick Tree (BIT)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>T20 Segment Tree (point update, range sum)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>T21 KMP (LPS array + search)</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>T22 LRU Cache (HashMap + doubly linked list)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>T23 Binary Min-Heap from scratch — including O(n) heapify</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>T24 Merge Sort (+ hook for inversion counting)</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>T25 Quick Sort &amp; Quickselect (randomized Lomuto)</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>T26 0-1 BFS</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>T27 Topological Sort via DFS + cycle detection (3-color)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>T28 Bellman-Ford (at most K edges) / negative cycle detection</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>T29 Floyd-Warshall</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>T30 Kruskal &amp; Prim (MST)</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>T31 Tarjan — Bridges (critical connections, LC <a class="lcref d3" data-lc="1192" href="https://leetcode.com/problems/critical-connections-in-a-network/" target="_blank" rel="noopener" title="Critical Connections in a Network · Hard">1192</a>)</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>T32 A* Search (grid, Manhattan heuristic)</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>T33 Segment Tree with Lazy Propagation (range add, range sum)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>T34 Sparse Table (static RMQ, O(1) query)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>T35 Binary Lifting — K-th Ancestor (LC <a class="lcref d3" data-lc="1483" href="https://leetcode.com/problems/kth-ancestor-of-a-tree-node/" target="_blank" rel="noopener" title="Kth Ancestor of a Tree Node · Hard">1483</a>)</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>T36 Z-Function</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>T37 Rabin-Karp (rolling hash)</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>T38 Manacher (longest palindromic substring, O(n))</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>T39 Number Theory Toolkit</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>T40 Matrix Exponentiation (linear recurrences in O(k³ log n))</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>T41 Bitmask DP — Traveling Salesman (Held–Karp, O(n²·2ⁿ))</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>T42 Digit DP skeleton (count x in [0, N] with digit sum == S)</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>T43 Game Theory — Minimax as score difference (LC <a class="lcref d2" data-lc="486" href="https://leetcode.com/problems/predict-the-winner/" target="_blank" rel="noopener" title="Predict the Winner · Medium">486</a> / <a class="lcref d2" data-lc="877" href="https://leetcode.com/problems/stone-game/" target="_blank" rel="noopener" title="Stone Game · Medium">877</a>)</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>T44 Convex Hull — Andrew's Monotone Chain</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>T45 Randomized: Fisher–Yates, Reservoir Sampling, Weighted Pick</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>T46 LFU Cache — O(1) (LC <a class="lcref d3" data-lc="460" href="https://leetcode.com/problems/lfu-cache/" target="_blank" rel="noopener" title="LFU Cache · Hard">460</a>)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>T47 LRU in 5 lines with LinkedHashMap (know it; interviewers may still ask for template 22)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>T48 Bounded Blocking Queue — producer/consumer with shutdown (LC <a class="lcref d2" data-lc="1188" href="https://leetcode.com/problems/design-bounded-blocking-queue/" target="_blank" rel="noopener" title="Design Bounded Blocking Queue · Medium · Premium">1188</a>)</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>T49 Token Bucket Rate Limiter</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>T50 Consistent Hashing Ring with collision-safe virtual nodes and replicas</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>T51 Bloom Filter</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>T52 Snowflake ID Generator (64-bit: 41 time / 10 machine / 12 sequence)</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>T53 In-memory KV store with nested transactions (classic senior question)</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>T54 Hash Table from scratch — separate chaining</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>T55 Circular Queue / Ring Buffer — reject when full</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>T56 Binary Search Tree — insert, search, delete</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>T57 AVL Tree — insertion and rotations</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>T58 Ordered Multiset / Bag with <code>TreeMap</code></td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>T59 Dynamic Array — amortized append, shift on insert/remove, shrink at ¼</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>T60 Open-Addressing Hash Map — linear probing, tombstones, rehash</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>T61 Doubly Linked List with sentinels (LC <a class="lcref d2" data-lc="707" href="https://leetcode.com/problems/design-linked-list/" target="_blank" rel="noopener" title="Design Linked List · Medium">707</a> API)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>T62 Min Stack (LC <a class="lcref d2" data-lc="155" href="https://leetcode.com/problems/min-stack/" target="_blank" rel="noopener" title="Min Stack · Medium">155</a>) and Queue via Two Stacks (LC <a class="lcref d1" data-lc="232" href="https://leetcode.com/problems/implement-queue-using-stacks/" target="_blank" rel="noopener" title="Implement Queue using Stacks · Easy">232</a>)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>T63 Iterative Preorder, Postorder and Level-Order Traversal</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>T64 Indexed Min-Priority Queue — decrease-key in O(log n)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>T65 Tarjan — Strongly Connected Components</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>T66 Bipartite Check — BFS 2-coloring over every component</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>T67 Hierholzer — Eulerian Path in a Directed Graph</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>T68 Dinic — Maximum Flow / Minimum Cut</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>T69 Skip List (LC <a class="lcref d3" data-lc="1206" href="https://leetcode.com/problems/design-skiplist/" target="_blank" rel="noopener" title="Design Skiplist · Hard">1206</a>) — duplicates allowed, expected O(log n)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>T70 Fenwick Order Statistics — k-th smallest by binary lifting</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>T71 Iterative (bottom-up) Segment Tree — 2n array</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>T72 Randomized Set — insert / remove / getRandom in O(1) (LC <a class="lcref d2" data-lc="380" href="https://leetcode.com/problems/insert-delete-getrandom-o1/" target="_blank" rel="noopener" title="Insert Delete GetRandom O(1) · Medium">380</a>)</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>T73 Peeking Iterator (LC <a class="lcref d2" data-lc="284" href="https://leetcode.com/problems/peeking-iterator/" target="_blank" rel="noopener" title="Peeking Iterator · Medium">284</a>) and Lazy Nested-List Iterator (LC <a class="lcref d2" data-lc="341" href="https://leetcode.com/problems/flatten-nested-list-iterator/" target="_blank" rel="noopener" title="Flatten Nested List Iterator · Medium">341</a>)</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>T74 Time-Based Key-Value Store (LC <a class="lcref d2" data-lc="981" href="https://leetcode.com/problems/time-based-key-value-store/" target="_blank" rel="noopener" title="Time Based Key-Value Store · Medium">981</a>) — versioned reads with <code>floorEntry</code></td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>T75 All O(1) Data Structure (LC <a class="lcref d3" data-lc="432" href="https://leetcode.com/problems/all-oone-data-structure/" target="_blank" rel="noopener" title="All O`one Data Structure · Hard">432</a>) — HashMap + doubly linked list of count buckets</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>T76 Count-Min Sketch — approximate frequency (insertion-only)</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>T77 HyperLogLog — approximate distinct count</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>T78 Two-Stack Sliding Aggregation — FIFO queue with O(1) amortized max</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="interview-strategy--dsa05">Interview strategy — <code>dsa/05</code></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Week(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§1 The 45-Minute Framework (use in EVERY practice problem)</td>
+<td><a href="month-1/week-01.html">W01</a></td>
+</tr>
+<tr>
+<td>§2 What interviewers score</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>§3 Company-Specific Notes</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>§4 Mock Interview Plan</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>§5 Recommended Resources</td>
+<td><a href="month-1/week-01.html">W01</a></td>
+</tr>
+<tr>
+<td>§6 Behavioral (don't skip — it can sink an otherwise strong loop)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>§7 Senior / Lead / Architect — How the Coding Round Changes</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>§8 System Design Framework (45–60 min)</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sseleadarchitect-syllabus--dsa07">SSE/Lead/Architect syllabus — <code>dsa/07</code></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Week(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 What Each Role Is Tested On</td>
+<td><a href="month-1/week-01.html">W01</a></td>
+</tr>
+<tr>
+<td>2 Data Structure Master Reference (operation complexity)</td>
+<td><a href="month-1/week-01.html">W01</a></td>
+</tr>
+<tr>
+<td>4 Requirement → Data Structure / Algorithm (architect's decision table)</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>6 Back-of-the-Envelope Numbers (memorize — used in every senior design round)</td>
+<td><a href="month-1/week-01.html">W01</a></td>
+</tr>
+<tr>
+<td>7 Must-Read Resources for Senior Roles</td>
+<td><a href="month-1/week-01.html">W01</a></td>
+</tr>
+<tr>
+<td>8 Readiness Checklist by Role</td>
+<td><a href="month-6/week-26.html">W26</a></td>
+</tr>
+<tr>
+<td>3.1 Searching</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>3.2 Sorting &amp; Selection</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>3.3 String Algorithms</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>3.4 Graph Traversal &amp; Structure</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>3.5 Shortest Paths</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>3.6 Minimum Spanning Tree &amp; Flow &amp; Matching</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>3.7 Tree Algorithms</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>3.8 Dynamic Programming — named classics</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>3.9 Greedy — named classics</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>3.10 Number Theory &amp; Math</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>3.11 Computational Geometry</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>3.12 Randomized, Streaming &amp; Probabilistic</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>3.13 Bit Manipulation</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>3.14 Compression, Encoding &amp; Integrity</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>3.15 Hashing &amp; Cryptography (concept level — know when to use)</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>§5 Q1 LRU / LFU cache (LC <a class="lcref d2" data-lc="146" href="https://leetcode.com/problems/lru-cache/" target="_blank" rel="noopener" title="LRU Cache · Medium">146</a>, <a class="lcref d3" data-lc="460" href="https://leetcode.com/problems/lfu-cache/" target="_blank" rel="noopener" title="LFU Cache · Hard">460</a>)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>§5 Q2 Rate limiter (token bucket / sliding window)</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>§5 Q3 Consistent hashing ring</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>§5 Q4 Bloom filter</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>§5 Q5 Key-value store with TTL + snapshots (LC <a class="lcref d2" data-lc="981" href="https://leetcode.com/problems/time-based-key-value-store/" target="_blank" rel="noopener" title="Time Based Key-Value Store · Medium">981</a>, <a class="lcref d2" data-lc="1146" href="https://leetcode.com/problems/snapshot-array/" target="_blank" rel="noopener" title="Snapshot Array · Medium">1146</a>)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>§5 Q6 In-memory DB with <code>BEGIN / COMMIT / ROLLBACK</code> (nested)</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>§5 Q7 Top-K frequent / trending in a stream (LC <a class="lcref d2" data-lc="347" href="https://leetcode.com/problems/top-k-frequent-elements/" target="_blank" rel="noopener" title="Top K Frequent Elements · Medium">347</a>, <a class="lcref d2" data-lc="692" href="https://leetcode.com/problems/top-k-frequent-words/" target="_blank" rel="noopener" title="Top K Frequent Words · Medium">692</a>)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>§5 Q8 Median / p99 of a stream (LC <a class="lcref d3" data-lc="295" href="https://leetcode.com/problems/find-median-from-data-stream/" target="_blank" rel="noopener" title="Find Median from Data Stream · Hard">295</a>)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>§5 Q9 Merge K sorted files of 100 GB (LC <a class="lcref d3" data-lc="23" href="https://leetcode.com/problems/merge-k-sorted-lists/" target="_blank" rel="noopener" title="Merge k Sorted Lists · Hard">23</a>)</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>§5 Q10 Web crawler (LC <a class="lcref d2" data-lc="1242" href="https://leetcode.com/problems/web-crawler-multithreaded/" target="_blank" rel="noopener" title="Web Crawler Multithreaded · Medium · Premium">1242</a> P)</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>§5 Q11 Task scheduler / job DAG executor (LC <a class="lcref d2" data-lc="207" href="https://leetcode.com/problems/course-schedule/" target="_blank" rel="noopener" title="Course Schedule · Medium">207</a>, <a class="lcref d2" data-lc="210" href="https://leetcode.com/problems/course-schedule-ii/" target="_blank" rel="noopener" title="Course Schedule II · Medium">210</a>, <a class="lcref d2" data-lc="621" href="https://leetcode.com/problems/task-scheduler/" target="_blank" rel="noopener" title="Task Scheduler · Medium">621</a>)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>§5 Q12 Delayed job scheduler</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>§5 Q13 Snowflake ID generator</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>§5 Q14 Autocomplete / typeahead (LC <a class="lcref d3" data-lc="642" href="https://leetcode.com/problems/design-search-autocomplete-system/" target="_blank" rel="noopener" title="Design Search Autocomplete System · Hard · Premium">642</a> P, <a class="lcref d2" data-lc="1268" href="https://leetcode.com/problems/search-suggestions-system/" target="_blank" rel="noopener" title="Search Suggestions System · Medium">1268</a>)</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>§5 Q15 Bounded blocking queue / producer–consumer (LC <a class="lcref d2" data-lc="1188" href="https://leetcode.com/problems/design-bounded-blocking-queue/" target="_blank" rel="noopener" title="Design Bounded Blocking Queue · Medium · Premium">1188</a> P)</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>§5 Q16 Hit counter / logger (LC <a class="lcref d2" data-lc="362" href="https://leetcode.com/problems/design-hit-counter/" target="_blank" rel="noopener" title="Design Hit Counter · Medium · Premium">362</a> P, <a class="lcref d1" data-lc="359" href="https://leetcode.com/problems/logger-rate-limiter/" target="_blank" rel="noopener" title="Logger Rate Limiter · Easy · Premium">359</a> P)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>§5 Q17 File system / path trie (LC <a class="lcref d3" data-lc="588" href="https://leetcode.com/problems/design-in-memory-file-system/" target="_blank" rel="noopener" title="Design In-Memory File System · Hard · Premium">588</a> P, <a class="lcref d2" data-lc="1166" href="https://leetcode.com/problems/design-file-system/" target="_blank" rel="noopener" title="Design File System · Medium · Premium">1166</a> P)</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>§5 Q18 Detect cycles in microservice dependencies</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>§5 Q19 Nearest K stores / drivers (LC <a class="lcref d2" data-lc="973" href="https://leetcode.com/problems/k-closest-points-to-origin/" target="_blank" rel="noopener" title="K Closest Points to Origin · Medium">973</a>)</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>§5 Q20 Dedup near-duplicate documents / products</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>§5 Q21 Text diff (LC <a class="lcref d2" data-lc="1143" href="https://leetcode.com/problems/longest-common-subsequence/" target="_blank" rel="noopener" title="Longest Common Subsequence · Medium">1143</a> / Myers)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>§5 Q22 Interval booking / calendar (LC <a class="lcref d2" data-lc="729" href="https://leetcode.com/problems/my-calendar-i/" target="_blank" rel="noopener" title="My Calendar I · Medium">729</a>, <a class="lcref d2" data-lc="731" href="https://leetcode.com/problems/my-calendar-ii/" target="_blank" rel="noopener" title="My Calendar II · Medium">731</a>, <a class="lcref d3" data-lc="732" href="https://leetcode.com/problems/my-calendar-iii/" target="_blank" rel="noopener" title="My Calendar III · Hard">732</a>)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>§5 Q23 Order matching engine (buy/sell book)</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>§5 Q24 Elevator / parking lot (LLD + algorithms)</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>§5 Q25 Inventory reservation with concurrent orders</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>N1 Distributed Consensus &amp; Coordination</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>N2 Distributed Transactions &amp; Messaging Semantics</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>N3 Partitioning, Sharding &amp; Load Balancing</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>N4 Storage Engines &amp; Databases</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>N5 Caching Algorithms</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>N6 Rate Limiting, Resilience &amp; Traffic Control</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>N7 Stream Processing &amp; Big Data</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>N8 ID Generation, Time &amp; Ordering</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>N9 Search, Ranking &amp; Recommendation</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>N10 Vector Search &amp; AI-Era Algorithms (increasingly asked in 2025–2026)</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>N11 Geo, Routing &amp; Logistics (very relevant to Walmart supply chain / delivery)</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>N12 Scheduling &amp; Resource Allocation</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>N13 Operating System &amp; Memory Algorithms</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>N14 Networking Algorithms</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>N15 Diff, Sync &amp; Versioning</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>N16 Observability &amp; Operations Algorithms</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="python-quick-reference--dsa08">Python quick reference — <code>dsa/08</code></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Week(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§1 Built-ins &amp; complexity you must know</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>§3 Python for practical, ML and concurrency rounds</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>Template: 0/1 knapsack (subset sum): iterate capacity DOWNWARD</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>Template: BFS on grid (shortest path, 0 = open, 1 = wall)</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>Template: Backtracking: subsets with duplicates</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>Template: Binary search on answer</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>Template: Binary search: first index with a[i] &gt;= target</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>Template: Bit tricks</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>Template: DP with memoization: coin change</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>Template: Dijkstra</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>Template: Fenwick tree (1-indexed)</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>Template: Heap with non-comparable payloads: add a counter tie-breaker</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>Template: Intervals: merge overlapping</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>Template: LIS O(n log n)</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>Template: LRU cache</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>Template: Meeting rooms II: min rooms via end-time heap</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>Template: Monotonic deque: max of every window of size k</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>Template: Monotonic stack: next greater element</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>Template: Prefix sum + hashmap: count subarrays summing to k</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>Template: Sliding window: longest substring without repeats</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>Template: State-machine DP: stock with cooldown (LC <a class="lcref d2" data-lc="309" href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/" target="_blank" rel="noopener" title="Best Time to Buy and Sell Stock with Cooldown · Medium">309</a>)</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>Template: Top-K frequent with heap</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>Template: Topological sort (Kahn)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>Template: Trie with dicts</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>Template: Two pointers: pair sum in sorted array</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>Template: Two-string DP: edit distance with one rolling row</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>Template: Unbounded knapsack (count combinations): items outer, capacity UPWARD</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>Template: Union-Find</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="hld-syllabus--sdhld01-parts-av">HLD syllabus — <code>sd/hld/01</code> (Parts A–V)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Week(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A Foundations</td>
+<td><a href="month-1/week-01.html">W01</a></td>
+</tr>
+<tr>
+<td>B Networking &amp; Communication</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>C API Design</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>D Data Storage &amp; Databases</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>E Scaling Data: Replication, Partitioning, Read/Write Separation</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>F Caching</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>G Asynchronous Processing, Messaging &amp; Event-Driven Systems</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>H Distributed Systems Theory</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>I Reliability, Resilience &amp; Disaster Recovery</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>J Scalability Patterns</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>K Architecture Styles &amp; Service Design</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>L Security</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>M Observability &amp; Operations</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>N Deployment, Infrastructure &amp; Platform</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>O Data Engineering &amp; Analytics</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>P Specialized Domains (common interview themes)</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>Q Cost &amp; Efficiency (FinOps)</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>R Architect &amp; Leadership Topics (Lead: D, Architect: L)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>S ML &amp; LLM Infrastructure / ML System Design (AI labs, Meta/Google ML roles; increasingly asked of all senior engineers)</td>
+<td><a href="month-4/week-17.html">W17</a>, <a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>T Client-Side: Mobile &amp; Frontend System Design (full-stack, mobile and product-architecture rounds)</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>U Edge, IoT, Automotive &amp; Hardware-Adjacent Systems (Tesla, Apple, Amazon devices, industrial/retail IoT)</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>V Privacy, Trust &amp; Safety, Compliance Engineering (Meta, Google, Apple, AI labs, payments)</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="hld-trade-offs--sdhld02">HLD trade-offs — <code>sd/hld/02</code></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Week(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§1.1 CAP theorem (as interviewers expect it)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>§1.2 PACELC</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>§1.3 Strong vs eventual consistency</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>§1.4 Quorums: N, R, W</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>§2.1 SQL vs NoSQL</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>§2.2 Normalization vs denormalization</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>§2.3 B-tree vs LSM-tree storage</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>§2.4 Row vs columnar</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>§2.5 Blob storage vs database</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>§3.1 Vertical vs horizontal scaling</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>§3.2 Stateless vs stateful services</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>§3.3 Range vs hash vs consistent hashing (sharding)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>§3.4 Shard key selection</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>§3.5 Fan-out on write (push) vs fan-out on read (pull)</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>§3.6 Read replicas vs caching</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>§3.7 Primary–replica / leader–follower replication</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>§4.1 Cache-aside vs read-through vs write-through vs write-behind</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>§4.2 Invalidate vs update on write</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>§4.3 Local (in-process) vs distributed cache</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>§5.1 Synchronous vs asynchronous</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>§5.2 REST vs gRPC vs GraphQL</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>§5.3 Polling vs long polling vs SSE vs WebSockets</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>§5.4 Message queue vs pub/sub vs log stream</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>§5.5 Kafka vs RabbitMQ</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>§5.6 Orchestration vs choreography</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>§5.7 SOAP vs REST vs gRPC vs asynchronous messaging</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>§6.1 At-least-once + idempotency vs exactly-once</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>§6.2 2PC vs Saga</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>§6.3 Optimistic vs pessimistic concurrency</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>§6.4 Distributed lock vs no lock</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>§6.5 Dual writes vs outbox/CDC</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>§6.6 Timeouts, retries &amp; circuit breakers together</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>§7.1 Active-passive vs active-active</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>§7.2 RPO vs RTO</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>§7.3 Multi-AZ vs multi-region</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>§7.4 Monolith vs microservices</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>§7.5 Serverless vs containers</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>§8.1 Auto-increment vs UUID vs Snowflake vs ULID</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>§8.2 Offset vs cursor pagination</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>§8.3 JWT vs server sessions</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>§9.1 Batch vs stream processing</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>§9.2 Precompute vs compute on demand</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>§9.3 Push vs pull CDN</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>§9.4 L4 vs L7 load balancing</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>§9.5 Client-side vs server-side load balancing / discovery</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>§10 Concepts every senior must explain (self-test list)</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="hld-problems--sdhld03-149--p1p37">HLD problems — <code>sd/hld/03</code> (149 + P1–P37)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Week(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#1 URL shortener (TinyURL / bit.ly) (T1)</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>1.13</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>#2 Pastebin (T1)</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>#3 Rate limiter (distributed) (T1)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>#4 Unique ID generator (T1)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>#5 Key-value store (Dynamo-style) (T1)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>#6 Distributed cache (Redis / Memcached) (T1)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>#7 Consistent hashing service / load balancer (T1)</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>#8 Distributed message queue (Kafka) (T2)</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>#9 Distributed lock service (Chubby / ZooKeeper) (T2)</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>#10 Distributed job / task scheduler (cron at scale) (T2)</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>#11 Object storage (S3) (T2)</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>#12 Distributed file system (GFS / HDFS) (T3)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>#13 Configuration / feature-flag service (T2)</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>#14 Service discovery / API gateway (T2)</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>#15 Distributed SQL database (Spanner-like) (T3)</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>#16 News feed (Facebook / Twitter timeline) (T1)</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>#17 Twitter / X (post, follow, timeline, search) (T1)</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>#18 Instagram (photo sharing) (T1)</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>#19 Chat / messaging (WhatsApp, Messenger) (T1)</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>#20 Slack / Discord (channels, large servers) (T2)</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>#21 Notification system (push / SMS / email) (T1)</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>#22 Comments / Reddit / Hacker News (T1)</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>#23 Live comments / reactions (Facebook Live) (T2)</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>#24 Typeahead / search autocomplete (T1)</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>#25 Web crawler (T1)</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>#26 Search engine (Google search, simplified) (T2)</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>#27 Email service (Gmail) (T2)</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>#28 Video conferencing (Zoom) (T3)</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>#29 Social graph / People You May Know (T2)</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>#30 LinkedIn-style profile + connections degree (T2)</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>#31 YouTube / Netflix (upload + streaming) (T1)</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>#32 Dropbox / Google Drive (file sync) (T1)</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>#33 Google Photos (storage + search) (T2)</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>#34 Spotify (music streaming) (T2)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>#35 Image hosting / thumbnail service (T1)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>#36 Uber / Lyft (ride hailing) (T1)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>#37 Proximity service (Yelp / nearby places) (T1)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>#38 Google Maps (routing + ETA) (T2)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>#39 Food delivery (DoorDash / Uber Eats) (T2)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>#40 Find my friends / live location sharing (T2)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>#41 E-commerce platform (Amazon / Walmart.com) (T1)</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>#42 Shopping cart (T1)</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>#43 Inventory management / reservation (T1)</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>#44 Flash sale / Black Friday system (T2)</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>#45 Payment system (Stripe-like / checkout payments) (T1)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>#46 Digital wallet / money transfer (T2)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>#47 Ticketmaster / BookMyShow (seat booking) (T1)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>#48 Hotel / Airbnb booking (T1)</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>#49 Stock exchange / order matching engine (T2)</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>#50 Price tracker / price alerts (CamelCamelCamel) (T2)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>#51 Coupon / promotion engine (T2)</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>#52 Auction system (eBay) (T2)</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>#53 Subscription billing (Walmart+ / Netflix billing) (T2)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>#54 Metrics monitoring &amp; alerting (Datadog / Prometheus) (T1)</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>#55 Distributed logging (ELK / Splunk) (T2)</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>#56 Ad click aggregator (T1)</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>#57 Top-K heavy hitters (trending hashtags / top songs) (T1)</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>#58 Leaderboard (gaming) (T1)</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>#59 Distributed tracing system (T2)</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>#60 Analytics platform / data warehouse ingestion (T2)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>#61 Recommendation system (T2)</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>#62 A/B testing / experimentation platform (T2)</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>#63 Online judge (LeetCode) (T2)</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>#64 CI/CD system (GitHub Actions / Looper) (T2)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>#65 Container orchestrator / cluster scheduler (Borg / K8s) (T3)</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>#66 Content moderation pipeline (T2)</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>#67 Google Docs (collaborative editor) (T2)</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>#68 Calendar (Google Calendar) (T2)</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>#69 Jira / issue tracker (T2)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>#70 Code hosting (GitHub) (T3)</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>#71 Collaborative whiteboard (Miro / Figma) (T3)</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>#72 RAG chatbot over enterprise documents (T2)</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>#73 LLM gateway / AI platform (T2)</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>#74 ChatGPT-like conversational service (T2)</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>#75 Semantic / vector search service (T2)</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>#76 ML feature store (T3)</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>#77 Model training &amp; serving platform (T3)</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>#78 AI agent orchestration platform (tool-calling runtime focus; see #122 for durable long-running orchestration) (T3)</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>#79 Real-time inventory availability across 4,600+ stores + DCs (T2)</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>#80 Online grocery pickup &amp; delivery slot booking (T1)</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>#81 Order management system (OMS) (T2)</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>#82 Pricing engine (store/online prices, rollbacks, markdowns) (T2)</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>#83 Product catalog ingestion (marketplace sellers) (T2)</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>#84 E-commerce search &amp; browse (T2)</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>#85 Checkout at Black Friday scale (T2)</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>#86 Last-mile delivery routing &amp; dispatch (T3)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>#87 Supply chain replenishment / demand forecasting platform (T3)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>#88 Returns processing (T2)</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>#89 Store associate app (offline-first) (T2)</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>#90 Retail media / ads platform (Walmart Connect) (T3)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>#91 POS transaction sync from stores to cloud (T2)</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>#92 Customer 360 / loyalty (Walmart+) (T2)</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>#93 Make an existing service multi-region active-active (T3)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>#94 Migrate a monolith to microservices (strangler fig) (T3)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>#95 Migrate on-prem Oracle → cloud distributed DB with zero downtime (T3)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>#96 Design an internal developer platform (golden paths) (T3)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>#97 Design a multi-tenant SaaS platform (T3)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>#98 Cell-based architecture for blast-radius reduction (T3)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>#99 Company-wide observability platform (T3)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>#100 Enterprise event-streaming backbone (T3)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>#101 Disaster recovery strategy for a critical system (T3)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>#102 Global identity &amp; access platform (SSO, Zanzibar authZ) (T3)</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>#103 Data platform / lakehouse for the company (T3)</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>#104 Global CDN / edge platform (T3)</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>#105 Enterprise AI platform (RAG + agents + governance) (T3)</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>#106 Payments platform across countries (T3)</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>#107 Reduce infra cost by 30% without hurting SLOs (T3)</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>#108 Design the API strategy for an organization (T3)</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>#109 Real-time fraud detection platform (T3)</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>#110 Present &amp; defend a system YOU built (architecture review) (T3)</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>#111 LLM inference serving platform (public API at global scale) (T2)</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>#112 Token-based rate limiting &amp; quota system for an AI API (T2)</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>#113 Batch inference API (async jobs, 24 h SLA, cheaper) (T2)</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>#114 Prompt / context caching service (T2)</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>#115 Model evaluation platform (T2)</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>#116 Distributed training job orchestrator &amp; checkpointing (T3)</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>#117 GPU cluster scheduler / capacity planner (T3)</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>#118 Training data pipeline (crawl → filter → dedup → tokenize → shard) (T3)</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>#119 Human feedback / preference data collection platform (T2)</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>#120 Safety classifier &amp; policy-enforcement pipeline for model traffic (T2)</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>#121 Code-execution sandbox for AI agents/tools (T3)</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>#122 Agent orchestration platform (tools, memory, long-running tasks) (T3)</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>#123 Conversation storage &amp; retrieval for a chat assistant (history, search, sharing, retention) (T2)</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>#124 Model rollout &amp; A/B system (canary new model versions safely) (T2)</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>#125 Embedding service + vector index at billions of vectors (T2)</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>#126 Usage metering &amp; billing for an AI API (T2)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>#127 Vehicle fleet telemetry ingestion (millions of cars streaming signals) (T2)</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>#128 OTA software update system (T2)</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>#129 Supercharger network: availability, queueing &amp; reservations (T2)</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>#130 Remote vehicle commands (unlock, climate, summon) via mobile app (T2)</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>#131 Autopilot data engine (trigger-based clip upload, labeling, training loop) (T3)</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>#132 Factory manufacturing execution system (MES) (T3)</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>#133 Virtual power plant (Powerwall fleet responding to grid events) (T3)</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>#134 Ride-hailing / robotaxi fleet dispatch (T3)</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>#135 Distributed counter service (likes / views) (T1)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>#136 Webhook delivery platform (Stripe / GitHub) (T2)</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>#137 Durable workflow engine (Temporal / Step Functions) (T3)</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>#138 Secrets manager / KMS (T3)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>#139 Authentication / SSO service (T2)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>#140 Code deployment system (push builds to 100K hosts) (T2)</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>#141 Authoritative DNS / global traffic manager (T3)</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>#142 Dating app (Tinder) (T2)</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>#143 Short-video feed (TikTok For You) (T2)</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>#144 Multiplayer game backend + matchmaking (T2)</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>#145 Live video streaming (Twitch / YouTube Live) (T2)</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>#146 Brokerage app (Robinhood) (T2)</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>#147 Ad serving / real-time bidding exchange (T2)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>#148 Web / product analytics (Google Analytics / Amplitude) (T2)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>#149 Order / shipment tracking (T2)</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>P1 URL Shortener (T1)</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>P2 Distributed Rate Limiter (T1)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>P3 Key-Value Store (Dynamo-style) (T1)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>P4 News Feed / Twitter Timeline (T1)</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>P5 Chat System (WhatsApp) (T1)</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>P6 Notification System (T1)</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>P7 Typeahead / Autocomplete (T1)</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>P8 Web Crawler (T1)</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>P9 YouTube / Netflix (T1)</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>P10 Dropbox / Google Drive (T1)</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>P11 Uber / Ride Hailing (T1)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>P12 Proximity Service (Yelp) (T1)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>P13 E-commerce Checkout + Inventory (Walmart/Amazon) (T1)</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>P14 Payment System (T1)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>P15 Ticketmaster / Seat Booking (T1)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>P16 Metrics Monitoring &amp; Alerting (T1)</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>P17 Ad Click Aggregator (T1)</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>P18 Distributed Job Scheduler (T2)</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>P19 Google Docs (T2)</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>P20 RAG Chatbot / Enterprise AI Assistant (T2)</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>P21 LLM Inference Serving Platform (T2)</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>P22 Vehicle Fleet Telemetry Ingestion (T2, Tesla-style)</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>P23 OTA Update System (T2)</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>P24 Pastebin (T1)</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>P25 Unique ID Generator (T1)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>P26 Distributed Cache (Redis / Memcached) (T1)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>P27 Consistent Hashing Service / Load Balancer (T1)</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>P28 Distributed Counter Service (likes / views) (T1)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>P29 Twitter / X – Post, Follow, Timeline, Search (T1)</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>P30 Instagram (Photo Sharing) (T1)</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>P31 Comments / Reddit / Hacker News (T1)</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>P32 Image Hosting / Thumbnail Service (T1)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>P33 Shopping Cart (T1)</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>P34 Hotel / Airbnb Booking (T1)</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>P35 Top-K Heavy Hitters (trending hashtags / top songs) (T1)</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>P36 Leaderboard (Gaming) (T1)</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>P37 Online Grocery Pickup &amp; Delivery Slot Booking (T1)</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>Part3</td>
+<td><a href="month-1/week-03.html">W03</a>, <a href="month-6/week-25.html">W25</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="hld-framework--sdhld04">HLD framework — <code>sd/hld/04</code></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Week(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§1 The 7-Step Framework (45–60 min)</td>
+<td><a href="month-1/week-01.html">W01</a></td>
+</tr>
+<tr>
+<td>§2 Estimation Toolkit</td>
+<td><a href="month-1/week-01.html">W01</a></td>
+</tr>
+<tr>
+<td>§3 Deep-Dive Menu (pick based on the problem)</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>§4 What Each Level Must Demonstrate</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>§5 Common Mistakes (and fixes)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>§6 Requirements Question Bank (pick relevant ones)</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>§7 Diagram Vocabulary (draw consistently)</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>§8 Mock Interview Plan</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>§9 Round Variants You May Get</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>§10 Design Document &amp; ADR Templates (Staff+ must write these)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="lld-syllabus--sdlld01-parts-ap">LLD syllabus — <code>sd/lld/01</code> (Parts A–P)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Week(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A Object-Oriented Fundamentals</td>
+<td><a href="month-1/week-01.html">W01</a></td>
+</tr>
+<tr>
+<td>B Design Principles</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>C Modeling &amp; UML</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>D Design Patterns (details in <code>02-design-patterns-catalog.md</code>; Java snippets for the most-used patterns)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>E Concurrency in LLD (SSE must handle &quot;make it thread-safe&quot;)</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>F State Machines &amp; Workflow Modeling</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>G API / Interface Design in Code</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>H Clean Code &amp; Refactoring</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>I Testing &amp; Testability</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>J Domain-Driven Design (tactical + strategic)</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>K Persistence &amp; Data Modeling in LLD</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>L Application Architecture in Code</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>M Extensibility &amp; Configurability (the main thing LLD interviewers probe)</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>N Machine-Coding Round Skills (common at Indian/US product companies, Walmart, Uber, Flipkart, Swiggy, Atlassian)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>O Java-Specific Knowledge for LLD</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>P Senior / Lead / Architect LLD Topics</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="lld-patterns--sdlld02">LLD patterns — <code>sd/lld/02</code></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Week(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Singleton (Creational)</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>Factory Method (Creational)</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>Abstract Factory (Creational)</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>Builder (Creational)</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>Prototype (Creational)</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>Adapter (Structural)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>Bridge (Structural)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>Composite (Structural)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>Decorator (Structural)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>Facade (Structural)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>Flyweight (Structural)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>Proxy (Structural)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>Strategy (Behavioral)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>Observer (Behavioral)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>Command (Behavioral)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>State (Behavioral)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>Template Method (Behavioral)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>Chain of Responsibility (Behavioral)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>Iterator (Behavioral)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>Mediator (Behavioral)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>Memento (Behavioral)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>Visitor (Behavioral)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>Interpreter (Behavioral)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>Repository (Beyond GoF)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>Service layer (Beyond GoF)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>Dependency Injection (Beyond GoF)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>Null Object (Beyond GoF)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>Specification (Beyond GoF)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>Unit of Work (Beyond GoF)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>Object Pool (Beyond GoF)</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>Registry / Plugin (Beyond GoF)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>Event Bus (Beyond GoF)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>MVC / MVP / MVVM (Beyond GoF)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>Producer–Consumer (Beyond GoF)</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>Read–Write Lock (Beyond GoF)</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>Circuit Breaker / Retry (Beyond GoF)</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>Rate Limiter (Beyond GoF)</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>3.1 Singleton (enum: thread-safe, serialization-safe) and lazy holder</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>3.2 Factory + Registry</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>3.3 Builder (immutable object with validation)</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>3.4 Strategy (pluggable pricing)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>3.5 Observer (thread-safe subscription registry)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>3.6 State (vending machine)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>3.7 Decorator (add caching + logging around a service)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>3.8 Chain of Responsibility (discount pipeline)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>3.9 Command (undo/redo)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>3.10 Composite (file system)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>3.11 Adapter (third-party payment gateway)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>3.12 Template Method</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>3.13 Abstract Factory (cloud provider family: storage + queue)</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>3.14 Prototype (document template via copy constructor; deep vs shallow)</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>3.15 Bridge (notification type x delivery channel)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>3.16 Facade (order placement over inventory, payment, shipping)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>3.17 Flyweight (text glyphs: intrinsic vs extrinsic state, factory cache)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>3.18 Proxy (lazy-loading + access control)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>3.19 Iterator (BST in-order iterator, fail-fast)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>3.20 Mediator (chat room)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>3.21 Memento (text editor undo with immutable snapshots)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>3.22 Visitor (file system: size and search; sealed + switch alternative)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>3.23 Interpreter (boolean rule expression over a context map)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>3.24 Specification (composable product search filters)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>§4 Pattern selection cheatsheet</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="lld-problems--sdlld03-111--l1l31">LLD problems — <code>sd/lld/03</code> (111 + L1–L31)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Week(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#1 Parking Lot (T1)</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>#2 Elevator System (T1)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>#3 Vending Machine (T1)</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>#4 ATM (T1)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>#5 Library Management (T1)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>#6 Tic-Tac-Toe (T1)</td>
+<td><a href="month-1/week-01.html">W01</a></td>
+</tr>
+<tr>
+<td>#7 Snake &amp; Ladder (T1)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>#8 Chess (T2)</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>#9 Hotel Management / Booking (T1)</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>#10 Movie Ticket Booking (BookMyShow) (T1)</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>#11 Restaurant / Food Ordering (T1)</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>#12 Splitwise (expense sharing) (T1)</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>#13 Car Rental (T1)</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>#14 Online Shopping Cart / E-commerce (T1)</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>#15 Cab Booking (Uber LLD) (T2)</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>#16 Food Delivery (Swiggy/Zomato LLD) (T2)</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>#17 Meeting Room Scheduler / Calendar (T2)</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>#18 Airline Reservation (T2)</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>#19 Stack Overflow (T2)</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>#20 Social Network / Facebook LLD (T2)</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>#21 LinkedIn LLD (T2)</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>#22 Online Auction (T2)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>#23 Cricket / Sports Scoreboard (Cricbuzz) (T2)</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>#24 Card Game (UNO / Blackjack / Poker) (T2)</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>#25 Traffic Signal Controller (T2)</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>#26 Coffee Machine (T1)</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>#27 Hospital / Clinic Appointment (T2)</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>#28 Learning Management (Coursera) (T2)</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>#29 Job Portal (T2)</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>#30 Payroll / HR System (T2)</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>#31 LRU Cache (and generic cache with pluggable eviction) (T1)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>#32 Rate Limiter (pluggable algorithms) (T1)</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>#33 Logger / Logging framework (T1)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>#34 Pub-Sub / Message Queue (in-memory Kafka) (T2)</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>#35 Task Scheduler / Job Scheduler (T2)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>#36 Key-Value Store with TTL + transactions (T2)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>#37 In-memory File System (mkdir, ls, add content) (T2)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>#38 Notification Service (multi-channel) (T1)</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>#39 URL Shortener (LLD) (T1)</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>#40 Distributed-ish ID Generator (Snowflake LLD) (T2)</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>#41 Thread Pool (implement your own) (T2)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>#42 Connection Pool (T2)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>#43 Circuit Breaker library (T3)</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>#44 Retry library with backoff (T3)</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>#45 Event Bus (T2)</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>#46 Dependency Injection container (mini Spring) (T3)</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>#47 Feature Flag library (server-side rules engine; #99 is the client SDK) (T3)</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>#48 Metrics library (counters, timers, histograms) (T3)</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>#49 Rules / Workflow Engine (T3)</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>#50 Text Editor with undo/redo (T2)</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>#51 JSON parser / Expression evaluator (T2)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>#52 Version Control (mini Git) (T3)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>#53 Distributed Cache Client (consistent hashing) (T2)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>#54 Load Balancer (LLD) (T2)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>#55 API Gateway / Middleware pipeline (T3)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>#56 Web Crawler (multithreaded LLD) (T2)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>#57 Inventory Management System (T2)</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>#58 Payment Gateway / Wallet (T2)</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>#59 Stock Exchange Order Book (matching engine) (T2)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>#60 Leaderboard (T1)</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>#61 Coupon / Promotion Engine (T2)</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>#62 Grocery Pickup Slot Booking (T2)</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>#63 Shopping Cart with pricing &amp; tax (pricing-engine focus of #14) (T1)</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>#64 Order Lifecycle / OMS (LLD) (T2)</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>#65 Returns Processing (T2)</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>#66 Store Inventory Reservation (BOPIS) (T2)</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>#67 Price Engine (rollbacks, clearance, member price) (T2)</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>#68 Warehouse Picking / Bin Allocation (T3)</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>#69 Delivery Driver Assignment (T2)</td>
+<td><a href="month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td>#70 Self-checkout / POS (T2)</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>#71 Bounded blocking queue (T2)</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>#72 Thread-safe LRU cache (T2)</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>#73 Read-write lock implementation (T2)</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>#74 Print odd/even with two threads; FizzBuzz multithreaded (T1)</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>#75 Dining philosophers (T2)</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>#76 Delayed task executor (<code>schedule(task, delay)</code>) (T2)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>#77 Concurrent seat booking without double booking (T2)</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>#78 Producer–consumer log writer with batching (T2)</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>#79 Rate limiter shared by many threads (T2)</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>#80 Parallel web crawler with depth limit (concurrency/termination focus of #56) (T2)</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>#81 LLM client SDK (retries, backoff, rate-limit handling, streaming, timeouts) (T2)</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>#82 Tool registry &amp; agent executor (T2)</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>#83 Conversation memory manager with token budget (T2)</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>#84 Prompt template engine (variables, partials, versioning) (T2)</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>#85 Evaluation harness (run test cases against model versions, score, report) (T2)</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>#86 Streaming response parser (SSE events → typed deltas, tool-call assembly) (T2)</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>#87 Token-bucket rate limiter by tokens/min and requests/min (T2)</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>#88 Request batcher (collect requests up to N or T ms, dispatch together) (T2)</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>#89 Embedding cache with TTL &amp; dedup (T2)</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>#90 EV charging session manager (plug-in → authorize → charge → stop → bill) (T2)</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>#91 Supercharger stall queue manager (T2)</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>#92 OTA update manager on the device (T2)</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>#93 Vehicle remote-command service (T2)</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>#94 Sensor data buffer (ring buffer with drop policies, batch upload) (T2)</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>#95 Smart home / device hub (T2)</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>#96 Design the API + SDK for payments and refunds (T2)</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>#97 Design a webhook delivery library/service (T2)</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>#98 Design a pagination library (cursor encoding, stable sort) (T2)</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>#99 Design a feature-flag SDK (T3)</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>#100 Design a plugin system for an application (T3)</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>#101 Amazon Locker / Package Pickup (T2)</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>#102 Chat / Messaging App (WhatsApp / Slack LLD) (T2)</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>#103 Issue Tracker / Kanban (Jira / Trello) (T2)</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>#104 Music Player / Playlist (Spotify LLD) (T1)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>#105 Grid games: Snake / Minesweeper / Connect Four / 2048 (T1)</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>#106 Customer Support Ticketing / Call-Center Routing (T2)</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>#107 Unix <code>find</code> / File Search API (T2)</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>#108 Spreadsheet (Excel) with formulas (T2)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>#109 In-memory relational DB (tables, indexes, select/where) (T2)</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>#110 Membership / Subscription Billing (Walmart+) (T2)</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>#111 Product Catalog with variants &amp; attributes (T2)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>L1 Parking Lot (T1): full Java solution in <code>04-interview-framework-and-worked-example.md</code></td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>L2 Elevator System (T1)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>L3 Vending Machine (T1)</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>L4 BookMyShow / Movie Ticket Booking (T1)</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>L5 Splitwise (T1)</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>L6 LRU Cache with pluggable eviction (T1)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>L7 Rate Limiter (T1)</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>L8 Logger Framework (T1)</td>
+<td><a href="month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td>L9 Pub-Sub / In-memory Message Queue (T2)</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>L10 Task Scheduler (T2)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>L11 KV Store with TTL + Transactions (T2)</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td>L12 Stock Exchange Order Book (T2)</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>L13 Coupon / Promotion Engine (T2, Walmart-relevant)</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>L14 Meeting Room Scheduler (T2)</td>
+<td><a href="month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td>L15 Circuit Breaker Library (T3)</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>L16 ATM (T1)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>L17 Library Management (T1)</td>
+<td><a href="month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td>L18 Tic-Tac-Toe (T1)</td>
+<td><a href="month-1/week-01.html">W01</a></td>
+</tr>
+<tr>
+<td>L19 Snake &amp; Ladder (T1)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>L20 Hotel Management / Booking (T1)</td>
+<td><a href="month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td>L21 Restaurant / Food Ordering (T1)</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>L22 Car Rental (T1)</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>L23 Online Shopping Cart / E-commerce (T1)</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>L24 Coffee Machine (T1)</td>
+<td><a href="month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td>L25 Music Player / Playlist (Spotify LLD) (T1)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>L26 Grid games: Snake / Minesweeper / Connect Four / 2048 (T1)</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>L27 Notification Service (multi-channel) (T1)</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>L28 URL Shortener (LLD) (T1)</td>
+<td><a href="month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td>L29 Leaderboard (T1)</td>
+<td><a href="month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td>L30 Shopping Cart with pricing &amp; tax (T1)</td>
+<td><a href="month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td>L31 Print odd/even with two threads; FizzBuzz multithreaded (T1)</td>
+<td><a href="month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td>Part3</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="lld-framework--worked-example--sdlld04">LLD framework &amp; worked example — <code>sd/lld/04</code></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Week(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LLD interview framework (45–60 min design round)</td>
+<td><a href="month-1/week-01.html">W01</a></td>
+</tr>
+<tr>
+<td>Parking Lot: requirements</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>Parking Lot: entities &amp; responsibilities</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>Parking Lot: class diagram</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>Parking Lot: Java code (compiled &amp; tested)</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>Parking Lot: design decisions</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>Parking Lot: follow-ups</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>Template skeleton for any LLD problem</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>Evaluation checklist</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>Machine-coding round plan (90–120 min)</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td>Red flags</td>
+<td><a href="month-1/week-02.html">W02</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="company-guide--interview-guide01">Company guide — <code>interview-guide/01</code></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Week(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§1 Overview matrix</td>
+<td><a href="month-1/week-01.html">W01</a></td>
+</tr>
+<tr>
+<td>§3 Level mapping</td>
+<td><a href="month-1/week-01.html">W01</a></td>
+</tr>
+<tr>
+<td>§4 Universal prep checklist per company</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>Amazon</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>Anthropic (Claude)</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>Apple</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>Databricks</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>Google</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>Meta</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>Microsoft</td>
+<td><a href="month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td>Netflix</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>Nvidia</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>OpenAI</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>Stripe</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>Tesla</td>
+<td><a href="month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td>Uber</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td>Walmart Global Tech</td>
+<td><a href="month-6/week-25.html">W25</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="behavioral--leadership--interview-guide02">Behavioral &amp; leadership — <code>interview-guide/02</code></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Week(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§1 Answer Format: STAR(+L)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>§2 Story Bank (prepare 10–12 stories, each reusable across themes)</td>
+<td><a href="month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td>§4 Company Values to Map Your Stories To</td>
+<td><a href="month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td>§5 Staff+ Specific: Architecture Deep-Dive / &quot;Present Your System&quot;</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>§6 Questions to Ask Interviewers (shows seniority)</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>§7 Red Flags to Avoid</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>§3 Architect / Principal</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>§3 Lead / Staff</td>
+<td><a href="month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td>§3 SSE / Senior</td>
+<td><a href="month-3/week-12.html">W12</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="practical--specialized-rounds--interview-guide03">Practical &amp; specialized rounds — <code>interview-guide/03</code></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Week(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§1 Progressive / Multi-Level Coding (online assessment or onsite)</td>
+<td><a href="month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td>§2 Code Review Round</td>
+<td><a href="month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td>§3 Debugging / Bug-Bash Round</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>§4 API Design Round</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td>§5 Integration / &quot;Real-world&quot; Coding Round</td>
+<td><a href="month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td>§6 Take-Home Assignments</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>§7 Pair-Programming Round</td>
+<td><a href="month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td>§8 ML / AI-Engineering Coding (AI labs, ML infra, applied-AI teams)</td>
+<td><a href="month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td>§9 Systems Programming (Tesla firmware/Autopilot, Nvidia, infra, HFT, databases)</td>
+<td><a href="month-5/week-22.html">W22</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="leetcode-index-1095-problems--first-scheduled-week">LeetCode index (1095 problems → first scheduled week)</h2>
+<blockquote>
+<p>LC numbers were written from memory in the source files; verify the title before solving.</p>
+</blockquote>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Week</th>
+<th>LC problems</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="month-1/week-01.html">W01</a></td>
+<td>1, 9, 14, 50, 58, 125, 168, 171, 172, 204, 217, 242, 268, 344, 372, 387, 405, 448, 504, 1017, 1922</td>
+</tr>
+<tr>
+<td><a href="month-1/week-02.html">W02</a></td>
+<td>12, 13, 66, 136, 190, 191, 206, 231, 338, 461, 509, 779, 894, 1041, 1823</td>
+</tr>
+<tr>
+<td><a href="month-1/week-03.html">W03</a></td>
+<td>31, 36, 41, 48, 49, 53, 54, 73, 128, 152, 169, 189, 238, 303, 304, 347, 350, 380, 525, 560, 974, 1109, 1207, 1512, 1679, 1752, 2133, 2134, 2215, 2352</td>
+</tr>
+<tr>
+<td><a href="month-1/week-04.html">W04</a></td>
+<td>3, 11, 15, 16, 26, 30, 42, 75, 76, 118, 167, 209, 229, 249, 283, 287, 334, 389, 424, 438, 442, 523, 567, 605, 680, 689, 904, 977, 992, 1004, 1031, 1124, 1477, 2420</td>
+</tr>
+<tr>
+<td><a href="month-2/week-05.html">W05</a></td>
+<td>2, 5, 8, 19, 21, 23, 25, 43, 92, 138, 141, 142, 143, 148, 151, 160, 165, 186, 234, 345, 370, 415, 443, 647, 876, 930, 1094, 1310, 1768, 2536</td>
+</tr>
+<tr>
+<td><a href="month-2/week-06.html">W06</a></td>
+<td>20, 65, 71, 84, 85, 150, 155, 224, 227, 239, 316, 385, 394, 402, 496, 503, 592, 622, 640, 722, 726, 735, 739, 772, 853, 862, 901, 907, 1106, 1249, 1438, 1475, 1597, 1628, 1762</td>
+</tr>
+<tr>
+<td><a href="month-2/week-07.html">W07</a></td>
+<td>4, 24, 33, 34, 35, 61, 69, 74, 80, 81, 82, 88, 153, 162, 205, 240, 259, 290, 328, 378, 383, 392, 410, 454, 649, 652, 682, 704, 705, 708, 719, 774, 844, 852, 875, 923, 950, 1003, 1011, 1171, 1283, 1429, 1482, 1499, 1598, 1670, 2073</td>
+</tr>
+<tr>
+<td><a href="month-2/week-08.html">W08</a></td>
+<td>56, 57, 86, 164, 179, 202, 215, 218, 219, 253, 255, 315, 409, 435, 452, 456, 493, 554, 594, 702, 713, 725, 729, 912, 973, 986, 1010, 1019, 1081, 1130, 1367, 1423, 1658, 1721, 1838, 1851, 1854, 2009, 2104, 2130, 2251, 2402, 2454, 2779</td>
+</tr>
+<tr>
+<td><a href="month-3/week-09.html">W09</a></td>
+<td>17, 22, 32, 39, 40, 46, 47, 59, 77, 78, 83, 90, 203, 216, 237, 296, 311, 430, 445, 462, 498, 643, 707, 724, 856, 867, 918, 946, 1074, 1191, 1248, 1260, 1329, 1358, 1381, 1424, 1504, 1544, 1685, 2302, 2390, 2448, 2602</td>
+</tr>
+<tr>
+<td><a href="month-3/week-10.html">W10</a></td>
+<td>18, 37, 51, 79, 93, 131, 147, 159, 212, 241, 282, 301, 340, 369, 395, 473, 532, 698, 805, 828, 881, 932, 962, 995, 1052, 1498, 1574, 1669, 1755, 1793, 1856, 1944, 1970, 2058, 2095, 2289, 2563, 2799, 2816, 2824, 2866, 2962</td>
+</tr>
+<tr>
+<td><a href="month-3/week-11.html">W11</a></td>
+<td>6, 38, 68, 94, 100, 101, 102, 103, 104, 105, 106, 110, 111, 112, 113, 114, 124, 144, 145, 199, 225, 226, 232, 236, 271, 273, 297, 314, 346, 437, 439, 541, 543, 557, 572, 591, 641, 662, 736, 770, 791, 796, 863, 899, 933, 987, 1071, 1096, 1163, 1190, 1448, 2398</td>
+</tr>
+<tr>
+<td><a href="month-3/week-12.html">W12</a></td>
+<td>95, 96, 98, 99, 108, 173, 230, 235, 277, 295, 310, 313, 358, 373, 429, 450, 480, 502, 589, 621, 632, 636, 653, 692, 700, 701, 703, 716, 767, 921, 1046, 1047, 1209, 1337, 1675, 2530</td>
+</tr>
+<tr>
+<td><a href="month-3/week-13.html">W13</a></td>
+<td>154, 208, 211, 278, 367, 374, 421, 449, 501, 515, 530, 540, 563, 606, 637, 644, 648, 658, 668, 745, 783, 897, 938, 968, 1095, 1231, 1268, 1325, 1373, 1483, 1539, 1552, 1609, 1870, 2064, 2187, 2226, 2385, 2517</td>
+</tr>
+<tr>
+<td><a href="month-4/week-14.html">W14</a></td>
+<td>109, 127, 130, 133, 163, 200, 207, 228, 252, 274, 280, 285, 324, 391, 417, 451, 542, 547, 695, 731, 733, 752, 759, 765, 773, 776, 785, 802, 841, 886, 969, 994, 1008, 1024, 1091, 1229, 1272, 1288, 1305, 1326, 1382, 1636, 2127, 2360, 2406, 2471</td>
+</tr>
+<tr>
+<td><a href="month-4/week-15.html">W15</a></td>
+<td>52, 129, 210, 254, 257, 267, 269, 329, 399, 466, 489, 545, 684, 721, 784, 865, 952, 957, 980, 990, 1079, 1203, 1219, 1239, 1319, 1415, 1457, 1579, 1650, 1814, 1849, 2115, 2305, 2364, 2382</td>
+</tr>
+<tr>
+<td><a href="month-4/week-16.html">W16</a></td>
+<td>332, 427, 457, 687, 743, 778, 787, 803, 847, 850, 956, 979, 1026, 1123, 1192, 1293, 1334, 1368, 1372, 1514, 1559, 1584, 1631, 1697, 1707, 1976, 2035, 2096, 2192, 2262, 2503, 2608, 2876</td>
+</tr>
+<tr>
+<td><a href="month-4/week-17.html">W17</a></td>
+<td>62, 63, 64, 70, 91, 107, 116, 117, 120, 139, 174, 198, 213, 221, 222, 279, 322, 366, 377, 404, 407, 513, 617, 666, 740, 746, 857, 871, 889, 931, 951, 958, 988, 993, 1110, 1161, 1302, 1315, 1383, 1642, 2415, 2462</td>
+</tr>
+<tr>
+<td><a href="month-5/week-18.html">W18</a></td>
+<td>121, 122, 123, 188, 261, 270, 272, 300, 309, 354, 368, 416, 426, 428, 431, 474, 494, 510, 518, 538, 559, 582, 590, 669, 673, 690, 714, 786, 879, 1038, 1048, 1049, 1245, 1353, 1376, 1405, 1490, 1506, 1519, 1522, 1569, 1834, 1882, 2542</td>
+</tr>
+<tr>
+<td><a href="month-5/week-19.html">W19</a></td>
+<td>10, 44, 72, 97, 115, 132, 312, 323, 336, 386, 425, 440, 472, 516, 558, 583, 642, 664, 677, 720, 797, 820, 1032, 1039, 1065, 1092, 1129, 1143, 1162, 1166, 1233, 1254, 1312, 1466, 1547, 1804, 1828, 1858, 1971, 2416, 2685, 2836, 3043</td>
+</tr>
+<tr>
+<td><a href="month-5/week-20.html">W20</a></td>
+<td>126, 233, 286, 292, 337, 363, 433, 463, 464, 486, 526, 790, 834, 877, 887, 902, 934, 943, 997, 1012, 1020, 1125, 1137, 1140, 1235, 1406, 1425, 1557, 1615, 1617, 1696, 1857, 1926, 2246, 2368, 2492</td>
+</tr>
+<tr>
+<td><a href="month-5/week-21.html">W21</a></td>
+<td>29, 45, 55, 89, 134, 135, 137, 201, 260, 305, 371, 406, 444, 477, 630, 678, 685, 763, 827, 839, 846, 851, 870, 947, 959, 1029, 1061, 1101, 1135, 1136, 1167, 1168, 1202, 1462, 1489, 1627, 1724, 2050, 2092, 2316, 2392, 2421</td>
+</tr>
+<tr>
+<td><a href="month-5/week-22.html">W22</a></td>
+<td>60, 149, 223, 264, 289, 365, 382, 384, 398, 470, 499, 505, 528, 587, 593, 753, 836, 864, 878, 882, 920, 939, 1042, 1066, 1102, 1201, 1259, 1411, 1786, 1928, 1947, 2045, 2097, 2203, 2290, 2642, 2812, 2846</td>
+</tr>
+<tr>
+<td><a href="month-6/week-23.html">W23</a></td>
+<td>7, 140, 166, 220, 307, 327, 352, 400, 413, 576, 639, 646, 688, 699, 715, 732, 741, 808, 855, 960, 975, 983, 1146, 1230, 1277, 1289, 1340, 1344, 1416, 1463, 1467, 1488, 1606, 1671, 1825, 1964, 2034, 2102, 2140, 2266, 2276, 2369, 2407, 2940</td>
+</tr>
+<tr>
+<td><a href="month-6/week-24.html">W24</a></td>
+<td>28, 146, 187, 214, 251, 281, 284, 341, 355, 359, 362, 381, 432, 446, 459, 460, 552, 588, 634, 683, 706, 801, 873, 895, 900, 935, 940, 981, 1027, 1044, 1155, 1206, 1218, 1220, 1244, 1269, 1286, 1348, 1392, 1396, 1449, 1472, 1603, 1626, 1641, 1866, 1912, 1981, 2111, 2218, 2223, 2241, 2296, 2353, 2400, 2502, 2526, 2585, 2742, 2786</td>
+</tr>
+<tr>
+<td><a href="month-6/week-25.html">W25</a></td>
+<td>87, 192, 193, 194, 195, 197, 308, 375, 478, 497, 546, 686, 710, 712, 718, 727, 730, 813, 837, 914, 1000, 1015, 1035, 1043, 1062, 1114, 1115, 1116, 1117, 1157, 1172, 1179, 1188, 1195, 1216, 1226, 1227, 1242, 1278, 1279, 1316, 1335, 1352, 1453, 1458, 1515, 1622, 1639, 1656, 1698, 1745, 1771, 1845, 1998, 2156, 2166, 2213, 2286, 2336, 2447, 2521, 2569, 2590, 2709, 3031</td>
+</tr>
+<tr>
+<td><a href="month-6/week-26.html">W26</a></td>
+<td>176, 177, 178, 184, 185, 256, 263, 265, 294, 318, 342, 348, 353, 357, 376, 379, 403, 455, 476, 561, 600, 604, 629, 631, 635, 659, 670, 691, 738, 794, 812, 860, 874, 885, 898, 913, 945, 963, 1025, 1178, 1232, 1250, 1318, 1349, 1356, 1359, 1390, 1401, 1409, 1434, 1442, 1473, 1478, 1492, 1500, 1505, 1510, 1563, 1610, 1621, 1647, 1649, 1655, 1710, 1720, 1734, 1735, 1751, 1756, 1797, 1830, 1871, 1884, 1899, 1916, 1931, 1952, 1953, 1986, 2008, 2013, 2037, 2061, 2136, 2179, 2183, 2254, 2328, 2349, 2376, 2401, 2408, 2411, 2426, 2429, 2433, 2538, 2719, 2944</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+<nav class="pn"><a href="../sources/index.html">← About these copies</a><a href="../handbook/index.html">Handbook (topic-first copy) →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#planner-reference-audit-diagnostic-not-a-verbatim-embedding-guarantee">Planner reference audit (diagnostic, not a verbatim-embedding guarantee)</a></li><li class="l2"><a href="#summary-item-level">Summary (item level)</a></li><li class="l2"><a href="#dsa-syllabus--dsa01-parts-an">DSA syllabus — dsa/01 (Parts A–N)</a></li><li class="l2"><a href="#dsa-weekly-plan--dsa02">DSA weekly plan — dsa/02</a></li><li class="l2"><a href="#patterns-cheatsheet--dsa03">Patterns cheatsheet — dsa/03</a></li><li class="l2"><a href="#java-templates--dsa04-78">Java templates — dsa/04 (78)</a></li><li class="l2"><a href="#interview-strategy--dsa05">Interview strategy — dsa/05</a></li><li class="l2"><a href="#sseleadarchitect-syllabus--dsa07">SSE/Lead/Architect syllabus — dsa/07</a></li><li class="l2"><a href="#python-quick-reference--dsa08">Python quick reference — dsa/08</a></li><li class="l2"><a href="#hld-syllabus--sdhld01-parts-av">HLD syllabus — sd/hld/01 (Parts A–V)</a></li><li class="l2"><a href="#hld-trade-offs--sdhld02">HLD trade-offs — sd/hld/02</a></li><li class="l2"><a href="#hld-problems--sdhld03-149--p1p37">HLD problems — sd/hld/03 (149 + P1–P37)</a></li><li class="l2"><a href="#hld-framework--sdhld04">HLD framework — sd/hld/04</a></li><li class="l2"><a href="#lld-syllabus--sdlld01-parts-ap">LLD syllabus — sd/lld/01 (Parts A–P)</a></li><li class="l2"><a href="#lld-patterns--sdlld02">LLD patterns — sd/lld/02</a></li><li class="l2"><a href="#lld-problems--sdlld03-111--l1l31">LLD problems — sd/lld/03 (111 + L1–L31)</a></li><li class="l2"><a href="#lld-framework--worked-example--sdlld04">LLD framework &amp; worked example — sd/lld/04</a></li><li class="l2"><a href="#company-guide--interview-guide01">Company guide — interview-guide/01</a></li><li class="l2"><a href="#behavioral--leadership--interview-guide02">Behavioral &amp; leadership — interview-guide/02</a></li><li class="l2"><a href="#practical--specialized-rounds--interview-guide03">Practical &amp; specialized rounds — interview-guide/03</a></li><li class="l2"><a href="#leetcode-index-1095-problems--first-scheduled-week">LeetCode index (1095 problems → first scheduled week)</a></li></ul></aside>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/items.js"></script>
+<script src="../assets/pages.js"></script>
+<script src="../assets/app.js"></script>
+</body></html>

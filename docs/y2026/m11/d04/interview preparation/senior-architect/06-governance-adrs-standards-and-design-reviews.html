@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Governance: ADRs, Standards, and Design Reviews · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for Governance: ADRs, Standards, and Design Reviews.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-root="../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html" class="active">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../index.html">Home</a> › Senior Architect Curriculum</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><h1 id="governance-adrs-standards-and-design-reviews">Governance: ADRs, Standards, and Design Reviews</h1>
+<blockquote>
+<p><strong>Senior Architect preparation</strong> · Fast, accountable architecture governance without centralizing every decision<br />
+<strong>Related:</strong> <a href="../handbook/02-hld/14-cost-and-architect-leadership.html">HLD architect leadership and ADRs</a> · <a href="../handbook/02-hld/09-architecture-styles-and-security.html">HLD architecture styles and security</a> · <a href="../handbook/04-interview/03-behavioral-and-leadership.html">Behavioral and leadership</a></p>
+</blockquote>
+<h2 id="outcomes-and-tracking">Outcomes and tracking</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> I can explain governance as decision quality, accountability, and feedback—not document volume.</li>
+<li class="task"><input type="checkbox" class="chk"> I can assign decision rights using scope, reversibility, blast radius, and policy obligations.</li>
+<li class="task"><input type="checkbox" class="chk"> I can write a concise ADR with alternatives, consequences, evidence, and review triggers.</li>
+<li class="task"><input type="checkbox" class="chk"> I can distinguish principles, standards, reference architectures, golden paths, and exceptions.</li>
+<li class="task"><input type="checkbox" class="chk"> I can run a design review that improves a proposal without becoming an approval bottleneck.</li>
+<li class="task"><input type="checkbox" class="chk"> I can quantify adoption, friction, risk reduction, and exception health.</li>
+<li class="task"><input type="checkbox" class="chk"> I can sunset standards and supersede decisions as context changes.</li>
+<li class="task"><input type="checkbox" class="chk"> I can resolve cross-org disagreement while preserving local ownership.</li>
+</ul>
+<h2 id="the-senior-architect-distinction">The Senior Architect distinction</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Staff</th>
+<th>Principal</th>
+<th>Senior Architect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decision scope</td>
+<td>Leads service/team decisions</td>
+<td>Aligns a domain or platform</td>
+<td>Designs a federated decision system across domains and business units</td>
+</tr>
+<tr>
+<td>Governance mechanism</td>
+<td>Writes quality RFCs/ADRs</td>
+<td>Establishes review practices and standards</td>
+<td>Defines decision rights, assurance tiers, evidence, appeals, exceptions, and lifecycle</td>
+</tr>
+<tr>
+<td>Consistency</td>
+<td>Promotes reuse</td>
+<td>Creates domain-wide patterns</td>
+<td>Balances enterprise consistency with local autonomy and regulatory variation</td>
+</tr>
+<tr>
+<td>Adoption</td>
+<td>Persuades teams</td>
+<td>Builds a coalition and golden path</td>
+<td>Aligns incentives, funding, platform capability, policy, and measurement</td>
+</tr>
+<tr>
+<td>Failure response</td>
+<td>Fixes a bad decision</td>
+<td>Updates a standard</td>
+<td>Changes the governance system that allowed repeated failure</td>
+</tr>
+<tr>
+<td>Time horizon</td>
+<td>Current delivery</td>
+<td>Multi-quarter evolution</td>
+<td>Multi-year portfolio coherence with explicit sunset and renewal mechanisms</td>
+</tr>
+</tbody>
+</table></div>
+<p>A Staff answer often focuses on the content of a good design. A Senior Architect answer also designs <strong>who decides what, with which evidence, at what speed, and how the organization learns</strong>.</p>
+<h2 id="governance-principles">Governance principles</h2>
+<ol>
+<li><strong>Subsidiarity:</strong> make a decision at the lowest level with the context and authority to own its consequences.</li>
+<li><strong>Proportionality:</strong> review effort grows with blast radius, irreversibility, uncertainty, and obligation.</li>
+<li><strong>Transparency:</strong> record important decisions and dissent so future teams understand why.</li>
+<li><strong>Evidence over status:</strong> reviewers challenge assumptions using quality attributes and measurable scenarios.</li>
+<li><strong>Enablement before enforcement:</strong> provide paved roads, tooling, examples, and migration support.</li>
+<li><strong>Explicit exceptions:</strong> deviations have a reason, owner, controls, expiry, and resolution path.</li>
+<li><strong>Lifecycle ownership:</strong> every standard and reference architecture can be measured, revised, and retired.</li>
+<li><strong>Separation of advice and accountability:</strong> architecture can facilitate and assure; accountable owners still own outcomes.</li>
+</ol>
+<h2 id="the-rights-governance-framework">The RIGHTS governance framework</h2>
+<h3 id="r--risk-tier-the-decision">R — Risk-tier the decision</h3>
+<p>Evaluate:</p>
+<ul>
+<li>Blast radius: component, product, domain, enterprise, external ecosystem</li>
+<li>Reversibility: rollback in minutes, migration in months, effectively irreversible</li>
+<li>Uncertainty: known pattern versus novel technology/business model</li>
+<li>Obligations: security, privacy, safety, accessibility, financial or regulatory controls</li>
+<li>Dependency reach: number and criticality of consumers</li>
+<li>Lifecycle: temporary experiment versus long-lived platform or data contract</li>
+</ul>
+<p>A useful triage score:</p>
+<pre><code class="language-text">Review exposure = Blast radius (1–4)
+                × Irreversibility (1–4)
+                × Uncertainty (1–4)
+                + Obligation modifier (0–16)
+</code></pre>
+<p>Do not confuse the number with truth. Use it to route work consistently:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:right">Exposure</th>
+<th>Typical route</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1–12</td>
+<td>Team-owned decision</td>
+<td>Lightweight ADR; automated checks</td>
+</tr>
+<tr>
+<td style="text-align:right">13–30</td>
+<td>Domain consultation</td>
+<td>ADR/RFC; domain and operations review</td>
+</tr>
+<tr>
+<td style="text-align:right">31–48</td>
+<td>Cross-domain review</td>
+<td>Design review; security/data/platform input</td>
+</tr>
+<tr>
+<td style="text-align:right">49–80</td>
+<td>Enterprise decision</td>
+<td>Named accountable executive/technology owner; staged approval and assurance plan</td>
+</tr>
+</tbody>
+</table></div>
+<p>Calibrate thresholds with real decision outcomes. A mandatory policy gate can escalate any score.</p>
+<h3 id="i--identify-decision-rights">I — Identify decision rights</h3>
+<p>Use a RAPID-like model, adapted to local terminology:</p>
+<ul>
+<li><strong>Recommend:</strong> authors analyze and propose.</li>
+<li><strong>Agree/assure:</strong> functions with mandatory obligations validate evidence.</li>
+<li><strong>Perform:</strong> teams that must implement and operate.</li>
+<li><strong>Input:</strong> affected consumers and experts.</li>
+<li><strong>Decide:</strong> one clearly accountable owner.</li>
+</ul>
+<p>Avoid committees where every participant can veto but nobody owns the decision. Distinguish:</p>
+<ul>
+<li><strong>Consultation:</strong> advice considered by the owner.</li>
+<li><strong>Assurance:</strong> evidence that required controls are met.</li>
+<li><strong>Approval:</strong> a specific accountable authority accepts a bounded decision.</li>
+</ul>
+<h3 id="g--gather-decision-evidence">G — Gather decision evidence</h3>
+<p>For significant choices, require quality-attribute scenarios:</p>
+<pre><code class="language-text">Source: seasonal demand spike
+Stimulus: traffic reaches 8× normal within 10 minutes
+Environment: one region impaired
+Artifact: checkout write path
+Response: degrade noncritical features, preserve writes, recover capacity
+Measure: ≥99.9% successful checkout, p99 &lt; target, no duplicate orders
+</code></pre>
+<p>Evidence should include:</p>
+<ul>
+<li>Context, goals, non-goals, and constraints</li>
+<li>Alternatives and explicit trade-offs</li>
+<li>Quantified scale, cost, reliability, and migration assumptions</li>
+<li>Threat/privacy/data/control analysis as applicable</li>
+<li>Operability and ownership</li>
+<li>Rollout, rollback, and decommissioning</li>
+<li>Open questions, dissent, and decision deadline</li>
+</ul>
+<h3 id="h--hold-a-decision-focused-review">H — Hold a decision-focused review</h3>
+<p>A good review asks whether the decision is fit for its context, not whether reviewers would design it identically.</p>
+<p><strong>Before</strong></p>
+<ul>
+<li>Pre-read available 2–3 working days when practical.</li>
+<li>Proposal names the decision and unresolved questions.</li>
+<li>Required reviewers are selected by risk, not prestige.</li>
+<li>Reviewer comments classify blockers, risks, questions, and preferences.</li>
+</ul>
+<p><strong>During</strong></p>
+<ol>
+<li>Restate outcome, constraints, decision owner, and deadline.</li>
+<li>Resolve factual disagreement first.</li>
+<li>Test top quality attributes and failure scenarios.</li>
+<li>Focus on irreversible/high-cost choices and interfaces.</li>
+<li>Record decisions, unresolved risks, dissent, owners, and dates.</li>
+<li>End with one of: accepted, accepted with conditions, revise, escalate, or time-boxed experiment.</li>
+</ol>
+<p><strong>After</strong></p>
+<ul>
+<li>Publish decision and rationale near the affected system.</li>
+<li>Convert conditions to tracked work.</li>
+<li>Set review triggers and exception expiries.</li>
+<li>Capture governance friction and recurring platform gaps.</li>
+</ul>
+<h3 id="t--turn-standards-into-paved-roads">T — Turn standards into paved roads</h3>
+<p>A standard is adoptable when it is easier to follow than evade.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Instrument</th>
+<th>Purpose</th>
+<th>Normative strength</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Principle</td>
+<td>Stable decision heuristic</td>
+<td>Broad guidance</td>
+</tr>
+<tr>
+<td>Standard</td>
+<td>Required, testable rule and scope</td>
+<td>Mandatory unless exception</td>
+</tr>
+<tr>
+<td>Reference architecture</td>
+<td>Approved compositional pattern</td>
+<td>Recommended evidence-backed default</td>
+</tr>
+<tr>
+<td>Golden path</td>
+<td>Supported implementation, templates, automation</td>
+<td>Opt-in default or mandated for bounded scope</td>
+</tr>
+<tr>
+<td>Guideline</td>
+<td>Advice where context varies</td>
+<td>Non-mandatory</td>
+</tr>
+<tr>
+<td>Policy/control</td>
+<td>Obligation and required evidence</td>
+<td>Mandatory through authority outside preference</td>
+</tr>
+<tr>
+<td>ADR</td>
+<td>Context-specific decision</td>
+<td>Binding within recorded scope until superseded</td>
+</tr>
+</tbody>
+</table></div>
+<p>A standard should state scope, requirement, rationale, evidence, owner, version, effective date, migration path, exceptions, enforcement, metrics, and sunset/review date.</p>
+<h3 id="s--study-outcomes-and-supersede">S — Study outcomes and supersede</h3>
+<p>Governance is a learning loop. Review whether decisions produced intended outcomes and whether review cost was justified.</p>
+<ul>
+<li>Did the standard reduce incidents, lead time, cost, or control gaps?</li>
+<li>Did teams adopt it, or only mark compliance?</li>
+<li>Are exceptions revealing edge cases, missing platform capability, or misaligned incentives?</li>
+<li>Did a review catch material risk? How often?</li>
+<li>How long did decisions wait, and where?</li>
+<li>Which decisions should now be delegated or automated?</li>
+</ul>
+<h2 id="adr-lifecycle">ADR lifecycle</h2>
+<pre><code class="language-text">Proposed → Accepted → Implemented → Validated
+              ↘ Rejected
+Accepted/Implemented → Superseded or Deprecated
+Exception → Expired, Renewed, or Resolved
+</code></pre>
+<h3 id="when-to-write-an-adr">When to write an ADR</h3>
+<p>Write one when a decision:</p>
+<ul>
+<li>Changes a durable interface, data contract, security boundary, or ownership model.</li>
+<li>Has significant migration, cost, reliability, or lock-in consequences.</li>
+<li>Selects among credible alternatives future teams may revisit.</li>
+<li>Creates an exception to an established standard.</li>
+<li>Resolves repeated disagreement.</li>
+</ul>
+<p>Do not create ADRs for routine implementation choices already governed by a current standard unless context is unusual.</p>
+<h3 id="adr-quality-checklist">ADR quality checklist</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Title states the choice, not the topic.</li>
+<li class="task"><input type="checkbox" class="chk"> Status, date, owner, scope, and decider are explicit.</li>
+<li class="task"><input type="checkbox" class="chk"> Context includes forces and constraints, not a rewritten proposal.</li>
+<li class="task"><input type="checkbox" class="chk"> Alternatives are credible and evaluated consistently.</li>
+<li class="task"><input type="checkbox" class="chk"> Decision is specific enough to implement.</li>
+<li class="task"><input type="checkbox" class="chk"> Positive and negative consequences are honest.</li>
+<li class="task"><input type="checkbox" class="chk"> Assumptions, evidence, and confidence are visible.</li>
+<li class="task"><input type="checkbox" class="chk"> Rollout, validation metrics, and reversal/supersession triggers are named.</li>
+<li class="task"><input type="checkbox" class="chk"> Links point to implementation and operational evidence.</li>
+<li class="task"><input type="checkbox" class="chk"> No confidential or personal data is copied unnecessarily.</li>
+</ul>
+<h2 id="standards-lifecycle-and-exceptions">Standards lifecycle and exceptions</h2>
+<h3 id="lifecycle">Lifecycle</h3>
+<ol>
+<li><strong>Discover:</strong> recurring inconsistency or risk has material impact.</li>
+<li><strong>Draft:</strong> include affected practitioners and consumers.</li>
+<li><strong>Trial:</strong> test with representative teams and legacy/new contexts.</li>
+<li><strong>Adopt:</strong> publish scope, tooling, migration, support, and enforcement date.</li>
+<li><strong>Measure:</strong> adoption plus business/engineering outcomes.</li>
+<li><strong>Revise:</strong> respond to evidence and exceptions.</li>
+<li><strong>Deprecate:</strong> announce replacement, freeze new adoption, migrate.</li>
+<li><strong>Retire:</strong> remove enforcement and archive rationale.</li>
+</ol>
+<h3 id="exception-design">Exception design</h3>
+<p>An exception is controlled learning, not silent noncompliance.</p>
+<pre><code class="language-markdown"># Exception: &lt;standard&gt;/&lt;system&gt;
+Owner:
+Scope and expiry:
+Reason standard cannot be met:
+Options considered:
+Risk introduced:
+Compensating controls:
+Migration/resolution plan:
+Evidence and monitoring:
+Approver/assurer:
+Renewal decision date:
+</code></pre>
+<p>Exception metrics should trigger inquiry, not blame:</p>
+<ul>
+<li>High exceptions in one use case may mean the standard is too broad.</li>
+<li>Repeated expiry extensions may mean migration is unfunded.</li>
+<li>Zero exceptions may mean a perfect standard—or hidden noncompliance and a hostile process.</li>
+</ul>
+<h2 id="api-governance-as-a-paved-road">API governance as a paved road</h2>
+<p>API governance is the most common cross-org standard architects are asked to run. Design it as an automated paved road with a narrow human review path.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Mechanism</th>
+<th>Automated?</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Style</td>
+<td>API style guide: resource naming, errors, pagination, idempotency keys, time formats, auth scopes</td>
+<td>Linter (OpenAPI/AsyncAPI/protobuf rules) in CI</td>
+<td>Platform/API guild</td>
+</tr>
+<tr>
+<td>Contract</td>
+<td>Machine-readable spec as source of truth; generated SDKs/docs</td>
+<td>Spec required to merge</td>
+<td>Producing team</td>
+</tr>
+<tr>
+<td>Compatibility</td>
+<td>Breaking-change detection (removed fields, narrowed types, changed semantics) against the last published version</td>
+<td>CI gate</td>
+<td>Producing team</td>
+</tr>
+<tr>
+<td>Versioning</td>
+<td>Additive change by default; new major version only for unavoidable breaks; documented support window</td>
+<td>Policy + gate</td>
+<td>API guild</td>
+</tr>
+<tr>
+<td>Deprecation</td>
+<td>Announce → freeze new consumers → usage telemetry per consumer → migration support → sunset date → removal</td>
+<td>Telemetry + sunset headers</td>
+<td>Producing team</td>
+</tr>
+<tr>
+<td>Discovery</td>
+<td>API/event catalog with owner, tier, SLO, data classification, lifecycle state</td>
+<td>Catalog sync from specs</td>
+<td>Platform</td>
+</tr>
+<tr>
+<td>Risk review</td>
+<td>Human review only for public/partner APIs, sensitive data, new auth patterns, or cross-domain ownership changes</td>
+<td>Risk-tier trigger</td>
+<td>Architecture review</td>
+</tr>
+</tbody>
+</table></div>
+<p>Decision rules:</p>
+<ul>
+<li><strong>Tier the surface:</strong> public/partner APIs get the strictest compatibility and review rules, internal stable APIs get automated gates, and team-private APIs get lint only.</li>
+<li><strong>Consumer-driven contract tests</strong> catch semantic breaks that schema diff tools miss.</li>
+<li><strong>Measure:</strong> time from spec to first consumer, lint pass rate on first PR, breaking changes caught pre-merge versus in production, deprecated-API traffic trend, and catalog completeness.</li>
+<li><strong>Exception path:</strong> the standard exception template applies, with mandatory expiry and a migration plan.</li>
+</ul>
+<p>Red flags: a review board that hand-checks naming; versioning by URL with no support window; deprecations announced with no per-consumer usage data; a catalog that is maintained by hand and drifts from reality.</p>
+<h2 id="quantitative-governance-methods">Quantitative governance methods</h2>
+<h2 id="1-decision-latency">1. Decision latency</h2>
+<pre><code class="language-text">Decision lead time = accepted/rejected timestamp − ready-for-review timestamp
+Active review time = reviewer work, excluding author revision time
+Queue time ratio = waiting time / total lead time
+</code></pre>
+<p>Segment by risk tier. A median alone hides high-risk tail latency; inspect p90 and aged decisions.</p>
+<h2 id="2-review-yield">2. Review yield</h2>
+<p>Classify review findings:</p>
+<ul>
+<li>Material risk avoided</li>
+<li>Quality improvement</li>
+<li>Clarification/documentation</li>
+<li>Preference/style</li>
+<li>Duplicate or late feedback</li>
+</ul>
+<pre><code class="language-text">Material yield = reviews with material change / completed reviews
+Rework rate = decisions reopened due to missed concern / completed decisions
+</code></pre>
+<p>Do not reward reviewers for finding more issues; that encourages performative blocking.</p>
+<h2 id="3-standard-outcome-scorecard">3. Standard outcome scorecard</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th style="text-align:right">Baseline</th>
+<th style="text-align:right">Target</th>
+<th style="text-align:right">Guardrail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adoption in eligible systems</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right">Exceptions and false reporting</td>
+</tr>
+<tr>
+<td>Provisioning/change lead time</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right">Reliability/security</td>
+</tr>
+<tr>
+<td>Relevant incident rate</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right">Severity and reporting quality</td>
+</tr>
+<tr>
+<td>Cost per workload/transaction</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right">Performance and team labor</td>
+</tr>
+<tr>
+<td>Control evidence automation</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right">Unmeasured control quality</td>
+</tr>
+<tr>
+<td>Developer satisfaction</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right">Objective operability outcomes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Avoid a single “architecture compliance score.” It hides whether a violation is cosmetic or existential.</p>
+<h2 id="4-fitness-functions">4. Fitness functions</h2>
+<p>Automate testable architectural characteristics:</p>
+<ul>
+<li>Dependency rules and API compatibility</li>
+<li>Encryption/configuration requirements</li>
+<li>SLO and telemetry presence</li>
+<li>Data retention and residency checks</li>
+<li>Cost/cardinality budgets</li>
+<li>Recovery-test recency</li>
+<li>Deprecated-library or platform usage</li>
+</ul>
+<p>Automation should provide fast feedback and an exception path; it should not encode undocumented policy.</p>
+<h2 id="scenario-questions-and-adversarial-follow-ups">Scenario questions and adversarial follow-ups</h2>
+<h3 id="scenario-1-mandate-one-event-platform">Scenario 1: Mandate one event platform</h3>
+<p><strong>Prompt:</strong> Three divisions use different event technologies. Leadership wants one enterprise standard in six months.</p>
+<p>A Senior Architect response should:</p>
+<ol>
+<li>Clarify the business problem: cost, interoperability, skills, controls, or executive preference.</li>
+<li>Inventory workloads and non-negotiable quality attributes.</li>
+<li>Define a standard interface/capability separately from a product mandate.</li>
+<li>Segment greenfield, existing, regulated, edge, and high-scale contexts.</li>
+<li>Quantify migration value and risk; avoid migration for consistency alone.</li>
+<li>Pilot the paved road, define exceptions and deprecation horizons.</li>
+<li>Assign platform funding, ownership, support, and outcome metrics.</li>
+</ol>
+<p><strong>Adversarial follow-ups</strong></p>
+<ul>
+<li>“One platform is simpler. Why tolerate exceptions?”</li>
+<li>“The platform team says every workload fits.”</li>
+<li>“A business unit refuses because it funded its current system.”</li>
+<li>“Security wants an immediate ban; migrations take two years.”</li>
+<li>“Adoption is 90%, but incidents increased.”</li>
+<li>“The chosen vendor changes its license.”</li>
+</ul>
+<h3 id="scenario-2-review-board-bottleneck">Scenario 2: Review board bottleneck</h3>
+<p><strong>Prompt:</strong> Architecture review takes six weeks and teams route around it.</p>
+<p>Address intake quality, tiering, quorum, service-level expectations, async-first review, delegated decisions, automated evidence, office hours, appeals, and board accountability.</p>
+<p><strong>Adversarial follow-ups</strong></p>
+<ul>
+<li>“A delegated team approved a design that caused a severe incident.”</li>
+<li>“If review is advisory, why will teams listen?”</li>
+<li>“If review is mandatory, how is it not bureaucracy?”</li>
+<li>“Senior reviewers disagree and both claim veto authority.”</li>
+<li>“How do you prove the redesigned process is safer, not merely faster?”</li>
+</ul>
+<h3 id="scenario-3-reverse-a-standard-you-sponsored">Scenario 3: Reverse a standard you sponsored</h3>
+<p><strong>Prompt:</strong> Evidence shows an org-wide standard you introduced now increases cost and lead time.</p>
+<p>Show intellectual honesty: validate the evidence, stop expansion if needed, protect current users, publish a superseding ADR, fund migration based on risk/value, explain what governance assumption failed, and update the standard-development process.</p>
+<p><strong>Adversarial follow-ups</strong></p>
+<ul>
+<li>“Won’t reversal damage your credibility?”</li>
+<li>“Teams invested heavily because of your mandate.”</li>
+<li>“The replacement is not proven.”</li>
+<li>“An executive wants the failure kept quiet.”</li>
+</ul>
+<h2 id="concrete-artifacts-and-templates">Concrete artifacts and templates</h2>
+<h3 id="compact-adr">Compact ADR</h3>
+<pre><code class="language-markdown"># ADR-&lt;id&gt;: &lt;decision in active voice&gt;
+Status: Proposed | Accepted | Rejected | Superseded
+Date / owner / decider / scope:
+
+## Context and forces
+Outcome, constraints, quality attributes, assumptions, deadline.
+
+## Decision
+What we will do, where it applies, and when.
+
+## Alternatives
+Option | evidence | benefits | costs/risks | reason rejected.
+
+## Consequences
+Positive, negative, operational, organizational, cost, security/data.
+
+## Delivery and validation
+Rollout, rollback, metrics, owners, conditions.
+
+## Review triggers
+Date, scale threshold, incident, cost, policy, vendor, or assumption change.
+
+## Dissent and links
+Material dissent; RFC, diagrams, threat model, implementation, runbook.
+</code></pre>
+<h3 id="standard-template">Standard template</h3>
+<pre><code class="language-markdown"># Standard: &lt;name/version&gt;
+Owner and accountable authority:
+Status / effective date / review date:
+Scope and exclusions:
+Normative requirement (MUST/SHOULD/MAY definitions):
+Rationale and evidence:
+Reference architecture and golden path:
+Verification/fitness functions:
+Migration and funding model:
+Support model:
+Exception and appeal process:
+Outcome metrics and guardrails:
+Deprecation/sunset procedure:
+</code></pre>
+<h3 id="design-review-agenda">Design-review agenda</h3>
+<pre><code class="language-text">0–5 min   Outcome, decision, owner, constraints
+5–15 min  Context, quality-attribute scenarios, assumptions
+15–30 min Alternatives and hard trade-offs
+30–40 min Failure, security/data, operations, migration, cost
+40–45 min Decision/status, conditions, dissent, owners, dates
+</code></pre>
+<h3 id="decision-register">Decision register</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Scope</th>
+<th>Risk tier</th>
+<th>Owner/decider</th>
+<th>Status</th>
+<th>Conditions</th>
+<th>Review trigger</th>
+<th>ADR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="governance-health-dashboard">Governance health dashboard</h3>
+<ul>
+<li>Decision lead time by tier: median/p90</li>
+<li>Aged reviews and reason</li>
+<li>Material review yield and reopened-decision rate</li>
+<li>Standard adoption plus outcome/guardrail metrics</li>
+<li>Exceptions by reason, age, expiry, and resolution</li>
+<li>Deprecated technology remaining and funded migration</li>
+<li>Reviewer load and affected-team satisfaction</li>
+</ul>
+<h2 id="timed-exercises">Timed exercises</h2>
+<h3 id="10-minutes--adr-compression">10 minutes — ADR compression</h3>
+<p>Given a five-page design proposal:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> State the decision in one sentence.</li>
+<li class="task"><input type="checkbox" class="chk"> Identify three forces and two credible alternatives.</li>
+<li class="task"><input type="checkbox" class="chk"> Record one negative consequence and one reversal trigger.</li>
+<li class="task"><input type="checkbox" class="chk"> Separate unresolved evidence from reviewer preference.</li>
+</ul>
+<h3 id="20-minutes--governance-design">20 minutes — governance design</h3>
+<p>Design governance for a new enterprise API standard.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> 3 minutes: define outcome and authority.</li>
+<li class="task"><input type="checkbox" class="chk"> 4 minutes: define standard scope and exclusions.</li>
+<li class="task"><input type="checkbox" class="chk"> 4 minutes: risk-tier decisions and assign rights.</li>
+<li class="task"><input type="checkbox" class="chk"> 4 minutes: paved road, migration, exception, and appeal.</li>
+<li class="task"><input type="checkbox" class="chk"> 3 minutes: metrics and guardrails.</li>
+<li class="task"><input type="checkbox" class="chk"> 2 minutes: executive summary.</li>
+</ul>
+<h3 id="30-minutes--contentious-review-simulation">30 minutes — contentious review simulation</h3>
+<p>Roles: proposal owner, platform architect, security assurer, product leader, operations lead.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Classify every comment as blocker, risk, question, or preference.</li>
+<li class="task"><input type="checkbox" class="chk"> Resolve or assign each blocker with evidence and date.</li>
+<li class="task"><input type="checkbox" class="chk"> Reach a bounded status; do not seek universal enthusiasm.</li>
+<li class="task"><input type="checkbox" class="chk"> Record dissent and review triggers.</li>
+<li class="task"><input type="checkbox" class="chk"> Retrospect on meeting time that did not change the decision.</li>
+</ul>
+<h2 id="14-scoring-rubric">1–4 scoring rubric</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>1 — Weak</th>
+<th>2 — Staff baseline</th>
+<th>3 — Principal strength</th>
+<th>4 — Senior Architect strength</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decision framing</td>
+<td>Reviews diagrams</td>
+<td>States options and trade-offs</td>
+<td>Frames quality attributes and cross-team consequences</td>
+<td>Designs enterprise decision boundaries tied to business risk</td>
+</tr>
+<tr>
+<td>Decision rights</td>
+<td>Architecture decides everything</td>
+<td>Names an owner</td>
+<td>Separates recommend, input, assurance, and decide</td>
+<td>Federates authority with escalation, appeal, and accountability</td>
+</tr>
+<tr>
+<td>Standards</td>
+<td>Publishes preferred tools</td>
+<td>Defines a documented standard</td>
+<td>Provides golden path, migration, and exceptions</td>
+<td>Manages a measured portfolio of standards through adoption and sunset</td>
+</tr>
+<tr>
+<td>Review facilitation</td>
+<td>Finds flaws</td>
+<td>Gives useful feedback</td>
+<td>Resolves cross-domain trade-offs</td>
+<td>Preserves speed and local ownership while assuring enterprise obligations</td>
+</tr>
+<tr>
+<td>Evidence/metrics</td>
+<td>Counts documents</td>
+<td>Tracks completion/adoption</td>
+<td>Measures latency, yield, outcomes, and guardrails</td>
+<td>Uses evidence to delegate, automate, revise, or remove governance</td>
+</tr>
+<tr>
+<td>Learning</td>
+<td>Defends past choices</td>
+<td>Updates ADRs</td>
+<td>Supersedes decisions transparently</td>
+<td>Changes governance structures and incentives based on systemic learning</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Readiness target:</strong> all dimensions ≥3 and at least three dimensions scored 4 in two mocks assessed by another person.</p>
+<h2 id="red-flags">Red flags</h2>
+<ul>
+<li>Equating governance with an architecture review board.</li>
+<li>Requiring the same review for a reversible service choice and an enterprise data contract.</li>
+<li>Standards that name a product but omit outcome, scope, evidence, and exceptions.</li>
+<li>“Consensus” that hides the accountable decider.</li>
+<li>Reviewers introducing new mandatory requirements at the final gate.</li>
+<li>Preference comments presented as policy or security blockers.</li>
+<li>ADRs written after the decision only to create the appearance of process.</li>
+<li>Exception processes designed to be slower than compliance.</li>
+<li>Measuring success by documents, meetings, or nominal adoption alone.</li>
+<li>Mandating migration without funding, support, or customer-risk sequencing.</li>
+<li>Permanent standards with no owner, version, review date, or retirement path.</li>
+<li>Central architecture taking ownership without taking operational accountability.</li>
+<li>Claiming local company governance or interview formats without evidence.</li>
+</ul>
+<h2 id="exit-criteria">Exit criteria</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Route five example decisions to proportional governance tiers and explain why.</li>
+<li class="task"><input type="checkbox" class="chk"> Write a complete ADR in 10 minutes, including negative consequences and review triggers.</li>
+<li class="task"><input type="checkbox" class="chk"> Design a standard with a golden path, exception, appeal, measurement, and sunset model.</li>
+<li class="task"><input type="checkbox" class="chk"> Facilitate a contentious 45-minute review to a clear bounded outcome.</li>
+<li class="task"><input type="checkbox" class="chk"> Distinguish advice, assurance, approval, and accountability.</li>
+<li class="task"><input type="checkbox" class="chk"> Use decision latency, review yield, exception health, and outcome measures without turning them into quotas.</li>
+<li class="task"><input type="checkbox" class="chk"> Describe when to reverse a decision and how to preserve trust.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain why the model exceeds Staff/Principal practice: federated rights, portfolio coherence, incentives, and lifecycle governance.</li>
+</ul>
+</article>
+<nav class="pn"><a href="05-finops-build-vs-buy-and-vendor-strategy.html">← FinOps, Build-vs-Buy, and Vendor Strategy</a><a href="07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#outcomes-and-tracking">Outcomes and tracking</a></li><li class="l2"><a href="#the-senior-architect-distinction">The Senior Architect distinction</a></li><li class="l2"><a href="#governance-principles">Governance principles</a></li><li class="l2"><a href="#the-rights-governance-framework">The RIGHTS governance framework</a></li><li class="l3"><a href="#r--risk-tier-the-decision">R — Risk-tier the decision</a></li><li class="l3"><a href="#i--identify-decision-rights">I — Identify decision rights</a></li><li class="l3"><a href="#g--gather-decision-evidence">G — Gather decision evidence</a></li><li class="l3"><a href="#h--hold-a-decision-focused-review">H — Hold a decision-focused review</a></li><li class="l3"><a href="#t--turn-standards-into-paved-roads">T — Turn standards into paved roads</a></li><li class="l3"><a href="#s--study-outcomes-and-supersede">S — Study outcomes and supersede</a></li><li class="l2"><a href="#adr-lifecycle">ADR lifecycle</a></li><li class="l3"><a href="#when-to-write-an-adr">When to write an ADR</a></li><li class="l3"><a href="#adr-quality-checklist">ADR quality checklist</a></li><li class="l2"><a href="#standards-lifecycle-and-exceptions">Standards lifecycle and exceptions</a></li><li class="l3"><a href="#lifecycle">Lifecycle</a></li><li class="l3"><a href="#exception-design">Exception design</a></li><li class="l2"><a href="#api-governance-as-a-paved-road">API governance as a paved road</a></li><li class="l2"><a href="#quantitative-governance-methods">Quantitative governance methods</a></li><li class="l2"><a href="#1-decision-latency">1. Decision latency</a></li><li class="l2"><a href="#2-review-yield">2. Review yield</a></li><li class="l2"><a href="#3-standard-outcome-scorecard">3. Standard outcome scorecard</a></li><li class="l2"><a href="#4-fitness-functions">4. Fitness functions</a></li><li class="l2"><a href="#scenario-questions-and-adversarial-follow-ups">Scenario questions and adversarial follow-ups</a></li><li class="l3"><a href="#scenario-1-mandate-one-event-platform">Scenario 1: Mandate one event platform</a></li><li class="l3"><a href="#scenario-2-review-board-bottleneck">Scenario 2: Review board bottleneck</a></li><li class="l3"><a href="#scenario-3-reverse-a-standard-you-sponsored">Scenario 3: Reverse a standard you sponsored</a></li><li class="l2"><a href="#concrete-artifacts-and-templates">Concrete artifacts and templates</a></li><li class="l3"><a href="#compact-adr">Compact ADR</a></li><li class="l3"><a href="#standard-template">Standard template</a></li><li class="l3"><a href="#design-review-agenda">Design-review agenda</a></li><li class="l3"><a href="#decision-register">Decision register</a></li><li class="l3"><a href="#governance-health-dashboard">Governance health dashboard</a></li><li class="l2"><a href="#timed-exercises">Timed exercises</a></li><li class="l3"><a href="#10-minutes--adr-compression">10 minutes — ADR compression</a></li><li class="l3"><a href="#20-minutes--governance-design">20 minutes — governance design</a></li><li class="l3"><a href="#30-minutes--contentious-review-simulation">30 minutes — contentious review simulation</a></li><li class="l2"><a href="#14-scoring-rubric">1–4 scoring rubric</a></li><li class="l2"><a href="#red-flags">Red flags</a></li><li class="l2"><a href="#exit-criteria">Exit criteria</a></li></ul></aside>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/items.js"></script>
+<script src="../assets/pages.js"></script>
+<script src="../assets/app.js"></script>
+</body></html>

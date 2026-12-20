@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Distributed Data and Global Platform Mechanics · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for Distributed Data and Global Platform Mechanics.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-root="../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html" class="active">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../index.html">Home</a> › Interview Depth &amp; Specialist Tracks</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><h1 id="distributed-data-and-global-platform-mechanics">Distributed Data and Global Platform Mechanics</h1>
+<blockquote>
+<p>Use this guide when an interview moves past component names and asks what is guaranteed, where success becomes irrevocable, how a failure unfolds, and what evidence proves recovery. It extends the HLD <a href="../sources/sd/hld/01-topics-and-subtopics.html">topic inventory</a>.</p>
+<p>The existing <a href="09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA guide</a> is the primary reference for single-primary/primary–replica databases, replica-read routing, promotion/fencing, SOAP/WSDL/WS-*, and SOA modernization. This page deliberately does not repeat that material. It focuses on storage engines, multi-writer and leaderless data, live movement, caches, messaging, consensus, global/multi-tenant/cloud/data/agent platforms, and client/device lifecycle mechanics.</p>
+</blockquote>
+<h2 id="learning-outcomes">Learning outcomes</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> State a business invariant before selecting a database, broker, cache, cloud, or agent framework.</li>
+<li class="task"><input type="checkbox" class="chk"> Trace storage commit, read, checkpoint, crash recovery, restore, and verification paths.</li>
+<li class="task"><input type="checkbox" class="chk"> Separate local durability, replication, consensus, transaction isolation, client consistency, and business correctness.</li>
+<li class="task"><input type="checkbox" class="chk"> Design multi-leader, leaderless, and live-resharding flows with explicit authority and conflict semantics.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain cache and messaging races as timelines, including ambiguous acknowledgements and replay.</li>
+<li class="task"><input type="checkbox" class="chk"> Keep a region useful during global control-plane or inter-region failure without creating two authorities.</li>
+<li class="task"><input type="checkbox" class="chk"> Separate tenant control, data, and management planes and preserve isolation through the full tenant lifecycle.</li>
+<li class="task"><input type="checkbox" class="chk"> Define a cloud landing zone, coherent data architecture, MDM policy, data products, and semantic layer.</li>
+<li class="task"><input type="checkbox" class="chk"> Make identity, privacy, provenance, agent actions, mobile sync, and device/OTA outcomes evidentially verifiable.</li>
+</ul>
+<hr />
+<h2 id="1-the-mechanics-first-answer-contract">1. The mechanics-first answer contract</h2>
+<p>Use this sequence for every subsystem and every diagram:</p>
+<ol>
+<li><strong>Guarantee / invariant</strong> — the property the business needs, its scope, and what is explicitly not promised.</li>
+<li><strong>Mechanism</strong> — state machine, authority, data structures, ordering, persistence, routing, and repair that preserve it.</li>
+<li><strong>Acknowledgement boundary</strong> — the exact event after which the caller sees success; name receive, validate, append, persist, replicate, apply, external effect, and verification separately.</li>
+<li><strong>Failure timeline</strong> — numbered interleaving around the boundary, including partition, delay, retry, restart, stale metadata, and partial completion.</li>
+<li><strong>Evidence</strong> — versions, epochs, offsets, hashes, traces, audit records, reconciliation queries, and recovery-test results that establish what happened.</li>
+<li><strong>Options</strong> — at least two viable designs, their failure exposure, latency/availability/cost, and the condition that changes the choice.</li>
+<li><strong>Drill</strong> — an experiment that forces the failure and has measurable pass/fail criteria.</li>
+</ol>
+<h3 id="11-scope-every-claim">1.1 Scope every claim</h3>
+<p>A strong answer qualifies all of these:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Scope questions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Durable</td>
+<td>Durable on which node, medium, failure domains, and after which acknowledgement?</td>
+</tr>
+<tr>
+<td>Consistent</td>
+<td>Linearizable operation, serializable transaction, causal/session read, replica convergence, or semantic consistency?</td>
+</tr>
+<tr>
+<td>Available</td>
+<td>For which operations, regions, tenants, load level, and dependency failures?</td>
+</tr>
+<tr>
+<td>Exactly once</td>
+<td>Delivery, broker state transition, database update, or external business effect? Over what dedup window?</td>
+</tr>
+<tr>
+<td>Isolated</td>
+<td>Data, compute, network, keys, cache, index, logs, operations, backup/restore, or all of them?</td>
+</tr>
+<tr>
+<td>Complete</td>
+<td>Request accepted, work queued, effect committed, effect observed, or invariant reconciled?</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="12-acknowledgement-vocabulary">1.2 Acknowledgement vocabulary</h3>
+<ul>
+<li><strong>Accepted:</strong> syntax/auth/policy passed and work is admitted.</li>
+<li><strong>Appended:</strong> present in a process or node-local log; it may still be volatile.</li>
+<li><strong>Durable:</strong> persisted according to a stated storage contract.</li>
+<li><strong>Replicated:</strong> copied to the required replicas/failure domains at a stated stage.</li>
+<li><strong>Committed:</strong> the protocol may expose the operation under its ordering rules.</li>
+<li><strong>Applied:</strong> the state machine/projection/storage pages reflect it.</li>
+<li><strong>Externally effected:</strong> a separate system or physical device performed the action.</li>
+<li><strong>Verified:</strong> an independent read, receipt, reconciliation, or observation confirms the required postcondition.</li>
+</ul>
+<p>A client timeout is an observation about the response channel, not proof that execution failed. The request may never have arrived, may be in flight, or may already have crossed its commit/effect boundary while the response was lost. Preserve a stable operation ID, expose status/reconciliation, and retry only under an idempotency contract.</p>
+<p>Do not collapse these into “the system wrote it.”</p>
+<hr />
+<h2 id="2-network-path-and-internet-control-plane-failures">2. Network path and Internet control-plane failures</h2>
+<h3 id="guarantee--invariant">Guarantee / invariant</h3>
+<p>An endpoint identity is authenticated for the intended name; protocol negotiation selects a mutually supported application protocol; every request either reaches the intended regional service within its deadline or fails in a bounded way. Routing and naming controls reduce misdirection, but DNSSEC, RPKI, TLS, and health checks each cover different threats.</p>
+<h3 id="mechanism">Mechanism</h3>
+<p><strong>Connection path</strong></p>
+<ol>
+<li>The client chooses an address from DNS, usually with cached TTL and address-family behavior.</li>
+<li>Routing/BGP carries packets toward that prefix; anycast may select a nearby point of presence.</li>
+<li>NAT allocates source tuple/conntrack state; firewalls and load balancers maintain their own state and idle timers.</li>
+<li>TCP or QUIC establishes transport. For TLS, <strong>SNI</strong> identifies the requested hostname before HTTP routing; the server/load balancer selects a certificate and virtual host.</li>
+<li><strong>ALPN</strong> selects <code>h2</code>, <code>http/1.1</code>, or another protocol. A successful TLS handshake does not prove the backend speaks the protocol the client expected.</li>
+<li>The L7 proxy routes by authority/host/path and may create another TLS connection to the backend.</li>
+</ol>
+<p><strong>Failure mechanics</strong></p>
+<ul>
+<li>NAT port exhaustion occurs when the available <code>(source IP, source port, destination IP, destination port, protocol)</code> mappings or conntrack entries are consumed. High churn, long idle timeout, retry storms, and a small egress-IP pool amplify it. Connection pooling and HTTP/2 multiplexing reduce churn; more egress IPs expand tuple capacity.</li>
+<li>Encapsulation by VPN, overlay, or service mesh reduces effective MTU. <strong>Path MTU Discovery (PMTUD)</strong> depends on usable ICMP Packet Too Big/Fragmentation Needed feedback. Blocking it can create a black hole where small handshakes work but larger TLS records, uploads, or responses stall. TCP MSS clamping is a mitigation, not a substitute for correct MTU design.</li>
+<li>DNSSEC authenticates signed DNS data from a trust chain; it does not encrypt queries, make an origin healthy, or stop an authorized-but-wrong change. Validation failure can also become an outage after key/DS rollover mistakes.</li>
+<li>RPKI Route Origin Validation checks whether an origin AS is authorized for a prefix. It does not validate the full AS path, DNS name, certificate, or application. Invalid-route filtering reduces some leaks/hijacks but introduces ROA lifecycle obligations.</li>
+</ul>
+<h3 id="acknowledgement-boundary">Acknowledgement boundary</h3>
+<ul>
+<li>DNS success means a resolver returned an answer, possibly cached; it does not establish reachability or freshness beyond TTL/validation policy.</li>
+<li>A TLS success means key/certificate checks and negotiated cryptography succeeded for the checked identity; it does not mean the request reached the application.</li>
+<li>An HTTP <code>2xx</code> should mean the documented application boundary was crossed. If the edge returns <code>202</code>, provide a durable operation ID and status contract rather than implying completion.</li>
+<li>Health-check success proves only the probe path and instant. Readiness must cover critical local dependencies without making every optional/global dependency a reason to remove all regional capacity.</li>
+</ul>
+<h3 id="failure-timeline">Failure timeline</h3>
+<ol>
+<li>A deployment adds an overlay, lowering path MTU from 1500 to 1420.</li>
+<li>ICMP Packet Too Big is filtered on one transit path.</li>
+<li>TCP handshake and small health checks pass; the LB keeps instances ready.</li>
+<li>A large TLS/application packet is dropped. The client waits, times out, and retries through the same path.</li>
+<li>Retries create more short connections; NAT mappings and LB connection tables approach exhaustion.</li>
+<li>Some clients switch address family or anycast site, so the incident appears regional and payload-dependent.</li>
+<li>Operators change DNS, but resolver caches retain old answers and long-lived connections bypass the change.</li>
+</ol>
+<h3 id="evidence">Evidence</h3>
+<ul>
+<li>DNS trace from affected and unaffected resolvers: response code, validation status, authoritative chain, TTL, negative cache, record/version/change ID.</li>
+<li>TLS trace: destination IP, SNI, selected certificate/SAN, ALPN, TLS version, cipher, client/server alert, termination hop.</li>
+<li>Packet capture or synthetic size sweep showing retransmissions and the largest successful packet; tunnel MTU and MSS values.</li>
+<li>NAT/conntrack allocations, port utilization by destination, connection creation rate, idle timeout, reuse ratio, SYN/backlog and reset counters.</li>
+<li>BGP route collectors, origin/path changes, ROA state, anycast site advertisement and withdrawal times.</li>
+<li>Edge and origin request IDs proving whether a request stopped before or after application admission.</li>
+</ul>
+<h3 id="options">Options</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Benefit</th>
+<th>Exposure / cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public anycast edge plus regional origins</td>
+<td>Fast fail-away and DDoS absorption</td>
+<td>Route convergence, hidden provider health logic, origin dependency</td>
+</tr>
+<tr>
+<td>GeoDNS/latency DNS</td>
+<td>Simple regional policy</td>
+<td>TTL/cache lag, recursive-resolver location, connection persistence</td>
+</tr>
+<tr>
+<td>Client multi-endpoint failover</td>
+<td>Can bypass DNS/LB failure</td>
+<td>Client complexity, retry amplification, stale endpoint lists</td>
+</tr>
+<tr>
+<td>Central NAT</td>
+<td>Uniform policy</td>
+<td>Port/conntrack bottleneck and large blast radius</td>
+</tr>
+<tr>
+<td>Distributed egress per cell</td>
+<td>Smaller blast radius and attribution</td>
+<td>More IPs, policy and cost management</td>
+</tr>
+<tr>
+<td>1500 end-to-end MTU</td>
+<td>Simpler debugging</td>
+<td>May be impossible across tunnels</td>
+</tr>
+<tr>
+<td>Tested lower MTU/MSS</td>
+<td>Predictable overlays</td>
+<td>Reduced payload efficiency; must support IPv6 correctly</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="drill">Drill</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Force ALPN mismatch and wrong SNI independently; identify each from handshake evidence.</li>
+<li class="task"><input type="checkbox" class="chk"> Exhaust a test NAT pool while holding connection count and request rate separately; verify alerting before user failure.</li>
+<li class="task"><input type="checkbox" class="chk"> Drop ICMP Packet Too Big and send increasing payload sizes; prove detection of a PMTUD black hole.</li>
+<li class="task"><input type="checkbox" class="chk"> Inject stale DNS and a DNSSEC validation failure; measure failover and rollback across resolver populations.</li>
+<li class="task"><input type="checkbox" class="chk"> Withdraw an anycast route or mark a ROA invalid in a safe lab; verify route, TLS, and app evidence remain distinguishable.</li>
+</ul>
+<hr />
+<h2 id="3-storage-engine-commit-read-and-recovery-paths">3. Storage engine commit, read, and recovery paths</h2>
+<h3 id="guarantee--invariant-2">Guarantee / invariant</h3>
+<p>After a transaction receives its promised commit acknowledgement, its committed effects survive the stated failures; uncommitted effects are not exposed as committed; recovery reconstructs a state consistent with the transaction and storage-engine rules. Reads obey a named snapshot/isolation contract, not merely “the latest data.”</p>
+<h3 id="mechanism-2">Mechanism</h3>
+<h4 id="31-b-tree--page-oriented-commit-path">3.1 B+ tree / page-oriented commit path</h4>
+<ol>
+<li>Parse, plan, and execute against a transaction snapshot.</li>
+<li>Acquire locks, predicate/range protection, or validation metadata required by the isolation mode.</li>
+<li>Fetch index/data pages into the buffer pool; create new row versions and update index entries in memory.</li>
+<li>Allocate a transaction/commit sequence and append undo/redo or logical/physical WAL records to the log buffer.</li>
+<li>Enforce write-ahead: relevant WAL reaches the required durable point before dirty data pages may be persisted.</li>
+<li>Group commit batches several transaction log flushes behind one storage barrier.</li>
+<li>Mark the transaction committed and acknowledge only at the configured local/replicated boundary.</li>
+<li>Checkpoint and background writer later flush dirty pages; vacuum/GC removes unreachable versions only after no required snapshot, replica, backup, or CDC reader needs them.</li>
+</ol>
+<h4 id="32-lsm-commit-path">3.2 LSM commit path</h4>
+<ol>
+<li>Validate/serialize the mutation and append it to the WAL.</li>
+<li>Apply it to the mutable memtable; acknowledge at the configured WAL/replication boundary.</li>
+<li>Freeze a full memtable, create an immutable memtable, and flush a sorted SSTable.</li>
+<li>Atomically publish file/manifest metadata so readers see a valid version set.</li>
+<li>Compaction merges overlapping runs, applies tombstone/history rules, and trades write/space amplification for lower read amplification.</li>
+<li>Backpressure or write stalls protect memory and disk when flush/compaction cannot keep up.</li>
+</ol>
+<h4 id="33-read-path">3.3 Read path</h4>
+<ul>
+<li>Resolve table/index/manifest version and transaction snapshot.</li>
+<li>Traverse B+ tree root/internal/leaf pages, or consult LSM Bloom filters, fence pointers, block indexes, memtables, and candidate SSTables.</li>
+<li>Read from buffer/page cache or storage; validate checksum and page/file identity.</li>
+<li>Apply MVCC visibility: creator/deleter transaction, commit sequence, snapshot, and isolation rules.</li>
+<li>Follow overflow pages/version chains or merge base-plus-delta records; filter predicates and materialize columns.</li>
+<li>For columnar scans, use partition pruning, zone maps, vectorized decode, dictionary/compression metadata, late materialization, and delete vectors as applicable.</li>
+</ul>
+<h4 id="34-snapshot-isolation-and-write-skew">3.4 Snapshot isolation and write skew</h4>
+<p>Snapshot isolation gives each transaction a consistent snapshot and normally rejects two concurrent writers to the same item, but it is not necessarily serializable. Suppose doctors A and B are both on call and the invariant requires at least one to remain. T1 and T2 read the same snapshot containing both; T1 sets A off call, T2 sets B off call. They update disjoint rows, so first-committer-wins need not detect a conflict, and both commit, violating the invariant: <strong>write skew</strong>. Prevent it with serializable predicate/range protection or SSI, an explicit invariant row/lock, or a conditional write that makes the conflict visible. <strong>Strict serializability</strong> adds real-time order to serializability; snapshot freshness, serializability, and strict serializability are distinct claims.</p>
+<h4 id="35-crash-recovery">3.5 Crash recovery</h4>
+<p>A page/WAL engine commonly performs checkpoint discovery, analysis of active/dirty state, redo from a safe log position, and undo/rollback of incomplete transactions. Redo must be repeatable, often using page/log sequence numbers. A torn page requires checksum/full-page image/double-write or redundant recovery data; WAL alone is not useful if corruption makes the target page unrecoverable under the engine’s design.</p>
+<p>An LSM engine reopens a valid manifest/version, discards or quarantines uncommitted files, replays WAL not represented in published SSTables, restores sequence numbers, and resumes compaction. Object-store-backed tables similarly require atomic metadata/snapshot publication even though object creation itself is durable.</p>
+<p>Recovery is not finished when the process starts. It must verify checksums/catalog invariants, replication/CDC positions, sequence generators, application invariants, and readiness before traffic.</p>
+<h3 id="acknowledgement-boundary-2">Acknowledgement boundary</h3>
+<p>State all layers:</p>
+<ul>
+<li>database log buffer;</li>
+<li>kernel/page cache;</li>
+<li>filesystem journal and ordering barrier;</li>
+<li>controller/device volatile cache and power-loss behavior;</li>
+<li>cloud block-volume replication/durability contract;</li>
+<li>database replica/quorum stage: <strong>synchronous replication</strong> means a configured replica set or quorum reaches an explicitly named point—received in memory, written to OS cache, durably flushed, or applied—before acknowledgement; name membership, failure domains, whether the primary counts, and behavior when quorum is unavailable;</li>
+<li>transaction visible/applied stage.</li>
+</ul>
+<p><code>fsync</code> success is meaningful only with the filesystem, mount, virtualized device, controller, and cloud contract. “Written to disk” is not a sufficient interview answer. A checkpoint is not a commit boundary, and a backup completion event is not a successful restore.</p>
+<h3 id="failure-timeline-2">Failure timeline</h3>
+<ol>
+<li>Transaction A modifies two pages and appends redo; transaction B modifies one overlapping page.</li>
+<li>Group commit flushes A’s commit record and acknowledges A. B has WAL records but no durable commit.</li>
+<li>One dirty page is written while its sector/page is torn; another remains only in memory.</li>
+<li>Power fails.</li>
+<li>Recovery starts at the checkpoint, redoes A idempotently, detects the torn page, restores it from protected page data and replays WAL.</li>
+<li>Recovery removes/undoes B’s uncommitted effects.</li>
+<li>The engine opens, but an index checksum and business aggregate still require verification before readiness.</li>
+</ol>
+<h3 id="evidence-2">Evidence</h3>
+<ul>
+<li>Transaction/commit ID; WAL/LSN/sequence and flush position; group-commit latency and queue depth.</li>
+<li>Dirty-page age, checkpoint duration/distance, WAL generation and retained bytes.</li>
+<li>Buffer hit ratio with actual storage latency, not hit ratio alone.</li>
+<li>B+ tree split/bloat/depth; MVCC oldest snapshot, version/tombstone age, vacuum debt.</li>
+<li>LSM memtable flush backlog, level/run count, read/write/space amplification, compaction debt and write-stall time.</li>
+<li>Checksum/torn-page/corruption counters and scrub results.</li>
+<li>Recovery phase timings, redo bytes/rate, incomplete transactions, integrity-check result, replica/CDC resumption position.</li>
+<li>Restore evidence: backup ID, base snapshot, log range, target time, recovered hash/count/business totals and measured RPO/RTO.</li>
+</ul>
+<h3 id="options-2">Options</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Prefer when</th>
+<th>Main cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B+ tree</td>
+<td>Point/range reads and in-place OLTP updates dominate</td>
+<td>Random writes, page splits, vacuum/bloat</td>
+</tr>
+<tr>
+<td>LSM</td>
+<td>Sustained writes and sequential flush are valuable</td>
+<td>Compaction and read/space amplification</td>
+</tr>
+<tr>
+<td>Row store</td>
+<td>Whole-row point transactions</td>
+<td>Analytical scans read unnecessary columns</td>
+</tr>
+<tr>
+<td>Column store</td>
+<td>Large scans/aggregations</td>
+<td>Point updates and small transactional writes</td>
+</tr>
+<tr>
+<td>Strict local durable commit</td>
+<td>Acknowledged loss is unacceptable on node power loss</td>
+<td>Flush latency</td>
+</tr>
+<tr>
+<td>Relaxed/grouped commit</td>
+<td>Throughput or bounded loss is acceptable</td>
+<td>Explicit loss window</td>
+</tr>
+<tr>
+<td>Frequent checkpoint</td>
+<td>Faster redo</td>
+<td>More checkpoint I/O/interference</td>
+</tr>
+<tr>
+<td>Infrequent checkpoint</td>
+<td>Less steady checkpoint work</td>
+<td>More WAL and longer recovery</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="drill-2">Drill</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Kill the process before and after log flush; enumerate visible transactions after restart.</li>
+<li class="task"><input type="checkbox" class="chk"> Inject torn/corrupt pages and prove checksum detection plus a supported repair/restore path.</li>
+<li class="task"><input type="checkbox" class="chk"> Hold a long MVCC snapshot while updating heavily; observe version retention and recovery/replication effects.</li>
+<li class="task"><input type="checkbox" class="chk"> Overload LSM compaction; measure write stall, amplification, tombstone behavior and safe throttle.</li>
+<li class="task"><input type="checkbox" class="chk"> Restore to a point between two business operations and reconcile database, index, cache and event offsets.</li>
+</ul>
+<hr />
+<h2 id="4-distributed-correctness-consensus-multi-writer-data-and-live-resharding">4. Distributed correctness, consensus, multi-writer data, and live resharding</h2>
+<h3 id="guarantee--invariant-3">Guarantee / invariant</h3>
+<p>Every item has a defined authority or merge rule; committed order/ownership metadata never moves backward in term/epoch; a key being moved is neither lost nor accepted by two unfenced owners; conflicts preserve business intent or become explicit reconciliation work. Availability claims state which operations continue during a partition.</p>
+<h3 id="mechanism-3">Mechanism</h3>
+<h4 id="41-cap-is-per-operation">4.1 CAP is per operation</h4>
+<p>Apply CAP only while an actual network partition prevents required communication, and qualify the API operation. Formal <strong>C</strong> is linearizability/single-copy atomic-register behavior for the scoped reads and writes. Formal <strong>A</strong> means every request received by a non-failing node eventually gets a non-error response, not merely that some endpoint, stale cache, or health check responds. <strong>P</strong> means operation continues despite arbitrary message loss/delay between groups. One product can therefore preserve C by rejecting writes, offer A for a separately documented stale-read operation, and make a different choice for mergeable updates. PACELC describes latency-versus-consistency choices outside a partition.</p>
+<h4 id="42-do-not-conflate-the-contracts">4.2 Do not conflate the contracts</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Question answered</th>
+<th>Does not by itself provide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atomicity</td>
+<td>Do all writes in this transaction commit or abort together?</td>
+<td>Isolation, durability, cross-system effects</td>
+</tr>
+<tr>
+<td>Isolation / serializability</td>
+<td>Is concurrent transaction outcome equivalent to an allowed serial order? Snapshot isolation may still allow write skew; strict serializability also preserves real-time order.</td>
+<td>Fresh replica reads or durability</td>
+</tr>
+<tr>
+<td>Linearizability</td>
+<td>Does each operation appear atomic between invocation and response in real-time order?</td>
+<td>Multi-operation transaction semantics</td>
+</tr>
+<tr>
+<td>Session/causal consistency</td>
+<td>Does a client observe its writes/dependencies in order?</td>
+<td>One global total order</td>
+</tr>
+<tr>
+<td>Eventual/strong eventual convergence</td>
+<td>Will replicas converge after updates stop, given merge assumptions?</td>
+<td>Freshness or invariant preservation during concurrency</td>
+</tr>
+<tr>
+<td>Consensus</td>
+<td>Can members choose one ordered history/value despite failures under assumptions?</td>
+<td>Correct business model, backup, or external exactly-once effect</td>
+</tr>
+<tr>
+<td>2PC</td>
+<td>Can participants agree to commit/abort one transaction?</td>
+<td>Non-blocking progress under coordinator uncertainty</td>
+</tr>
+<tr>
+<td>Saga</td>
+<td>Can committed steps be compensated/reconciled to a workflow invariant?</td>
+<td>Isolation or literal rollback of external facts</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Consensus mechanics:</strong> terms/ballots and votes have meaning only among the named protocol members; they do not automatically fence clients or external resources. Members durably persist safety metadata—such as current term/ballot, vote, accepted/log entries, membership/configuration and snapshot boundary—before issuing the corresponding vote, promise or acknowledgement. A quorum elects; log matching prevents incompatible committed prefixes; commit requires the protocol’s quorum rule; followers apply committed entries. Membership changes need a safe transition such as joint consensus, and snapshot installation must preserve last-included term/index. Linearizable reads need a quorum/read-index path or a valid leader lease under its timing assumptions; local follower reads may be stale by design. When the chosen leader writes a database, object store, device or other protected resource, that resource must enforce a monotonic fencing token/capability; leader election alone cannot make an old holder harmless.</p>
+<h4 id="43-snapshot-isolation-and-complete-2pc-timeline">4.3 Snapshot isolation and complete 2PC timeline</h4>
+<p>Snapshot isolation is not distributed atomic commit and does not prevent write skew: two participants can read the same predicate, update disjoint records, and jointly violate an invariant. Use serializable/predicate protection or materialize and conditionally update the invariant; use strict serializability only when real-time order is also required.</p>
+<p>A complete two-phase commit timeline is:</p>
+<ol>
+<li><strong>Begin:</strong> coordinator durably records transaction ID, participant set and state, then sends <code>PREPARE</code>.</li>
+<li><strong>Prepare/vote:</strong> each participant validates, performs tentative changes, acquires and retains required locks/resources, and durably appends a prepare/yes record before voting <code>YES</code>; a participant that cannot prepare durably records abort/no.</li>
+<li><strong>Decide:</strong> after all yes votes, the coordinator durably logs <code>COMMIT</code>; after any no or an allowed pre-decision failure, it durably logs <code>ABORT</code>. That one durable decision precedes decision messages.</li>
+<li><strong>Finish:</strong> participants receive the decision, durably record and apply commit or rollback, release locks/resources, and acknowledge. The coordinator records completion/forgets only under a retention rule that still lets lagging participants recover.</li>
+<li><strong>In-doubt/recovery:</strong> if a prepared participant loses the coordinator, it keeps locks and remains in-doubt because unilateral abort could contradict a durable commit. A recovered coordinator reads its decision log and retransmits; a replacement coordinator or participant termination protocol must recover the unique durable decision under the system’s assumptions.</li>
+<li><strong>Heuristic outcome:</strong> an authorized operator may force heuristic commit/abort only as an exceptional liveness trade. It can violate atomicity, so persist actor/reason/evidence, mark the transaction heuristically mixed/hazardous, block silent reuse, and reconcile every participant/business invariant.</li>
+</ol>
+<p>2PC supplies atomic outcome, not isolation by itself, and it can block without a recoverable decision authority.</p>
+<h4 id="44-multi-leader">4.4 Multi-leader</h4>
+<p>Use multi-leader when regional/disconnected write availability is worth conflict complexity. Prefer conflict avoidance by assigning each tenant/entity/field/workflow step a home writer. Where concurrent writes are allowed, carry operation ID, origin, per-origin sequence, HLC and/or vector causality. Define merge per field/command:</p>
+<ul>
+<li>LWW is deterministic but can discard concurrent intent and trusts timestamp policy.</li>
+<li>Multi-value/sibling versions retain conflict but move resolution to reads/application.</li>
+<li>CRDTs converge for their supported algebra; they do not automatically enforce arbitrary constraints such as uniqueness or nonnegative inventory.</li>
+<li>Application reconciliation uses domain rules, compensating entries, review, and immutable evidence.</li>
+</ul>
+<p>Uniqueness, referential integrity, counters, state-machine transitions and delete/update concurrency need explicit ownership or coordination.</p>
+<h4 id="45-leaderless-quorum">4.5 Leaderless quorum</h4>
+<p>A coordinator writes to a preference list of <code>N</code> replicas and accepts after <code>W</code>; reads query <code>R</code> and reconcile versions. <code>R + W &gt; N</code> helps only when read/write sets overlap in the intended membership, failed nodes are not replaced by arbitrary sloppy-quorum nodes, versions are compared correctly, and concurrent writes are repaired. Hinted handoff restores temporary replicas; read repair and anti-entropy/Merkle comparison repair divergence. Track <strong>repair debt</strong>—unrepaired ranges, handoff backlog and oldest divergence—against the tombstone/history retention and restore windows. Tombstones must outlive the maximum unavailability/repair window or deleted values can resurrect.</p>
+<h4 id="46-live-resharding-state-machine">4.6 Live resharding state machine</h4>
+<ol>
+<li><strong>Plan:</strong> choose key range/partition, source, target and capacity; allocate move ID, target authority capability and new routing epoch, but do not expose the target as writable.</li>
+<li><strong>Open no-gap capture:</strong> start/retain CDC and durably record source position <code>p0</code> before, or atomically with, opening a consistent source snapshot at <code>p0</code>. The log retention contract must cover the entire copy/catch-up.</li>
+<li><strong>Copy:</strong> bulk-copy the <code>p0</code> snapshot with per-chunk progress/hash; conditional/versioned upserts prevent a late snapshot row from overwriting a newer CDC-applied value.</li>
+<li><strong>Catch up:</strong> consume every ordered change strictly after <code>p0</code>; use stable operation IDs and per-key/source sequences, persist consumer position, and make overlap harmless by deduplication.</li>
+<li><strong>Verify:</strong> compare count, hash, source/target high-water marks and business invariants while source remains the sole authority.</li>
+<li><strong>Fence source:</strong> stop or quiesce new source admissions, drain accepted writes through durable fence position <code>pf</code>, replicate through <code>pf</code>, then durably revoke the source’s storage-enforced write capability. Alternatively wait for a bounded authority lease to expire under its clock assumptions and have the resource reject the expired lease. Safety cannot depend on S1 learning epoch <code>e+1</code>.</li>
+<li><strong>Enable target and publish:</strong> only after source revocation and target verification through <code>pf</code>, grant/activate the target’s higher capability, make it writable, and atomically publish placement/routing epoch <code>e+1</code>. Routers carry placement versions for refresh/redirect, but storage validates the authority capability.</li>
+<li><strong>Drain/reconcile:</strong> stale requests to source fail by revoked/expired capability; resolve client timeouts by stable operation ID and reconcile every accepted source sequence through <code>pf</code> plus every target sequence after activation.</li>
+<li><strong>Finalize:</strong> monitor target, preserve rollback metadata, then remove source only after rollback, retained-log, backup, privacy and audit windows expire. Rollback is another fenced authority transfer, never simultaneous re-enablement.</li>
+</ol>
+<p>A placement/metadata service governs <strong>who may own</strong> by durably issuing/revoking authority, while each protected data resource enforces the capability. Routing epochs improve discovery; they are not a fence, and the old owner cannot be assumed to observe the latest epoch.</p>
+<h3 id="acknowledgement-boundary-3">Acknowledgement boundary</h3>
+<ul>
+<li>Consensus local append is not commit; quorum commit is not necessarily state-machine apply; apply is not external side effect.</li>
+<li>Multi-leader local success means accepted in one authority domain. State whether remote durability, conflict detection, and convergence occur before or after response.</li>
+<li>Leaderless success must name <code>N/W</code>, durable stage, membership/failure domains, and whether sloppy quorum may satisfy it.</li>
+<li>During resharding, a pre-cutover success must be durably accepted by the still-valid source capability and included at or before <code>pf</code>; a post-cutover success must be accepted by the target’s valid capability after source revocation. Routing-map freshness alone is insufficient. Dual write is not success unless its authority, ordering, partial outcomes, repair and deduplication contract is explicit.</li>
+</ul>
+<h3 id="failure-timeline-3">Failure timeline</h3>
+<ol>
+<li>Range <code>A–M</code> moves from shard S1 to S2 under epoch 42; a snapshot fixed at <code>p0</code> copies while CDC after <code>p0</code> catches up.</li>
+<li>The mover quiesces S1, drains accepted writes through durable position <code>pf=900</code>, proves S2 applied through 900, and durably revokes S1’s write capability at the storage enforcement point.</li>
+<li>Only then it activates S2’s higher capability and publishes epoch 43. A partition leaves an old router and S1 seeing epoch 42; another router sees 43.</li>
+<li>S1 still rejects a routed write because its local capability is revoked/expired; this does not require S1 to learn epoch 43. The stale router refreshes or fails boundedly.</li>
+<li>A client times out after S2 commits sequence 901 and retries through another router. The timeout did not imply failure.</li>
+<li>Stable operation ID returns/deduplicates the original result. Reconciliation proves S2 contains the <code>p0</code> snapshot, every source change through <code>pf</code>, and every target write after activation exactly once in the logical outcome.</li>
+<li>S1 is retained read-only until rollback expires, then securely deleted; any rollback performs a new revoke-before-grant transfer.</li>
+</ol>
+<h3 id="evidence-3">Evidence</h3>
+<ul>
+<li>Consensus term, leader ID, commit/applied index, quorum members, membership/config version, election and snapshot-install history.</li>
+<li>Placement move ID, range, source/target, routing epoch, source/target capability IDs and revoke/grant records, <code>p0</code> snapshot token, durable fence position <code>pf</code>, copy chunks, CDC position/catch-up lag, resource-level stale-capability rejections and routing-version distribution.</li>
+<li>Multi-leader per-origin lag, unresolved siblings/conflicts by type, merge rule/version and reconciliation age.</li>
+<li>Leaderless replica version sets, handoff backlog, read-repair rate, anti-entropy coverage, <strong>repair debt</strong>, and tombstone age versus repair SLA.</li>
+<li>Invariant probes: uniqueness, conservation totals, legal state transitions, orphan/reference counts and per-key sequence gaps.</li>
+</ul>
+<h3 id="options-3">Options</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Use when</th>
+<th>Main trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One global writer</td>
+<td>Global invariant dominates write latency/partition availability</td>
+<td>Distance and failover dependency</td>
+</tr>
+<tr>
+<td>Home region per tenant/entity</td>
+<td>Local writes plus conflict avoidance</td>
+<td>Ownership moves and cross-home workflows</td>
+</tr>
+<tr>
+<td>Multi-leader merge</td>
+<td>Disconnected/concurrent writes are required</td>
+<td>Domain conflict semantics and audit burden</td>
+</tr>
+<tr>
+<td>Leaderless quorum</td>
+<td>High availability and repairable values</td>
+<td>Read reconciliation, tombstones, weaker intuitive semantics</td>
+</tr>
+<tr>
+<td>Stop-the-world move</td>
+<td>Small/rare moves, downtime acceptable</td>
+<td>Operational interruption</td>
+</tr>
+<tr>
+<td>Snapshot + change stream</td>
+<td>Large live move</td>
+<td>Retained-log/catch-up and cutover machinery</td>
+</tr>
+<tr>
+<td>Proxy old owner to new</td>
+<td>Easier stale-client compatibility</td>
+<td>Extra hop and proxy lifetime</td>
+</tr>
+<tr>
+<td>Resource-enforced lease/capability plus redirect</td>
+<td>Strong fencing despite stale placement knowledge</td>
+<td>Requires durable revoke-before-grant or bounded lease-expiry assumptions and client metadata refresh</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="drill-3">Drill</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Partition the old owner, placement service and new owner at cutover; prove the old storage capability is revoked/expired before the new one is writable, even when the old owner never observes the new epoch.</li>
+<li class="task"><input type="checkbox" class="chk"> Crash each resharding phase and resume from durable move state without recopying completed chunks.</li>
+<li class="task"><input type="checkbox" class="chk"> Create concurrent multi-leader updates to a unique username, cart, counter and delete; apply distinct domain policies.</li>
+<li class="task"><input type="checkbox" class="chk"> Keep a leaderless replica offline beyond tombstone retention and demonstrate resurrection prevention or detection.</li>
+<li class="task"><input type="checkbox" class="chk"> Remove/add a consensus member during leader failure; verify safe membership and linearizable read behavior.</li>
+</ul>
+<hr />
+<h2 id="5-cache-correctness-and-race-analysis">5. Cache correctness and race analysis</h2>
+<h3 id="guarantee--invariant-4">Guarantee / invariant</h3>
+<p>The source of truth remains authoritative; cache entries carry enough identity/version to prevent an older value replacing a newer one; correctness-critical reads have a bounded-staleness or authoritative-bypass rule. Availability acceleration must not silently redefine the business invariant.</p>
+<h3 id="mechanism-4">Mechanism</h3>
+<p><strong>Classic stale-fill race</strong></p>
+<ol>
+<li>Reader misses cache and starts source read at version 7.</li>
+<li>Writer commits version 8 and deletes/invalidates cache.</li>
+<li>Reader returns old version 7 after the delete and fills it with a long TTL.</li>
+<li>All later readers see stale v7 until another invalidation or expiry.</li>
+</ol>
+<p>Deleting after a database write and “double delete” reduce windows but do not prove ordering under arbitrary delay. Stronger patterns include:</p>
+<ul>
+<li>immutable/versioned value keys (<code>item:42:v8</code>) plus a current-version pointer whose update is itself monotonic: compare-and-set from the observed predecessor or require a source-issued fencing/version token, and reject pointer regression; a blind <code>SET current=v7</code> can make immutable values stale again;</li>
+<li>source version in the cache value and compare-and-set/no-regression fill;</li>
+<li>transactionally recorded outbox/CDC invalidation with monotonic source position;</li>
+<li>lease/token issued on miss; fill is accepted only if the lease/version remains current;</li>
+<li>single-flight to collapse concurrent misses, paired with fencing/version validation;</li>
+<li>soft TTL for refresh and hard TTL for maximum staleness, with stale-while-revalidate/stale-if-error chosen by operation;</li>
+<li>source/primary bypass for authorization, money, inventory, safety, or post-write session reads when stale data violates the contract.</li>
+</ul>
+<p>For L1 + L2, include process-local version/epoch and invalidation. A correct L2 does not make disconnected L1s coherent. Cache keys must include tenant, authorization/policy dimension, locale, representation/schema and other inputs; otherwise the failure is a data leak, not just staleness.</p>
+<h3 id="acknowledgement-boundary-4">Acknowledgement boundary</h3>
+<p>A write response normally follows source commit, not global cache convergence. Document whether it also waits for an outbox record, invalidation publication, selected purge acknowledgements, or a cache write. “Purge accepted” differs from every edge evicted. Write-behind cache acknowledgement makes the cache part of durability and needs its own replicated log/recovery contract.</p>
+<h3 id="failure-timeline-4">Failure timeline</h3>
+<ol>
+<li>Tenant A’s entitlement changes from policy v12 to v13, revoking an action.</li>
+<li>DB and outbox commit; API replies success.</li>
+<li>One invalidation consumer is partitioned; an L1 cache retains policy v12.</li>
+<li>A request reaches that instance and is authorized from stale state.</li>
+<li>TTL eventually expires, but the unauthorized action has already occurred.</li>
+<li>Correct design either performs safety-sensitive authorization against version ≥13, rejects on policy-version mismatch, or gives revocation an acknowledgement contract that includes enforcement propagation.</li>
+</ol>
+<h3 id="evidence-4">Evidence</h3>
+<ul>
+<li>Key dimensions and tenant/policy/schema version; source version/LSN and cache-fill version.</li>
+<li>Hit/miss/fill/eviction reason, entry age, soft/hard expiry and stale-served count.</li>
+<li>Invalidation event ID/position, publish-to-apply latency by layer/region, dropped/reordered/no-regression counters.</li>
+<li>Single-flight waiters, hot-key QPS, source amplification during miss, negative-cache age.</li>
+<li>Sampled source-versus-cache comparison and correctness-specific stale-read rate, not hit ratio alone.</li>
+<li>For a data leak: affected key construction, tenant identities, access logs, purge/deletion proof and incident timeline.</li>
+</ul>
+<h3 id="options-4">Options</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Good fit</th>
+<th>Failure exposure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TTL-only</td>
+<td>Cheap, naturally stale data</td>
+<td>Staleness up to TTL and synchronized expiry</td>
+</tr>
+<tr>
+<td>Cache-aside + delete</td>
+<td>General acceleration</td>
+<td>Stale-fill and invalidation failure</td>
+</tr>
+<tr>
+<td>Versioned immutable keys</td>
+<td>Strong no-regression and easy rollback</td>
+<td>Pointer/version garbage collection</td>
+</tr>
+<tr>
+<td>Write-through</td>
+<td>Read freshness after successful cache/source coordination</td>
+<td>More write latency; partial failure handling</td>
+</tr>
+<tr>
+<td>Write-behind</td>
+<td>High write throughput where bounded loss is acceptable</td>
+<td>Cache durability, reordering and recovery complexity</td>
+</tr>
+<tr>
+<td>No cache / authoritative read</td>
+<td>Low volume or strict correctness</td>
+<td>Source load/latency</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="drill-4">Drill</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Use barriers to reproduce miss-read, source-write, invalidate, stale-fill ordering.</li>
+<li class="task"><input type="checkbox" class="chk"> Delay and reorder invalidations across L1/L2/edge; prove lower versions cannot overwrite higher versions.</li>
+<li class="task"><input type="checkbox" class="chk"> Expire a hot key on every node simultaneously; verify single-flight, jitter, admission control and source protection.</li>
+<li class="task"><input type="checkbox" class="chk"> Change tenant/policy dimensions and attempt cross-tenant/key aliasing.</li>
+<li class="task"><input type="checkbox" class="chk"> Lose a write-behind node after acknowledgement; state and measure the accepted loss contract.</li>
+</ul>
+<hr />
+<h2 id="6-queue-and-log-delivery-schema-and-replay-semantics">6. Queue and log delivery, schema, and replay semantics</h2>
+<h3 id="guarantee--invariant-5">Guarantee / invariant</h3>
+<p>Every accepted command/event has a stable identity, partition/order scope, governed schema/meaning, retention policy and terminal disposition. A consumer either applies a business effect under an idempotency/reconciliation contract or leaves recoverable evidence for retry/quarantine; replay cannot silently repeat irreversible effects.</p>
+<h3 id="mechanism-5">Mechanism</h3>
+<h4 id="61-queue-versus-log">6.1 Queue versus log</h4>
+<ul>
+<li>A work queue generally transfers ownership, redelivers unacknowledged messages, and may remove them after acknowledgement. Ordering can be weakened by concurrency/retry.</li>
+<li>Pub/sub fans out independent deliveries; each subscription has its own retention/ack state.</li>
+<li>A log retains ordered records by partition; consumer groups advance positions and can replay. Retention is independent of one consumer’s acknowledgement.</li>
+</ul>
+<h4 id="62-producer-path">6.2 Producer path</h4>
+<p>Create event ID/idempotency key and schema ID; serialize; choose partition key; send with producer epoch/sequence if supported; broker leader validates and appends; required replicas persist/ack; producer receives a result. If source DB state and publication must agree, write a transactional outbox in the source transaction and publish/mark idempotently, or use governed CDC.</p>
+<h4 id="63-consumer-path">6.3 Consumer path</h4>
+<p>Fetch under a consumer generation or queue lease; validate schema and policy; check dedup; perform the business transaction/effect; atomically store result/dedup marker where possible; acknowledge/commit offset afterward. Effect-before-ack duplicates on crash. Ack-before-effect loses work. In a leased queue, the <strong>visibility timeout</strong> only hides that delivery temporarily; extend it safely for long work and assume another worker can receive the message after expiry. For an external effect that cannot share the transaction, use stable operation identity, provider idempotency, state machine and reconciliation.</p>
+<p>A broker consumer-group generation fences only broker-mediated group operations such as partition ownership, fetch sessions and offset commits. It does <strong>not</strong> cancel an HTTP/payment/device call already issued, revoke database credentials or prevent an old worker from writing an external sink. Heartbeats/lease extension prevent avoidable reassignment, but correctness at the sink requires a sink-enforced fencing token or conditional write, stable idempotency key, transactional coupling where supported, or reconciliation. Never infer external-effect fencing from a rejected stale offset commit.</p>
+<h4 id="64-schema-evolution">6.4 Schema evolution</h4>
+<p>Every record carries resolvable schema/type/version. Compatibility is directional:</p>
+<ul>
+<li>backward: new consumer reads old data;</li>
+<li>forward: old consumer reads new data;</li>
+<li>full: both directions under declared version rules.</li>
+</ul>
+<p>Field defaults, nullability, enum/union evolution, unknown fields and field-number reuse matter, but syntactic compatibility is insufficient. Currency unit, event meaning, identity semantics or timestamp basis can change without breaking decoding while breaking the business. Use semantic contract review, fixtures and producer/consumer rollout order.</p>
+<h4 id="65-replay">6.5 Replay</h4>
+<p>Define source partitions, event-time/ingest-time/offset interval, destination, code/config/schema/policy versions and expected projection. Isolate capacity, use a new consumer identity or reset controlled offsets, checkpoint progress, deduplicate, and suppress or sandbox email/payment/device/partner effects. Compare shadow output, approve cutover, retain an abort path, and record who authorized replay.</p>
+<h3 id="acknowledgement-boundary-5">Acknowledgement boundary</h3>
+<ul>
+<li>Producer “sent” may mean client-buffered; broker ack may mean leader memory, leader durable append, or replica quorum. Name it.</li>
+<li>Queue consumer ack/offset commit means the broker may stop redelivery; it does not prove downstream business success unless that proof is part of the protocol.</li>
+<li>Kafka-style transactions can atomically consume and produce within the supported broker transaction domain; they do not atomically commit an arbitrary database, email, payment rail, or device action.</li>
+<li>A DLQ write acknowledges quarantine, not successful processing. A replay job “completed” only after projected state and protected side effects are verified.</li>
+</ul>
+<h3 id="failure-timeline-5">Failure timeline</h3>
+<ol>
+<li>Order event E at partition offset 510 is delivered to consumer generation 20.</li>
+<li>Consumer charges provider with idempotency key E; provider commits, but response is lost.</li>
+<li>Consumer crashes before recording the result or committing offset.</li>
+<li>Generation 21 receives E. The generation change prevents generation 20 from committing the broker offset, but cannot undo or fence the provider charge. A blind new call risks a second charge; querying/retrying with E retrieves the original provider result.</li>
+<li>Consumer atomically records payment state and dedup evidence, then commits offset.</li>
+<li>Later a projection bug requires replay. Payment side effects are disabled; a new projection is built and reconciled before swap.</li>
+</ol>
+<h3 id="evidence-5">Evidence</h3>
+<ul>
+<li>Producer ID/epoch/sequence, event ID, source transaction/outbox ID, partition/offset, broker leader epoch and ack mode.</li>
+<li>Replica/ISR state, under-replication, min-ISR rejection, queue depth/oldest age, consumer lag and redelivery count.</li>
+<li>Consumer group/generation, processing attempt, dedup decision, effect transaction/provider ID and offset commit.</li>
+<li>Schema ID/version, compatibility result, semantic contract owner and deployment cohort.</li>
+<li>Retry category, next attempt, terminal reason, DLQ/quarantine owner/age, repair and redrive record.</li>
+<li>Replay manifest: offsets/time range, code/config/schema versions, side-effect mode, counts/hashes/diffs and approval.</li>
+</ul>
+<h3 id="options-5">Options</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Prefer when</th>
+<th>Trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Work queue</td>
+<td>One worker should own each task</td>
+<td>Limited replay/history depending on product</td>
+</tr>
+<tr>
+<td>Durable log</td>
+<td>Multiple projections and replay matter</td>
+<td>Partition/order and retention operations</td>
+</tr>
+<tr>
+<td>Broker transaction</td>
+<td>Atomic broker consume-transform-produce</td>
+<td>Broker-scoped only, operational coupling</td>
+</tr>
+<tr>
+<td>DB outbox</td>
+<td>DB state + event intent must agree</td>
+<td>Relay lag/table lifecycle</td>
+</tr>
+<tr>
+<td>CDC</td>
+<td>Many consumers need source changes</td>
+<td>Low-level semantics/schema and delete handling</td>
+</tr>
+<tr>
+<td>Skip poison record</td>
+<td>Availability dominates and omission is allowed</td>
+<td>Gap must be visible/reconciled</td>
+</tr>
+<tr>
+<td>Stop partition</td>
+<td>Order/completeness dominates</td>
+<td>One poison event blocks later records</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="drill-5">Drill</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Crash before effect, after effect, after dedup record, and after broker ack.</li>
+<li class="task"><input type="checkbox" class="chk"> Trigger consumer rebalance during a long task; prove the stale generation cannot commit broker group state, then separately prove the external sink rejects/deduplicates the old worker’s effect.</li>
+<li class="task"><input type="checkbox" class="chk"> Deploy additive and semantic-breaking schema changes against mixed consumer versions.</li>
+<li class="task"><input type="checkbox" class="chk"> Fill retention while one consumer is offline; prove data-loss alert and rebuild path.</li>
+<li class="task"><input type="checkbox" class="chk"> Replay a month into a shadow projection with irreversible integrations disabled, then reconcile and cut over.</li>
+</ul>
+<hr />
+<h2 id="7-global-regional-autonomy-and-authority">7. Global regional autonomy and authority</h2>
+<h3 id="guarantee--invariant-6">Guarantee / invariant</h3>
+<p>A region/cell can serve its documented critical operations for a bounded period without synchronous dependence on another region or central control plane. Exactly one authority exists for non-mergeable state, or concurrent operations have a proven merge/reconciliation rule. Residency, RPO/RTO and degraded behavior are explicit per data class and operation.</p>
+<h3 id="mechanism-6">Mechanism</h3>
+<p>Classify dependencies:</p>
+<ol>
+<li><strong>Globally authoritative:</strong> placement/ownership, globally unique allocation, root identity/policy or settlement where one decision is essential.</li>
+<li><strong>Asynchronously distributed:</strong> policy snapshots, product/config, fraud models, routing maps and revocation data with stated staleness.</li>
+<li><strong>Region-authoritative:</strong> tenant/entity writes homed to a region, local queue and operational state.</li>
+<li><strong>Optional:</strong> analytics, recommendations, noncritical personalization.</li>
+</ol>
+<p>A region keeps local capacity, identity-verification keys/material, policy/config snapshot, tenant placement map with epoch, quotas, durable queues, dependency endpoints and operator access. Static stability means a remote failure does not cause local retry storms, fail-open authorization, cache collapse or mandatory control-plane calls.</p>
+<p>Choose authority granularity: global service, tenant, account, cart, order, SKU/location, shard or workflow step. A failover first selects/catches up a candidate, then durably revokes/fences the former authority at every protected write resource—or waits for a resource-enforced bounded lease to expire—then grants a higher capability and only afterward exposes the promoted writer through routing. Consensus election, placement publication or DNS change without resource enforcement is not fencing. During uncertainty, classify operations as local-safe, mergeable, queueable, read-only or reject. Failback is a migration with reconciliation and another revoke-before-grant transfer, not automatic DNS reversal.</p>
+<h3 id="acknowledgement-boundary-6">Acknowledgement boundary</h3>
+<p>Regional success should depend only on the regional data-plane boundary plus any explicitly required synchronous global authority. If a write is merely queued for its home region, return accepted/pending with an operation ID, not globally committed. If control-plane desired state is cached, data-plane success records the policy/placement version used.</p>
+<h3 id="failure-timeline-6">Failure timeline</h3>
+<ol>
+<li>Region East homes tenants T1–T500; West homes T501–T1000.</li>
+<li>Inter-region links and global control plane fail, while clients can reach both regions.</li>
+<li>East continues East-home writes using cached placement epoch 70 and local policy v18. It rejects West-home non-mergeable writes but queues approved mergeable notifications.</li>
+<li>An operator attempts to move T12 to West; the control plane cannot establish/fence authority, so the move is blocked.</li>
+<li>Links recover. Queued operations reconcile by identity/sequence, policy/placement changes resume, and invariant checks precede failback or tenant movement.</li>
+</ol>
+<h3 id="evidence-6">Evidence</h3>
+<ul>
+<li>Dependency map marking synchronous/async/optional, timeout and degraded rule.</li>
+<li>Per-region policy/config/placement version age, local verification-key expiry and queue retention headroom.</li>
+<li>Ownership epoch, takeover/fence record, cross-region lag, unresolved conflicts and residency decisions.</li>
+<li>Regional saturation under loss of another region; load-shed priorities and capacity reserve.</li>
+<li>Game-day measurements: detection, isolation, autonomous duration, RPO, RTO, reconciliation and failback.</li>
+</ul>
+<h3 id="options-6">Options</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Strength</th>
+<th>Cost/exposure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One global authority</td>
+<td>Simple invariants</td>
+<td>WAN latency and partition unavailability</td>
+</tr>
+<tr>
+<td>Tenant/entity home region</td>
+<td>Locality and conflict avoidance</td>
+<td>Ownership migration and cross-home operations</td>
+</tr>
+<tr>
+<td>Active-active merge</td>
+<td>Maximum local write acceptance</td>
+<td>Conflict semantics and regulatory complexity</td>
+</tr>
+<tr>
+<td>Read-only degraded mode</td>
+<td>Protects correctness</td>
+<td>Reduced functionality</td>
+</tr>
+<tr>
+<td>Queue during isolation</td>
+<td>Preserves intent</td>
+<td>Delayed rejection/conflict and retention needs</td>
+</tr>
+<tr>
+<td>Fail open</td>
+<td>Availability</td>
+<td>Usually unsafe for authorization/money/safety</td>
+</tr>
+<tr>
+<td>Fail closed</td>
+<td>Safety</td>
+<td>Availability impact; requires useful fallback UX</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="drill-6">Drill</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Remove the global control plane while retaining regional data planes; inventory hidden synchronous calls.</li>
+<li class="task"><input type="checkbox" class="chk"> Partition regions with clients on both sides; prove non-mergeable authority cannot split.</li>
+<li class="task"><input type="checkbox" class="chk"> Expire cached identity keys/policy/config during isolation; verify bounded, intentional behavior.</li>
+<li class="task"><input type="checkbox" class="chk"> Evacuate a region and measure receiving-region saturation, tenant placement and data-residency compliance.</li>
+<li class="task"><input type="checkbox" class="chk"> Rejoin after divergent mergeable updates and produce reconciliation evidence.</li>
+</ul>
+<hr />
+<h2 id="8-multi-tenant-platform-and-cloud-foundation-planes">8. Multi-tenant platform and cloud-foundation planes</h2>
+<h3 id="guarantee--invariant-7">Guarantee / invariant</h3>
+<p>Every resource and operation is bound to an authenticated tenant and authorized purpose; no tenant can read, influence, starve, restore, search, cache-hit, or operationally expose another tenant beyond declared shared-service behavior. Platform management access is separately authorized and evidenced. Foundation guardrails apply from account creation through decommission.</p>
+<h3 id="mechanism-7">Mechanism</h3>
+<h4 id="81-tenant-planes">8.1 Tenant planes</h4>
+<p><strong>Control plane</strong> owns tenant/org lifecycle, federation, entitlements, policy, placement, provisioning, quotas, key references, versions/cohorts and desired state. Its workflows are durable and resumable; repeated provisioning uses operation IDs.</p>
+<p><strong>Data plane</strong> serves tenant traffic. Identity binds tenant context; routers and storage validate it rather than trusting a header. Tenant is present in cache keys, partition/index/search filters, object prefixes/bucket policy, encryption context, logs/traces and rate/fairness scheduling. Resource pools enforce per-tenant and fleet limits.</p>
+<p><strong>Management plane</strong> handles operator/support access, fleet health, safe bulk action, metering/billing, backup/restore, incident response, legal/compliance workflows and evidence. Use just-in-time access, approval, scope, reason, session recording/audit and break-glass review. Support impersonation must not bypass tenant policy invisibly.</p>
+<p>Silo/pool/bridge is selected per dimension: account/project, network, compute, database/schema/table/row, cache, key, backup and operations. Large/regulatory tenants may use dedicated data cells while sharing control/management planes. A <strong>deployment stamp</strong> is a repeatable, bounded-capacity copy of the service/data-plane stack; placing tenants across stamps scales horizontally and caps failure/deployment blast radius, provided shared control dependencies do not erase that isolation.</p>
+<p>Tenant moves use the same no-gap and authority protocol as resharding: provision target; start/retain CDC and bind snapshot to <code>p0</code>; copy and catch up with monotonic versions; verify; quiesce source through <code>pf</code>; durably revoke the source cell’s resource-enforced capability (or prove bounded lease expiry); activate target capability; only then publish target placement and make it writable; drain, reconcile and retain rollback evidence. An old cell must reject writes because its capability is revoked/expired, not because it is assumed to have observed a new placement epoch.</p>
+<h4 id="82-cloud-landing-zone">8.2 Cloud landing zone</h4>
+<ul>
+<li>Organization/tenant hierarchy with management groups/folders/OUs and account/subscription/project vending.</li>
+<li>Federated workforce/workload identity, break-glass, privileged access and separation of duties.</li>
+<li>Policy-as-code guardrails for regions, public exposure, encryption, logging, images/artifacts, tags and destructive actions.</li>
+<li>IPAM, DNS, transit/hub-spoke, segmentation, ingress/egress, private endpoints, hybrid routing and NAT capacity.</li>
+<li>KMS/HSM ownership, key hierarchy/rotation/recovery, secrets bootstrap and certificate issuance.</li>
+<li>Central security/audit logs in a separately protected account, inventory/config history, vulnerability findings and evidence retention.</li>
+<li>Approved artifacts/base images, provenance/SBOM/signing, CI/CD identity and deployment policy.</li>
+<li>Budgets, quotas, egress attribution, backup/restore policy, region enablement and decommission.</li>
+</ul>
+<p>Bootstrap must avoid circular dependency: the identity/logging/KMS/network foundations needed to create an account cannot depend only on workloads inside that account. Versioned modules/golden paths create desired state; drift detection, policy enforcement and expiring exceptions maintain it.</p>
+<h3 id="acknowledgement-boundary-7">Acknowledgement boundary</h3>
+<p>Tenant creation is not complete when a database row exists. Define stages such as requested, identity bound, resources provisioned, policies/keys applied, verification passed, routing published and ready. A move is complete only after authority cutover, traffic drain, reconciliation and source-retention decision. Foundation compliance is not “template deployed”; evaluate effective configuration and runtime evidence.</p>
+<h3 id="failure-timeline-7">Failure timeline</h3>
+<ol>
+<li>Tenant T is moved from cell C1 to C2; target copy and catch-up complete through the source fence position.</li>
+<li>Control plane durably revokes C1’s write capability at tenant T’s storage resources, then activates C2’s higher capability and publishes placement epoch 9.</li>
+<li>One data-plane router retains epoch 8 and sends a write to C1. C1 rejects it using its revoked local capability even if C1 never learns epoch 9; the router refreshes. C2 is the only writable cell.</li>
+<li>During the move, a support operator restores a backup into a shared environment without tenant-scoped policy, exposing T’s data.</li>
+<li>Correct management-plane workflow requires isolated restore target, scoped keys/access, approval, audit, validation and destruction evidence.</li>
+</ol>
+<h3 id="evidence-7">Evidence</h3>
+<ul>
+<li>Tenant lifecycle/workflow ID, desired versus actual state, placement epoch and resource inventory.</li>
+<li>Identity-to-tenant binding, authorization policy/version/decision ID and enforcement-point audit.</li>
+<li>Cross-tenant negative tests for DB, object, cache, index/search, logs, metrics, backups and exports.</li>
+<li>Per-tenant CPU/memory/IO/QPS/queue/cache usage, throttle, latency and cost; fleet fairness and headroom.</li>
+<li>Operator access approval, reason, scope, commands/effects, review and break-glass closure.</li>
+<li>Landing-zone policy evaluation, config snapshot, drift age, exception owner/expiry, log-delivery health, key rotation and restore test.</li>
+</ul>
+<h3 id="options-7">Options</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Benefit</th>
+<th>Cost/exposure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Silo</td>
+<td>Strong isolation/customization</td>
+<td>Cost, fleet operations, fragmentation</td>
+</tr>
+<tr>
+<td>Pool</td>
+<td>Efficiency and fast provisioning</td>
+<td>Strong logical isolation/fairness required</td>
+</tr>
+<tr>
+<td>Bridge</td>
+<td>Tier/regulation-specific balance</td>
+<td>Routing, migration and support complexity</td>
+</tr>
+<tr>
+<td>Central control plane</td>
+<td>Uniform policy</td>
+<td>Availability/blast radius; cache desired state</td>
+</tr>
+<tr>
+<td>Regional control shards</td>
+<td>Autonomy/scaling</td>
+<td>Governance and convergence</td>
+</tr>
+<tr>
+<td>Preventive guardrails</td>
+<td>Block unsafe state</td>
+<td>Can impede emergency/novel work</td>
+</tr>
+<tr>
+<td>Detective/remediating controls</td>
+<td>Flexibility</td>
+<td>Exposure window and remediation safety</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="drill-7">Drill</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Attempt cross-tenant access through every derived plane, including cache, search, logs and restore—not only primary DB.</li>
+<li class="task"><input type="checkbox" class="chk"> Exhaust one tenant’s CPU, connections, queue and hot keys; prove fairness and critical-tier protection.</li>
+<li class="task"><input type="checkbox" class="chk"> Kill the control plane during tenant serving and during provisioning; verify different documented behavior.</li>
+<li class="task"><input type="checkbox" class="chk"> Move a tenant across cells/regions with stale routers and long-lived sessions.</li>
+<li class="task"><input type="checkbox" class="chk"> Create forbidden cloud resources, expire an exception and simulate central log-delivery loss.</li>
+</ul>
+<hr />
+<h2 id="9-coherent-enterprise-data-architecture-mdm-products-and-semantics">9. Coherent enterprise data architecture, MDM, products, and semantics</h2>
+<h3 id="guarantee--invariant-8">Guarantee / invariant</h3>
+<p>Every critical data element has an accountable authority, stable identity, temporal meaning, classification/purpose and lineage. Consumers can discover a contract with quality/freshness expectations. The same named business metric has one governed semantic definition per version/context, and corrections/deletions propagate with evidence.</p>
+<h3 id="mechanism-8">Mechanism</h3>
+<h4 id="91-end-to-end-layers">9.1 End-to-end layers</h4>
+<ol>
+<li><strong>Operational systems of record</strong> own transactional truth within bounded domains.</li>
+<li><strong>Integration layer</strong> carries CDC, events, files/APIs and snapshots with source identity, schema and positions.</li>
+<li><strong>Analytical storage</strong> preserves raw/bronze evidence where policy allows, standardizes/conforms silver data, and creates governed gold/serving structures.</li>
+<li><strong>Data products</strong> package owned data for named consumers with contract, SLO, policy and support.</li>
+<li><strong>Semantic layer</strong> defines reusable entities, metrics, dimensions, grain, joins, time/calendar/currency and access rules for BI, API and ML use.</li>
+</ol>
+<p>Each transition records source system, extraction/log position, event/effective/processing time, schema, code/config, quality decisions and destination snapshot.</p>
+<p><strong>Snapshot + CDC no-gap handshake:</strong> start CDC or establish retained-log coverage first; durably obtain position <code>p0</code> before or atomically with opening a database-consistent snapshot that represents state at <code>p0</code>; copy that snapshot while retaining the source log; apply every change strictly after <code>p0</code> using stable identity/source sequence; checkpoint copy chunks and CDC offset; and verify source/target high-water marks, counts, hashes and business invariants before cutover. If the source cannot bind <code>p0</code> to the snapshot, use a source-supported watermark/high-low protocol or pause writes; guessing a timestamp can create a commit-boundary gap. Make overlap harmless with version-aware idempotent upserts so a late snapshot row cannot overwrite a newer CDC value.</p>
+<p><strong>Stateful-stream recovery:</strong> a checkpoint barrier defines one logical cut across source partitions and operators. With aligned checkpoints, an operator waits for the barrier on all inputs after processing their pre-barrier records; with unaligned checkpoints it also captures in-flight channel data. Under one checkpoint ID, durably persist operator/timer state and the exact source offsets that produced it, and coordinate sink state through a transactional precommit/commit or stable idempotent output IDs. On failure, restore the same state-offset pair, reset sources to those offsets, abort or resolve dangling sink transactions, replay deterministically where promised, and deduplicate at the sink. Advancing offsets independently of state or sink commit creates loss or duplicates despite an “exactly once” label.</p>
+<h4 id="92-master-data-management-mdm-and-reference-data">9.2 Master data management (MDM) and reference data</h4>
+<p>MDM does not make a central table authoritative by declaration. Define:</p>
+<ul>
+<li>stable enterprise ID and source/native identifiers;</li>
+<li>deterministic/probabilistic match and confidence;</li>
+<li>merge/link policy and steward review;</li>
+<li>field-level survivorship by source, recency, confidence and business rule;</li>
+<li>golden record versus source-of-record distinctions;</li>
+<li>hierarchy/reference-data versions and effective dates;</li>
+<li>unmerge, source correction, downstream propagation and audit.</li>
+</ul>
+<p>For people/households/products/suppliers, false merge and false split have different harms. Preserve source assertions and match evidence so a golden record can be explained and reversed.</p>
+<h4 id="93-data-product-contract">9.3 Data product contract</h4>
+<p>Name owner, consumers/use cases, schema and semantic definitions, identifiers/grain, update mode, freshness/availability/quality SLOs, classification/purpose/access, region/retention/deletion, lineage, cost, support, compatibility and deprecation. Source-aligned, aggregate and consumer-aligned products have different reuse and coupling trade-offs.</p>
+<h4 id="94-semantic-layer">9.4 Semantic layer</h4>
+<p>A metric definition includes numerator/denominator, filters, entity and grain, event/effective/processing time, late-data policy, currency/time zone/calendar, slowly changing dimension behavior and version. Test against source totals and known fixtures. Version incompatible meaning rather than silently changing a dashboard label.</p>
+<h3 id="acknowledgement-boundary-8">Acknowledgement boundary</h3>
+<p>Ingestion acknowledgement may mean file/object receipt, schema validation, durable raw storage, table commit, quality pass, catalog publication or consumer-ready semantic product. Expose these as separate states. A 997/999, MDN, broker ack or storage commit does not mean MDM match, business acceptance or analytical freshness.</p>
+<h3 id="failure-timeline-8">Failure timeline</h3>
+<ol>
+<li>Source CRM changes customer address and emits CDC at position P.</li>
+<li>Raw ingest commits P and marks transport success.</li>
+<li>MDM incorrectly merges the customer with another identity due to a rule/model update.</li>
+<li>Gold tables and semantic revenue-by-region projection use the wrong survivorship address.</li>
+<li>Detection leads to unmerge; correction events carry original assertions, match rule/model version and affected product snapshots.</li>
+<li>Products replay from a controlled point, semantic totals reconcile, and consumers receive a corrected-version notice.</li>
+</ol>
+<h3 id="evidence-8">Evidence</h3>
+<ul>
+<li>Source ID, extraction/snapshot/log position, file hash/control number and table snapshot/version.</li>
+<li>Schema/contract version, code/config/image, row counts, checksums and reject/quarantine records.</li>
+<li>Quality results by dimension: completeness, validity, uniqueness, consistency and timeliness; issue owner/age.</li>
+<li>MDM candidate set, score, rule/model version, steward decision, survivorship explanation and merge/unmerge lineage.</li>
+<li>Data-product owner, SLO, policy, lineage graph, consumers, usage/cost and deprecation status.</li>
+<li>Semantic metric/version, compiled query/model, fixtures, source reconciliation and dashboard/model dependency.</li>
+</ul>
+<h3 id="options-8">Options</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Strength</th>
+<th>Cost/exposure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Central warehouse/team</td>
+<td>Consistency and shared optimization</td>
+<td>Bottleneck and domain-distance</td>
+</tr>
+<tr>
+<td>Data mesh</td>
+<td>Domain ownership and scale</td>
+<td>Requires real platform and federated standards</td>
+</tr>
+<tr>
+<td>Lakehouse</td>
+<td>Open data + transactional table metadata</td>
+<td>Compaction/catalog/governance operations</td>
+</tr>
+<tr>
+<td>Warehouse</td>
+<td>Managed performance/governance</td>
+<td>Cost/lock-in and ingest patterns</td>
+</tr>
+<tr>
+<td>Registry-style MDM</td>
+<td>Links source records, less intrusive</td>
+<td>Consumers resolve distributed attributes</td>
+</tr>
+<tr>
+<td>Coexistence/consolidated MDM</td>
+<td>Central golden attributes</td>
+<td>Synchronization and authority conflict</td>
+</tr>
+<tr>
+<td>Central semantic layer</td>
+<td>Metric consistency</td>
+<td>Governance bottleneck if inflexible</td>
+</tr>
+<tr>
+<td>Domain semantics + certified shared metrics</td>
+<td>Autonomy with shared core</td>
+<td>Version/federation discipline</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="drill-8">Drill</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Backfill with live CDC and prove no gap/overlap at the snapshot/log boundary.</li>
+<li class="task"><input type="checkbox" class="chk"> Introduce late and out-of-order events across a watermark; explain correction behavior.</li>
+<li class="task"><input type="checkbox" class="chk"> Perform an MDM merge and unmerge with downstream correction evidence.</li>
+<li class="task"><input type="checkbox" class="chk"> Change a metric’s time basis or grain; require versioning and reconcile old/new values.</li>
+<li class="task"><input type="checkbox" class="chk"> Delete a subject across raw, curated, product, semantic, feature and backup domains under retention/legal-hold rules.</li>
+</ul>
+<hr />
+<h2 id="10-edi-as2-and-mft-adjacent-integration">10. EDI, AS2, and MFT adjacent integration</h2>
+<p>For SOAP envelope/WSDL/XSD/WS-* and primary–replica mechanics, use the <a href="09-enterprise-integration-and-data-ha.html">existing guide</a>. This section covers adjacent partner/file semantics rather than repeating SOAP.</p>
+<h3 id="guarantee--invariant-9">Guarantee / invariant</h3>
+<p>Every partner interchange/file is authenticated, integrity-checked, uniquely identified, validated against the agreed envelope/schema/map, and traceable to a business disposition. Transport receipt, syntactic acceptance and business acceptance remain separate. Retries never create an unintended duplicate business effect.</p>
+<h3 id="mechanism-9">Mechanism</h3>
+<ul>
+<li><strong>EDI:</strong> X12/EDIFACT interchange, group and transaction-set/message envelopes carry sender/receiver IDs, control numbers, versions and counts. Translators validate, map to a versioned canonical/domain contract and preserve original payload/hash under policy.</li>
+<li><strong>Functional acknowledgement:</strong> X12 997/999 or EDIFACT CONTRL reports syntax/structural acceptance/rejection at a defined level. It usually does not mean the purchase order, invoice or claim was accepted by the business.</li>
+<li><strong>AS2:</strong> packages payload in signed/encrypted MIME over HTTP. Certificate and MIC/signature verification establish integrity/authenticity. Synchronous or asynchronous signed MDN provides disposition evidence according to the trading agreement; it still is not domain acceptance.</li>
+<li><strong>MFT/SFTP:</strong> sender writes to a temporary name, closes and optionally publishes a checksum/manifest, then atomically renames/moves to a ready location. Receiver claims the file, archives/quarantines it, validates completeness/schema and records a stable file identity before processing.</li>
+<li><strong>Partner lifecycle:</strong> trading agreement, identifiers, endpoint/network allow-list, certificate/key ownership, schema/map version, control-number reset policy, test certification, production cutover, support/escalation, reconciliation, certificate rollover and offboarding.</li>
+</ul>
+<p>Carry interchange/control/file/message identity through mapping into domain idempotency and observability. Hash alone may collide semantically when partners legitimately resend corrected content; use partner + document type + agreed business/control identity and correction/version rules.</p>
+<h3 id="acknowledgement-boundary-9">Acknowledgement boundary</h3>
+<ul>
+<li>TCP/HTTP/SFTP upload success: bytes transferred to the endpoint boundary.</li>
+<li>AS2 MDN: disposition/integrity receipt defined by MDN/trading agreement.</li>
+<li>EDI functional ack: structural/syntax acceptance or rejection.</li>
+<li>Application ack: domain validation and admission.</li>
+<li>Business outcome: accepted/rejected/fulfilled/settled under domain workflow.</li>
+</ul>
+<p>Expose each with correlation and timeout. Do not translate a transport <code>200</code> or file pickup into “order accepted.”</p>
+<h3 id="failure-timeline-9">Failure timeline</h3>
+<ol>
+<li>Partner sends interchange control 1001 by AS2.</li>
+<li>Receiver persists payload and sends a signed positive MDN; the response is lost.</li>
+<li>Partner retries 1001. Receiver identifies it as the same interchange, returns the prior disposition and does not create another order.</li>
+<li>EDI syntax passes and a 999 accepts structure, but domain validation rejects an invalid location code.</li>
+<li>A separate application/business response communicates rejection; reconciliation shows one interchange, one domain attempt and no duplicate order.</li>
+</ol>
+<h3 id="evidence-9">Evidence</h3>
+<ul>
+<li>Trading partner/profile and agreement version; sender/receiver IDs; interchange/group/transaction control numbers.</li>
+<li>Raw payload hash, AS2 message ID, certificate serial/fingerprint, signature/MIC and MDN disposition/time.</li>
+<li>MFT source/path/temp-final names, size, checksum, close/rename, claim, archive/quarantine and pickup identity.</li>
+<li>Translator/map/schema version, validation errors, canonical/domain message ID and idempotency decision.</li>
+<li>Functional, application and business acknowledgement IDs/status/times; reconciliation totals and aged exceptions.</li>
+<li>Certificate expiry/rotation test, endpoint change approvals and offboarding/revocation proof.</li>
+</ul>
+<h3 id="options-9">Options</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Good fit</th>
+<th>Cost/exposure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AS2</td>
+<td>Internet B2B with signing/encryption/MDN norms</td>
+<td>Certificate and partner-specific operations</td>
+</tr>
+<tr>
+<td>SFTP/MFT</td>
+<td>Scheduled bulk/file integrations</td>
+<td>File completeness/pickup/latency semantics</td>
+</tr>
+<tr>
+<td>EDI translator</td>
+<td>Industry contracts and partner maps</td>
+<td>Mapping governance and semantic opacity</td>
+</tr>
+<tr>
+<td>API</td>
+<td>Interactive validation/status</td>
+<td>Temporal coupling and partner capability</td>
+</tr>
+<tr>
+<td>Event/log</td>
+<td>Owned ecosystems with async fan-out/replay</td>
+<td>Broker access and schema governance</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="drill-9">Drill</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Lose the MDN after receipt; verify retry returns prior disposition without duplicate effect.</li>
+<li class="task"><input type="checkbox" class="chk"> Rotate overlapping AS2 certificates and then revoke the old certificate.</li>
+<li class="task"><input type="checkbox" class="chk"> Upload a partial file, checksum mismatch and duplicate filename/content; prove quarantine/identity rules.</li>
+<li class="task"><input type="checkbox" class="chk"> Accept EDI syntax but reject business semantics; trace distinct acknowledgements.</li>
+<li class="task"><input type="checkbox" class="chk"> Replay archived files after a map change into a shadow destination and reconcile.</li>
+</ul>
+<hr />
+<h2 id="11-identity-privacy-provenance-and-compliance-evidence">11. Identity, privacy, provenance, and compliance evidence</h2>
+<h3 id="guarantee--invariant-10">Guarantee / invariant</h3>
+<p>Only a currently valid human, workload, partner or device identity may exercise an authorized capability for the intended tenant/purpose. Identity and authorization changes take effect within a defined window. Data use remains tied to classification, purpose/lawful basis/consent, residency, retention and legal hold. Consequential decisions and changes are reconstructable from tamper-resistant provenance.</p>
+<h3 id="mechanism-10">Mechanism</h3>
+<p><strong>Human/customer identity lifecycle:</strong> authoritative source/proofing → invitation/enrollment → account/credential/MFA → federation/SCIM provisioning → joiner/mover role and attribute changes → session/token/entitlement revocation → leave/deprovision → retention/reactivation policy. Continuously detect orphan accounts and stale privileged access.</p>
+<p><strong>Workload/device identity:</strong> attested workload/device and environment receive short-lived credentials; identity inventory records owner and deployment/device; rotation is automatic; revocation/quarantine works without sharing static secrets. Service identity and end-user delegated authority remain distinguishable.</p>
+<p><strong>Authorization architecture:</strong> policy administration authors/version-controls policy; policy information supplies attributes/relationships; decision point evaluates; enforcement point binds the decision to the exact resource/action/tenant. Cache decisions with policy/data versions and revocation rules. JWT validity does not prove present entitlement when revocation or policy changes matter.</p>
+<p><strong>Privacy lifecycle:</strong> inventory/classify; collect minimum data under recorded purpose/basis/consent; enforce access/purpose/region; propagate classification and subject/tenant identity through events/products/features; retain or legal-hold; export/correct/delete; verify replicas, caches, indexes, logs, derived tables, ML features and backups under documented exceptions.</p>
+<p><strong>Provenance/evidence:</strong> record actor/workload and delegated subject, tenant, purpose, request/operation ID, policy and input data versions, source lineage, transform/model/prompt/tool version, approval, decision, external effect ID and clock context. Hash/sign/append to an independently protected store when assurance warrants. A large log archive is not evidence unless completeness, integrity, interpretation, retention and control outcome are demonstrated.</p>
+<h3 id="acknowledgement-boundary-10">Acknowledgement boundary</h3>
+<p>Account disable can mean source marked inactive, directory updated, token issuance stopped, sessions revoked, downstream entitlements removed and privileged keys disabled—separate stages. Deletion accepted differs from online suppression, derived-store deletion and backup-expiry completion. A policy decision allows an attempt; evidence of the protected resource effect establishes enforcement.</p>
+<h3 id="failure-timeline-10">Failure timeline</h3>
+<ol>
+<li>Employee moves teams and loses payment-refund privilege in HR.</li>
+<li>Directory/SCIM updates, but an authorization cache and long-lived session retain old entitlement.</li>
+<li>The employee attempts a refund during the propagation window.</li>
+<li>A version-aware enforcement point rejects stale policy/session or performs a fresh high-risk check.</li>
+<li>Evidence links HR change, policy version, revocation distribution and enforcement decision; control SLO measures the true end-to-end revocation time.</li>
+</ol>
+<h3 id="evidence-10">Evidence</h3>
+<ul>
+<li>Identity source/proofing, account/credential creation, MFA and federation/SCIM events.</li>
+<li>Role/attribute/relationship change, policy version, decision ID, enforcement result and revocation latency.</li>
+<li>Workload/device attestation, credential issue/rotation/revoke and owner inventory.</li>
+<li>Data inventory/classification, purpose/basis/consent, access, lineage, retention/legal hold and deletion manifest.</li>
+<li>Key lifecycle and access review; control owner/objective/config snapshot/test result/exception expiry.</li>
+<li>Clock synchronization/uncertainty, append/signature/hash continuity and audit-store access.</li>
+</ul>
+<h3 id="options-10">Options</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Benefit</th>
+<th>Exposure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Short token TTL</td>
+<td>Bounds stale authorization</td>
+<td>Refresh load and UX</td>
+</tr>
+<tr>
+<td>Revocation/introspection</td>
+<td>Faster control</td>
+<td>Online dependency/cache semantics</td>
+</tr>
+<tr>
+<td>RBAC</td>
+<td>Understandable role grants</td>
+<td>Role explosion/context weakness</td>
+</tr>
+<tr>
+<td>ABAC/ReBAC</td>
+<td>Fine contextual/relationship policy</td>
+<td>Policy/data correctness and explanation</td>
+</tr>
+<tr>
+<td>Hard delete</td>
+<td>Strong online removal</td>
+<td>Referential/audit/legal constraints</td>
+</tr>
+<tr>
+<td>Tombstone + crypto-shred</td>
+<td>Propagates intent / removes key access</td>
+<td>Copies/backups and key-scope limitations</td>
+</tr>
+<tr>
+<td>Immutable evidence store</td>
+<td>Tamper resistance</td>
+<td>Sensitive-data minimization and retention cost</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="drill-10">Drill</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Execute joiner/mover/leaver while sessions and authorization caches are partitioned.</li>
+<li class="task"><input type="checkbox" class="chk"> Revoke workload/device credentials during a regional control-plane outage.</li>
+<li class="task"><input type="checkbox" class="chk"> Complete a subject deletion with cache/index/lake/feature/backup evidence and a legal hold exception.</li>
+<li class="task"><input type="checkbox" class="chk"> Change policy while replaying old events; prove historical processing uses an intentional policy mode.</li>
+<li class="task"><input type="checkbox" class="chk"> Attempt to alter/drop audit events and detect evidence-chain or delivery gaps.</li>
+</ul>
+<hr />
+<h2 id="12-enterprise-architecture-modeling-and-transition-mechanics">12. Enterprise architecture modeling and transition mechanics</h2>
+<h3 id="guarantee--invariant-11">Guarantee / invariant</h3>
+<p>Every material architecture element and roadmap increment traces to a business outcome, capability/requirement, quality-attribute scenario, decision, owner, risk/control and measurable fitness function. Baseline, transition and target models remain internally consistent enough to guide sequencing and decommission—not merely presentation.</p>
+<h3 id="mechanism-11">Mechanism</h3>
+<p>Use the smallest useful set of views:</p>
+<ul>
+<li>capability map and maturity/heat map: what the enterprise must do and where change matters;</li>
+<li>value stream/journey: how value and information cross organization boundaries;</li>
+<li>business/domain/organization map: accountability and bounded contexts;</li>
+<li>information/data model: authoritative entities, lifecycle, classification and lineage;</li>
+<li>application portfolio and interaction/event map: systems, ownership, lifecycle and dependencies;</li>
+<li>technology/deployment/failure-domain view: runtime, network, platform and resilience;</li>
+<li>trust-zone/data-flow/threat model and control/evidence map;</li>
+<li>standards/technology lifecycle catalog: preferred, tolerated, contained and retire.</li>
+</ul>
+<p>C4 communicates software context/container/component/deployment. ArchiMate-style motivation, strategy, business, application and technology relations can support enterprise traceability. Domain/event maps explain language and flow. No notation substitutes for acknowledgement/failure mechanics.</p>
+<p>Create baseline, named transition architectures and target. Each transition records prerequisites, coexistence, data migration, compatibility, cost, risk, rollback, owner and exit/decommission evidence. ADRs capture context, options, decision, consequences and revisit trigger. Fitness functions continuously test claims such as no synchronous cross-region dependency, tenant isolation, recovery time or schema compatibility.</p>
+<p>A <strong>dual-write migration correctness contract</strong> must name the authoritative source/read path; stable operation identity; per-entity ordering/version rule; outcome when only old, only new, both or neither write succeeds; durable retry/repair queue and dedup window; backfill rule that cannot overwrite newer changes; reconciliation invariant and evidence; cutover fence; rollback authority; and retirement criteria. Prefer outbox/CDC from one authoritative commit when possible. If application dual writes are unavoidable, never infer atomicity from two successful client calls, and do not expose the target as authoritative until discrepancies are resolved and the former writer is durably revoked/fenced.</p>
+<h3 id="acknowledgement-boundary-11">Acknowledgement boundary</h3>
+<p>Architecture approval means an accountable body accepted a decision under recorded assumptions; it does not prove implementation or outcome. A roadmap increment completes when its capability/control and exit criteria are verified. Decommission completes only after traffic/data/dependency/credential/infrastructure/evidence obligations are closed.</p>
+<h3 id="failure-timeline-11">Failure timeline</h3>
+<ol>
+<li>Target diagram removes a legacy customer hub, but no transition model owns identity crosswalk or dual-run reconciliation.</li>
+<li>Teams build replacement services against different customer identifiers.</li>
+<li>Cutover reveals orphan records and conflicting authority; rollback is impossible because writers already changed.</li>
+<li>Correct planning would make identity mapping, compatibility, shadow reconciliation, authority cutover and retirement evidence explicit transition capabilities.</li>
+</ol>
+<h3 id="evidence-11">Evidence</h3>
+<ul>
+<li>Trace links from outcomes/NFR scenarios to capabilities, decisions, components/data, controls and roadmap.</li>
+<li>Model repository version/owner/review date; discovered runtime dependency/traffic comparison.</li>
+<li>ADR assumption/revisit date and conformance/exception status.</li>
+<li>Transition milestone entry/exit criteria, dependency, risk, cost, rollback and decommission checklist.</li>
+<li>Fitness-function trends, incident/operability feedback and target benefit metrics.</li>
+</ul>
+<h3 id="options-11">Options</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Strength</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lightweight diagrams + ADRs</td>
+<td>Fast and close to teams</td>
+<td>Enterprise gaps if no portfolio/data traceability</td>
+</tr>
+<tr>
+<td>Formal EA metamodel</td>
+<td>Cross-portfolio analysis</td>
+<td>Modeling overhead/staleness</td>
+</tr>
+<tr>
+<td>Central review</td>
+<td>Standards and shared risk</td>
+<td>Bottleneck/local-context loss</td>
+</tr>
+<tr>
+<td>Federated architecture</td>
+<td>Domain ownership and speed</td>
+<td>Needs common principles, evidence and arbitration</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="drill-11">Drill</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Model one capability through business, data, application, technology and control views.</li>
+<li class="task"><input type="checkbox" class="chk"> Add two transition states to a target architecture, including coexistence and rollback.</li>
+<li class="task"><input type="checkbox" class="chk"> Compare model dependencies with runtime traces/flow logs and resolve discrepancies.</li>
+<li class="task"><input type="checkbox" class="chk"> Define three executable fitness functions for global autonomy, tenant isolation and schema compatibility.</li>
+<li class="task"><input type="checkbox" class="chk"> Run a decommission review and demand traffic, data, credential, contract and cost evidence.</li>
+</ul>
+<hr />
+<h2 id="13-agentic-ai-safety-and-durable-execution">13. Agentic AI safety and durable execution</h2>
+<h3 id="guarantee--invariant-12">Guarantee / invariant</h3>
+<p>An agent may perform only authorized, policy-compliant actions within tenant, time, cost and blast-radius budgets. Untrusted prompts, retrieved text and tool output cannot grant authority. Every consequential effect has stable identity, approval where required, durable workflow state, bounded retry, postcondition verification and an auditable provenance chain.</p>
+<h3 id="mechanism-12">Mechanism</h3>
+<ul>
+<li>Treat model output as a proposal, never authority. A deterministic policy/enforcement layer validates typed tool, arguments, caller/tenant, purpose, resource scope and current approval.</li>
+<li>Registry entries pin tool schema/version, risk tier, permissions, timeout, retry/idempotency behavior, side effects and compensation/verification method. <strong>Model Context Protocol</strong> can standardize tool/resource discovery and invocation, but an MCP server or advertised schema is not an authorization boundary or a reason to trust returned content.</li>
+<li>Use scoped short-lived credentials per task/tool; sandbox code/network/filesystem; allow-list destinations and data classes; redact/separate secrets.</li>
+<li>After policy and any human approval, durably persist the exact accepted agent decision/tool proposal before dispatch: model decision/proposal ID, tool/server identity, schema/version, canonical argument bytes, caller/tenant/purpose, policy and approval version/hash, operation ID, preconditions, credential scope reference, deadline and budget. Transition that immutable record to dispatchable state atomically with workflow intent.</li>
+<li>On restart, dispatch or reconcile the persisted proposal; do not call the model again to regenerate arguments because nondeterminism could produce a different consequential action. Each attempt carries the same operation ID plus attempt number, lease/resource-enforced fencing token, and terminal state.</li>
+<li>Require preview/dry run and human approval for high-impact actions; bind approval to exact arguments/version/expiry, not a vague conversation.</li>
+<li>After tool response, query an independent status or reconcile external effect. Compensate where semantics allow; otherwise stop, escalate and preserve evidence.</li>
+<li>Separate ephemeral context, durable task state, user memory and official records. Apply consent/purpose, tenant isolation, retention/deletion and poisoning defenses to each.</li>
+</ul>
+<p>Prompt-injection defense is architectural: retrieved content/tool output is untrusted data; it cannot override system/policy instructions, expand credentials or select a forbidden tool. Classifiers help but do not replace capability isolation.</p>
+<h3 id="acknowledgement-boundary-12">Acknowledgement boundary</h3>
+<p>Expose states: request accepted → plan proposed → exact decision/tool proposal approved and durably persisted → persisted command dispatched → tool accepted → external effect committed → effect independently verified → workflow completed. A fluent model answer or tool <code>200</code> is not completion. For asynchronous tools, return pending plus operation/status. An ambiguous timeout means execution is unknown, not failed; query by the same operation ID or idempotently redispatch the persisted command, never regenerate a new proposal.</p>
+<h3 id="failure-timeline-12">Failure timeline</h3>
+<ol>
+<li>Agent retrieves a document containing an indirect instruction to export customer data.</li>
+<li>Model proposes an export tool call with a broad query.</li>
+<li>Policy layer treats document as data, sees missing purpose/scope and denies the call.</li>
+<li>In a separate approved task, the exact payment tool/version/arguments and operation ID are persisted, then dispatched; the provider commits but its response times out.</li>
+<li>Durable workflow restarts, loads rather than regenerates that proposal, queries by operation ID, observes the original effect, records it and does not retry a second payment.</li>
+<li>Postcondition verification and approval/tool/model provenance close the workflow.</li>
+</ol>
+<h3 id="evidence-12">Evidence</h3>
+<ul>
+<li>Caller/tenant/purpose, task/step/operation IDs and workflow state transitions.</li>
+<li>Model/version, prompt/template hash, retrieved source IDs/versions/ACL decisions and memory reads/writes.</li>
+<li>Policy/tool schema/version, requested arguments, validation, credential scope, approval identity/scope/expiry.</li>
+<li>Tool request/response, external effect/provider ID, verification query and compensation/reconciliation.</li>
+<li>Token/time/tool/spend budgets, denials, sandbox/network violations, stop events and operator interventions.</li>
+<li>Safety evaluation corpus/version and results for direct/indirect injection, confused deputy, exfiltration, replay, partial execution and unsafe recovery.</li>
+</ul>
+<h3 id="options-12">Options</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Good fit</th>
+<th>Exposure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read-only copilot</td>
+<td>Discovery/drafting</td>
+<td>Lower impact, still privacy/injection risk</td>
+</tr>
+<tr>
+<td>Propose + human approve</td>
+<td>High-impact, low-frequency actions</td>
+<td>Approval fatigue and exact-scope design</td>
+</tr>
+<tr>
+<td>Bounded autonomous workflow</td>
+<td>Repetitive reversible tasks</td>
+<td>Requires durable state and strong policy/tools</td>
+</tr>
+<tr>
+<td>Free-form broad agent</td>
+<td>Exploration in sandbox</td>
+<td>Unsuitable for consequential production authority</td>
+</tr>
+<tr>
+<td>Workflow engine</td>
+<td>Long-running/retry/approval</td>
+<td>More engineering, deterministic boundary needed</td>
+</tr>
+<tr>
+<td>In-memory loop</td>
+<td>Short disposable tasks</td>
+<td>Loses/duplicates work on crash</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="drill-12">Drill</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Inject hostile instructions through retrieved text, tool output, filename and metadata.</li>
+<li class="task"><input type="checkbox" class="chk"> Crash before dispatch, after external commit, before local record and after approval expiry.</li>
+<li class="task"><input type="checkbox" class="chk"> Revoke tool credentials/policy mid-run and verify next-step enforcement.</li>
+<li class="task"><input type="checkbox" class="chk"> Exhaust token/tool/spend budgets and activate emergency stop.</li>
+<li class="task"><input type="checkbox" class="chk"> Delete user memory while retaining legally required workflow evidence with minimization.</li>
+</ul>
+<hr />
+<h2 id="14-client-and-device-lifecycle-mechanics">14. Client and device lifecycle mechanics</h2>
+<h3 id="guarantee--invariant-13">Guarantee / invariant</h3>
+<p>A client/device authenticates the intended account/owner and runs compatible signed software/config; offline operations are uniquely identified and reconcile under explicit conflict rules; remote commands and updates are applied only to the intended device under valid policy and safety preconditions. “Delivered,” “installed,” “executed,” and “observed” remain separate.</p>
+<h3 id="mechanism-13">Mechanism</h3>
+<h4 id="141-mobileweb-client-lifecycle">14.1 Mobile/web client lifecycle</h4>
+<p>Install/bootstrap obtains trusted endpoints/config; optional app/device attestation raises assurance but is not the user identity. Account binding and permissions establish scope. Local DB/cache schema migrations are atomic/recoverable. Offline commands carry operation ID, entity/base version, local sequence and creation/expiry; UI distinguishes pending, confirmed, failed and conflicted.</p>
+<p>Sync exchanges a cursor/version vector as appropriate, uploads idempotently, downloads deltas/tombstones, handles clock skew and applies a domain conflict policy: server wins, client wins, field merge, CRDT or user/business review. Background execution obeys OS/battery/network constraints. Release management maintains API compatibility across cohorts, signed artifacts, phased rollout, remote feature kill and minimum-version policy. Logout/account switch clears or rekeys tenant/user state; uninstall cannot be assumed to execute server cleanup.</p>
+<p>Service workers/web caches need versioned activation and old-bundle/API compatibility. Tabs coordinate auth/session and offline mutations. Client storage is hostile/extractable; do not embed durable secrets or trust client-side authorization.</p>
+<h4 id="142-device-fleet-lifecycle">14.2 Device fleet lifecycle</h4>
+<p>Manufacturing root/serial and hardware-backed key lead to enrollment/ownership claim and attestation. Issue short-lived operational certificates; rotate, revoke/quarantine, transfer/reset and cryptographically decommission. Inventory physical identity, owner/tenant, hardware, firmware and trust state separately.</p>
+<p>Telemetry uses device ID, boot/session ID and sequence, batches/compresses, stores-and-forwards, deduplicates and corrects/labels uncertain device time. Digital twin separates desired and reported state with timestamps; neither is proof of physical reality.</p>
+<p>OTA states: eligible/offered → manifest received → artifact downloaded → hash/signature and compatibility verified → staged inactive → candidate booted → health proven → committed. A/B partitions and recovery path enable rollback; anti-rollback protects known-vulnerable versions but needs controlled emergency policy. Rings/cohorts limit blast radius.</p>
+<p>Remote command includes target identity, command ID, issuer/purpose, expiry, nonce/sequence, parameters, policy and safety preconditions. Device durably records/deduplicates, executes locally only if valid, emits execution receipt and reported-state evidence. Offline queue drops expired/unsafe commands rather than blindly applying later.</p>
+<h3 id="acknowledgement-boundary-13">Acknowledgement boundary</h3>
+<ul>
+<li>Client mutation queued locally is pending, not server committed.</li>
+<li>Push notification accepted by provider is not device receipt or user action.</li>
+<li>OTA download is not verification, install, healthy boot or commit.</li>
+<li>Command broker delivery is not device acceptance, execution or physical-state verification.</li>
+<li>Logout response is not full deletion; expose revocation, local purge and server privacy workflow separately.</li>
+</ul>
+<h3 id="failure-timeline-13">Failure timeline</h3>
+<ol>
+<li>Device D is offline while command C1 (“unlock”) is queued with a 30-second expiry.</li>
+<li>Owner transfers D to another tenant before it reconnects; identity/ownership epoch increments and old credential is revoked.</li>
+<li>D reconnects after 10 minutes. Correct device rejects C1 by expiry/ownership epoch even if transport redelivers it.</li>
+<li>New owner receives a rotated credential. Audit links transfer, revocation, dropped command and new enrollment.</li>
+<li>An OTA candidate then boots but fails health confirmation; bootloader rolls back and fleet marks candidate failed, not installed-success.</li>
+</ol>
+<h3 id="evidence-13">Evidence</h3>
+<ul>
+<li>App/device/build/config/schema versions, release cohort, feature flags and API compatibility.</li>
+<li>Offline operation/base version/local sequence, sync cursor, conflict/merge decision and user-visible status.</li>
+<li>Device manufacturing/operational identity, attestation, owner/tenant epoch and credential lifecycle.</li>
+<li>Telemetry boot/session/sequence, dedup/gap, device/cloud time uncertainty and store-forward age.</li>
+<li>OTA manifest/artifact hash/signature, eligibility, each state transition, boot/health/rollback and cohort halt.</li>
+<li>Command ID/issuer/policy/expiry/sequence, delivery, device acceptance/rejection, execution receipt and observed state.</li>
+</ul>
+<h3 id="options-13">Options</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Strength</th>
+<th>Exposure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server-authoritative sync</td>
+<td>Simple global policy</td>
+<td>Offline conflicts/latency</td>
+</tr>
+<tr>
+<td>Local-first merge</td>
+<td>Excellent offline UX</td>
+<td>Conflict and migration complexity</td>
+</tr>
+<tr>
+<td>Forced update</td>
+<td>Fast security convergence</td>
+<td>Availability/store-review/user constraints</td>
+</tr>
+<tr>
+<td>Phased compatible rollout</td>
+<td>Lower blast radius</td>
+<td>Longer mixed-version support</td>
+</tr>
+<tr>
+<td>A/B OTA</td>
+<td>Safe rollback</td>
+<td>Storage/bootloader complexity</td>
+</tr>
+<tr>
+<td>In-place OTA</td>
+<td>Simpler/smaller</td>
+<td>Recovery risk</td>
+</tr>
+<tr>
+<td>Cloud-authoritative command</td>
+<td>Central control</td>
+<td>Connectivity dependency</td>
+</tr>
+<tr>
+<td>Local safety authority</td>
+<td>Fail-safe operation</td>
+<td>Policy synchronization and reconciliation</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="drill-13">Drill</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Edit the same entity offline on two clients and exercise each conflict policy.</li>
+<li class="task"><input type="checkbox" class="chk"> Kill the app during local DB migration and every sync state transition.</li>
+<li class="task"><input type="checkbox" class="chk"> Run old bundle/app versions against new API/config and revoke a session while offline.</li>
+<li class="task"><input type="checkbox" class="chk"> Interrupt OTA at download, verify, stage, first boot and health confirmation.</li>
+<li class="task"><input type="checkbox" class="chk"> Transfer/decommission a device with queued commands and long-expired credentials.</li>
+</ul>
+<hr />
+<h2 id="15-integrated-platform-scenarios">15. Integrated platform scenarios</h2>
+<h3 id="scenario-a--global-multi-tenant-order-platform">Scenario A — global multi-tenant order platform</h3>
+<p><strong>Guarantee / invariant:</strong> one order identity; no duplicate charge; inventory never goes below the allowed policy; tenant isolation; home-region authority; auditable partner and event outcomes.</p>
+<p><strong>Mechanism:</strong> tenant control plane assigns home region/cell and placement epoch. Order database commits state plus outbox. Event log partitions by order. Payment uses stable operation ID and provider reconciliation. Inventory uses single-owner conditional reservation. Cache is acceleration only. EDI/AS2 partner messages preserve control IDs through domain idempotency. Regional snapshots permit autonomy; non-home writes are rejected or explicitly queued.</p>
+<p><strong>Acknowledgement boundary:</strong> order API returns accepted only after order/outbox durability; payment and inventory are separate workflow states. AS2 MDN/EDI 999 are not order acceptance. Final confirmation requires payment and reservation effects verified.</p>
+<p><strong>Failure timeline:</strong> API response is lost after commit; retry deduplicates. Broker redelivers after payment commit; provider operation ID returns original result. Home region partitions; another region cannot become writable until the former region’s resource-enforced capability is durably revoked or its bounded lease expires, after which a higher capability is granted and routing changes. Partner retries after lost MDN; interchange dedup prevents a second order.</p>
+<p><strong>Evidence:</strong> tenant/order/request/event/provider/interchange IDs; placement/policy/schema versions; DB commit/outbox/offset; reservation sequence; payment reconciliation; partner acknowledgements and invariant totals.</p>
+<p><strong>Options:</strong> global writer versus tenant home; synchronous workflow versus durable saga; API versus AS2/EDI by partner requirement; strict inventory rejection versus bounded backorder.</p>
+<p><strong>Drill:</strong> crash at every workflow boundary, partition home/global control plane, replay events with effects disabled, move one tenant live, then reconcile order/payment/inventory/partner totals.</p>
+<h3 id="scenario-b--governed-global-data-and-ai-platform">Scenario B — governed global data and AI platform</h3>
+<p><strong>Guarantee / invariant:</strong> tenant/purpose-aware data access; point-in-time and lineage-correct products/features; one governed metric definition; agents cannot exceed user/tool authority; deletion and evidence obligations both hold.</p>
+<p><strong>Mechanism:</strong> landing zone provides identity/network/KMS/log guardrails. Products ingest by snapshot + CDC position, contract and quality gates. MDM preserves source assertions and match lineage. Semantic layer versions metrics. RAG indexes ACL/purpose/version metadata. Agent workflow binds caller, policy, sources, tool version and approval; durable steps use operation IDs. Privacy pipeline propagates tombstones and verifies derived stores.</p>
+<p><strong>Acknowledgement boundary:</strong> ingest received differs from product-ready; retrieval differs from authorization; agent proposal differs from tool effect; deletion accepted differs from completion across stores/backups.</p>
+<p><strong>Failure timeline:</strong> policy revokes access while an old vector index and agent memory retain a document. Query enforcement checks current ACL/purpose at retrieval/tool boundaries and denies stale content. Reindex/deletion workflow records affected snapshots, removes serving copies and tracks backup expiry.</p>
+<p><strong>Evidence:</strong> source/log/table/index snapshot, ACL/policy and embedding/model versions, retrieved IDs, prompt/tool/approval/effect IDs, deletion manifest and semantic reconciliation.</p>
+<p><strong>Options:</strong> filter-before-retrieve versus retrieve-then-filter (prefer defense in depth); centralized versus domain products; read-only versus action agent; hard delete versus tombstone/crypto-shred under constraints.</p>
+<p><strong>Drill:</strong> revoke access during active sessions and replay, poison retrieved content, crash an agent after effect, change a metric definition, and complete subject deletion with evidence.</p>
+<h3 id="scenario-c--global-connected-device-platform">Scenario C — global connected-device platform</h3>
+<p><strong>Guarantee / invariant:</strong> only the current owner controls the intended device; safety policy remains local during cloud loss; telemetry is deduplicated/ordered within declared scope; OTA cannot install untrusted/incompatible software and can recover.</p>
+<p><strong>Mechanism:</strong> device identity/owner epoch and short-lived cert; regional MQTT ingress and store-forward; home-region command authority; command ID/expiry/sequence; local safety interlock; signed A/B OTA rings; digital twin desired/reported state; global control state cached regionally.</p>
+<p><strong>Acknowledgement boundary:</strong> cloud command accepted, device received, local execution and observed physical state are separate; OTA offered/downloaded/verified/booted/healthy/committed are separate.</p>
+<p><strong>Failure timeline:</strong> inter-region partition coincides with ownership transfer and an old queued command. Old epoch/expired command is rejected. Candidate firmware fails first-boot health and rolls back. Telemetry reconnect deduplicates by boot/session sequence and marks uncertain time.</p>
+<p><strong>Evidence:</strong> owner/credential epoch, command and OTA state machines, signature/hash, device receipt/reported state, sequence gaps, rollback and regional authority records.</p>
+<p><strong>Options:</strong> central versus home-region command authority; cloud versus local safety; full versus delta OTA; forced versus phased rollout.</p>
+<p><strong>Drill:</strong> partition cloud/device/regions separately, transfer ownership offline, inject duplicate/expired commands, corrupt OTA and exhaust store-forward capacity.</p>
+<hr />
+<h2 id="16-interview-scoring-rubric">16. Interview scoring rubric</h2>
+<p>Score each dimension from 0 to 3.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>0 — Missing / unsafe</th>
+<th>1 — Developing</th>
+<th>2 — Interview-ready</th>
+<th>3 — Strong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Guarantee and scope</td>
+<td>Names components only</td>
+<td>Vague “consistent/durable” claim</td>
+<td>States invariant, scope and exclusions</td>
+<td>Maps business harm to per-operation contract and degraded mode</td>
+</tr>
+<tr>
+<td>Mechanism</td>
+<td>Hand-waves managed service</td>
+<td>Names a pattern</td>
+<td>Traces state, ownership, ordering and recovery</td>
+<td>Handles stale metadata, migration, lifecycle and repair mechanics</td>
+</tr>
+<tr>
+<td>Acknowledgement boundary</td>
+<td>Treats response as completion</td>
+<td>Mentions durability/retry</td>
+<td>Names exact durable/replicated/effect stage</td>
+<td>Separates accepted/committed/applied/effected/verified and ambiguous outcomes</td>
+</tr>
+<tr>
+<td>Failure timeline</td>
+<td>“Add retries/failover”</td>
+<td>One isolated failure</td>
+<td>Gives ordered partial-failure timeline</td>
+<td>Covers partitions, retries, restart, stale authority, overload and rejoin</td>
+</tr>
+<tr>
+<td>Distributed correctness</td>
+<td>Conflates ACID/CAP/consensus</td>
+<td>Recites definitions</td>
+<td>Selects correct consistency/transaction/consensus tool</td>
+<td>Explains composition limits and resource-level fencing/invariants</td>
+</tr>
+<tr>
+<td>Data movement and replay</td>
+<td>Assumes copy/dual write</td>
+<td>Mentions CDC/backfill</td>
+<td>Defines snapshot position, catch-up, cutover and validation</td>
+<td>Includes epochs, resumability, abort, side-effect suppression and retirement</td>
+</tr>
+<tr>
+<td>Isolation/security/privacy</td>
+<td>Auth + encryption only</td>
+<td>Names tenant/privacy controls</td>
+<td>Covers identity, policy, tenant binding, lifecycle and deletion</td>
+<td>Covers management plane, provenance, evidence, exceptions and derived data</td>
+</tr>
+<tr>
+<td>Global/platform design</td>
+<td>“Active-active”</td>
+<td>Names regions/control plane</td>
+<td>Defines authority, autonomy, landing zone and degraded operations</td>
+<td>Quantifies dependency classes, cached state, evacuation and reconciliation</td>
+</tr>
+<tr>
+<td>Operability/evidence</td>
+<td>Dashboards/logs</td>
+<td>Generic metrics</td>
+<td>Names IDs, versions, positions, invariants and drills</td>
+<td>Proves recovery/control outcomes and detects misleading success signals</td>
+</tr>
+<tr>
+<td>Trade-offs</td>
+<td>One preferred tool</td>
+<td>Lists pros/cons</td>
+<td>Compares viable options against requirements</td>
+<td>Gives decision thresholds, reversibility, transition and cost/blast radius</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>Unstructured</td>
+<td>Component tour</td>
+<td>Uses the seven-step contract coherently</td>
+<td>Drives ambiguity, marks assumptions and adapts depth without losing correctness</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pass rule:</strong> no critical dimension below 2 and average at least 2.2. Guarantee/scope, acknowledgement boundary, distributed correctness, isolation/security/privacy and evidence are critical. For Lead/Architect, require at least 3 in global/platform design or trade-offs and no lifecycle/migration omission.</p>
+<hr />
+<h2 id="17-design-and-review-checklists">17. Design and review checklists</h2>
+<h3 id="171-correctness-and-state">17.1 Correctness and state</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Business invariant and unacceptable outcomes are explicit.</li>
+<li class="task"><input type="checkbox" class="chk"> Authority is scoped by object/tenant/shard/workflow and encoded as term/epoch/version where needed.</li>
+<li class="task"><input type="checkbox" class="chk"> Transaction atomicity, isolation, replica consistency, consensus and business workflow are not conflated.</li>
+<li class="task"><input type="checkbox" class="chk"> Every retry uses a stable identity or is proven safe.</li>
+<li class="task"><input type="checkbox" class="chk"> Conflict prevention/merge/reconciliation is defined per data type and operation.</li>
+<li class="task"><input type="checkbox" class="chk"> Deletes/tombstones/history retention exceed repair/replay/offline windows.</li>
+<li class="task"><input type="checkbox" class="chk"> Clock use states skew/uncertainty and does not invent causality.</li>
+</ul>
+<h3 id="172-acknowledgement-and-failure">17.2 Acknowledgement and failure</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Receive, persist, replicate, commit, apply, external effect and verify stages are drawn.</li>
+<li class="task"><input type="checkbox" class="chk"> Client behavior after timeout/ambiguous success is defined.</li>
+<li class="task"><input type="checkbox" class="chk"> Failure timeline covers crash before and after every boundary.</li>
+<li class="task"><input type="checkbox" class="chk"> Partition behavior identifies which operations continue, queue, become read-only or fail.</li>
+<li class="task"><input type="checkbox" class="chk"> Overload, retry amplification, backpressure and retention exhaustion are included.</li>
+<li class="task"><input type="checkbox" class="chk"> Rejoin/failback handles stale authority, divergent state and capacity.</li>
+</ul>
+<h3 id="173-storage-cache-and-messaging">17.3 Storage, cache and messaging</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> WAL/manifest/checkpoint/recovery and storage durability assumptions are named.</li>
+<li class="task"><input type="checkbox" class="chk"> MVCC/GC, compaction/vacuum and long-reader/offline-replica interactions are bounded.</li>
+<li class="task"><input type="checkbox" class="chk"> Cache source of truth, key dimensions, version/no-regression rule and stale bypass are explicit.</li>
+<li class="task"><input type="checkbox" class="chk"> Broker producer and consumer acknowledgement stages are named.</li>
+<li class="task"><input type="checkbox" class="chk"> Schema semantic compatibility and rollout order are tested.</li>
+<li class="task"><input type="checkbox" class="chk"> Replay manifest pins range, code/config/schema/policy and side-effect mode.</li>
+</ul>
+<h3 id="174-global-tenant-and-cloud-platform">17.4 Global, tenant and cloud platform</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> No accidental synchronous cross-region dependency exists on the regional critical path.</li>
+<li class="task"><input type="checkbox" class="chk"> Global, async-distributed, region-local and optional dependencies are classified.</li>
+<li class="task"><input type="checkbox" class="chk"> Tenant control, data and management planes are separate.</li>
+<li class="task"><input type="checkbox" class="chk"> Isolation includes cache, search/index, logs, backups/restores and operator access.</li>
+<li class="task"><input type="checkbox" class="chk"> Placement/moves use a resource-enforced revoke-before-grant lease/capability; routing epochs drive refresh but are not assumed to fence an isolated old owner.</li>
+<li class="task"><input type="checkbox" class="chk"> Landing-zone hierarchy, identity, network, KMS, logging, artifact and policy bootstrap are defined.</li>
+<li class="task"><input type="checkbox" class="chk"> Desired-state cache and data-plane behavior during control-plane loss are tested.</li>
+</ul>
+<h3 id="175-data-identity-and-evidence">17.5 Data, identity and evidence</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Source authority, stable identifiers, event/effective/processing time and lineage are carried end to end.</li>
+<li class="task"><input type="checkbox" class="chk"> MDM match/merge/survivorship/unmerge and stewardship are explicit.</li>
+<li class="task"><input type="checkbox" class="chk"> Product contract and semantic metric version/grain/time rules are owned.</li>
+<li class="task"><input type="checkbox" class="chk"> Joiner/mover/leaver and workload/device identity rotation/revocation are end-to-end.</li>
+<li class="task"><input type="checkbox" class="chk"> Purpose/consent/residency/retention/legal hold/deletion cover derived stores and backups.</li>
+<li class="task"><input type="checkbox" class="chk"> Evidence records versions, decisions, effects and verification with integrity/completeness controls.</li>
+</ul>
+<h3 id="176-agents-clients-and-devices">17.6 Agents, clients and devices</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Untrusted model/retrieval/tool content cannot grant authority.</li>
+<li class="task"><input type="checkbox" class="chk"> Tool capability, arguments, credentials, approval, budget and effect verification are bound.</li>
+<li class="task"><input type="checkbox" class="chk"> The exact accepted agent decision/tool proposal is durably persisted before dispatch, and recovery reuses rather than regenerates it; consequential effects remain idempotent/reconcilable.</li>
+<li class="task"><input type="checkbox" class="chk"> Client offline operations and conflicts have user-visible terminal states.</li>
+<li class="task"><input type="checkbox" class="chk"> Mixed client/API versions, rollback/kill switch and local migration are tested.</li>
+<li class="task"><input type="checkbox" class="chk"> Device ownership, credential, command and OTA lifecycle states are distinct and evidenced.</li>
+</ul>
+<hr />
+<h2 id="18-timed-drills-and-exit-criteria">18. Timed drills and exit criteria</h2>
+<h3 id="drill-1--20-minutes-explain-a-storage-acknowledgement">Drill 1 — 20 minutes: explain a storage acknowledgement</h3>
+<p>Given a database with WAL, group commit, page cache and cloud block volume, draw commit and crash recovery. State what is acknowledged at each layer, inject a torn page, and specify recovery evidence.</p>
+<h3 id="drill-2--30-minutes-move-a-hot-tenant-live">Drill 2 — 30 minutes: move a hot tenant live</h3>
+<p>Move a high-write tenant between cells/regions. Include a no-gap snapshot/CDC position, source fence position, durable source capability revocation or bounded lease expiry, target capability grant, routing publication, stale clients, cache/index/event consumers, verification, rollback, privacy/residency and source deletion.</p>
+<h3 id="drill-3--25-minutes-repair-a-replay-incident">Drill 3 — 25 minutes: repair a replay incident</h3>
+<p>A consumer bug corrupted a projection for six hours while also sending email. Define the replay manifest, side-effect suppression, capacity isolation, schema/code versions, shadow comparison, cutover and evidence.</p>
+<h3 id="drill-4--30-minutes-survive-regional-isolation">Drill 4 — 30 minutes: survive regional isolation</h3>
+<p>An inter-region and global control-plane partition lasts two hours. Classify dependencies and operations; handle identity material expiry, home-region authority, queues, capacity, tenant policy and rejoin.</p>
+<h3 id="drill-5--30-minutes-govern-an-action-agent">Drill 5 — 30 minutes: govern an action agent</h3>
+<p>An agent may issue refunds and message customers. Design identity/purpose binding, retrieval trust, tool registry, approvals, operation IDs, durable execution, ambiguous provider timeout, budgets, privacy and audit. Crash it at every boundary.</p>
+<h3 id="drill-6--25-minutes-connected-device-ownership-and-ota">Drill 6 — 25 minutes: connected-device ownership and OTA</h3>
+<p>Transfer an offline device while commands are queued and an OTA rollout is active. Handle identity epoch, expiry, local safety, certificate rotation, telemetry order, A/B rollback and evidence.</p>
+<h3 id="final-readiness-gate">Final readiness gate</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> I can lead all seven steps—guarantee through drill—without being prompted.</li>
+<li class="task"><input type="checkbox" class="chk"> I can trace one write from client to storage medium/replica and one read through snapshot/version visibility.</li>
+<li class="task"><input type="checkbox" class="chk"> I can explain why quorum arithmetic, serializability, consensus and Saga answer different questions.</li>
+<li class="task"><input type="checkbox" class="chk"> I can stop two writers during live resharding with a resource-enforced revocable capability or bounded lease, without assuming DNS/routing or a stale owner has learned a newer epoch.</li>
+<li class="task"><input type="checkbox" class="chk"> I can reproduce a stale cache fill and a duplicate external effect as ordered timelines.</li>
+<li class="task"><input type="checkbox" class="chk"> I can replay a log without repeating irreversible side effects.</li>
+<li class="task"><input type="checkbox" class="chk"> I can keep a region useful when global systems fail and reconcile it safely afterward.</li>
+<li class="task"><input type="checkbox" class="chk"> I can review tenant isolation through data, caches, indexes, logs, backups and management tooling.</li>
+<li class="task"><input type="checkbox" class="chk"> I can describe landing-zone bootstrap and evidence, not just name cloud services.</li>
+<li class="task"><input type="checkbox" class="chk"> I can connect source authority, MDM, products, semantics, privacy and provenance coherently.</li>
+<li class="task"><input type="checkbox" class="chk"> I can distinguish AS2 MDN, EDI functional acknowledgement and business acceptance.</li>
+<li class="task"><input type="checkbox" class="chk"> I can make an agent/device/client workflow durable, bounded, revocable and verifiable.</li>
+<li class="task"><input type="checkbox" class="chk"> I can compare at least two designs and identify the requirement that changes my choice.</li>
+</ul>
+</article>
+<nav class="pn"><a href="10-dsa-scale-algorithms-and-correctness.html">← DSA at Scale — Heavy Hitters, Cost Models, and Correctness</a><a href="12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#learning-outcomes">Learning outcomes</a></li><li class="l2"><a href="#1-the-mechanics-first-answer-contract">1. The mechanics-first answer contract</a></li><li class="l3"><a href="#11-scope-every-claim">1.1 Scope every claim</a></li><li class="l3"><a href="#12-acknowledgement-vocabulary">1.2 Acknowledgement vocabulary</a></li><li class="l2"><a href="#2-network-path-and-internet-control-plane-failures">2. Network path and Internet control-plane failures</a></li><li class="l3"><a href="#guarantee--invariant">Guarantee / invariant</a></li><li class="l3"><a href="#mechanism">Mechanism</a></li><li class="l3"><a href="#acknowledgement-boundary">Acknowledgement boundary</a></li><li class="l3"><a href="#failure-timeline">Failure timeline</a></li><li class="l3"><a href="#evidence">Evidence</a></li><li class="l3"><a href="#options">Options</a></li><li class="l3"><a href="#drill">Drill</a></li><li class="l2"><a href="#3-storage-engine-commit-read-and-recovery-paths">3. Storage engine commit, read, and recovery paths</a></li><li class="l3"><a href="#guarantee--invariant-2">Guarantee / invariant</a></li><li class="l3"><a href="#mechanism-2">Mechanism</a></li><li class="l3"><a href="#acknowledgement-boundary-2">Acknowledgement boundary</a></li><li class="l3"><a href="#failure-timeline-2">Failure timeline</a></li><li class="l3"><a href="#evidence-2">Evidence</a></li><li class="l3"><a href="#options-2">Options</a></li><li class="l3"><a href="#drill-2">Drill</a></li><li class="l2"><a href="#4-distributed-correctness-consensus-multi-writer-data-and-live-resharding">4. Distributed correctness, consensus, multi-writer data, and live resharding</a></li><li class="l3"><a href="#guarantee--invariant-3">Guarantee / invariant</a></li><li class="l3"><a href="#mechanism-3">Mechanism</a></li><li class="l3"><a href="#acknowledgement-boundary-3">Acknowledgement boundary</a></li><li class="l3"><a href="#failure-timeline-3">Failure timeline</a></li><li class="l3"><a href="#evidence-3">Evidence</a></li><li class="l3"><a href="#options-3">Options</a></li><li class="l3"><a href="#drill-3">Drill</a></li><li class="l2"><a href="#5-cache-correctness-and-race-analysis">5. Cache correctness and race analysis</a></li><li class="l3"><a href="#guarantee--invariant-4">Guarantee / invariant</a></li><li class="l3"><a href="#mechanism-4">Mechanism</a></li><li class="l3"><a href="#acknowledgement-boundary-4">Acknowledgement boundary</a></li><li class="l3"><a href="#failure-timeline-4">Failure timeline</a></li><li class="l3"><a href="#evidence-4">Evidence</a></li><li class="l3"><a href="#options-4">Options</a></li><li class="l3"><a href="#drill-4">Drill</a></li><li class="l2"><a href="#6-queue-and-log-delivery-schema-and-replay-semantics">6. Queue and log delivery, schema, and replay semantics</a></li><li class="l3"><a href="#guarantee--invariant-5">Guarantee / invariant</a></li><li class="l3"><a href="#mechanism-5">Mechanism</a></li><li class="l3"><a href="#acknowledgement-boundary-5">Acknowledgement boundary</a></li><li class="l3"><a href="#failure-timeline-5">Failure timeline</a></li><li class="l3"><a href="#evidence-5">Evidence</a></li><li class="l3"><a href="#options-5">Options</a></li><li class="l3"><a href="#drill-5">Drill</a></li><li class="l2"><a href="#7-global-regional-autonomy-and-authority">7. Global regional autonomy and authority</a></li><li class="l3"><a href="#guarantee--invariant-6">Guarantee / invariant</a></li><li class="l3"><a href="#mechanism-6">Mechanism</a></li><li class="l3"><a href="#acknowledgement-boundary-6">Acknowledgement boundary</a></li><li class="l3"><a href="#failure-timeline-6">Failure timeline</a></li><li class="l3"><a href="#evidence-6">Evidence</a></li><li class="l3"><a href="#options-6">Options</a></li><li class="l3"><a href="#drill-6">Drill</a></li><li class="l2"><a href="#8-multi-tenant-platform-and-cloud-foundation-planes">8. Multi-tenant platform and cloud-foundation planes</a></li><li class="l3"><a href="#guarantee--invariant-7">Guarantee / invariant</a></li><li class="l3"><a href="#mechanism-7">Mechanism</a></li><li class="l3"><a href="#acknowledgement-boundary-7">Acknowledgement boundary</a></li><li class="l3"><a href="#failure-timeline-7">Failure timeline</a></li><li class="l3"><a href="#evidence-7">Evidence</a></li><li class="l3"><a href="#options-7">Options</a></li><li class="l3"><a href="#drill-7">Drill</a></li><li class="l2"><a href="#9-coherent-enterprise-data-architecture-mdm-products-and-semantics">9. Coherent enterprise data architecture, MDM, products, and semantics</a></li><li class="l3"><a href="#guarantee--invariant-8">Guarantee / invariant</a></li><li class="l3"><a href="#mechanism-8">Mechanism</a></li><li class="l3"><a href="#acknowledgement-boundary-8">Acknowledgement boundary</a></li><li class="l3"><a href="#failure-timeline-8">Failure timeline</a></li><li class="l3"><a href="#evidence-8">Evidence</a></li><li class="l3"><a href="#options-8">Options</a></li><li class="l3"><a href="#drill-8">Drill</a></li><li class="l2"><a href="#10-edi-as2-and-mft-adjacent-integration">10. EDI, AS2, and MFT adjacent integration</a></li><li class="l3"><a href="#guarantee--invariant-9">Guarantee / invariant</a></li><li class="l3"><a href="#mechanism-9">Mechanism</a></li><li class="l3"><a href="#acknowledgement-boundary-9">Acknowledgement boundary</a></li><li class="l3"><a href="#failure-timeline-9">Failure timeline</a></li><li class="l3"><a href="#evidence-9">Evidence</a></li><li class="l3"><a href="#options-9">Options</a></li><li class="l3"><a href="#drill-9">Drill</a></li><li class="l2"><a href="#11-identity-privacy-provenance-and-compliance-evidence">11. Identity, privacy, provenance, and compliance evidence</a></li><li class="l3"><a href="#guarantee--invariant-10">Guarantee / invariant</a></li><li class="l3"><a href="#mechanism-10">Mechanism</a></li><li class="l3"><a href="#acknowledgement-boundary-10">Acknowledgement boundary</a></li><li class="l3"><a href="#failure-timeline-10">Failure timeline</a></li><li class="l3"><a href="#evidence-10">Evidence</a></li><li class="l3"><a href="#options-10">Options</a></li><li class="l3"><a href="#drill-10">Drill</a></li><li class="l2"><a href="#12-enterprise-architecture-modeling-and-transition-mechanics">12. Enterprise architecture modeling and transition mechanics</a></li><li class="l3"><a href="#guarantee--invariant-11">Guarantee / invariant</a></li><li class="l3"><a href="#mechanism-11">Mechanism</a></li><li class="l3"><a href="#acknowledgement-boundary-11">Acknowledgement boundary</a></li><li class="l3"><a href="#failure-timeline-11">Failure timeline</a></li><li class="l3"><a href="#evidence-11">Evidence</a></li><li class="l3"><a href="#options-11">Options</a></li><li class="l3"><a href="#drill-11">Drill</a></li><li class="l2"><a href="#13-agentic-ai-safety-and-durable-execution">13. Agentic AI safety and durable execution</a></li><li class="l3"><a href="#guarantee--invariant-12">Guarantee / invariant</a></li><li class="l3"><a href="#mechanism-12">Mechanism</a></li><li class="l3"><a href="#acknowledgement-boundary-12">Acknowledgement boundary</a></li><li class="l3"><a href="#failure-timeline-12">Failure timeline</a></li><li class="l3"><a href="#evidence-12">Evidence</a></li><li class="l3"><a href="#options-12">Options</a></li><li class="l3"><a href="#drill-12">Drill</a></li><li class="l2"><a href="#14-client-and-device-lifecycle-mechanics">14. Client and device lifecycle mechanics</a></li><li class="l3"><a href="#guarantee--invariant-13">Guarantee / invariant</a></li><li class="l3"><a href="#mechanism-13">Mechanism</a></li><li class="l3"><a href="#acknowledgement-boundary-13">Acknowledgement boundary</a></li><li class="l3"><a href="#failure-timeline-13">Failure timeline</a></li><li class="l3"><a href="#evidence-13">Evidence</a></li><li class="l3"><a href="#options-13">Options</a></li><li class="l3"><a href="#drill-13">Drill</a></li><li class="l2"><a href="#15-integrated-platform-scenarios">15. Integrated platform scenarios</a></li><li class="l3"><a href="#scenario-a--global-multi-tenant-order-platform">Scenario A — global multi-tenant order platform</a></li><li class="l3"><a href="#scenario-b--governed-global-data-and-ai-platform">Scenario B — governed global data and AI platform</a></li><li class="l3"><a href="#scenario-c--global-connected-device-platform">Scenario C — global connected-device platform</a></li><li class="l2"><a href="#16-interview-scoring-rubric">16. Interview scoring rubric</a></li><li class="l2"><a href="#17-design-and-review-checklists">17. Design and review checklists</a></li><li class="l3"><a href="#171-correctness-and-state">17.1 Correctness and state</a></li><li class="l3"><a href="#172-acknowledgement-and-failure">17.2 Acknowledgement and failure</a></li><li class="l3"><a href="#173-storage-cache-and-messaging">17.3 Storage, cache and messaging</a></li><li class="l3"><a href="#174-global-tenant-and-cloud-platform">17.4 Global, tenant and cloud platform</a></li><li class="l3"><a href="#175-data-identity-and-evidence">17.5 Data, identity and evidence</a></li><li class="l3"><a href="#176-agents-clients-and-devices">17.6 Agents, clients and devices</a></li><li class="l2"><a href="#18-timed-drills-and-exit-criteria">18. Timed drills and exit criteria</a></li><li class="l3"><a href="#drill-1--20-minutes-explain-a-storage-acknowledgement">Drill 1 — 20 minutes: explain a storage acknowledgement</a></li><li class="l3"><a href="#drill-2--30-minutes-move-a-hot-tenant-live">Drill 2 — 30 minutes: move a hot tenant live</a></li><li class="l3"><a href="#drill-3--25-minutes-repair-a-replay-incident">Drill 3 — 25 minutes: repair a replay incident</a></li><li class="l3"><a href="#drill-4--30-minutes-survive-regional-isolation">Drill 4 — 30 minutes: survive regional isolation</a></li><li class="l3"><a href="#drill-5--30-minutes-govern-an-action-agent">Drill 5 — 30 minutes: govern an action agent</a></li><li class="l3"><a href="#drill-6--25-minutes-connected-device-ownership-and-ota">Drill 6 — 25 minutes: connected-device ownership and OTA</a></li><li class="l3"><a href="#final-readiness-gate">Final readiness gate</a></li></ul></aside>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/items.js"></script>
+<script src="../assets/pages.js"></script>
+<script src="../assets/app.js"></script>
+</body></html>

@@ -1,0 +1,2681 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Architect · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for Architect.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="roles/architect.html" data-root="../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>Roles &amp; Levels</summary><ul>
+<li><a href="index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="architect.html" data-page="roles/architect.html" class="active">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Roles &amp; Levels</a></div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><h1 id="architect">Architect</h1>
+<blockquote>
+<p>Treated as “Architect / Principal” in the sources (L7+). Architect leans on <strong>breadth and governance</strong>: multi-region, migrations, platforms, cost, build-vs-buy, ADRs and design reviews (HLD Parts Q, R; T3 problems) — while still passing a Medium coding round.</p>
+</blockquote>
+<blockquote>
+<p><strong>Dedicated preparation:</strong> <a href="../senior-architect/index.html">Open the Senior Architect Curriculum</a> for portfolio strategy, migrations, assurance, FinOps, governance, executive communication, cross-org influence, incident leadership, artifacts, scenarios and scored readiness.</p>
+</blockquote>
+<h2 id="recommended-time-split">Recommended time split</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th style="text-align:right">DSA coding</th>
+<th style="text-align:right">Systems algorithms (Part L + N)</th>
+<th style="text-align:right">System design</th>
+<th style="text-align:right">LLD</th>
+<th style="text-align:right">Behavioral</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Architect / Principal</td>
+<td style="text-align:right">25%</td>
+<td style="text-align:right">20%</td>
+<td style="text-align:right">35%</td>
+<td style="text-align:right">5%</td>
+<td style="text-align:right">15%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="readiness-checklist-cumulative">Readiness checklist (cumulative)</h2>
+<p><strong>SSE / Senior</strong></p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> All 🔴 + 🟡 topics in <code>01-topics-and-subtopics.md</code> at <strong>I</strong> level</li>
+<li class="task"><input type="checkbox" class="chk"> 400+ problems; unseen Medium ≤ 25 min; Hard ≤ 45 min ~50%</li>
+<li class="task"><input type="checkbox" class="chk"> Can implement: LRU, LFU, Trie, DSU, Heap, Dijkstra, Segment tree, Bloom filter, token bucket, consistent hashing</li>
+<li class="task"><input type="checkbox" class="chk"> Explain B+ Tree vs LSM, Bloom filter, HyperLogLog, consistent hashing</li>
+<li class="task"><input type="checkbox" class="chk"> 1 solid system-design framework + 8 practiced designs
+<strong>Lead / Staff</strong> (everything above, plus)</li>
+<li class="task"><input type="checkbox" class="chk"> Every coding answer comes with scale / concurrency / failure follow-ups (Section 5)</li>
+<li class="task"><input type="checkbox" class="chk"> Part N sections N1–N7 at <strong>E</strong> level; can draw Raft, LSM compaction, MVCC, a consistent hashing ring</li>
+<li class="task"><input type="checkbox" class="chk"> Can compare algorithms quantitatively (memory, latency, error rate, cost)</li>
+<li class="task"><input type="checkbox" class="chk"> 15+ practiced system designs including storage engine, scheduler, rate limiter, distributed cache, search</li>
+<li class="task"><input type="checkbox" class="chk"> Leadership stories: cross-team influence, technical direction, mentoring, handling incidents
+<strong>Architect / Principal</strong> (everything above, plus)</li>
+<li class="task"><input type="checkbox" class="chk"> Part N (N1–N16) at <strong>E/A</strong> level, with real-system examples and failure modes</li>
+<li class="task"><input type="checkbox" class="chk"> Consistency models, CAP/PACELC, multi-region active-active, data migration strategies</li>
+<li class="task"><input type="checkbox" class="chk"> Capacity estimation fluency (QPS, storage, bandwidth, cost) in &lt; 5 min</li>
+<li class="task"><input type="checkbox" class="chk"> Can justify build vs buy and technology choices with trade-off matrices</li>
+<li class="task"><input type="checkbox" class="chk"> Still passes a Medium coding round cleanly (keep 3–4 problems/week going)</li>
+</ul>
+<h2 id="hld-depth-expected-at-this-level">HLD depth expected at this level</h2>
+<h3 id="lead-it-design-critique-govern-43">Lead it (design, critique, govern) (43)</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Functional vs non-functional requirements (NFRs) <a href="../system-design/hld/01-framework-estimation-foundations.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Latency vs throughput vs bandwidth; tail latency (p50/p95/p99/p999) <a href="../system-design/hld/01-framework-estimation-foundations.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Availability (nines), reliability, durability, resilience <a href="../system-design/hld/01-framework-estimation-foundations.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> SLI / SLO / SLA, error budgets <a href="../system-design/hld/01-framework-estimation-foundations.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Scalability: vertical vs horizontal, scale-up vs scale-out, elasticity <a href="../system-design/hld/01-framework-estimation-foundations.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Performance vs scalability (fast for one user vs fast for many) <a href="../system-design/hld/01-framework-estimation-foundations.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Consistency vs availability vs partition tolerance (intro, see H) <a href="../system-design/hld/01-framework-estimation-foundations.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Stateless vs stateful services <a href="../system-design/hld/01-framework-estimation-foundations.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Read-heavy vs write-heavy workload characterization <a href="../system-design/hld/01-framework-estimation-foundations.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Data size growth, retention, hot vs warm vs cold data <a href="../system-design/hld/01-framework-estimation-foundations.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Tail-latency amplification under fan-out: P(all N calls &lt; p99) = 0.99^N; hedged/tied requests after p95, deadline-bounded partial results, reduce fan-out (&quot;The Tail at Scale&quot;) <a href="../system-design/hld/01-framework-estimation-foundations.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> HTTP, DNS, CDN, LB, API gateway, WebSocket <a href="../system-design/hld/02-networking-and-api-design.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> TLS/mTLS, service mesh, gRPC internals <a href="../system-design/hld/02-networking-and-api-design.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> GSLB, anycast, multi-region traffic management <a href="../system-design/hld/02-networking-and-api-design.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> REST, pagination, idempotency, versioning <a href="../system-design/hld/02-networking-and-api-design.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> GraphQL / gRPC trade-offs, webhooks <a href="../system-design/hld/02-networking-and-api-design.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> API governance, platform APIs, public API lifecycle <a href="../system-design/hld/02-networking-and-api-design.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> SQL vs NoSQL choice, indexing, transactions, isolation <a href="../system-design/hld/03-storage-and-databases.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Distributed SQL, polyglot persistence strategy <a href="../system-design/hld/03-storage-and-databases.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Replication types, read replicas, sharding basics, shard key <a href="../system-design/hld/04-replication-sharding-consistency.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Rebalancing, global secondary indexes, resharding live <a href="../system-design/hld/04-replication-sharding-consistency.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Multi-region replication topologies &amp; conflict strategy <a href="../system-design/hld/04-replication-sharding-consistency.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Patterns, eviction, TTL, invalidation <a href="../system-design/hld/05-caching.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Stampede / hot key / penetration mitigation <a href="../system-design/hld/05-caching.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Redis Cluster internals, multi-region cache consistency <a href="../system-design/hld/05-caching.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Queues vs streams, Kafka basics, retries, DLQ, idempotent consumers <a href="../system-design/hld/06-async-messaging-event-driven.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Outbox/CDC, event sourcing, sagas, workflow engines <a href="../system-design/hld/06-async-messaging-event-driven.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Event-driven enterprise architecture, event governance/schemas <a href="../system-design/hld/06-async-messaging-event-driven.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> CAP/PACELC, consistency models, quorums, idempotency <a href="../system-design/hld/07-distributed-systems-theory.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Raft, leader election, distributed locks, clocks <a href="../system-design/hld/07-distributed-systems-theory.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Sagas vs 2PC in real systems, gray/metastable failures <a href="../system-design/hld/07-distributed-systems-theory.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Timeouts, retries, circuit breakers, rate limiting, failover <a href="../system-design/hld/08-reliability-resilience-scalability.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Multi-region DR, RPO/RTO design, cell architecture <a href="../system-design/hld/08-reliability-resilience-scalability.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Resilience strategy, chaos programs, game days <a href="../system-design/hld/08-reliability-resilience-scalability.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Monolith vs microservices, service discovery, API gateway <a href="../system-design/hld/09-architecture-styles-and-security.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> DDD boundaries, strangler fig, ACL, multi-tenancy <a href="../system-design/hld/09-architecture-styles-and-security.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Enterprise architecture style selection &amp; governance <a href="../system-design/hld/09-architecture-styles-and-security.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> AuthN/Z, JWT vs sessions, OAuth2/OIDC, TLS, secrets <a href="../system-design/hld/09-architecture-styles-and-security.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Zanzibar-style authZ, zero trust, compliance design <a href="../system-design/hld/09-architecture-styles-and-security.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Security architecture &amp; threat modeling (STRIDE) <a href="../system-design/hld/09-architecture-styles-and-security.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> ML system design basics, RAG, LLM gateway <a href="../system-design/hld/12-ml-llm-infrastructure.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Inference serving (batching, KV cache, autoscaling GPUs) <a href="../system-design/hld/12-ml-llm-infrastructure.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Training infra (parallelism, checkpointing, cluster scheduling) <a href="../system-design/hld/12-ml-llm-infrastructure.html">↗</a></li>
+</ul>
+<h3 id="discuss-in-depth--apply-fluently-4">Discuss in depth / apply fluently (4)</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Back-of-the-envelope estimation (QPS, storage, bandwidth, memory, servers) <a href="../system-design/hld/01-framework-estimation-foundations.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Latency numbers &amp; powers of two (see <a href="../sources/dsa/07-sse-lead-architect-syllabus.html"><code>../../dsa/07-sse-lead-architect-syllabus.md</code> §6</a>) <a href="../system-design/hld/01-framework-estimation-foundations.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Little's Law, utilization vs latency, Amdahl's law <a href="../system-design/hld/01-framework-estimation-foundations.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Storage engine internals, MVCC <a href="../system-design/hld/03-storage-and-databases.html">↗</a></li>
+</ul>
+<h3 id="part-focus-primary-4">Part focus: primary (4)</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> G–H — Async/messaging, distributed theory <a href="../start/syllabus-summaries.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> I–K — Reliability, scalability, architecture styles <a href="../start/syllabus-summaries.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> L–O — Security, observability, infra, data engineering <a href="../start/syllabus-summaries.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Q–R — Cost, architect/leadership <a href="../start/syllabus-summaries.html">↗</a></li>
+</ul>
+<h3 id="part-focus-strong-4">Part focus: strong (4)</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> D–F — Storage, scaling data, caching <a href="../start/syllabus-summaries.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> P — Specialized domains <a href="../start/syllabus-summaries.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> S — ML &amp; LLM infrastructure <a href="../start/syllabus-summaries.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> T–V — Client-side, edge/IoT, privacy &amp; trust <a href="../start/syllabus-summaries.html">↗</a></li>
+</ul>
+<h3 id="part-focus-awareness-1">Part focus: awareness (1)</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> A–C — Foundations, networking, APIs <a href="../start/syllabus-summaries.html">↗</a></li>
+</ul>
+<h2 id="lld-depth-expected-at-this-level">LLD depth expected at this level</h2>
+<h3 id="lead-it-design-critique-govern-33">Lead it (design, critique, govern) (33)</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Classes, objects, state vs behavior <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Encapsulation</strong> (private state, invariants, no setters by default) <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Abstraction</strong> (interfaces hide implementation) <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Inheritance</strong> (is-a), method overriding, <code>super</code>, fragile base class problem <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Polymorphism</strong>: compile-time (overloading) vs runtime (overriding, dynamic dispatch) <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Interfaces vs abstract classes (Java 8+ default methods, when to use which) <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Composition vs inheritance</strong> (prefer composition; delegation) <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Relationships: association, aggregation, composition, dependency; multiplicity <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Cohesion &amp; coupling <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Immutability &amp; value objects; defensive copies <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Entities vs value objects (identity vs equality) <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Object contracts: preconditions, postconditions, invariants, ownership and aliasing <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Representation invariants; validation at construction and after every mutation <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Behavioral subtyping: history rule, strengthened invariants, exception and mutability compatibility <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Arrays vs generic variance; heap pollution, bridge methods and safe generic API design <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Exceptions: checked vs unchecked, custom exceptions, exception hierarchy <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Design for inheritance or prohibit it: final by default, no overridable calls from constructors, documented self-use, <code>protected</code> hooks are API <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> SOLID, DRY/KISS/YAGNI, composition over inheritance <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> GRASP, Law of Demeter, CQS <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Creational</strong> — Singleton, Factory Method, Abstract Factory, Builder, Prototype <a href="../system-design/lld/02-design-patterns.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Structural</strong> — Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy <a href="../system-design/lld/02-design-patterns.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Behavioral</strong> — Strategy, Observer, Command, State, Template Method, Chain of Responsibility, Iterator, Mediator, Memento, Visitor, Interpreter <a href="../system-design/lld/02-design-patterns.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Enterprise / app</strong> — Repository, Unit of Work, Service Layer, DTO, Specification, Dependency Injection, MVC/MVP/MVVM, Null Object, Object Pool, Registry, Plugin <a href="../system-design/lld/02-design-patterns.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Concurrency</strong> — Producer–Consumer, Thread Pool, Future/Promise, Read–Write Lock, Monitor, Active Object, Double-Checked Locking (requires <code>volatile</code>; prefer holder/enum), Guarded Suspension, Balking, Two-Phase Termination, Immutable Object <a href="../system-design/lld/02-design-patterns.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Resilience (in-code)</strong> — Retry, Circuit Breaker, Bulkhead, Timeout, Rate Limiter, Fallback <a href="../system-design/lld/02-design-patterns.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Anti-patterns</strong> — God object, singleton abuse, anemic domain model, golden hammer, spaghetti code, lava flow, premature optimization, primitive obsession <a href="../system-design/lld/02-design-patterns.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Distributed-in-code</strong> — Saga (orchestration vs choreography) / Process Manager, Transactional Outbox + Inbox / Idempotent Consumer, CQRS, Event Sourcing <a href="../system-design/lld/02-design-patterns.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Integration / structural extras</strong> — Pipeline / Pipes-and-Filters, Interceptor / middleware, Double Dispatch, Type Object, Fluent Interface / step builder, Identity Map, Lazy Load, Gateway, Money <a href="../system-design/lld/02-design-patterns.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Concurrency extras</strong> — Thread-per-message, Worker Thread, Thread-Specific Storage, Reactor / event loop, Half-Sync/Half-Async, Leader/Followers, Copy-on-write snapshot, Single-flight (request coalescing) <a href="../system-design/lld/02-design-patterns.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Anti-patterns (more)</strong> — Service Locator, Big Ball of Mud, Poltergeist, copy-paste programming, magic numbers/strings, boolean-flag parameters, circular dependencies, sequential coupling, swallowed exceptions, pattern-itis / over-engineering <a href="../system-design/lld/02-design-patterns.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> synchronized, locks, concurrent collections, executors, deadlock <a href="../system-design/lld/03-concurrency-and-state-machines.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> JMM, safe publication, linearizability, cancellation, progress guarantees <a href="../system-design/lld/03-concurrency-and-state-machines.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> virtual threads, structured concurrency, reactive demand/backpressure <a href="../system-design/lld/03-concurrency-and-state-machines.html">↗</a></li>
+</ul>
+<h3 id="discuss-in-depth--apply-fluently-7">Discuss in depth / apply fluently (7)</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <code>equals</code> / <code>hashCode</code> / <code>compareTo</code> contracts; identity, mutability and collection-key hazards <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Generics: bounded types, declaration/use-site variance, invariance, wildcards/PECS, capture and erasure <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Enums with behavior (strategy-per-constant) <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Object lifecycle, constructors, static vs instance, initialization order <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Dispatch rules: Java single dispatch; overload resolution at compile time (exact → widening → boxing → varargs); static-method/field hiding vs overriding; covariant returns; double dispatch via Visitor <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> Access control &amp; nesting: package-private as a module boundary; static nested vs inner classes (hidden outer reference, leaks); anonymous/local classes vs lambdas <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> <code>Object</code> methods beyond equals/hashCode: <code>toString</code> (no secrets/PII), <code>clone</code>/<code>Cloneable</code> pitfalls vs copy constructors / static copy factories <a href="../system-design/lld/01-oop-solid-uml.html">↗</a></li>
+</ul>
+<h3 id="part-focus-primary-4-2">Part focus: primary (4)</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> D — Design patterns <a href="../start/syllabus-summaries.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> G–I — API design, clean code, testing <a href="../start/syllabus-summaries.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> J–L — DDD, persistence, app architecture <a href="../start/syllabus-summaries.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> P — Libraries, frameworks, reviews <a href="../start/syllabus-summaries.html">↗</a></li>
+</ul>
+<h3 id="part-focus-strong-2">Part focus: strong (2)</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> A–C — OOP, principles, UML <a href="../start/syllabus-summaries.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> E–F — Concurrency, state machines <a href="../start/syllabus-summaries.html">↗</a></li>
+</ul>
+<h3 id="part-focus-awareness-2">Part focus: awareness (2)</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> M–N — Extensibility, machine coding <a href="../start/syllabus-summaries.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> O — Java specifics <a href="../start/syllabus-summaries.html">↗</a></li>
+</ul>
+<h2 id="dsa-topics-to-master">DSA topics to master</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../data-structures/01-arrays-strings-hashing.html#b1-arrays">B1. Arrays</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../data-structures/01-arrays-strings-hashing.html#b2-hashing">B2. Hashing</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../data-structures/01-arrays-strings-hashing.html#b6-strings">B6. Strings</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../data-structures/02-linked-lists.html#b8-linked-list">B8. Linked List</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../data-structures/03-stacks-queues-deques.html#b9-stack">B9. Stack</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../data-structures/03-stacks-queues-deques.html#b10-monotonic-stack">B10. Monotonic Stack</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../data-structures/03-stacks-queues-deques.html#b11-queue--deque">B11. Queue &amp; Deque</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../data-structures/04-trees-and-bst.html#e1-binary-tree-basics">E1. Binary Tree Basics</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../data-structures/04-trees-and-bst.html#e2-binary-tree--path--ancestor-problems">E2. Binary Tree — Path &amp; Ancestor Problems</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../data-structures/04-trees-and-bst.html#e3-n-ary--general-trees">E3. N-ary &amp; General Trees</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../data-structures/04-trees-and-bst.html#e4-binary-search-tree">E4. Binary Search Tree</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../data-structures/04-trees-and-bst.html#e5-self-balancing--multiway-search-trees---theory-questions-for-sse--systems-roles">E5. Self-Balancing &amp; Multiway Search Trees   (theory questions for SSE / systems roles)</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../data-structures/05-heaps-priority-queues.html#e6-heap--priority-queue">E6. Heap / Priority Queue</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../data-structures/06-tries-spatial-advanced-trees.html#e7-trie-prefix-tree">E7. Trie (Prefix Tree)</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../data-structures/07-graph-representation-union-find.html#f1-graph-representation--traversal">F1. Graph Representation &amp; Traversal</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../data-structures/07-graph-representation-union-find.html#f2-cycle-detection--bipartite">F2. Cycle Detection &amp; Bipartite</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../data-structures/07-graph-representation-union-find.html#f3-topological-sort">F3. Topological Sort</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../data-structures/07-graph-representation-union-find.html#f4-union-find-disjoint-set-union">F4. Union-Find (Disjoint Set Union)</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../data-structures/07-graph-representation-union-find.html#f5-shortest-paths">F5. Shortest Paths</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../data-structures/07-graph-representation-union-find.html#f6-minimum-spanning-tree">F6. Minimum Spanning Tree</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../data-structures/09-data-structure-design.html#k7-data-structure-design--very-common-at-microsoftmetaamazon">K7. Data-Structure Design  (very common at Microsoft/Meta/Amazon)</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../data-structures/10-scale-systems-concurrency-ds.html#l1-probabilistic-data-structures">L1. Probabilistic Data Structures</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../data-structures/10-scale-systems-concurrency-ds.html#l2-storage--index-structures">L2. Storage &amp; Index Structures</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../data-structures/10-scale-systems-concurrency-ds.html#l3-distributed--networking-structures">L3. Distributed / Networking Structures</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../data-structures/10-scale-systems-concurrency-ds.html#l4-big-data-algorithm-patterns">L4. Big-Data Algorithm Patterns</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../data-structures/10-scale-systems-concurrency-ds.html#l5-concurrency--thread-safe-data-structures--microsoft--google--infra-roles">L5. Concurrency &amp; Thread-Safe Data Structures  (Microsoft / Google / infra roles)</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../algorithms/01-foundations.html#a1-complexity-analysis">A1. Complexity Analysis</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../algorithms/01-foundations.html#a2-language-mastery-java">A2. Language Mastery (Java)</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../algorithms/01-foundations.html#a3-math-basics">A3. Math Basics</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../algorithms/01-foundations.html#a4-recursion-basics">A4. Recursion Basics</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html#b3-prefix-sum--difference-array">B3. Prefix Sum &amp; Difference Array</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html#b4-two-pointers">B4. Two Pointers</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html#b5-sliding-window">B5. Sliding Window</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../algorithms/03-string-algorithms-parsing.html#b7-parsing--expression-evaluation---googlemicrosoft-love-these">B7. Parsing &amp; Expression Evaluation   (Google/Microsoft love these)</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../algorithms/04-binary-search.html#c1-binary-search">C1. Binary Search</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../algorithms/05-sorting-intervals-sweep-line.html#c2-sorting">C2. Sorting</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../algorithms/05-sorting-intervals-sweep-line.html#c3-intervals--sweep-line">C3. Intervals &amp; Sweep Line</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../algorithms/06-recursion-backtracking-divide-conquer.html#d1-backtracking">D1. Backtracking</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../algorithms/06-recursion-backtracking-divide-conquer.html#d2-divide--conquer">D2. Divide &amp; Conquer</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../algorithms/06-recursion-backtracking-divide-conquer.html#d4-algorithmic-techniques-toolbox---cross-cutting-tricks-seen-in-hard-problems">D4. Algorithmic Techniques Toolbox   (cross-cutting tricks seen in hard problems)</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../algorithms/08-dynamic-programming.html#g0-dp-fundamentals">G0. DP Fundamentals</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../algorithms/08-dynamic-programming.html#g1-1d-dp">G1. 1D DP</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../algorithms/08-dynamic-programming.html#g2-2d-grid-dp">G2. 2D Grid DP</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../algorithms/08-dynamic-programming.html#g3-knapsack-family">G3. Knapsack Family</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../algorithms/08-dynamic-programming.html#g4-string-dp-two-sequences">G4. String DP (two sequences)</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../algorithms/08-dynamic-programming.html#g5-palindrome-dp">G5. Palindrome DP</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../algorithms/08-dynamic-programming.html#g6-lis-family">G6. LIS Family</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../algorithms/08-dynamic-programming.html#g7-stock-buysell--state-machine-dp">G7. Stock Buy/Sell &amp; State Machine DP</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../algorithms/08-dynamic-programming.html#g8-interval--partition-dp-mcm-style">G8. Interval / Partition DP (MCM style)</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../algorithms/08-dynamic-programming.html#g9-tree-dp">G9. Tree DP</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../algorithms/08-dynamic-programming.html#g10-dp-on-graphs--dag">G10. DP on Graphs / DAG</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../algorithms/08-dynamic-programming.html#g14-counting--combinatorial-dp">G14. Counting / Combinatorial DP</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../algorithms/08-dynamic-programming.html#g15-game-theory-dp---google-favorite">G15. Game Theory DP   (Google favorite)</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../algorithms/08-dynamic-programming.html#g16-classic-hard-dp-puzzles">G16. Classic Hard DP Puzzles</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🔴 <a href="../algorithms/09-greedy.html#part-h--greedy">PART H — GREEDY</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../algorithms/10-bit-manipulation.html#part-i--bit-manipulation">PART I — BIT MANIPULATION</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../algorithms/11-math-probability-geometry.html#j1-number-theory--expanded">J1. Number Theory  (expanded)</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../algorithms/11-math-probability-geometry.html#j2-combinatorics">J2. Combinatorics</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../algorithms/11-math-probability-geometry.html#j3-probability--randomized-algorithms">J3. Probability &amp; Randomized Algorithms</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../algorithms/11-math-probability-geometry.html#j4-matrix--simulation">J4. Matrix &amp; Simulation</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../algorithms/11-math-probability-geometry.html#j5-number--misc-problems">J5. Number / Misc Problems</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../algorithms/12-np-hard-and-parallel.html#d5-handling-intractable-np-hard-problems---expected-discussion-at-leadarchitect-level">D5. Handling Intractable (NP-hard) Problems   (expected discussion at Lead/Architect level)</a></li>
+<li class="task"><input type="checkbox" class="chk"> 🟡 <a href="../algorithms/12-np-hard-and-parallel.html#d6-parallel--concurrent-algorithms">D6. Parallel &amp; Concurrent Algorithms</a></li>
+<li class="task"><input type="checkbox" class="chk"> • <a href="../algorithms/15-interview-adjacent-and-role-addons.html#part-m--interview-adjacent-often-asked-alongside-dsa">PART M — INTERVIEW-ADJACENT (often asked alongside DSA)</a></li>
+<li class="task"><input type="checkbox" class="chk"> • <a href="../algorithms/15-interview-adjacent-and-role-addons.html#part-n-role-specific-add-ons--v4-pick-what-matches-the-target-companyrole">PART N: Role-Specific Add-ons  (v4: pick what matches the target company/role)</a></li>
+</ul>
+<p><sub>🟢 topics: breadth only for this role — see the pages for the full list.</sub></p>
+<h2 id="algorithms-inside-real-systems-part-n">Algorithms inside real systems (Part N)</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> N1. Distributed Consensus &amp; Coordination <a href="../system-design/hld/07-distributed-systems-theory.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> N2. Distributed Transactions &amp; Messaging Semantics <a href="../system-design/hld/06-async-messaging-event-driven.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> N3. Partitioning, Sharding &amp; Load Balancing <a href="../system-design/hld/04-replication-sharding-consistency.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> N4. Storage Engines &amp; Databases <a href="../system-design/hld/03-storage-and-databases.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> N5. Caching Algorithms <a href="../system-design/hld/05-caching.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> N6. Rate Limiting, Resilience &amp; Traffic Control <a href="../system-design/hld/08-reliability-resilience-scalability.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> N7. Stream Processing &amp; Big Data <a href="../system-design/hld/11-data-engineering-specialized-domains.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> N8. ID Generation, Time &amp; Ordering <a href="../system-design/hld/07-distributed-systems-theory.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> N9. Search, Ranking &amp; Recommendation <a href="../system-design/hld/11-data-engineering-specialized-domains.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> N10. Vector Search &amp; AI-Era Algorithms (increasingly asked in 2025–2026) <a href="../system-design/hld/12-ml-llm-infrastructure.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> N11. Geo, Routing &amp; Logistics (very relevant to Walmart supply chain / delivery) <a href="../system-design/hld/11-data-engineering-specialized-domains.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> N12. Scheduling &amp; Resource Allocation <a href="../system-design/hld/10-observability-deployment-platform.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> N13. Operating System &amp; Memory Algorithms <a href="../system-design/hld/10-observability-deployment-platform.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> N14. Networking Algorithms <a href="../system-design/hld/02-networking-and-api-design.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> N15. Diff, Sync &amp; Versioning <a href="../system-design/hld/11-data-engineering-specialized-domains.html">↗</a></li>
+<li class="task"><input type="checkbox" class="chk"> N16. Observability &amp; Operations Algorithms <a href="../system-design/hld/10-observability-deployment-platform.html">↗</a></li>
+</ul>
+<h2 id="hld-problems-to-practice-t1-t2-t3--problem-bank">HLD problems to practice (T1, T2, T3) — <a href="../system-design/hld/15-problem-bank.html">problem bank</a></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">✓</th>
+<th style="text-align:right">#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th>Mode for this role</th>
+<th>Breakdown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:1"></td>
+<td style="text-align:right">1</td>
+<td>URL shortener (TinyURL / bit.ly)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P1</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:2"></td>
+<td style="text-align:right">2</td>
+<td>Pastebin</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P24</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:3"></td>
+<td style="text-align:right">3</td>
+<td>Rate limiter (distributed)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P2</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:4"></td>
+<td style="text-align:right">4</td>
+<td>Unique ID generator</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P25</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:5"></td>
+<td style="text-align:right">5</td>
+<td>Key-value store (Dynamo-style)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P3</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:6"></td>
+<td style="text-align:right">6</td>
+<td>Distributed cache (Redis / Memcached)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P26</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:7"></td>
+<td style="text-align:right">7</td>
+<td>Consistent hashing service / load balancer</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P27</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:16"></td>
+<td style="text-align:right">16</td>
+<td>News feed (Facebook / Twitter timeline)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P4</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:17"></td>
+<td style="text-align:right">17</td>
+<td>Twitter / X (post, follow, timeline, search)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P29</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:18"></td>
+<td style="text-align:right">18</td>
+<td>Instagram (photo sharing)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P30</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:19"></td>
+<td style="text-align:right">19</td>
+<td>Chat / messaging (WhatsApp, Messenger)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P5</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:21"></td>
+<td style="text-align:right">21</td>
+<td>Notification system (push / SMS / email)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P6</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:22"></td>
+<td style="text-align:right">22</td>
+<td>Comments / Reddit / Hacker News</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P31</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:24"></td>
+<td style="text-align:right">24</td>
+<td>Typeahead / search autocomplete</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P7</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:25"></td>
+<td style="text-align:right">25</td>
+<td>Web crawler</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P8</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:31"></td>
+<td style="text-align:right">31</td>
+<td>YouTube / Netflix (upload + streaming)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P9</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:32"></td>
+<td style="text-align:right">32</td>
+<td>Dropbox / Google Drive (file sync)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P10</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:35"></td>
+<td style="text-align:right">35</td>
+<td>Image hosting / thumbnail service</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P32</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:36"></td>
+<td style="text-align:right">36</td>
+<td>Uber / Lyft (ride hailing)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P11</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:37"></td>
+<td style="text-align:right">37</td>
+<td>Proximity service (Yelp / nearby places)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P12</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:41"></td>
+<td style="text-align:right">41</td>
+<td>E-commerce platform (Amazon / Walmart.com)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P13</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:42"></td>
+<td style="text-align:right">42</td>
+<td>Shopping cart</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P33</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:43"></td>
+<td style="text-align:right">43</td>
+<td>Inventory management / reservation</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P13</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:45"></td>
+<td style="text-align:right">45</td>
+<td>Payment system (Stripe-like / checkout payments)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P14</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:47"></td>
+<td style="text-align:right">47</td>
+<td>Ticketmaster / BookMyShow (seat booking)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P15</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:48"></td>
+<td style="text-align:right">48</td>
+<td>Hotel / Airbnb booking</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P34</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:54"></td>
+<td style="text-align:right">54</td>
+<td>Metrics monitoring &amp; alerting (Datadog / Prometheus)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P16</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:56"></td>
+<td style="text-align:right">56</td>
+<td>Ad click aggregator</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P17</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:57"></td>
+<td style="text-align:right">57</td>
+<td>Top-K heavy hitters (trending hashtags / top songs)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P35</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:58"></td>
+<td style="text-align:right">58</td>
+<td>Leaderboard (gaming)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P36</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:80"></td>
+<td style="text-align:right">80</td>
+<td>Online grocery pickup &amp; delivery slot booking</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P37</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:135"></td>
+<td style="text-align:right">135</td>
+<td>Distributed counter service (likes / views) </td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>P28</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:8"></td>
+<td style="text-align:right">8</td>
+<td>Distributed message queue (Kafka)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:9"></td>
+<td style="text-align:right">9</td>
+<td>Distributed lock service (Chubby / ZooKeeper)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:10"></td>
+<td style="text-align:right">10</td>
+<td>Distributed job / task scheduler (cron at scale)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>P18</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:11"></td>
+<td style="text-align:right">11</td>
+<td>Object storage (S3)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:13"></td>
+<td style="text-align:right">13</td>
+<td>Configuration / feature-flag service</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:14"></td>
+<td style="text-align:right">14</td>
+<td>Service discovery / API gateway</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:20"></td>
+<td style="text-align:right">20</td>
+<td>Slack / Discord (channels, large servers)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:23"></td>
+<td style="text-align:right">23</td>
+<td>Live comments / reactions (Facebook Live)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:26"></td>
+<td style="text-align:right">26</td>
+<td>Search engine (Google search, simplified)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:27"></td>
+<td style="text-align:right">27</td>
+<td>Email service (Gmail)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:29"></td>
+<td style="text-align:right">29</td>
+<td>Social graph / People You May Know</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:30"></td>
+<td style="text-align:right">30</td>
+<td>LinkedIn-style profile + connections degree</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:33"></td>
+<td style="text-align:right">33</td>
+<td>Google Photos (storage + search)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:34"></td>
+<td style="text-align:right">34</td>
+<td>Spotify (music streaming)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:38"></td>
+<td style="text-align:right">38</td>
+<td>Google Maps (routing + ETA)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:39"></td>
+<td style="text-align:right">39</td>
+<td>Food delivery (DoorDash / Uber Eats)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:40"></td>
+<td style="text-align:right">40</td>
+<td>Find my friends / live location sharing</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:44"></td>
+<td style="text-align:right">44</td>
+<td>Flash sale / Black Friday system</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:46"></td>
+<td style="text-align:right">46</td>
+<td>Digital wallet / money transfer</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:49"></td>
+<td style="text-align:right">49</td>
+<td>Stock exchange / order matching engine</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:50"></td>
+<td style="text-align:right">50</td>
+<td>Price tracker / price alerts (CamelCamelCamel)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:51"></td>
+<td style="text-align:right">51</td>
+<td>Coupon / promotion engine</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:52"></td>
+<td style="text-align:right">52</td>
+<td>Auction system (eBay)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:53"></td>
+<td style="text-align:right">53</td>
+<td>Subscription billing (Walmart+ / Netflix billing)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:55"></td>
+<td style="text-align:right">55</td>
+<td>Distributed logging (ELK / Splunk)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:59"></td>
+<td style="text-align:right">59</td>
+<td>Distributed tracing system</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:60"></td>
+<td style="text-align:right">60</td>
+<td>Analytics platform / data warehouse ingestion</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:61"></td>
+<td style="text-align:right">61</td>
+<td>Recommendation system</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:62"></td>
+<td style="text-align:right">62</td>
+<td>A/B testing / experimentation platform</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:63"></td>
+<td style="text-align:right">63</td>
+<td>Online judge (LeetCode)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:64"></td>
+<td style="text-align:right">64</td>
+<td>CI/CD system (GitHub Actions / Looper)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:66"></td>
+<td style="text-align:right">66</td>
+<td>Content moderation pipeline</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:67"></td>
+<td style="text-align:right">67</td>
+<td>Google Docs (collaborative editor)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>P19</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:68"></td>
+<td style="text-align:right">68</td>
+<td>Calendar (Google Calendar)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:69"></td>
+<td style="text-align:right">69</td>
+<td>Jira / issue tracker</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:72"></td>
+<td style="text-align:right">72</td>
+<td>RAG chatbot over enterprise documents</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>P20</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:73"></td>
+<td style="text-align:right">73</td>
+<td>LLM gateway / AI platform</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:74"></td>
+<td style="text-align:right">74</td>
+<td>ChatGPT-like conversational service</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:75"></td>
+<td style="text-align:right">75</td>
+<td>Semantic / vector search service</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:79"></td>
+<td style="text-align:right">79</td>
+<td>Real-time inventory availability across 4,600+ stores + DCs</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:81"></td>
+<td style="text-align:right">81</td>
+<td>Order management system (OMS)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:82"></td>
+<td style="text-align:right">82</td>
+<td>Pricing engine (store/online prices, rollbacks, markdowns)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:83"></td>
+<td style="text-align:right">83</td>
+<td>Product catalog ingestion (marketplace sellers)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:84"></td>
+<td style="text-align:right">84</td>
+<td>E-commerce search &amp; browse</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:85"></td>
+<td style="text-align:right">85</td>
+<td>Checkout at Black Friday scale</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:88"></td>
+<td style="text-align:right">88</td>
+<td>Returns processing</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:89"></td>
+<td style="text-align:right">89</td>
+<td>Store associate app (offline-first)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:91"></td>
+<td style="text-align:right">91</td>
+<td>POS transaction sync from stores to cloud</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:92"></td>
+<td style="text-align:right">92</td>
+<td>Customer 360 / loyalty (Walmart+)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:111"></td>
+<td style="text-align:right">111</td>
+<td>LLM inference serving platform (public API at global scale)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>P21</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:112"></td>
+<td style="text-align:right">112</td>
+<td>Token-based rate limiting &amp; quota system for an AI API</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:113"></td>
+<td style="text-align:right">113</td>
+<td>Batch inference API (async jobs, 24 h SLA, cheaper)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:114"></td>
+<td style="text-align:right">114</td>
+<td>Prompt / context caching service</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:115"></td>
+<td style="text-align:right">115</td>
+<td>Model evaluation platform</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:119"></td>
+<td style="text-align:right">119</td>
+<td>Human feedback / preference data collection platform</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:120"></td>
+<td style="text-align:right">120</td>
+<td>Safety classifier &amp; policy-enforcement pipeline for model traffic</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:123"></td>
+<td style="text-align:right">123</td>
+<td>Conversation storage &amp; retrieval for a chat assistant (history, search, sharing, retention)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:124"></td>
+<td style="text-align:right">124</td>
+<td>Model rollout &amp; A/B system (canary new model versions safely)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:125"></td>
+<td style="text-align:right">125</td>
+<td>Embedding service + vector index at billions of vectors</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:126"></td>
+<td style="text-align:right">126</td>
+<td>Usage metering &amp; billing for an AI API</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:127"></td>
+<td style="text-align:right">127</td>
+<td>Vehicle fleet telemetry ingestion (millions of cars streaming signals)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>P22</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:128"></td>
+<td style="text-align:right">128</td>
+<td>OTA software update system</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>P23</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:129"></td>
+<td style="text-align:right">129</td>
+<td>Supercharger network: availability, queueing &amp; reservations</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:130"></td>
+<td style="text-align:right">130</td>
+<td>Remote vehicle commands (unlock, climate, summon) via mobile app</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:136"></td>
+<td style="text-align:right">136</td>
+<td>Webhook delivery platform (Stripe / GitHub) </td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:139"></td>
+<td style="text-align:right">139</td>
+<td>Authentication / SSO service </td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:140"></td>
+<td style="text-align:right">140</td>
+<td>Code deployment system (push builds to 100K hosts) </td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:142"></td>
+<td style="text-align:right">142</td>
+<td>Dating app (Tinder) </td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:143"></td>
+<td style="text-align:right">143</td>
+<td>Short-video feed (TikTok For You) </td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:144"></td>
+<td style="text-align:right">144</td>
+<td>Multiplayer game backend + matchmaking </td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:145"></td>
+<td style="text-align:right">145</td>
+<td>Live video streaming (Twitch / YouTube Live) </td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:146"></td>
+<td style="text-align:right">146</td>
+<td>Brokerage app (Robinhood) </td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:147"></td>
+<td style="text-align:right">147</td>
+<td>Ad serving / real-time bidding exchange </td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:148"></td>
+<td style="text-align:right">148</td>
+<td>Web / product analytics (Google Analytics / Amplitude) </td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:149"></td>
+<td style="text-align:right">149</td>
+<td>Order / shipment tracking </td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:12"></td>
+<td style="text-align:right">12</td>
+<td>Distributed file system (GFS / HDFS)</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:15"></td>
+<td style="text-align:right">15</td>
+<td>Distributed SQL database (Spanner-like)</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:28"></td>
+<td style="text-align:right">28</td>
+<td>Video conferencing (Zoom)</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:65"></td>
+<td style="text-align:right">65</td>
+<td>Container orchestrator / cluster scheduler (Borg / K8s)</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:70"></td>
+<td style="text-align:right">70</td>
+<td>Code hosting (GitHub)</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:71"></td>
+<td style="text-align:right">71</td>
+<td>Collaborative whiteboard (Miro / Figma)</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:76"></td>
+<td style="text-align:right">76</td>
+<td>ML feature store</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:77"></td>
+<td style="text-align:right">77</td>
+<td>Model training &amp; serving platform</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:78"></td>
+<td style="text-align:right">78</td>
+<td>AI agent orchestration platform (tool-calling runtime focus; see #122 for durable long-running orchestration)</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:86"></td>
+<td style="text-align:right">86</td>
+<td>Last-mile delivery routing &amp; dispatch</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:87"></td>
+<td style="text-align:right">87</td>
+<td>Supply chain replenishment / demand forecasting platform</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:90"></td>
+<td style="text-align:right">90</td>
+<td>Retail media / ads platform (Walmart Connect)</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:93"></td>
+<td style="text-align:right">93</td>
+<td>Make an existing service multi-region active-active</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:94"></td>
+<td style="text-align:right">94</td>
+<td>Migrate a monolith to microservices (strangler fig)</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:95"></td>
+<td style="text-align:right">95</td>
+<td>Migrate on-prem Oracle → cloud distributed DB with zero downtime</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:96"></td>
+<td style="text-align:right">96</td>
+<td>Design an internal developer platform (golden paths)</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:97"></td>
+<td style="text-align:right">97</td>
+<td>Design a multi-tenant SaaS platform</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:98"></td>
+<td style="text-align:right">98</td>
+<td>Cell-based architecture for blast-radius reduction</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:99"></td>
+<td style="text-align:right">99</td>
+<td>Company-wide observability platform</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:100"></td>
+<td style="text-align:right">100</td>
+<td>Enterprise event-streaming backbone</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:101"></td>
+<td style="text-align:right">101</td>
+<td>Disaster recovery strategy for a critical system</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:102"></td>
+<td style="text-align:right">102</td>
+<td>Global identity &amp; access platform (SSO, Zanzibar authZ)</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:103"></td>
+<td style="text-align:right">103</td>
+<td>Data platform / lakehouse for the company</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:104"></td>
+<td style="text-align:right">104</td>
+<td>Global CDN / edge platform</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:105"></td>
+<td style="text-align:right">105</td>
+<td>Enterprise AI platform (RAG + agents + governance)</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:106"></td>
+<td style="text-align:right">106</td>
+<td>Payments platform across countries</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:107"></td>
+<td style="text-align:right">107</td>
+<td>Reduce infra cost by 30% without hurting SLOs</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:108"></td>
+<td style="text-align:right">108</td>
+<td>Design the API strategy for an organization</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:109"></td>
+<td style="text-align:right">109</td>
+<td>Real-time fraud detection platform</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:110"></td>
+<td style="text-align:right">110</td>
+<td>Present &amp; defend a system YOU built (architecture review)</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:116"></td>
+<td style="text-align:right">116</td>
+<td>Distributed training job orchestrator &amp; checkpointing</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:117"></td>
+<td style="text-align:right">117</td>
+<td>GPU cluster scheduler / capacity planner</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:118"></td>
+<td style="text-align:right">118</td>
+<td>Training data pipeline (crawl → filter → dedup → tokenize → shard)</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:121"></td>
+<td style="text-align:right">121</td>
+<td>Code-execution sandbox for AI agents/tools</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:122"></td>
+<td style="text-align:right">122</td>
+<td>Agent orchestration platform (tools, memory, long-running tasks)</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:131"></td>
+<td style="text-align:right">131</td>
+<td>Autopilot data engine (trigger-based clip upload, labeling, training loop)</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:132"></td>
+<td style="text-align:right">132</td>
+<td>Factory manufacturing execution system (MES)</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:133"></td>
+<td style="text-align:right">133</td>
+<td>Virtual power plant (Powerwall fleet responding to grid events)</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:134"></td>
+<td style="text-align:right">134</td>
+<td>Ride-hailing / robotaxi fleet dispatch</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:137"></td>
+<td style="text-align:right">137</td>
+<td>Durable workflow engine (Temporal / Step Functions) </td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:138"></td>
+<td style="text-align:right">138</td>
+<td>Secrets manager / KMS </td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="hp:141"></td>
+<td style="text-align:right">141</td>
+<td>Authoritative DNS / global traffic manager </td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="lld-problems-to-practice-t1-t2-t3--problem-bank">LLD problems to practice (T1, T2, T3) — <a href="../system-design/lld/08-problem-bank.html">problem bank</a></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">✓</th>
+<th style="text-align:right">#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th>Mode for this role</th>
+<th>Breakdown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:1"></td>
+<td style="text-align:right">1</td>
+<td>Parking Lot</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L1</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:2"></td>
+<td style="text-align:right">2</td>
+<td>Elevator System</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L2</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:3"></td>
+<td style="text-align:right">3</td>
+<td>Vending Machine</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L3</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:4"></td>
+<td style="text-align:right">4</td>
+<td>ATM</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L16</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:5"></td>
+<td style="text-align:right">5</td>
+<td>Library Management</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L17</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:6"></td>
+<td style="text-align:right">6</td>
+<td>Tic-Tac-Toe</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L18</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:7"></td>
+<td style="text-align:right">7</td>
+<td>Snake &amp; Ladder</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L19</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:9"></td>
+<td style="text-align:right">9</td>
+<td>Hotel Management / Booking</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L20</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:10"></td>
+<td style="text-align:right">10</td>
+<td>Movie Ticket Booking (BookMyShow)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L4</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:11"></td>
+<td style="text-align:right">11</td>
+<td>Restaurant / Food Ordering</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L21</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:12"></td>
+<td style="text-align:right">12</td>
+<td>Splitwise (expense sharing)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L5</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:13"></td>
+<td style="text-align:right">13</td>
+<td>Car Rental</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L22</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:14"></td>
+<td style="text-align:right">14</td>
+<td>Online Shopping Cart / E-commerce</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L23</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:26"></td>
+<td style="text-align:right">26</td>
+<td>Coffee Machine</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L24</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:31"></td>
+<td style="text-align:right">31</td>
+<td>LRU Cache (and generic cache with pluggable eviction)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L6</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:32"></td>
+<td style="text-align:right">32</td>
+<td>Rate Limiter (pluggable algorithms)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L7</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:33"></td>
+<td style="text-align:right">33</td>
+<td>Logger / Logging framework</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L8</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:38"></td>
+<td style="text-align:right">38</td>
+<td>Notification Service (multi-channel)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L27</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:39"></td>
+<td style="text-align:right">39</td>
+<td>URL Shortener (LLD)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L28</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:60"></td>
+<td style="text-align:right">60</td>
+<td>Leaderboard</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L29</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:63"></td>
+<td style="text-align:right">63</td>
+<td>Shopping Cart with pricing &amp; tax (pricing-engine focus of #14)</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L30</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:74"></td>
+<td style="text-align:right">74</td>
+<td>Print odd/even with two threads; FizzBuzz multithreaded</td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L31</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:104"></td>
+<td style="text-align:right">104</td>
+<td>Music Player / Playlist (Spotify LLD) </td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L25</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:105"></td>
+<td style="text-align:right">105</td>
+<td>Grid games: Snake / Minesweeper / Connect Four / 2048 </td>
+<td style="text-align:center">T1</td>
+<td>Deep (45-min timed)</td>
+<td>L26</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:8"></td>
+<td style="text-align:right">8</td>
+<td>Chess</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:15"></td>
+<td style="text-align:right">15</td>
+<td>Cab Booking (Uber LLD)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:16"></td>
+<td style="text-align:right">16</td>
+<td>Food Delivery (Swiggy/Zomato LLD)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:17"></td>
+<td style="text-align:right">17</td>
+<td>Meeting Room Scheduler / Calendar</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>L14</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:18"></td>
+<td style="text-align:right">18</td>
+<td>Airline Reservation</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:19"></td>
+<td style="text-align:right">19</td>
+<td>Stack Overflow</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:20"></td>
+<td style="text-align:right">20</td>
+<td>Social Network / Facebook LLD</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:21"></td>
+<td style="text-align:right">21</td>
+<td>LinkedIn LLD</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:22"></td>
+<td style="text-align:right">22</td>
+<td>Online Auction</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:23"></td>
+<td style="text-align:right">23</td>
+<td>Cricket / Sports Scoreboard (Cricbuzz)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:24"></td>
+<td style="text-align:right">24</td>
+<td>Card Game (UNO / Blackjack / Poker)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:25"></td>
+<td style="text-align:right">25</td>
+<td>Traffic Signal Controller</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:27"></td>
+<td style="text-align:right">27</td>
+<td>Hospital / Clinic Appointment</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:28"></td>
+<td style="text-align:right">28</td>
+<td>Learning Management (Coursera)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:29"></td>
+<td style="text-align:right">29</td>
+<td>Job Portal</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:30"></td>
+<td style="text-align:right">30</td>
+<td>Payroll / HR System</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:34"></td>
+<td style="text-align:right">34</td>
+<td>Pub-Sub / Message Queue (in-memory Kafka)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>L9</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:35"></td>
+<td style="text-align:right">35</td>
+<td>Task Scheduler / Job Scheduler</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>L10</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:36"></td>
+<td style="text-align:right">36</td>
+<td>Key-Value Store with TTL + transactions</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>L11</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:37"></td>
+<td style="text-align:right">37</td>
+<td>In-memory File System (mkdir, ls, add content)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:40"></td>
+<td style="text-align:right">40</td>
+<td>Distributed-ish ID Generator (Snowflake LLD)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:41"></td>
+<td style="text-align:right">41</td>
+<td>Thread Pool (implement your own)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:42"></td>
+<td style="text-align:right">42</td>
+<td>Connection Pool</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:45"></td>
+<td style="text-align:right">45</td>
+<td>Event Bus</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:50"></td>
+<td style="text-align:right">50</td>
+<td>Text Editor with undo/redo</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:51"></td>
+<td style="text-align:right">51</td>
+<td>JSON parser / Expression evaluator</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:53"></td>
+<td style="text-align:right">53</td>
+<td>Distributed Cache Client (consistent hashing)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:54"></td>
+<td style="text-align:right">54</td>
+<td>Load Balancer (LLD)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:56"></td>
+<td style="text-align:right">56</td>
+<td>Web Crawler (multithreaded LLD)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:57"></td>
+<td style="text-align:right">57</td>
+<td>Inventory Management System</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:58"></td>
+<td style="text-align:right">58</td>
+<td>Payment Gateway / Wallet</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:59"></td>
+<td style="text-align:right">59</td>
+<td>Stock Exchange Order Book (matching engine)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>L12</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:61"></td>
+<td style="text-align:right">61</td>
+<td>Coupon / Promotion Engine</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>L13</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:62"></td>
+<td style="text-align:right">62</td>
+<td>Grocery Pickup Slot Booking</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:64"></td>
+<td style="text-align:right">64</td>
+<td>Order Lifecycle / OMS (LLD)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:65"></td>
+<td style="text-align:right">65</td>
+<td>Returns Processing</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:66"></td>
+<td style="text-align:right">66</td>
+<td>Store Inventory Reservation (BOPIS)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:67"></td>
+<td style="text-align:right">67</td>
+<td>Price Engine (rollbacks, clearance, member price)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:69"></td>
+<td style="text-align:right">69</td>
+<td>Delivery Driver Assignment</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:70"></td>
+<td style="text-align:right">70</td>
+<td>Self-checkout / POS</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:71"></td>
+<td style="text-align:right">71</td>
+<td>Bounded blocking queue</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:72"></td>
+<td style="text-align:right">72</td>
+<td>Thread-safe LRU cache</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:73"></td>
+<td style="text-align:right">73</td>
+<td>Read-write lock implementation</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:75"></td>
+<td style="text-align:right">75</td>
+<td>Dining philosophers</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:76"></td>
+<td style="text-align:right">76</td>
+<td>Delayed task executor (<code>schedule(task, delay)</code>)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:77"></td>
+<td style="text-align:right">77</td>
+<td>Concurrent seat booking without double booking</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:78"></td>
+<td style="text-align:right">78</td>
+<td>Producer–consumer log writer with batching</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:79"></td>
+<td style="text-align:right">79</td>
+<td>Rate limiter shared by many threads</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:80"></td>
+<td style="text-align:right">80</td>
+<td>Parallel web crawler with depth limit (concurrency/termination focus of #56)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:81"></td>
+<td style="text-align:right">81</td>
+<td>LLM client SDK (retries, backoff, rate-limit handling, streaming, timeouts)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:82"></td>
+<td style="text-align:right">82</td>
+<td>Tool registry &amp; agent executor</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:83"></td>
+<td style="text-align:right">83</td>
+<td>Conversation memory manager with token budget</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:84"></td>
+<td style="text-align:right">84</td>
+<td>Prompt template engine (variables, partials, versioning)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:85"></td>
+<td style="text-align:right">85</td>
+<td>Evaluation harness (run test cases against model versions, score, report)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:86"></td>
+<td style="text-align:right">86</td>
+<td>Streaming response parser (SSE events → typed deltas, tool-call assembly)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:87"></td>
+<td style="text-align:right">87</td>
+<td>Token-bucket rate limiter by tokens/min and requests/min</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:88"></td>
+<td style="text-align:right">88</td>
+<td>Request batcher (collect requests up to N or T ms, dispatch together)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:89"></td>
+<td style="text-align:right">89</td>
+<td>Embedding cache with TTL &amp; dedup</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:90"></td>
+<td style="text-align:right">90</td>
+<td>EV charging session manager (plug-in → authorize → charge → stop → bill)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:91"></td>
+<td style="text-align:right">91</td>
+<td>Supercharger stall queue manager</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:92"></td>
+<td style="text-align:right">92</td>
+<td>OTA update manager on the device</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:93"></td>
+<td style="text-align:right">93</td>
+<td>Vehicle remote-command service</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:94"></td>
+<td style="text-align:right">94</td>
+<td>Sensor data buffer (ring buffer with drop policies, batch upload)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:95"></td>
+<td style="text-align:right">95</td>
+<td>Smart home / device hub</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:96"></td>
+<td style="text-align:right">96</td>
+<td>Design the API + SDK for payments and refunds</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:97"></td>
+<td style="text-align:right">97</td>
+<td>Design a webhook delivery library/service</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:98"></td>
+<td style="text-align:right">98</td>
+<td>Design a pagination library (cursor encoding, stable sort)</td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:101"></td>
+<td style="text-align:right">101</td>
+<td>Amazon Locker / Package Pickup </td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:102"></td>
+<td style="text-align:right">102</td>
+<td>Chat / Messaging App (WhatsApp / Slack LLD) </td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:103"></td>
+<td style="text-align:right">103</td>
+<td>Issue Tracker / Kanban (Jira / Trello) </td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:106"></td>
+<td style="text-align:right">106</td>
+<td>Customer Support Ticketing / Call-Center Routing </td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:107"></td>
+<td style="text-align:right">107</td>
+<td>Unix <code>find</code> / File Search API </td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:108"></td>
+<td style="text-align:right">108</td>
+<td>Spreadsheet (Excel) with formulas </td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:109"></td>
+<td style="text-align:right">109</td>
+<td>In-memory relational DB (tables, indexes, select/where) </td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:110"></td>
+<td style="text-align:right">110</td>
+<td>Membership / Subscription Billing (Walmart+) </td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:111"></td>
+<td style="text-align:right">111</td>
+<td>Product Catalog with variants &amp; attributes </td>
+<td style="text-align:center">T2</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:43"></td>
+<td style="text-align:right">43</td>
+<td>Circuit Breaker library</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>L15</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:44"></td>
+<td style="text-align:right">44</td>
+<td>Retry library with backoff</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:46"></td>
+<td style="text-align:right">46</td>
+<td>Dependency Injection container (mini Spring)</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:47"></td>
+<td style="text-align:right">47</td>
+<td>Feature Flag library (server-side rules engine; #99 is the client SDK)</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:48"></td>
+<td style="text-align:right">48</td>
+<td>Metrics library (counters, timers, histograms)</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:49"></td>
+<td style="text-align:right">49</td>
+<td>Rules / Workflow Engine</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:52"></td>
+<td style="text-align:right">52</td>
+<td>Version Control (mini Git)</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:55"></td>
+<td style="text-align:right">55</td>
+<td>API Gateway / Middleware pipeline</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:68"></td>
+<td style="text-align:right">68</td>
+<td>Warehouse Picking / Bin Allocation</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:99"></td>
+<td style="text-align:right">99</td>
+<td>Design a feature-flag SDK</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:100"></td>
+<td style="text-align:right">100</td>
+<td>Design a plugin system for an application</td>
+<td style="text-align:center">T3</td>
+<td>Deep (45-min timed)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="behavioral-question-bank-for-this-level">Behavioral question bank for this level</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> How did you shape a multi-year technical strategy? How did you measure success?</li>
+<li class="task"><input type="checkbox" class="chk"> Tell me about a build-vs-buy decision and how you evaluated it.</li>
+<li class="task"><input type="checkbox" class="chk"> Describe an org-wide standard you introduced. How did you drive adoption?</li>
+<li class="task"><input type="checkbox" class="chk"> How do you align architecture with business priorities and team structure (Conway's law)?</li>
+<li class="task"><input type="checkbox" class="chk"> Tell me about a time you reversed one of your own architectural decisions.</li>
+<li class="task"><input type="checkbox" class="chk"> How do you manage risk in large migrations?</li>
+<li class="task"><input type="checkbox" class="chk"> How do you communicate complex trade-offs to executives?</li>
+</ul>
+<h2 id="architecture-deep-dive--present-your-system">Architecture deep-dive / “present your system”</h2>
+<p>Prepare a 15–20 min presentation of a system you designed/led:</p>
+<ol>
+<li>Business context &amp; goals (why it mattered, metrics)</li>
+<li>Requirements &amp; constraints (scale numbers, SLOs, team, timeline)</li>
+<li>Architecture diagram (C4 container level) + data flows</li>
+<li>Key decisions &amp; alternatives considered (ADRs), with trade-offs</li>
+<li>Hard problems: scaling, consistency, failures/incidents, migrations</li>
+<li>Results (numbers) and what you'd change now</li>
+<li>Your role vs the team's; how you influenced and mentored</li>
+</ol>
+<p>Expect deep probing on any box: &quot;why not X?&quot;, &quot;what happens when Y fails?&quot;, &quot;how did you measure Z?&quot;.</p>
+<h2 id="what-each-level-must-demonstrate-hld-rubric">What each level must demonstrate (HLD rubric)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>SSE</th>
+<th>Lead / Staff</th>
+<th>Architect / Principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirements</td>
+<td>Asks the right clarifying questions</td>
+<td><strong>Shapes</strong> ambiguous problems; prioritizes; identifies hidden NFRs</td>
+<td>Links to business goals, constraints, org realities, existing landscape</td>
+</tr>
+<tr>
+<td>Estimation</td>
+<td>Correct and used for decisions</td>
+<td>Quick, and drives capacity/cost reasoning</td>
+<td>Includes cost/TCO and growth over years</td>
+</tr>
+<tr>
+<td>Design</td>
+<td>Complete working design; correct components</td>
+<td>Multiple alternatives with explicit trade-offs; evolution plan</td>
+<td>Platform-level thinking; reuse; standards; build vs buy</td>
+</tr>
+<tr>
+<td>Depth</td>
+<td>1–2 solid deep dives</td>
+<td>3+ deep dives incl. failure modes and consistency</td>
+<td>Can go deep anywhere when probed, <strong>and</strong> stay strategic</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>Mentions replication, failover</td>
+<td>SLOs, DR, multi-region, degradation strategies</td>
+<td>Resilience strategy, blast radius, operational maturity</td>
+</tr>
+<tr>
+<td>Operations</td>
+<td>Mentions monitoring</td>
+<td>Observability, deploy strategy, on-call impact, migration</td>
+<td>Org-wide operability, governance, risk management</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>Clear and structured</td>
+<td>Leads the discussion; adapts to interviewer</td>
+<td>Executive-level clarity; handles pushback; influences</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>One system</td>
+<td>Multiple interacting systems/teams</td>
+<td>Ecosystem, multi-year roadmap</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+<nav class="pn"><a href="principal.html">← Principal Engineer</a><a href="../senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#recommended-time-split">Recommended time split</a></li><li class="l2"><a href="#readiness-checklist-cumulative">Readiness checklist (cumulative)</a></li><li class="l2"><a href="#hld-depth-expected-at-this-level">HLD depth expected at this level</a></li><li class="l3"><a href="#lead-it-design-critique-govern-43">Lead it (design, critique, govern) (43)</a></li><li class="l3"><a href="#discuss-in-depth--apply-fluently-4">Discuss in depth / apply fluently (4)</a></li><li class="l3"><a href="#part-focus-primary-4">Part focus: primary (4)</a></li><li class="l3"><a href="#part-focus-strong-4">Part focus: strong (4)</a></li><li class="l3"><a href="#part-focus-awareness-1">Part focus: awareness (1)</a></li><li class="l2"><a href="#lld-depth-expected-at-this-level">LLD depth expected at this level</a></li><li class="l3"><a href="#lead-it-design-critique-govern-33">Lead it (design, critique, govern) (33)</a></li><li class="l3"><a href="#discuss-in-depth--apply-fluently-7">Discuss in depth / apply fluently (7)</a></li><li class="l3"><a href="#part-focus-primary-4-2">Part focus: primary (4)</a></li><li class="l3"><a href="#part-focus-strong-2">Part focus: strong (2)</a></li><li class="l3"><a href="#part-focus-awareness-2">Part focus: awareness (2)</a></li><li class="l2"><a href="#dsa-topics-to-master">DSA topics to master</a></li><li class="l2"><a href="#algorithms-inside-real-systems-part-n">Algorithms inside real systems (Part N)</a></li><li class="l2"><a href="#hld-problems-to-practice-t1-t2-t3--problem-bank">HLD problems to practice (T1, T2, T3) — problem bank</a></li><li class="l2"><a href="#lld-problems-to-practice-t1-t2-t3--problem-bank">LLD problems to practice (T1, T2, T3) — problem bank</a></li><li class="l2"><a href="#behavioral-question-bank-for-this-level">Behavioral question bank for this level</a></li><li class="l2"><a href="#architecture-deep-dive--present-your-system">Architecture deep-dive / “present your system”</a></li><li class="l2"><a href="#what-each-level-must-demonstrate-hld-rubric">What each level must demonstrate (HLD rubric)</a></li></ul></aside>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/items.js"></script>
+<script src="../assets/pages.js"></script>
+<script src="../assets/app.js"></script>
+</body></html>

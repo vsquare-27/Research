@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Master Topic Map — every topic &amp; subtopic heading in one tree · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for Master Topic Map — every topic &amp; subtopic heading in one tree.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="handbook/00-topic-map.html" data-root="../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="00-topic-map.html" data-page="handbook/00-topic-map.html" class="active">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../index.html">Home</a> › Handbook</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><div class="refnote">📚 <b>Reference copy.</b> Study and tick progress on the main pages — <a href="../data-structures/index.html">Data Structures</a> · <a href="../algorithms/01-foundations.html">Algorithms</a> · <a href="../system-design/hld/01-framework-estimation-foundations.html">HLD</a> · <a href="../system-design/lld/01-oop-solid-uml.html">LLD</a> · <a href="../plan/index.html">6-Month Plan</a>. Ticks on this page are not counted in your totals.</div>
+<h1 id="master-topic-map--every-topic--subtopic-heading-in-one-tree">Master Topic Map — every topic &amp; subtopic heading in one tree</h1>
+<p>Tick a topic when you can <strong>explain it, implement it, and solve its problems unseen</strong>. Click through for the full subtopic checklist.</p>
+<p><a href="index.html">Handbook home</a> · <a href="99-coverage.html">Coverage proof</a></p>
+<h2 id="start-here">Start here</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="00-start/01-roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers</a></strong>
+<ul>
+<li>Master index &amp; roadmap: <code>README.md</code> (full)</li>
+<li>DSA roadmap: <code>dsa/README.md</code> (full)</li>
+<li>System design roadmap: <code>sd/README.md</code> (full)</li>
+<li>DSA progress tracker: <code>dsa/06-progress-tracker.md</code> (full)</li>
+<li>HLD progress tracker: <code>sd/hld/05-progress-tracker.md</code> (full)</li>
+<li>LLD progress tracker: <code>sd/lld/05-progress-tracker.md</code> (full)</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="00-start/02-study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)</a></strong>
+<ul>
+<li>DSA step-by-step plan (full): <code>dsa/02-step-by-step-plan.md</code> (full)</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="00-start/03-syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists</a></strong>
+<ul>
+<li>DSA: Topic Count Summary, v2 Review — What Was Added, v3 Audit — Final gap closure</li>
+<li>HLD: Concept Count Summary</li>
+<li>LLD: Topic Summary by Role</li>
+</ul>
+</li>
+</ul>
+<h2 id="data-structures--algorithms">Data Structures &amp; Algorithms</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="01-dsa/01-foundations.html">Foundations: Complexity, Java, Math, Recursion</a></strong> — 4 topics · 42 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/01-foundations.html#a1-complexity-analysis">A1. Complexity Analysis</a> 🔴 <sub>14</sub>
+<sub>Big-O, Big-Ω, Big-Θ; best / average / worst case; state… · Time vs space complexity; auxiliary vs total/output… · Correctness proofs · Space cost of recursion (call stack depth) · Amortized analysis (dynamic array resize, union-find,… · Recursion complexity · Randomized bounds · Approximation/sketch parameter domains · Pseudo-polynomial time (why knapsack O(n·W) is not… · Lower bounds · P vs NP, NP-complete / NP-hard examples (TSP, SAT,… · Practical performance · Log-factor intuition · Constraint → expected complexity (see…</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/01-foundations.html#a2-language-mastery-java">A2. Language Mastery (Java)</a> 🔴 <sub>17</sub>
+<sub>ArrayList, LinkedList, ArrayDeque, HashMap, HashSet,… · LinkedHashMap (insertion / access order → 5-line LRU via… · EnumMap, BitSet, Collections utilities, List.of /… · Arrays.sort (dual-pivot quicksort for primitives,… · Comparator contract · Comparable vs Comparator; Iterator &amp; fail-fast… · Java text contract · Charset boundaries · StringBuilder, char[], String immutability/interning;… · Integer overflow · TreeMap APIs · equals / hashCode for custom keys; immutable keys;… · Java record (16+) for composite keys / tuples — auto… · Testing your own code · Concurrent collections · Runtime contract · Floating point</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/01-foundations.html#a3-math-basics">A3. Math Basics</a> 🔴 <sub>7</sub>
+<sub>Modular arithmetic · GCD / LCM (Euclid), fast exponentiation (binary… · Primes · Combinatorics · Sum formulas · Number systems · Floor/ceil division &amp; overflow-safe arithmetic 🟡</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/01-foundations.html#a4-recursion-basics">A4. Recursion Basics</a> 🔴 <sub>3</sub>
+<sub>Base case + recursive case; call stack visualization · Head vs tail recursion; recursion → iteration (explicit… · Classic recursion</sub></li>
+<li>Extra practice sets (classic 24-week list): Week 1: Language + Complexity, Week 2: Recursion basics + warm-up</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="01-dsa/02-arrays-hashing-two-pointers-window.html">Arrays, Hashing, Prefix Sum, Two Pointers, Sliding Window</a></strong> — 5 topics · 57 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/02-arrays-hashing-two-pointers-window.html#b1-arrays">B1. Arrays</a> 🔴 <sub>14</sub>
+<sub>Static vs dynamic arrays (growth factor, amortized… · Direct-address tables, bitmap / BitSet and packed bit… · Subarray vs subsequence vs subset (count · Traversal, in-place modification, rotation (reversal… · Kadane's algorithm (max subarray), max product subarray · Dutch National Flag (3-way partition) · Matrix · Cyclic sort / index-as-hash (missing/duplicate numbers… · Boyer–Moore majority vote (n/2 and n/3) · Next permutation / previous permutation · Memory layout &amp; cost model · Dynamic-array contract · Circular-array indexing · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/02-arrays-hashing-two-pointers-window.html#b2-hashing">B2. Hashing</a> 🔴 <sub>15</sub>
+<sub>HashMap / HashSet internals · Collision resolution 🟡 · Open-addressing contract · Good hash functions; polynomial / rolling hash; hash… · Frequency counting, grouping by canonical key,… · Hashing composite keys (tuples, sorted strings, counts… · Hashing structures (tree serialization → duplicate… · Perfect hashing / minimal perfect hashing (concept) 🟢 · Java HashMap internals · Key-safety pitfalls · Map/set family selection · Set algebra &amp; counters (multisets) · Universal / seeded hashing (concept) 🟡 · Load-factor and layout trade-offs (concept) 🟢 · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/02-arrays-hashing-two-pointers-window.html#b3-prefix-sum--difference-array">B3. Prefix Sum &amp; Difference Array</a> 🔴 <sub>7</sub>
+<sub>1D prefix sums, 2D prefix sums · Prefix sum + HashMap (count subarrays with sum K /… · Difference array (range updates in O(1)), 2D difference… · Prefix XOR, prefix product, prefix count of parity (LC… · Sorted prefix sums for Σ|aᵢ − x| queries; the median… · Left/right best decomposition · Prefix balance + first-occurrence map for &quot;longest…</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/02-arrays-hashing-two-pointers-window.html#b4-two-pointers">B4. Two Pointers</a> 🔴 <sub>9</sub>
+<sub>Opposite ends (sorted array pair/triplet/quad sum) · Same direction / fast-slow (remove duplicates, move zeroes) · Partitioning (Dutch flag, quicksort partition) · Merging two sorted sequences · Two pointers on two different arrays/strings (backspace… · Count pairs in a range after sorting · Greedy pairing with opposite pointers (heaviest with… · Correctness argument for opposite-end pointers · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/02-arrays-hashing-two-pointers-window.html#b5-sliding-window">B5. Sliding Window</a> 🔴 <sub>13</sub>
+<sub>Fixed-size window · Variable-size window (expand right, shrink left while… · Monotonic-validity boundary · Window with frequency map / counts array · &quot;At most K&quot; trick → exactly K = atMost(K) − atMost(K−1) · Product window (LC <a class="lcref d2" data-lc="713" href="https://leetcode.com/problems/subarray-product-less-than-k/" target="_blank" rel="noopener" title="Subarray Product Less Than K · Medium">713</a>) · Window + monotonic deque (max/min in window) · Window + ordered multiset (sliding median,… · Complement window · Sort first, then window over values (budget of… · &quot;At least K&quot; counting · At most K distinct characters — LC <a class="lcref d2" data-lc="340" href="https://leetcode.com/problems/longest-substring-with-at-most-k-distinct-characters/" target="_blank" rel="noopener" title="Longest Substring with At Most K Distinct Characters · Medium · Premium">340</a>(P), <a class="lcref d2" data-lc="159" href="https://leetcode.com/problems/longest-substring-with-at-most-two-distinct-characters/" target="_blank" rel="noopener" title="Longest Substring with At Most Two Distinct Characters · Medium · Premium">159</a>(P);… · Gap-closure problems </sub></li>
+<li>Java templates: 3. Sliding Window (variable size), 4. Prefix Sum + HashMap (count subarrays with sum k)</li>
+<li>Extra practice sets (classic 24-week list): Week 3: Arrays, Hashing, Prefix Sum, Week 4: Two Pointers &amp; Sliding Window</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="01-dsa/03-strings-linked-list-stack-queue.html">Strings, Parsing, Linked List, Stack, Monotonic Stack, Queue/Deque</a></strong> — 6 topics · 63 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/03-strings-linked-list-stack-queue.html#b6-strings">B6. Strings</a> 🔴 <sub>14</sub>
+<sub>Define the text unit before coding · Unicode contracts · Java APIs · Lexicographic order is not linguistic collation; specify… · Palindromes (expand around center), anagrams (count… · String building (StringBuilder), parsing, tokenizing;… · String ↔ integer conversion, big number arithmetic… · Encode/decode, run-length encoding, compression · Rotation checks (s+s contains t), minimal rotation 🟢… · Text justification / formatting simulation · Java String internals · Character-count representations · Specialized string structures map · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/03-strings-linked-list-stack-queue.html#b7-parsing--expression-evaluation---googlemicrosoft-love-these">B7. Parsing &amp; Expression Evaluation   (Google/Microsoft love these)</a> 🟡 <sub>7</sub>
+<sub>Tokenizing, recursive-descent parsing, grammar thinking · Shunting-yard algorithm (infix → postfix), operator… · Finite-state machines / automata for validation · Nested structures with stack or recursion · Pratt / precedence-climbing parser · Parser contract follow-ups · Build an AST / expression tree, then evaluate or…</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/03-strings-linked-list-stack-queue.html#b8-linked-list">B8. Linked List</a> 🔴 <sub>16</sub>
+<sub>Singly / doubly / circular; dummy (sentinel) head technique · Core contract and costs · Maintain head/tail, size and bidirectional-link… · Implement your own list (LC <a class="lcref d2" data-lc="707" href="https://leetcode.com/problems/design-linked-list/" target="_blank" rel="noopener" title="Design Linked List · Medium">707</a>) · Reverse (whole, between m..n, k-group, pairs) · Fast &amp; slow pointers · Merge (two lists, k lists), sort list (merge sort),… · Intersection, palindrome check, reorder, deep copy with… · Multilevel / flatten (LC <a class="lcref d2" data-lc="430" href="https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/" target="_blank" rel="noopener" title="Flatten a Multilevel Doubly Linked List · Medium">430</a>), add numbers forward… · Variants (concept) 🟢 · Linked list vs array in practice · Iterator semantics · Removal patterns · Circular &amp; sorted variants · Self-organizing lists (move-to-front, transpose) and… · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/03-strings-linked-list-stack-queue.html#b9-stack">B9. Stack</a> 🔴 <sub>12</sub>
+<sub>LIFO contract · Implementation (array, linked list), ArrayDeque as… · Balanced parentheses, expression evaluation… · Min stack, max stack (LC <a class="lcref d3" data-lc="716" href="https://leetcode.com/problems/max-stack/" target="_blank" rel="noopener" title="Max Stack · Hard · Premium">716</a> P), max frequency stack · Decode / nested structure parsing, simplify path · Stack with two queues / queue with two stacks · Celebrity problem (LC <a class="lcref d2" data-lc="277" href="https://leetcode.com/problems/find-the-celebrity/" target="_blank" rel="noopener" title="Find the Celebrity · Medium · Premium">277</a> P) · Recursion ↔ explicit stack · Two stacks in one array (grow from both ends) and k… · Undo / redo and back / forward with two stacks;… · Stack-as-canceller patterns · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/03-strings-linked-list-stack-queue.html#b10-monotonic-stack">B10. Monotonic Stack</a> 🔴 <sub>9</sub>
+<sub>Next greater / smaller element (left &amp; right), circular… · Stock span, daily temperatures · Largest rectangle in histogram, maximal rectangle · Contribution technique (sum of subarray minimums/ranges) · Remove K digits / smallest subsequence (lexicographic… · Strictness &amp; duplicates · Previous-less / next-less arrays in one pass; amortized… · Monotonic stacks for trees · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/03-strings-linked-list-stack-queue.html#b11-queue--deque">B11. Queue &amp; Deque</a> 🔴 <sub>10</sub>
+<sub>FIFO queue contract · Queue via array / linked list / two stacks; circular… · Ring-buffer contract · Deque; monotonic deque (sliding window max) · Priority queue (see E6) · Java queue API contract · Queue-family map · Monotonic-deque variants · Queue simulation · Gap-closure problems </sub></li>
+<li>Java templates: 5. Monotonic Stack (next greater element to the right), 6. Monotonic Deque (sliding window maximum), 7. Linked List — reverse</li>
+<li>Senior coding questions: dsa07:Q16</li>
+<li>Extra practice sets (classic 24-week list): Week 5: Linked List + Strings, Week 6: Stack, Monotonic Stack, Queue/Deque</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="01-dsa/04-binary-search-sorting-intervals.html">Binary Search, Sorting, Intervals &amp; Sweep Line</a></strong> — 3 topics · 44 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/04-binary-search-sorting-intervals.html#c1-binary-search">C1. Binary Search</a> 🔴 <sub>18</sub>
+<sub>Classic search; lower bound / upper bound (first/last… · Boundary discipline · First-true / last-true search requires a proved monotone… · Integer versus real-valued search · Search in rotated sorted array; find minimum; peak element · Search in 2D matrix (flattened &amp; staircase) · Search in unknown-size / infinite array — exponential… · Binary search on answer (&quot;minimize the maximum&quot;,… · Binary search on real numbers (precision), Newton's… · K-th smallest via binary search on value (matrix, pair… · Median of two sorted arrays (partition binary search) · Other search algorithms (concept) · Interactive binary search (guess APIs) — LC <a class="lcref d1" data-lc="278" href="https://leetcode.com/problems/first-bad-version/" target="_blank" rel="noopener" title="First Bad Version · Easy">278</a>, <a class="lcref d1" data-lc="374" href="https://leetcode.com/problems/guess-number-higher-or-lower/" target="_blank" rel="noopener" title="Guess Number Higher or Lower · Easy">374</a> · Maximize-the-minimum (the dual of minimize-the-maximum)… · Binary search on an index property rather than a target… · Java library contract · Parametric search on a ratio/average · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/04-binary-search-sorting-intervals.html#c2-sorting">C2. Sorting</a> 🔴 <sub>16</sub>
+<sub>Bubble / Selection / Insertion (understand only); Shell… · Merge Sort (and inversion counting) — must implement · Quick Sort (Lomuto/Hoare, randomized pivot, 3-way… · Median of medians (worst-case O(n) selection) 🟢 · Heap Sort · Counting sort, Radix sort, Bucket sort; cycle sort · TimSort &amp; dual-pivot quicksort (what Java actually uses) 🟡 · External merge sort · External-memory model · Cache-aware sorting · Stability, in-place, adaptivity, comparison lower bound… · Custom comparators (largest number, sort by multiple… · Special sorts · Minimum swaps to sort = Σ(cycle length − 1) over… · Nearly sorted (k-sorted) input · Java pragmatics</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/04-binary-search-sorting-intervals.html#c3-intervals--sweep-line">C3. Intervals &amp; Sweep Line</a> 🔴 <sub>11</sub>
+<sub>Merge / insert / intersect intervals · Interval contract first · Sweep-line tie ordering at the same coordinate… · Non-overlapping (greedy by end time), min arrows · Meeting rooms (sort + heap, or sweep line with +1/−1 events) · Employee free time, calendar booking · Sweep line with events (population, flowers in bloom) · Skyline / rectangle union (sweep + heap / segment tree) · Interval covering · Interval partitioning · Remove covered intervals (sort start asc, end desc) —…</sub></li>
+<li>Named algorithms (catalog): 3.1 Searching, 3.2 Sorting &amp; Selection</li>
+<li>Java templates: 1. Binary Search — lower bound (first index with `a[i] &gt;= ta, 2. Binary Search on Answer, 24. Merge Sort (+ hook for inversion counting), 25. Quick Sort &amp; Quickselect (randomized Lomuto)</li>
+<li>Senior coding questions: dsa07:Q9</li>
+<li>Extra practice sets (classic 24-week list): Week 7: Binary Search, Week 8: Sorting + Intervals</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="01-dsa/05-recursion-backtracking-paradigms.html">Recursion, Backtracking &amp; Algorithmic Paradigms</a></strong> — 6 topics · 44 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/05-recursion-backtracking-paradigms.html#d1-backtracking">D1. Backtracking</a> 🔴 <sub>12</sub>
+<sub>Choose → explore → unchoose template · Subsets (with / without duplicates) · Permutations (with / without duplicates) · Combinations, combination sum variants · Partitioning (palindrome partitioning, IP addresses) · Grid search (word search), constraint satisfaction… · Classic CSPs · Exact cover / Algorithm X with dancing links;… · Pruning techniques; sorting to skip duplicates; bitmask… · Enumeration cost · Constraint propagation &amp; ordering · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/05-recursion-backtracking-paradigms.html#d2-divide--conquer">D2. Divide &amp; Conquer</a> 🟡 <sub>2</sub>
+<sub>Merge sort, quick sort, binary search as D&amp;C · Closest pair of points, Karatsuba / Strassen (concept)</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/05-recursion-backtracking-paradigms.html#d3-meet-in-the-middle">D3. Meet in the Middle</a> 🟢 <sub>1</sub>
+<sub>Split into halves (n ≤ 40), enumerate each half, combine…</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/05-recursion-backtracking-paradigms.html#d4-algorithmic-techniques-toolbox---cross-cutting-tricks-seen-in-hard-problems">D4. Algorithmic Techniques Toolbox   (cross-cutting tricks seen in hard problems)</a> 🟡 <sub>10</sub>
+<sub>Coordinate compression (map large values → 0..k) — LC… · Offline queries (sort queries + process incrementally) —… · Contribution technique (count each element's… · Reverse thinking (process backwards · Fix one dimension, optimize the other — LC <a class="lcref d2" data-lc="15" href="https://leetcode.com/problems/3sum/" target="_blank" rel="noopener" title="3Sum · Medium">15</a>, <a class="lcref d3" data-lc="1074" href="https://leetcode.com/problems/number-of-submatrices-that-sum-to-target/" target="_blank" rel="noopener" title="Number of Submatrices That Sum to Target · Hard">1074</a>, <a class="lcref d3" data-lc="85" href="https://leetcode.com/problems/maximal-rectangle/" target="_blank" rel="noopener" title="Maximal Rectangle · Hard">85</a> · Invariants &amp; symmetry; sentinel values · Randomization (random pivot, random hashing seeds) — see J · Sqrt decomposition / Mo's algorithm (concept,… · Cycle detection in simulations · Re-key a pair condition to a per-index key, then…</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/05-recursion-backtracking-paradigms.html#d5-handling-intractable-np-hard-problems---expected-discussion-at-leadarchitect-level">D5. Handling Intractable (NP-hard) Problems   (expected discussion at Lead/Architect level)</a> 🟡 <sub>9</sub>
+<sub>Recognize NP-hard shapes · Exact for small n · Pseudo-polynomial DP when numeric values are small… · Approximation contracts · Examples · Heuristics / local search · Solvers · Online algorithms · Canonical online analyses</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/05-recursion-backtracking-paradigms.html#d6-parallel--concurrent-algorithms">D6. Parallel &amp; Concurrent Algorithms</a> 🟡 <sub>11</sub>
+<sub>Amdahl's law vs Gustafson's law; work, span/critical… · Parallel prefix sum (scan), parallel merge sort,… · Fork/Join &amp; work stealing (Java ForkJoinPool, parallel… · MapReduce model (map → shuffle → reduce); embarrassingly… · Correctness · Progress hierarchy · Lock-free hazards · Reclamation · Atomic counters · GPU / SIMD data parallelism (concept); divergence,… · Distributed sorting</sub></li>
+<li>Java templates: 8. Backtracking</li>
+<li>Extra practice sets (classic 24-week list): Week 9: Core backtracking, Week 10: Advanced backtracking + D&amp;C</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="01-dsa/06-trees-heaps-tries.html">Trees, BST, Balanced Trees, Heaps, Tries</a></strong> — 9 topics · 86 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/06-trees-heaps-tries.html#e1-binary-tree-basics">E1. Binary Tree Basics</a> 🔴 <sub>12</sub>
+<sub>Terminology &amp; types · Traversals · Morris traversal (O(1) space) 🟢; threaded binary trees… · Height, depth, diameter, balanced check, completeness… · Views · Construct tree from traversals (pre+in, post+in,… · Serialize / deserialize (binary tree &amp; BST) · Tree comparison · Representations · Iterative traversal toolkit · Level-wise aggregates · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/06-trees-heaps-tries.html#e2-binary-tree--path--ancestor-problems">E2. Binary Tree — Path &amp; Ancestor Problems</a> 🔴 <sub>9</sub>
+<sub>Root-to-leaf paths, path sum (I, II, III via prefix sum) · Max path sum (any-to-any) — &quot;return one thing, update… · Lowest Common Ancestor (binary tree, BST, with parent… · Nodes at distance K (tree → graph conversion) · Flatten, connect next pointers, boundary traversal · Path construction from LCA · Prefix-sum path counting with backtracking undo of the… · Offline LCA with DSU (Tarjan) and LCA via Euler tour +… · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/06-trees-heaps-tries.html#e3-n-ary--general-trees">E3. N-ary &amp; General Trees</a> 🔴 <sub>6</sub>
+<sub>N-ary traversals, depth, serialize; tree from parent… · Tree diameter (two BFS / DFS), tree center, subtree sizes · Representations &amp; validity · Rerooting DP (sum of distances LC <a class="lcref d3" data-lc="834" href="https://leetcode.com/problems/sum-of-distances-in-tree/" target="_blank" rel="noopener" title="Sum of Distances in Tree · Hard">834</a>), subtree… · Hierarchy problems · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/06-trees-heaps-tries.html#e4-binary-search-tree">E4. Binary Search Tree</a> 🔴 <sub>12</sub>
+<sub>Ordering invariant and duplicate-key policy;… · Delete all three cases (leaf, one child, two children… · Insert, delete, search; validate BST · Inorder = sorted property; kth smallest; BST iterator · Floor / ceil; inorder successor/predecessor · Build balanced BST from sorted array/list/preorder;… · Count / generate unique BSTs (Catalan) (LC <a class="lcref d2" data-lc="96" href="https://leetcode.com/problems/unique-binary-search-trees/" target="_blank" rel="noopener" title="Unique Binary Search Trees · Medium">96</a>, <a class="lcref d2" data-lc="95" href="https://leetcode.com/problems/unique-binary-search-trees-ii/" target="_blank" rel="noopener" title="Unique Binary Search Trees II · Medium">95</a>) · Duplicate policies made concrete · Range &amp; proximity queries · Conversions · Augmented BST contract · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/06-trees-heaps-tries.html#e5-self-balancing--multiway-search-trees---theory-questions-for-sse--systems-roles">E5. Self-Balancing &amp; Multiway Search Trees   (theory questions for SSE / systems roles)</a> 🟡 <sub>9</sub>
+<sub>AVL tree — invariant |height(left)-height(right)| ≤ 1 at… · Red-Black tree — root/leaf color rules, no red-red edge,… · B-Tree / B+ Tree — why databases &amp; filesystems use them… · Splay tree, Treap (randomized BST), 2-3 / 2-3-4 trees… · Order-statistic tree (rank / select) (concept) 🟢 · Know · AVL vs red-black trade-off · B-tree invariants · Treap split / merge and implicit treap (sequence with…</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/06-trees-heaps-tries.html#e6-heap--priority-queue">E6. Heap / Priority Queue</a> 🔴 <sub>15</sub>
+<sub>Binary-heap invariants · Core costs · Binary heap implementation (sift up/down, heapify O(n)… · Min-heap / max-heap, custom comparators · Top-K / Kth largest, K closest · Merge K sorted lists/arrays (also used in external sort) · Two heaps (running median, sliding median) · Heap + greedy scheduling (task scheduler, IPO, meeting… · Lazy deletion technique 🟢 · Indexed priority queue / decrease-key 🟢 · Heap variants (concept) 🟢 · Java PriorityQueue contract · Top-K selection trade-offs · More heap variants (concept) 🟢 · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/06-trees-heaps-tries.html#e7-trie-prefix-tree">E7. Trie (Prefix Tree)</a> 🔴 <sub>11</sub>
+<sub>Insert / search / startsWith; delete with… · Contract · Trie with wildcard search · Trie + DFS on board (Word Search II) · Bitwise trie (max XOR), offline XOR queries · Autocomplete / search suggestions; suffix trie (concept) · Compressed trie / radix tree (concept — IP routing,… · Representation &amp; memory · Trie with aggregates · Lexicographic traversal · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/06-trees-heaps-tries.html#e8-spatial--special-purpose-trees">E8. Spatial &amp; Special-Purpose Trees</a> 🟢 <sub>13</sub>
+<sub>Interval tree · K-D tree · Quadtree / octree · R-tree / R*-tree · Merkle tree · Rope · Gap buffer · Cartesian tree (heap order + inorder sequence),… · Segment tree (see K1), Fenwick tree (K2); choose a… · Orthogonal range structures · Uniform grid / spatial hashing · Editor buffers · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/06-trees-heaps-tries.html#e9-advanced-tree-techniques">E9. Advanced Tree Techniques</a> 🟢 <sub>6</sub>
+<sub>Tree DP (see DP section), rerooting · Binary lifting (k-th ancestor, LCA in O(log n)) — LC… · Euler tour / flattening a tree into an array (subtree… · Centroid decomposition, Heavy-Light decomposition… · Small-to-large merging (&quot;DSU on tree&quot; / sack) for… · LCA in O(1) per query via Euler tour + sparse table…</sub></li>
+<li>Named algorithms (catalog): 3.7 Tree Algorithms</li>
+<li>Java templates: 9. Tree DFS returning info + global answer (e.g., diameter /, 10. Iterative Inorder, 15. Trie — lowercase <code>a</code>–<code>z</code>, duplicates and deletion, 23. Binary Min-Heap from scratch — including O(n) heapify, 35. Binary Lifting — K-th Ancestor (LC <a class="lcref d3" data-lc="1483" href="https://leetcode.com/problems/kth-ancestor-of-a-tree-node/" target="_blank" rel="noopener" title="Kth Ancestor of a Tree Node · Hard">1483</a>)</li>
+<li>Senior coding questions: dsa07:Q7, dsa07:Q8, dsa07:Q14, dsa07:Q17</li>
+<li>Extra practice sets (classic 24-week list): Week 11: Binary Trees, Week 12: BST + Heap, Week 13: Trie + mixed tree hards</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="01-dsa/07-graphs.html">Graphs</a></strong> — 7 topics · 63 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/07-graphs.html#f1-graph-representation--traversal">F1. Graph Representation &amp; Traversal</a> 🔴 <sub>15</sub>
+<sub>Adjacency list / matrix / edge list; directed vs… · Representation costs · CSR/CSC compressed sparse representation for static… · In/out degree problems (town judge LC <a class="lcref d1" data-lc="997" href="https://leetcode.com/problems/find-the-town-judge/" target="_blank" rel="noopener" title="Find the Town Judge · Easy">997</a>, network… · Graph cloning / deep copy with cycles, self-loops and… · BFS (level-by-level, shortest path in unweighted graph) · DFS (recursive &amp; iterative), visited states… · Connected components; grid as graph (4/8 directions) · Multi-source BFS · Bidirectional BFS 🟡 (word ladder, open the lock) · Iterative deepening DFS (concept) · Java representations · Graph vocabulary · Transpose (reverse) graph for Kosaraju and reverse… · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/07-graphs.html#f2-cycle-detection--bipartite">F2. Cycle Detection &amp; Bipartite</a> 🔴 <sub>7</sub>
+<sub>Undirected · Directed · Functional graphs (each node has one outgoing edge) 🟡… · Shortest cycle (BFS from each node) — LC <a class="lcref d3" data-lc="2608" href="https://leetcode.com/problems/shortest-cycle-in-a-graph/" target="_blank" rel="noopener" title="Shortest Cycle in a Graph · Hard">2608</a> · Bipartite check (BFS/DFS coloring); odd-cycle detection… · Cycle-witness reconstruction · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/07-graphs.html#f3-topological-sort">F3. Topological Sort</a> 🔴 <sub>7</sub>
+<sub>Kahn's (BFS in-degree) and DFS post-order · Lexicographically smallest topo order (PQ instead of… · Course schedule, alien dictionary, build order · Transitive closure / reachability queries (LC <a class="lcref d2" data-lc="1462" href="https://leetcode.com/problems/course-schedule-iv/" target="_blank" rel="noopener" title="Course Schedule IV · Medium">1462</a>) · Longest path in DAG, DP on DAG, shortest path in DAG… · Order counting &amp; uniqueness · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/07-graphs.html#f4-union-find-disjoint-set-union">F4. Union-Find (Disjoint Set Union)</a> 🔴 <sub>10</sub>
+<sub>Union by rank/size + path compression → ~O(α(n)) · Dynamic connectivity, number of components, redundant edge · Accounts merge, equations satisfiability · DSU with weights 🟢 (evaluate division) · DSU + offline queries 🟢 (LC <a class="lcref d3" data-lc="1697" href="https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/" target="_blank" rel="noopener" title="Checking Existence of Edge Length Limited Paths · Hard">1697</a>, <a class="lcref d3" data-lc="1724" href="https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths-ii/" target="_blank" rel="noopener" title="Checking Existence of Edge Length Limited Paths II · Hard · Premium">1724</a> P) · Rollback DSU + divide-and-conquer/segment tree over time… · DSU on number factors (LC <a class="lcref d3" data-lc="952" href="https://leetcode.com/problems/largest-component-size-by-common-factor/" target="_blank" rel="noopener" title="Largest Component Size by Common Factor · Hard">952</a>, <a class="lcref d3" data-lc="1627" href="https://leetcode.com/problems/graph-connectivity-with-threshold/" target="_blank" rel="noopener" title="Graph Connectivity With Threshold · Hard">1627</a>) · DSU variants · Grid and virtual-node tricks · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/07-graphs.html#f5-shortest-paths">F5. Shortest Paths</a> 🔴 <sub>12</sub>
+<sub>BFS (unweighted), 0-1 BFS (deque) 🟡 · Dijkstra (non-negative weights, PQ) 🔴 — and why it fails… · Bellman-Ford (negative edges, K-edges limit, negative… · SPFA (concept), Johnson's algorithm (concept) 🟢 · Floyd-Warshall (all pairs, n ≤ 400) 🟡 · A* search (heuristics, admissibility) 🟡 — LC <a class="lcref d3" data-lc="773" href="https://leetcode.com/problems/sliding-puzzle/" target="_blank" rel="noopener" title="Sliding Puzzle · Hard">773</a>, <a class="lcref d2" data-lc="1091" href="https://leetcode.com/problems/shortest-path-in-binary-matrix/" target="_blank" rel="noopener" title="Shortest Path in Binary Matrix · Medium">1091</a> · Dijkstra on grids / state graphs (state = (node, extra… · Count shortest paths; second shortest path (concept LC… · Multi-Dijkstra combos (LC <a class="lcref d3" data-lc="2203" href="https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths/" target="_blank" rel="noopener" title="Minimum Weighted Subgraph With the Required Paths · Hard">2203</a>) · Path reconstruction with predecessor/parent arrays;… · Bottleneck / widest paths · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/07-graphs.html#f6-minimum-spanning-tree">F6. Minimum Spanning Tree</a> 🟡 <sub>3</sub>
+<sub>Kruskal (sort edges + DSU), Prim (PQ); cut property &amp;… · Critical / pseudo-critical edges · MST properties </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/07-graphs.html#f7-advanced-graphs">F7. Advanced Graphs</a> 🟢 <sub>14</sub>
+<sub>Bridges, articulation points and vertex/edge-biconnected… · Strongly Connected Components (Kosaraju / Tarjan);… · Eulerian path/circuit (Hierholzer) — LC <a class="lcref d3" data-lc="332" href="https://leetcode.com/problems/reconstruct-itinerary/" target="_blank" rel="noopener" title="Reconstruct Itinerary · Hard">332</a>, <a class="lcref d3" data-lc="753" href="https://leetcode.com/problems/cracking-the-safe/" target="_blank" rel="noopener" title="Cracking the Safe · Hard">753</a>, <a class="lcref d3" data-lc="2097" href="https://leetcode.com/problems/valid-arrangement-of-pairs/" target="_blank" rel="noopener" title="Valid Arrangement of Pairs · Hard">2097</a> · LCA and binary lifting on trees viewed as graphs;… · Bitmask BFS (state compression) — LC <a class="lcref d3" data-lc="847" href="https://leetcode.com/problems/shortest-path-visiting-all-nodes/" target="_blank" rel="noopener" title="Shortest Path Visiting All Nodes · Hard">847</a>, <a class="lcref d3" data-lc="864" href="https://leetcode.com/problems/shortest-path-to-get-all-keys/" target="_blank" rel="noopener" title="Shortest Path to Get All Keys · Hard">864</a> · Graph coloring · Hamiltonian path (via bitmask DP — LC <a class="lcref d3" data-lc="943" href="https://leetcode.com/problems/find-the-shortest-superstring/" target="_blank" rel="noopener" title="Find the Shortest Superstring · Hard">943</a>, <a class="lcref d3" data-lc="980" href="https://leetcode.com/problems/unique-paths-iii/" target="_blank" rel="noopener" title="Unique Paths III · Hard">980</a>) · Max flow · Min-cost flow · Min-cost-flow contracts · Bipartite matching · Global minimum cut (Karger/Karger–Stein randomized;… · 2-SAT (concept, via SCC) · Tree / graph isomorphism, subtree counting by diameter…</sub></li>
+<li>Named algorithms (catalog): 3.4 Graph Traversal &amp; Structure, 3.5 Shortest Paths, 3.6 Minimum Spanning Tree &amp; Flow &amp; Matching</li>
+<li>Java templates: 11. BFS (grid, shortest path, multi-source ready), 12. Topological Sort (Kahn's), 13. Union-Find, 14. Dijkstra, 26. 0-1 BFS, 27. Topological Sort via DFS + cycle detection (3-color), 28. Bellman-Ford (at most K edges) / negative cycle detectio, 29. Floyd-Warshall, 30. Kruskal &amp; Prim (MST), 31. Tarjan — Bridges (critical connections, LC <a class="lcref d3" data-lc="1192" href="https://leetcode.com/problems/critical-connections-in-a-network/" target="_blank" rel="noopener" title="Critical Connections in a Network · Hard">1192</a>), 32. A* Search (grid, Manhattan heuristic)</li>
+<li>Senior coding questions: dsa07:Q10, dsa07:Q11, dsa07:Q18</li>
+<li>Extra practice sets (classic 24-week list): Week 14: BFS/DFS, grids, components, Week 15: Topo sort + Union-Find, Week 16: Shortest paths, MST, advanced</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="01-dsa/08-dynamic-programming.html">Dynamic Programming</a></strong> — 18 topics · 58 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/08-dynamic-programming.html#g0-dp-fundamentals">G0. DP Fundamentals</a> 🔴 <sub>9</sub>
+<sub>Overlapping subproblems + optimal substructure · Top-down (memoization) → bottom-up (tabulation) → space… · Defining state, transition, base case, answer location;… · Complexity = reachable states × transitions examined per… · Bottom-up evaluation order must respect the state… · Sentinel/unreachable-state arithmetic and overflow… · Reconstructing the actual solution (path recovery);… · Pull vs push DP formulation · Pattern picker</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/08-dynamic-programming.html#g1-1d-dp">G1. 1D DP</a> 🔴 <sub>1</sub>
+<sub>Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/08-dynamic-programming.html#g2-2d-grid-dp">G2. 2D Grid DP</a> 🔴 <sub>0</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/08-dynamic-programming.html#g3-knapsack-family">G3. Knapsack Family</a> 🔴 <sub>8</sub>
+<sub>0/1 knapsack (subset sum, partition equal subset, target… · Unbounded knapsack (coin change, coin change II, rod… · Bounded / multi-dimensional knapsack (ones and zeroes) · Fractional knapsack is greedy, not DP · Loop-order rules · Group / multiple-choice knapsack (at most one item per… · Bounded knapsack via binary splitting; bitset subset-sum… · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/08-dynamic-programming.html#g4-string-dp-two-sequences">G4. String DP (two sequences)</a> 🔴 <sub>5</sub>
+<sub>LCS, longest common substring, edit distance, distinct… · Regex / wildcard matching · Shortest common supersequence · Hirschberg linear-space alignment reconstruction; link… · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/08-dynamic-programming.html#g5-palindrome-dp">G5. Palindrome DP</a> 🔴 <sub>4</sub>
+<sub>Longest palindromic substring/subsequence, count palindromes · Count distinct palindromic subsequences 🟢 (LC <a class="lcref d3" data-lc="730" href="https://leetcode.com/problems/count-different-palindromic-subsequences/" target="_blank" rel="noopener" title="Count Different Palindromic Subsequences · Hard">730</a>) · Min cuts for palindrome partitioning, min insertions · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/08-dynamic-programming.html#g6-lis-family">G6. LIS Family</a> 🔴 <sub>5</sub>
+<sub>O(n²) DP and O(n log n) patience sorting with binary search · Russian doll envelopes, longest string chain, divisible… · Subsequence DP keyed by (index, difference / last value)… · Non-strict LIS with upper_bound; LIS reconstruction via… · Sort, then LIS-style DP — LC <a class="lcref d2" data-lc="1626" href="https://leetcode.com/problems/best-team-with-no-conflicts/" target="_blank" rel="noopener" title="Best Team With No Conflicts · Medium">1626</a>, <a class="lcref d3" data-lc="960" href="https://leetcode.com/problems/delete-columns-to-make-sorted-iii/" target="_blank" rel="noopener" title="Delete Columns to Make Sorted III · Hard">960</a></sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/08-dynamic-programming.html#g7-stock-buysell--state-machine-dp">G7. Stock Buy/Sell &amp; State Machine DP</a> 🔴 <sub>1</sub>
+<sub>Other state-machine DP</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/08-dynamic-programming.html#g8-interval--partition-dp-mcm-style">G8. Interval / Partition DP (MCM style)</a> 🟡 <sub>3</sub>
+<sub>dp[i][j] over a range, try every split point k · Matrix chain multiplication, boolean parenthesization,… · Partition array into k groups (LC <a class="lcref d2" data-lc="1043" href="https://leetcode.com/problems/partition-array-for-maximum-sum/" target="_blank" rel="noopener" title="Partition Array for Maximum Sum · Medium">1043</a>, <a class="lcref d3" data-lc="410" href="https://leetcode.com/problems/split-array-largest-sum/" target="_blank" rel="noopener" title="Split Array Largest Sum · Hard">410</a> DP version,…</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/08-dynamic-programming.html#g9-tree-dp">G9. Tree DP</a> 🟡 <sub>4</sub>
+<sub>Post-order returning multiple values (rob / not rob) · Rerooting technique 🟢 (sum of distances in tree) · Min vertex cover / independent set on tree · Tree knapsack</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/08-dynamic-programming.html#g10-dp-on-graphs--dag">G10. DP on Graphs / DAG</a> 🟡 <sub>1</sub>
+<sub>Longest path in DAG, number of paths, DP + topo order,…</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/08-dynamic-programming.html#g11-bitmask-dp">G11. Bitmask DP</a> 🟢 <sub>4</sub>
+<sub>State = subset of items (n ≤ 20); TSP-style; assignment… · Submask enumeration for (s = m; s &gt; 0; s = (s-1) &amp; m) · SOS DP (sum over subsets) (concept) 🟢 · Broken-profile / row-mask DP on grids (transitions…</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/08-dynamic-programming.html#g12-digit-dp">G12. Digit DP</a> 🟢 <sub>1</sub>
+<sub>Count numbers ≤ N with a property</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/08-dynamic-programming.html#g13-probability--expected-value-dp">G13. Probability / Expected Value DP</a> 🟢 <sub>0</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/08-dynamic-programming.html#g14-counting--combinatorial-dp">G14. Counting / Combinatorial DP</a> 🟡 <sub>2</sub>
+<sub>Catalan numbers (unique BSTs, valid parentheses,… · Derangements D(n) = (n−1)(D(n−1) + D(n−2));…</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/08-dynamic-programming.html#g15-game-theory-dp---google-favorite">G15. Game Theory DP   (Google favorite)</a> 🟡 <sub>3</sub>
+<sub>Minimax, &quot;current player maximizes score difference&quot; · Win/lose states (positions), memo on (state, turn) · Nim, Sprague–Grundy numbers (concept) 🟢</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/08-dynamic-programming.html#g16-classic-hard-dp-puzzles">G16. Classic Hard DP Puzzles</a> 🟡 <sub>5</sub>
+<sub>Egg dropping — LC <a class="lcref d3" data-lc="887" href="https://leetcode.com/problems/super-egg-drop/" target="_blank" rel="noopener" title="Super Egg Drop · Hard">887</a>, <a class="lcref d2" data-lc="1884" href="https://leetcode.com/problems/egg-drop-with-2-eggs-and-n-floors/" target="_blank" rel="noopener" title="Egg Drop With 2 Eggs and N Floors · Medium">1884</a> · Job scheduling (sort + binary search) — LC <a class="lcref d3" data-lc="1235" href="https://leetcode.com/problems/maximum-profit-in-job-scheduling/" target="_blank" rel="noopener" title="Maximum Profit in Job Scheduling · Hard">1235</a>, <a class="lcref d3" data-lc="1751" href="https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended-ii/" target="_blank" rel="noopener" title="Maximum Number of Events That Can Be Attended II · Hard">1751</a>, <a class="lcref d2" data-lc="2008" href="https://leetcode.com/problems/maximum-earnings-from-taxi/" target="_blank" rel="noopener" title="Maximum Earnings From Taxi · Medium">2008</a> · Max sum rectangle / submatrix — LC <a class="lcref d3" data-lc="363" href="https://leetcode.com/problems/max-sum-of-rectangle-no-larger-than-k/" target="_blank" rel="noopener" title="Max Sum of Rectangle No Larger Than K · Hard">363</a>, <a class="lcref d3" data-lc="1074" href="https://leetcode.com/problems/number-of-submatrices-that-sum-to-target/" target="_blank" rel="noopener" title="Number of Submatrices That Sum to Target · Hard">1074</a> · Domino / tromino tiling, paint fence / houses — LC <a class="lcref d2" data-lc="790" href="https://leetcode.com/problems/domino-and-tromino-tiling/" target="_blank" rel="noopener" title="Domino and Tromino Tiling · Medium">790</a>,… · Frog jump (state = position, last jump) — LC <a class="lcref d3" data-lc="403" href="https://leetcode.com/problems/frog-jump/" target="_blank" rel="noopener" title="Frog Jump · Hard">403</a>;…</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/08-dynamic-programming.html#g17-dp-optimizations">G17. DP Optimizations</a> 🟢 <sub>6</sub>
+<sub>Prefix-sum optimization of transitions (LC <a class="lcref d2" data-lc="1155" href="https://leetcode.com/problems/number-of-dice-rolls-with-target-sum/" target="_blank" rel="noopener" title="Number of Dice Rolls With Target Sum · Medium">1155</a>, <a class="lcref d3" data-lc="629" href="https://leetcode.com/problems/k-inverse-pairs-array/" target="_blank" rel="noopener" title="K Inverse Pairs Array · Hard">629</a>) · Monotonic deque optimization (LC <a class="lcref d2" data-lc="1696" href="https://leetcode.com/problems/jump-game-vi/" target="_blank" rel="noopener" title="Jump Game VI · Medium">1696</a>, <a class="lcref d3" data-lc="1425" href="https://leetcode.com/problems/constrained-subsequence-sum/" target="_blank" rel="noopener" title="Constrained Subsequence Sum · Hard">1425</a>, <a class="lcref d2" data-lc="2944" href="https://leetcode.com/problems/minimum-number-of-coins-for-fruits/" target="_blank" rel="noopener" title="Minimum Number of Coins for Fruits · Medium">2944</a>) · Binary search optimization (LC <a class="lcref d3" data-lc="1235" href="https://leetcode.com/problems/maximum-profit-in-job-scheduling/" target="_blank" rel="noopener" title="Maximum Profit in Job Scheduling · Hard">1235</a>, <a class="lcref d2" data-lc="2008" href="https://leetcode.com/problems/maximum-earnings-from-taxi/" target="_blank" rel="noopener" title="Maximum Earnings From Taxi · Medium">2008</a>, <a class="lcref d3" data-lc="1751" href="https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended-ii/" target="_blank" rel="noopener" title="Maximum Number of Events That Can Be Attended II · Hard">1751</a>) · Matrix exponentiation for linear recurrences (O(k³ log… · Knuth / Divide &amp; Conquer / Convex Hull Trick (concept —… · Sliding-window / prefix-count optimization of boolean…</sub></li>
+<li>Named algorithms (catalog): 3.8 Dynamic Programming — named classics</li>
+<li>Java templates: 16. DP — top-down memo → bottom-up (Coin Change example), 17. 0/1 Knapsack (1D, iterate capacity backwards), 18. LIS in O(n log n), 40. Matrix Exponentiation (linear recurrences in O(k³ log n), 41. Bitmask DP — Traveling Salesman (Held–Karp, O(n²·2ⁿ)), 42. Digit DP skeleton (count x in [0, N] with digit sum == S, 43. Game Theory — Minimax as score difference (LC <a class="lcref d2" data-lc="486" href="https://leetcode.com/problems/predict-the-winner/" target="_blank" rel="noopener" title="Predict the Winner · Medium">486</a> / <a class="lcref d2" data-lc="877" href="https://leetcode.com/problems/stone-game/" target="_blank" rel="noopener" title="Stone Game · Medium">877</a>)</li>
+<li>Extra practice sets (classic 24-week list): Week 17: 1D DP + Grid DP, Week 18: Knapsack + LIS + Stocks, Week 19: String DP + Palindrome DP + Interval DP, Week 20: Tree / Graph / Bitmask / Digit DP + optimizations</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="01-dsa/09-greedy-bits-math-geometry.html">Greedy, Bit Manipulation, Math, Probability, Geometry</a></strong> — 8 topics · 59 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/09-greedy-bits-math-geometry.html#part-h--greedy">PART H — GREEDY</a> 🔴 <sub>10</sub>
+<sub>Exchange argument &amp; &quot;greedy stays ahead&quot; proofs;… · Activity selection / interval scheduling · Jump game, gas station, candy, partition labels · Greedy + heap, greedy + sorting, greedy + stack · Classic greedy algorithms · When greedy fails (coin change with arbitrary… · Scheduling rules with exchange proofs 🟡 · &quot;Regret&quot; greedy · Pairing by sorting (rearrangement inequality) — LC… · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/09-greedy-bits-math-geometry.html#part-i--bit-manipulation">PART I — BIT MANIPULATION</a> 🟡 <sub>10</sub>
+<sub>AND / OR / XOR / NOT / shifts (&gt;&gt; vs &gt;&gt;&gt; in Java);… · Check/set/clear/toggle bit; x &amp; (x-1) (clear lowest… · XOR tricks (single number, missing number, swap) · Counting bits (Integer.bitCount), bitmask subsets… · Bitwise ops over subarrays (OR/AND sets) — LC <a class="lcref d2" data-lc="898" href="https://leetcode.com/problems/bitwise-ors-of-subarrays/" target="_blank" rel="noopener" title="Bitwise ORs of Subarrays · Medium">898</a>, <a class="lcref d2" data-lc="2411" href="https://leetcode.com/problems/smallest-subarrays-with-maximum-bitwise-or/" target="_blank" rel="noopener" title="Smallest Subarrays With Maximum Bitwise OR · Medium">2411</a> · Bit masks as sets (word puzzles) — LC <a class="lcref d3" data-lc="1178" href="https://leetcode.com/problems/number-of-valid-words-for-each-puzzle/" target="_blank" rel="noopener" title="Number of Valid Words for Each Puzzle · Hard">1178</a>, <a class="lcref d2" data-lc="318" href="https://leetcode.com/problems/maximum-product-of-word-lengths/" target="_blank" rel="noopener" title="Maximum Product of Word Lengths · Medium">318</a> · Division without / (LC <a class="lcref d2" data-lc="29" href="https://leetcode.com/problems/divide-two-integers/" target="_blank" rel="noopener" title="Divide Two Integers · Medium">29</a>) · XOR basis / linear basis (concept) 🟢 · Java bit API &amp; pitfalls 🔴 · Gosper's hack (next mask with the same popcount) 🟢;…</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/09-greedy-bits-math-geometry.html#j1-number-theory--expanded">J1. Number Theory  (expanded)</a>  <sub>9</sub>
+<sub>GCD/LCM, Extended Euclid, Bézout identity (LC <a class="lcref d2" data-lc="365" href="https://leetcode.com/problems/water-and-jug-problem/" target="_blank" rel="noopener" title="Water and Jug Problem · Medium">365</a>, <a class="lcref d3" data-lc="1250" href="https://leetcode.com/problems/check-if-it-is-a-good-array/" target="_blank" rel="noopener" title="Check If It Is a Good Array · Hard">1250</a>) · Modular inverse, Fermat's little theorem; Chinese… · Sieve, segmented sieve (concept), smallest prime factor… · Euler's totient (concept) 🟢 · Ugly numbers / multiples merging (LC <a class="lcref d1" data-lc="263" href="https://leetcode.com/problems/ugly-number/" target="_blank" rel="noopener" title="Ugly Number · Easy">263</a>, <a class="lcref d2" data-lc="264" href="https://leetcode.com/problems/ugly-number-ii/" target="_blank" rel="noopener" title="Ugly Number II · Medium">264</a>, <a class="lcref d2" data-lc="313" href="https://leetcode.com/problems/super-ugly-number/" target="_blank" rel="noopener" title="Super Ugly Number · Medium">313</a>,… · Inclusion–exclusion principle (LC <a class="lcref d3" data-lc="878" href="https://leetcode.com/problems/nth-magical-number/" target="_blank" rel="noopener" title="Nth Magical Number · Hard">878</a>, <a class="lcref d2" data-lc="1201" href="https://leetcode.com/problems/ugly-number-iii/" target="_blank" rel="noopener" title="Ugly Number III · Medium">1201</a>) · Pigeonhole principle (LC <a class="lcref d2" data-lc="287" href="https://leetcode.com/problems/find-the-duplicate-number/" target="_blank" rel="noopener" title="Find the Duplicate Number · Medium">287</a>, <a class="lcref d3" data-lc="41" href="https://leetcode.com/problems/first-missing-positive/" target="_blank" rel="noopener" title="First Missing Positive · Hard">41</a>) · Divisor enumeration in O(√n) with divisor pairs;… · Modular inverse via extended Euclid when the modulus is…</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/09-greedy-bits-math-geometry.html#j2-combinatorics">J2. Combinatorics</a>  <sub>4</sub>
+<sub>Permutations / combinations with mod, nCr via factorial… · Catalan, Stirling (concept), stars and bars · K-th permutation / combination (LC <a class="lcref d3" data-lc="60" href="https://leetcode.com/problems/permutation-sequence/" target="_blank" rel="noopener" title="Permutation Sequence · Hard">60</a>) · Multinomials (arrangements with repeats), complementary…</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/09-greedy-bits-math-geometry.html#j3-probability--randomized-algorithms">J3. Probability &amp; Randomized Algorithms</a> 🟡 <sub>11</sub>
+<sub>Probability contract · Analysis tools · Fisher–Yates shuffle (uniform only with unbiased bounded… · Random pick with blacklist (LC <a class="lcref d3" data-lc="710" href="https://leetcode.com/problems/random-pick-with-blacklist/" target="_blank" rel="noopener" title="Random Pick with Blacklist · Hard">710</a>), random point in… · Monte Carlo (bounded error, fixed work) vs Las Vegas… · Expected-runtime analyses · Adversarial considerations · Lower-bound awareness · Expected value reasoning (LC <a class="lcref d2" data-lc="1227" href="https://leetcode.com/problems/airplane-seat-assignment-probability/" target="_blank" rel="noopener" title="Airplane Seat Assignment Probability · Medium">1227</a>, <a class="lcref d2" data-lc="837" href="https://leetcode.com/problems/new-21-game/" target="_blank" rel="noopener" title="New 21 Game · Medium">837</a>) · Birthday bound · Conditional probability &amp; Bayes; geometric distribution…</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/09-greedy-bits-math-geometry.html#j4-matrix--simulation">J4. Matrix &amp; Simulation</a>  <sub>1</sub>
+<sub>Rotate, spiral, game of life, diagonal traversal, robot…</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/09-greedy-bits-math-geometry.html#j5-number--misc-problems">J5. Number / Misc Problems</a>  <sub>2</sub>
+<sub>Reverse integer, palindrome number, roman numerals,… · Remainder-cycle detection and fraction arithmetic — LC…</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/09-greedy-bits-math-geometry.html#j6-computational-geometry--expanded">J6. Computational Geometry  (expanded)</a> 🟢 <sub>13</sub>
+<sub>Vectors, cross product (orientation/turn), dot product,… · Robust predicates first · Floating-point policy · Degeneracies · Manhattan ↔ Chebyshev distance transform · Rectangle overlap / area / union (LC <a class="lcref d1" data-lc="836" href="https://leetcode.com/problems/rectangle-overlap/" target="_blank" rel="noopener" title="Rectangle Overlap · Easy">836</a>, <a class="lcref d2" data-lc="223" href="https://leetcode.com/problems/rectangle-area/" target="_blank" rel="noopener" title="Rectangle Area · Medium">223</a>, <a class="lcref d3" data-lc="850" href="https://leetcode.com/problems/rectangle-area-ii/" target="_blank" rel="noopener" title="Rectangle Area II · Hard">850</a>, <a class="lcref d3" data-lc="391" href="https://leetcode.com/problems/perfect-rectangle/" target="_blank" rel="noopener" title="Perfect Rectangle · Hard">391</a>) · Segment/line intersection, point in polygon… · Convex hull (Graham scan / Andrew's monotone chain) —… · Min-area rectangles, valid square, largest triangle — LC… · Max points on a line — LC <a class="lcref d3" data-lc="149" href="https://leetcode.com/problems/max-points-on-a-line/" target="_blank" rel="noopener" title="Max Points on a Line · Hard">149</a>; detect squares — LC <a class="lcref d2" data-lc="2013" href="https://leetcode.com/problems/detect-squares/" target="_blank" rel="noopener" title="Detect Squares · Medium">2013</a> · Numerical verification · Polar-angle sort (cross-product half-plane comparator vs… · Circle predicates; geometric median by iterative…</sub></li>
+<li>Named algorithms (catalog): 3.9 Greedy — named classics, 3.10 Number Theory &amp; Math, 3.11 Computational Geometry, 3.13 Bit Manipulation, 3.14 Compression, Encoding &amp; Integrity</li>
+<li>Java templates: 39. Number Theory Toolkit, 44. Convex Hull — Andrew's Monotone Chain, 45. Randomized: Fisher–Yates, Reservoir Sampling, Weighted P</li>
+<li>Senior coding questions: dsa07:Q19</li>
+<li>Extra practice sets (classic 24-week list): PHASE 7 — Greedy, Bits, Math (Week 21)</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="01-dsa/10-advanced-ds-string-algorithms.html">Advanced Data Structures, String Algorithms &amp; DS Design</a></strong> — 8 topics · 63 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/10-advanced-ds-string-algorithms.html#k1-segment-tree">K1. Segment Tree</a>  <sub>9</sub>
+<sub>Contract · Build / point update / range query (sum, min, max, gcd) · Lazy propagation (range update / range assignment);… · Coordinate compression; dynamic (sparse) segment tree · Segment tree storing complex merge info (max subarray in… · Merge sort tree, persistent segment tree (concept) · Iterative bottom-up segment tree on a 2n array (template… · Lazy tag algebra · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/10-advanced-ds-string-algorithms.html#k2-fenwick-tree-binary-indexed-tree">K2. Fenwick Tree (Binary Indexed Tree)</a>  <sub>4</sub>
+<sub>Point update + prefix query for an invertible cumulative… · Prefix sum/update in O(log n), O(n) storage and O(n)… · Fenwick binary lifting · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/10-advanced-ds-string-algorithms.html#k3-sparse-table--rmq">K3. Sparse Table &amp; RMQ</a>  <sub>4</sub>
+<sub>O(n log n) preprocessing/storage; overlapping-block O(1)… · O(1) static range min/max/gcd queries after… · LCA via Euler tour + RMQ (concept) · Sqrt (block) decomposition </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/10-advanced-ds-string-algorithms.html#k4-ordered-structures">K4. Ordered Structures</a>  <sub>8</sub>
+<sub>TreeMap / TreeSet tricks · Ordered multiset / bag via TreeMap&lt;K,Integer&gt; · Skip list · Order-statistic tree · Java ordered toolbox · Online interval maps · Sorted-container trade-offs · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/10-advanced-ds-string-algorithms.html#k5-string-algorithms">K5. String Algorithms</a>  <sub>12</sub>
+<sub>KMP (prefix function / LPS array) — LC <a class="lcref d1" data-lc="28" href="https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/" target="_blank" rel="noopener" title="Find the Index of the First Occurrence in a String · Easy">28</a>, <a class="lcref d3" data-lc="214" href="https://leetcode.com/problems/shortest-palindrome/" target="_blank" rel="noopener" title="Shortest Palindrome · Hard">214</a>, <a class="lcref d3" data-lc="1392" href="https://leetcode.com/problems/longest-happy-prefix/" target="_blank" rel="noopener" title="Longest Happy Prefix · Hard">1392</a>,… · Rabin–Karp rolling hash (single / double hash) — LC <a class="lcref d2" data-lc="187" href="https://leetcode.com/problems/repeated-dna-sequences/" target="_blank" rel="noopener" title="Repeated DNA Sequences · Medium">187</a>,… · Z-algorithm — LC <a class="lcref d3" data-lc="2223" href="https://leetcode.com/problems/sum-of-scores-of-built-strings/" target="_blank" rel="noopener" title="Sum of Scores of Built Strings · Hard">2223</a>, <a class="lcref d3" data-lc="3031" href="https://leetcode.com/problems/minimum-time-to-revert-word-to-initial-state-ii/" target="_blank" rel="noopener" title="Minimum Time to Revert Word to Initial State II · Hard">3031</a> · Manacher's (O(n) palindromes) — LC <a class="lcref d2" data-lc="5" href="https://leetcode.com/problems/longest-palindromic-substring/" target="_blank" rel="noopener" title="Longest Palindromic Substring · Medium">5</a>, <a class="lcref d2" data-lc="647" href="https://leetcode.com/problems/palindromic-substrings/" target="_blank" rel="noopener" title="Palindromic Substrings · Medium">647</a> · Suffix array + LCP array (concept + O(n log² n) build)… · Suffix automaton / suffix tree (concept) · Aho–Corasick (multi-pattern matching) — LC <a class="lcref d3" data-lc="1032" href="https://leetcode.com/problems/stream-of-characters/" target="_blank" rel="noopener" title="Stream of Characters · Hard">1032</a> (concept) · Lexicographically minimal rotation (Booth) (concept) —… · Edit-distance-based fuzzy matching, Levenshtein automata… · Boyer–Moore / Horspool (concept) — bad-character and… · Reverse rolling hash; substring comparison by hash +… · Lexicographically maximal suffix (two pointers / Duval)…</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/10-advanced-ds-string-algorithms.html#k6-persistent--functional-data-structures">K6. Persistent &amp; Functional Data Structures</a> 🟢 <sub>6</sub>
+<sub>Persistence models · Update mechanisms · Persistent segment tree · HAMT / persistent hash map · Failure modes · Persistent stacks / cons lists and persistent treaps;…</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/10-advanced-ds-string-algorithms.html#k7-data-structure-design--very-common-at-microsoftmetaamazon">K7. Data-Structure Design  (very common at Microsoft/Meta/Amazon)</a> 🔴 <sub>13</sub>
+<sub>HashMap + doubly linked list; HashMap + TreeMap/buckets;… · Caches · Stacks / queues · Randomized · Rate limiting / counters · Iterators · Systems-style designs · Hash structures from scratch · Design method · Randomized structures · Count-bucket and versioned designs · Cache extensions · Gap-closure problems </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/10-advanced-ds-string-algorithms.html#k8-exotic-succinct--compressed-structures--know-they-exist---concept-only-almost-never-coded-in-interviews">K8. Exotic, Succinct &amp; Compressed Structures — &quot;know they exist&quot;   (concept only, almost never coded in interviews)</a> 🟢 <sub>11</sub>
+<sub>Succinct contract · Rank/select bitvectors · Elias–Fano · Wavelet tree/matrix · Roaring bitmap · Van Emde Boas tree, y-fast trie, fusion tree (integer… · Link-cut tree, Euler tour tree (dynamic trees) · Disjoint sparse table, finger tree; cache-oblivious… · Cuckoo filter, quotient filter, XOR filter (Bloom… · Scope · More specialist structures 🟢</sub></li>
+<li>Named algorithms (catalog): 3.3 String Algorithms</li>
+<li>Java templates: 19. Fenwick Tree (BIT), 20. Segment Tree (point update, range sum), 33. Segment Tree with Lazy Propagation (range add, range sum, 34. Sparse Table (static RMQ, O(1) query), 21. KMP (LPS array + search), 36. Z-Function, 37. Rabin-Karp (rolling hash), 38. Manacher (longest palindromic substring, O(n)), 22. LRU Cache (HashMap + doubly linked list), 46. LFU Cache — O(1) (LC <a class="lcref d3" data-lc="460" href="https://leetcode.com/problems/lfu-cache/" target="_blank" rel="noopener" title="LFU Cache · Hard">460</a>), 47. LRU in 5 lines with LinkedHashMap (know it; interviewers</li>
+<li>Senior coding questions: dsa07:Q1, dsa07:Q5, dsa07:Q21, dsa07:Q22, dsa07:Q23</li>
+<li>Extra practice sets (classic 24-week list): Week 22: Segment tree, Fenwick, ordered sets, Week 23: String algorithms + DS design</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="01-dsa/11-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures</a></strong> — 5 topics · 61 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/11-scale-systems-concurrency-ds.html#l1-probabilistic-data-structures">L1. Probabilistic Data Structures</a>  <sub>10</sub>
+<sub>Bloom filter · Counting Bloom / Cuckoo filters · Count-Min Sketch · CMS operational caveats · HyperLogLog · Reservoir sampling · MinHash / LSH (concept) · For every sketch · More sketches · Bloom-filter engineering </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/11-scale-systems-concurrency-ds.html#l2-storage--index-structures">L2. Storage &amp; Index Structures</a>  <sub>14</sub>
+<sub>External-memory/I/O model · B-Tree / B+ Tree · LSM Tree · External hash tables/joins · External merge sort · Cache-aware vs cache-oblivious layouts · Skip list (Redis sorted sets, LevelDB memtable);… · Inverted index (search engines, Elasticsearch/Lucene) · Trie / radix tree (IP routing, autocomplete, URL routing) · Vector indexes · Write-ahead log, append-only log · Column stores · More index types · Concurrency &amp; buffering in storage </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/11-scale-systems-concurrency-ds.html#l3-distributed--networking-structures">L3. Distributed / Networking Structures</a>  <sub>10</sub>
+<sub>Consistent hashing · Rendezvous (highest-random-weight), Jump and Maglev hashing · Merkle tree — anti-entropy, Git, blockchain; compatible… · CRDT state · Vector clocks / Lamport timestamps (concept) · Geohash, Quadtree, R-tree, S2/H3 cells — proximity… · Ring buffer / circular buffer — logging,… · Hierarchical timing wheel · Distributed hash tables · Logical-clock and CRDT catalog </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/11-scale-systems-concurrency-ds.html#l4-big-data-algorithm-patterns">L4. Big-Data Algorithm Patterns</a>  <sub>12</sub>
+<sub>Cost model first · MapReduce/BSP reasoning · External sorting &amp; buffered k-way merge — report sort(N)… · Top-K from billions · Distributed counting / inverted index / join · Streaming algorithms · Candidate verification is exact only for a threshold… · Fixed-bucket windows must charge event mass outside both… · Rate limiters · Caching policies · Distributed lower bounds/trade-offs (concept) · Windowed aggregation </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/11-scale-systems-concurrency-ds.html#l5-concurrency--thread-safe-data-structures--microsoft--google--infra-roles">L5. Concurrency &amp; Thread-Safe Data Structures  (Microsoft / Google / infra roles)</a> 🟡 <sub>15</sub>
+<sub>Locks, mutex vs semaphore, condition variables; deadlock… · Correctness contracts · Progress contracts · Producer–consumer with bounded blocking queue (LC <a class="lcref d2" data-lc="1188" href="https://leetcode.com/problems/design-bounded-blocking-queue/" target="_blank" rel="noopener" title="Design Bounded Blocking Queue · Medium · Premium">1188</a>… · Readers–writers, dining philosophers (LC <a class="lcref d2" data-lc="1226" href="https://leetcode.com/problems/the-dining-philosophers/" target="_blank" rel="noopener" title="The Dining Philosophers · Medium">1226</a>); lock… · Thread-safe LRU cache and singleton (double-checked… · ConcurrentHashMap internals (CAS/bin synchronization);… · Named designs (explain, not memorize blindly) · ABA defenses · Safe memory reclamation outside GC · Testing/verification · Multithreaded web crawler (LC <a class="lcref d2" data-lc="1242" href="https://leetcode.com/problems/web-crawler-multithreaded/" target="_blank" rel="noopener" title="Web Crawler Multithreaded · Medium · Premium">1242</a> P), traffic light (LC… · Java concurrent collection catalog · Contention structures · Read-mostly and high-throughput designs </sub></li>
+<li>Named algorithms (catalog): 3.12 Randomized, Streaming &amp; Probabilistic, 3.15 Hashing &amp; Cryptography (concept level — know when to us</li>
+<li>Java templates: 48. Bounded Blocking Queue — producer/consumer with shutdown, 49. Token Bucket Rate Limiter, 50. Consistent Hashing Ring with collision-safe virtual node, 51. Bloom Filter, 52. Snowflake ID Generator (64-bit: 41 time | 10 machine | 1, 53. In-memory KV store with nested transactions (classic sen</li>
+<li>Senior coding questions: dsa07:Q2, dsa07:Q3, dsa07:Q4, dsa07:Q6, dsa07:Q12, dsa07:Q13, dsa07:Q15, dsa07:Q20, dsa07:Q24, dsa07:Q25</li>
+<li>Extra practice sets (classic 24-week list): Week 23½ (spread over weekends): Scale, Systems &amp; Concurrenc</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="01-dsa/12-patterns-and-decision-tables.html">Problem-Solving Patterns &amp; Decision Tables</a></strong>
+<ul>
+<li>Pattern cheatsheet: 1. Constraint → Expected Complexity (assume ~10^8 simple ops, 2. Keyword / Signal → Pattern, 3. &quot;I'm stuck&quot; Checklist (run through in order), 4. Common Bugs to Watch</li>
+<li>Data-structure complexity master reference: 2. Data Structure Master Reference (operation complexity)</li>
+<li>Requirement → data structure / algorithm: 4. Requirement → Data Structure / Algorithm (architect's dec</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="01-dsa/13-python-for-interviews.html">Python for Interviews (AI labs, practical rounds)</a></strong>
+<ul>
+<li>Python quick reference: 1. Built-ins &amp; complexity you must know, 2. Templates (tested), 3. Python for practical, ML and concurrency rounds</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="01-dsa/14-role-addons-and-readiness.html">Interview-Adjacent Topics, Role Add-ons, Resources &amp; Readiness</a></strong> — 2 topics · 7 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/14-role-addons-and-readiness.html#part-m--interview-adjacent-often-asked-alongside-dsa">PART M — INTERVIEW-ADJACENT (often asked alongside DSA)</a>  <sub>7</sub>
+<sub>Iterator &amp; generator design 🟡 (see K7) · Simulation / implementation-heavy 🟡 · Low-Level / Object-Oriented design (separate round at… · System design (separate prep track, mandatory for SSE /… · SQL &amp; data problems (data / backend roles) · Shell / text processing (infra / SRE roles) · Debugging &amp; code-review skills </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="01-dsa/14-role-addons-and-readiness.html#part-n-role-specific-add-ons--v4-pick-what-matches-the-target-companyrole">PART N: Role-Specific Add-ons  (v4: pick what matches the target company/role)</a>  <sub>0</sub></li>
+<li>Role expectations: 1. What Each Role Is Tested On</li>
+<li>Resources: 7. Must-Read Resources for Senior Roles</li>
+<li>Readiness checklist by role: 8. Readiness Checklist by Role</li>
+</ul>
+</li>
+</ul>
+<h2 id="high-level-system-design">High-Level System Design</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="02-hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations</a></strong> — 1 topics · 0 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="02-hld/01-framework-estimation-foundations.html#part-a-foundations">PART A: Foundations</a> 🔴 <sub>0</sub></li>
+<li>Framework &amp; estimation: 1. The 7-Step Framework (45–60 min), 2. Estimation Toolkit, 3. Deep-Dive Menu (pick based on the problem), 4. What Each Level Must Demonstrate, 5. Common Mistakes (and fixes), 6. Requirements Question Bank (pick relevant ones), 7. Diagram Vocabulary (draw consistently), 8. Mock Interview Plan, 9. Round Variants You May Get</li>
+<li>Back-of-the-envelope numbers: 6. Back-of-the-Envelope Numbers (memorize — used in every se</li>
+<li>System design framework (coding-strategy view): 8. System Design Framework (45–60 min)</li>
+<li>Self-test: 10. Concepts Every Senior Must Explain Clearly (self-test li</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="02-hld/02-networking-and-api-design.html">Networking &amp; API Design</a></strong> — 2 topics · 43 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="02-hld/02-networking-and-api-design.html#part-b-networking--communication">PART B: Networking &amp; Communication</a> 🔴 <sub>19</sub>
+<sub>Protocols · HTTP · TLS · DNS · CDN · Load balancing · Proxies · Service mesh · Real-time communication · RPC · Enterprise protocols · Network basics · TLS negotiation mechanics · Network failure mechanics · MTU and Path MTU Discovery (PMTUD) · Routing and naming trust · Network evidence · Long-lived connection balancing · DNS records beyond A/AAAA/CNAME</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="02-hld/02-networking-and-api-design.html#part-c-api-design">PART C: API Design</a> 🔴 <sub>20</sub>
+<sub>REST · Pagination · Filtering, sorting, field selection, partial responses,… · Versioning · GraphQL · gRPC / Protobuf · Async APIs · Error model (problem+json), correlation/request IDs,… · Rate limits and quotas in APIs (headers · AuthN/Z on APIs (API keys, OAuth2 bearer tokens, scopes) · API contracts · SOAP contracts · Protocol selection · B2B/EDI interfaces · AS2 and managed file transfer · Partner lifecycle · Long-running operations, uploads (multipart, resumable,… · API governance (style guides, review boards, linting) 🟢 · Conditional requests · Browser-facing APIs</sub></li>
+<li>Trade-offs: 5.2 REST vs gRPC vs GraphQL, 5.3 Polling vs long polling vs SSE vs WebSockets, 5.7 SOAP vs REST vs gRPC vs asynchronous messaging, 8.2 Offset vs cursor pagination, 8.3 JWT vs server sessions, 9.4 L4 vs L7 load balancing, 9.5 Client-side vs server-side load balancing / discovery</li>
+<li>Algorithms inside real systems: N14. Networking Algorithms</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="02-hld/03-storage-and-databases.html">Storage &amp; Databases</a></strong> — 1 topics · 31 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="02-hld/03-storage-and-databases.html#part-d-data-storage--databases">PART D: Data Storage &amp; Databases</a> 🔴 <sub>31</sub>
+<sub>ACID; transactions; isolation levels (read uncommitted,… · Normalization (1NF–3NF, BCNF) vs denormalization · Indexes · Query planning, EXPLAIN, joins, N+1 queries · Locking · Stored procedures, triggers, constraints, foreign keys… · Connection pooling (HikariCP, PgBouncer), DB proxies · Examples · Isolation as shipped · Spanner, CockroachDB, YugabyteDB, TiDB · Deeper algorithm context · B+ tree vs LSM tree (write/read/space amplification),… · Commit path · Read path · Recovery path · Durability layers · B+ tree page split/merge and free-space management; LSM… · Row vs columnar storage (OLTP vs OLAP); compression,… · MVCC snapshots, version chains, transaction IDs,… · Checkpoints, full-page images/double-write protection,… · Object storage (S3, GCS, Azure Blob) · Block storage (EBS, persistent disks), file storage… · Distributed file systems · Erasure coding vs replication · Object-store semantics · Model for access patterns first (especially NoSQL · Choosing primary keys; hot partitions; composite keys · Schema evolution &amp; migrations (expand → migrate → contract) · Soft deletes, audit columns, temporal tables, event logs · Polyglot persistence · Managed NoSQL semantics</sub></li>
+<li>Trade-offs: 2.1 SQL vs NoSQL, 2.2 Normalization vs denormalization, 2.3 B-tree vs LSM-tree storage, 2.4 Row vs columnar, 2.5 Blob storage vs database, 8.1 Auto-increment vs UUID vs Snowflake vs ULID</li>
+<li>Algorithms inside real systems: N4. Storage Engines &amp; Databases</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="02-hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency</a></strong> — 1 topics · 29 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="02-hld/04-replication-sharding-consistency.html#part-e-scaling-data-replication-partitioning-readwrite-separation">PART E: Scaling Data: Replication, Partitioning, Read/Write Separation</a> 🔴 <sub>29</sub>
+<sub>Terminology · Single-primary (synchronous, asynchronous,… · Write path · Physical/block replication vs logical/row replication vs… · Acknowledgement boundary · Replication lag problems · Read routing · Failover lifecycle · Planned switchover vs unplanned failover; split brain,… · Conflict semantics for multi-leader systems · Leaderless/Dynamo mechanics · Global write authority · Read replicas for scaling reads; replica routing and… · Distinguish replication, high availability, disaster… · Managed multi-region consistency options · Chain replication / CRAQ · Range vs hash vs consistent hashing vs… · Choosing a shard key · Hot spots / celebrity problem · Rebalancing · Live resharding state machine · Resharding correctness · Secondary indexes · Cross-shard queries, joins &amp; transactions; coordinator… · Request routing · CQRS (separate read and write models) · Materialized views, precomputed aggregates · Federation / functional partitioning (split DB by domain) · Archival &amp; tiered storage (hot / warm / cold)</sub></li>
+<li>Trade-offs: 1.1 CAP theorem (as interviewers expect it), 1.2 PACELC, 1.3 Strong vs eventual consistency, 1.4 Quorums: N, R, W, 3.1 Vertical vs horizontal scaling, 3.2 Stateless vs stateful services, 3.3 Range vs hash vs consistent hashing (sharding), 3.4 Shard key selection, 3.6 Read replicas vs caching, 3.7 Primary–replica / leader–follower replication</li>
+<li>Algorithms inside real systems: N3. Partitioning, Sharding &amp; Load Balancing</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="02-hld/05-caching.html">Caching</a></strong> — 1 topics · 13 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="02-hld/05-caching.html#part-f-caching">PART F: Caching</a> 🔴 <sub>13</sub>
+<sub>Cache layers · Patterns · Eviction · Invalidation · Cache races · Correctness patterns · Consistency contract · Lease/coherence techniques · Failure modes · Distributed cache design · Multi-level caching (L1 local + L2 distributed); near-cache · What NOT to cache; cache hit ratio math; cost of cache… · Cache poisoning / deception</sub></li>
+<li>Trade-offs: 4.1 Cache-aside vs read-through vs write-through vs write-be, 4.2 Invalidate vs update on write, 4.3 Local (in-process) vs distributed cache</li>
+<li>Algorithms inside real systems: N5. Caching Algorithms</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="02-hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems</a></strong> — 1 topics · 23 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="02-hld/06-async-messaging-event-driven.html#part-g-asynchronous-processing-messaging--event-driven-systems">PART G: Asynchronous Processing, Messaging &amp; Event-Driven Systems</a> 🔴 <sub>23</sub>
+<sub>Why async · Message queue vs pub/sub vs log-based stream · Producer path and acknowledgement · Consumer path · Consumer fencing scope · Kafka · RabbitMQ (exchanges · Delivery semantics · Ordering · Failure handling · Schema semantics · Replay semantics · Backpressure, consumer lag/oldest-age monitoring,… · Event-driven architecture · CQRS + event sourcing, snapshots, projections · Transactional outbox and CDC (Debezium) to avoid dual writes · Workflow orchestration · Scheduling · Batch vs micro-batch vs streaming · Kafka platform currency/ops · Cross-cluster / cross-region streaming · Claim-check pattern · Priority &amp; fairness in queues</sub></li>
+<li>Trade-offs: 5.1 Synchronous vs asynchronous, 5.4 Message queue vs pub/sub vs log stream, 5.5 Kafka vs RabbitMQ, 5.6 Orchestration vs choreography, 6.1 At-least-once + idempotency vs exactly-once, 6.5 Dual writes vs outbox/CDC</li>
+<li>Algorithms inside real systems: N2. Distributed Transactions &amp; Messaging Semantics</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="02-hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time</a></strong> — 1 topics · 17 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="02-hld/07-distributed-systems-theory.html#part-h-distributed-systems-theory">PART H: Distributed Systems Theory</a> 🟡 <sub>17</sub>
+<sub>The 8 fallacies of distributed computing · CAP theorem, per operation · Consistency distinctions · Transaction distinctions · Consensus · Consensus read/write boundaries · Leader election, leases, fencing tokens; election… · Distributed locking · Time &amp; ordering · Quorums · Failure detection · Distributed transactions · Idempotency and exactly-once illusions · Membership &amp; service discovery · Byzantine faults (concept), FLP impossibility (concept) · Split brain, network partitions, gray failures,… · Verifying designs</sub></li>
+<li>Trade-offs: 6.2 2PC vs Saga, 6.3 Optimistic vs pessimistic concurrency, 6.4 Distributed lock vs no lock</li>
+<li>Algorithms inside real systems: N1. Distributed Consensus &amp; Coordination, N8. ID Generation, Time &amp; Ordering</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="02-hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability Patterns</a></strong> — 2 topics · 31 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="02-hld/08-reliability-resilience-scalability.html#part-i-reliability-resilience--disaster-recovery">PART I: Reliability, Resilience &amp; Disaster Recovery</a> 🔴 <sub>18</sub>
+<sub>Redundancy, eliminating single points of failure (SPOF) · Failover · Multi-AZ, multi-region architectures; data residency · Regional autonomy · Authority during partitions · Global dependency tiers · Disaster recovery · Timeouts and deadline propagation · Circuit breakers, bulkheads, fallback responses · Rate limiting &amp; throttling (token bucket, sliding… · Load shedding, admission control, prioritization of… · Graceful degradation (serve stale, feature kill switches) · Health checks · Cell-based architecture, shuffle sharding, blast-radius… · Static stability, avoiding cross-region dependencies on… · Chaos engineering (fault injection, game days) · Idempotent operations and safe retries end-to-end · Data integrity</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="02-hld/08-reliability-resilience-scalability.html#part-j-scalability-patterns">PART J: Scalability Patterns</a> 🔴 <sub>13</sub>
+<sub>Stateless app tier + horizontal scaling + autoscaling… · Caching at every layer; CDN for static and media · Read replicas, sharding, CQRS · Async processing with queues; batching; buffering · Fan-out on write (push) vs fan-out on read (pull) vs… · Precomputation, materialized views, denormalization · Pagination, lazy loading, streaming responses · Data locality &amp; edge computing · Connection pooling, keep-alive, multiplexing · Compression, efficient serialization (Protobuf, Avro) · Hot-spot mitigation (salting, request coalescing, local… · Geo-distribution, geo-partitioning · Scaling writes</sub></li>
+<li>Trade-offs: 3.5 Fan-out on write (push) vs fan-out on read (pull), 6.6 Timeouts, retries &amp; circuit breakers together, 7.1 Active-passive vs active-active, 7.2 RPO vs RTO, 7.3 Multi-AZ vs multi-region, 9.1 Batch vs stream processing, 9.2 Precompute vs compute on demand, 9.3 Push vs pull CDN</li>
+<li>Algorithms inside real systems: N6. Rate Limiting, Resilience &amp; Traffic Control</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="02-hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security</a></strong> — 2 topics · 39 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="02-hld/09-architecture-styles-and-security.html#part-k-architecture-styles--service-design">PART K: Architecture Styles &amp; Service Design</a> 🟡 <sub>18</sub>
+<sub>Monolith vs modular monolith vs microservices vs serverless · Microservices · Service discovery (client-side vs server-side; Consul,… · Configuration management (centralized config, dynamic… · Architectural patterns · Integration patterns · SOA and enterprise integration · Adjacent B2B integration · ESB trade-offs · Serverless · Micro-frontends (concept) · Multi-tenancy topology · Tenant control plane · Tenant data plane · Tenant management plane · Isolation and lifecycle · Distributed monolith anti-pattern; chatty services;… · Stateful-service patterns</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="02-hld/09-architecture-styles-and-security.html#part-l-security">PART L: Security</a> 🟡 <sub>21</sub>
+<sub>AuthN vs AuthZ · Sessions vs JWT (stateless tokens, revocation problem,… · OAuth 2.0 flows (authorization code + PKCE, client… · Identity lifecycle · Non-human identity lifecycle · Authorization models · Service-to-service auth · Zero trust networking · Encryption · Secrets management · OWASP Top 10 · DDoS protection, WAF, bot detection, rate limiting · Data privacy lifecycle · Evidence and provenance · Compliance evidence · Audit logging, tamper-evident logs, redaction and… · Supply-chain security · Secure multi-tenancy · Phishing-resistant auth · Token delegation &amp; binding · Confidential computing</sub></li>
+<li>Trade-offs: 7.4 Monolith vs microservices, 7.5 Serverless vs containers</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="02-hld/10-observability-deployment-platform.html">Observability, Deployment, Infrastructure &amp; Platform</a></strong> — 2 topics · 29 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="02-hld/10-observability-deployment-platform.html#part-m-observability--operations">PART M: Observability &amp; Operations</a> 🟡 <sub>9</sub>
+<sub>Three pillars · Golden signals (latency, traffic, errors, saturation),… · SLO-based alerting · Dashboards, log aggregation (ELK, Splunk), metrics… · Profiling (continuous profiling), heap/thread dumps · Incident management · Runbooks, playbooks, automation (self-healing) · Capacity planning &amp; load testing (k6, Gatling, JMeter) · Synthetic monitoring, real user monitoring (RUM)</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="02-hld/10-observability-deployment-platform.html#part-n-deployment-infrastructure--platform">PART N: Deployment, Infrastructure &amp; Platform</a> 🟡 <sub>20</sub>
+<sub>Containers (Docker), Kubernetes (pods, deployments,… · Infrastructure as Code · CI/CD pipelines · Deployment strategies · Zero-downtime deployments · Rollback strategies, progressive delivery, automated… · Service discovery, config, secrets in K8s · Cloud models · Landing-zone hierarchy · Cloud foundation guardrails · Plane separation · Connectivity foundations · Foundation lifecycle · Autoscaling · Platform engineering · Kubernetes control plane · Kubernetes networking &amp; availability primitives · Event-driven / scale-to-zero autoscaling (KEDA on… · Multi-cluster / fleet Kubernetes · Fleet-scale change safety</sub></li>
+<li>Algorithms inside real systems: N12. Scheduling &amp; Resource Allocation, N13. Operating System &amp; Memory Algorithms, N16. Observability &amp; Operations Algorithms</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="02-hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains (search, payments, media, geo, collaboration)</a></strong> — 2 topics · 17 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="02-hld/11-data-engineering-specialized-domains.html#part-o-data-engineering--analytics">PART O: Data Engineering &amp; Analytics</a> 🟡 <sub>17</sub>
+<sub>Architecture layers · OLTP vs OLAP; data warehouse vs data lake vs lakehouse… · ETL vs ELT, ingestion (batch, CDC, streaming); for… · Batch processing · Stream processing · Lambda vs Kappa architecture · Columnar formats (Parquet, ORC, Avro), partitioning &amp;… · Warehouses · Master data management (MDM) and reference data management · Data products · Semantic layer · Data quality dimensions and controls (completeness,… · Data mesh vs centralized platform · Approximate analytics (HLL, sketches) · Reverse ETL, feature pipelines for ML; point-in-time… · Streaming joins &amp; state · Query engines &amp; storage–compute separation</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="02-hld/11-data-engineering-specialized-domains.html#part-p-specialized-domains-common-interview-themes">PART P: Specialized Domains (common interview themes)</a> 🟡 <sub>0</sub></li>
+<li>Algorithms inside real systems: N7. Stream Processing &amp; Big Data, N9. Search, Ranking &amp; Recommendation, N11. Geo, Routing &amp; Logistics (very relevant to Walmart supp, N15. Diff, Sync &amp; Versioning</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="02-hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design</a></strong> — 1 topics · 38 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="02-hld/12-ml-llm-infrastructure.html#part-s-ml--llm-infrastructure--ml-system-design--ai-labs-metagoogle-ml-roles-increasingly-asked-of-all-senior-engineers">PART S: ML &amp; LLM Infrastructure / ML System Design  (AI labs, Meta/Google ML roles; increasingly asked of all senior engineers)</a> 🟡 <sub>39</sub>
+<sub>Problem framing · Data · Feature engineering &amp; feature stores (offline/online… · Model selection trade-offs (accuracy vs latency vs cost… · Training pipelines · Serving · Evaluation · Monitoring · Classic designs · Data parallelism, model/tensor parallelism, pipeline… · Collective communication (all-reduce, all-gather; NCCL),… · Checkpointing (frequency, async/sharded checkpoints,… · GPU cluster scheduling (gang scheduling, quotas,… · Data loading pipelines at scale (sharded datasets,… · Experiment tracking, evaluation harnesses, compute budgeting · Latency metrics · Continuous (in-flight) batching, request scheduling &amp;… · KV cache memory management (PagedAttention-style… · Quantization (int8/int4/fp8), speculative decoding,… · Autoscaling GPUs (slow cold starts → warm pools),… · Token-based rate limiting &amp; quotas, per-tenant fairness,… · Streaming responses (SSE), cancellation, timeouts,… · Multi-region serving, capacity planning by GPU type,… · Disaggregated prefill/decode pools with KV-cache… · Mixture-of-Experts serving · Multi-LoRA serving on a shared base model; weight… · RAG · Agents &amp; tool use · Durable agent execution · Agent acknowledgement boundaries · Guardrails &amp; safety · High-impact action controls · Memory/privacy · Evaluation · Agent observability · LLM gateway · Fine-tuning pipelines (SFT, preference optimization/RLHF… · Embedding / index lifecycle · Context engineering</sub></li>
+<li>Algorithms inside real systems: N10. Vector Search &amp; AI-Era Algorithms (increasingly asked i</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="02-hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety</a></strong> — 3 topics · 27 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="02-hld/13-client-edge-privacy.html#part-t-client-side-mobile--frontend-system-design--full-stack-mobile-and-product-architecture-rounds">PART T: Client-Side: Mobile &amp; Frontend System Design  (full-stack, mobile and product-architecture rounds)</a> 🟢 <sub>8</sub>
+<sub>Mobile lifecycle · Offline correctness · Release and support · Mobile constraints · Frontend · Web-client lifecycle · API for clients · Meta &quot;Product Architecture&quot; round</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="02-hld/13-client-edge-privacy.html#part-u-edge-iot-automotive--hardware-adjacent-systems--tesla-apple-amazon-devices-industrialretail-iot">PART U: Edge, IoT, Automotive &amp; Hardware-Adjacent Systems  (Tesla, Apple, Amazon devices, industrial/retail IoT)</a> 🟢 <sub>11</sub>
+<sub>Device identity lifecycle · Device identity &amp; provisioning, hardware-backed… · Telemetry ingestion at fleet scale (MQTT/gRPC streaming,… · OTA (over-the-air) updates · OTA acknowledgement boundary · Edge computing · Time-series storage &amp; downsampling; event triggers… · Command &amp; control · Fleet lifecycle · Safety &amp; regulatory constraints; digital twins as… · Manufacturing/retail</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="02-hld/13-client-edge-privacy.html#part-v-privacy-trust--safety-compliance-engineering--meta-google-apple-ai-labs-payments">PART V: Privacy, Trust &amp; Safety, Compliance Engineering  (Meta, Google, Apple, AI labs, payments)</a> 🟢 <sub>8</sub>
+<sub>Privacy by design · Deletion pipelines (GDPR right to erasure across primary… · Data classification, access controls &amp; auditing, data… · Anonymization/pseudonymization, k-anonymity,… · Trust &amp; safety · AI safety systems · Compliance · Data clean rooms for retail media / ads measurement…</sub></li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="02-hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership (design docs, ADRs)</a></strong> — 2 topics · 27 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="02-hld/14-cost-and-architect-leadership.html#part-q-cost--efficiency-finops">PART Q: Cost &amp; Efficiency (FinOps)</a> 🟢 <sub>7</sub>
+<sub>Cost estimation in designs (compute, storage, egress,… · Storage tiering &amp; lifecycle policies; compression · Reserved / committed use vs on-demand vs spot/preemptible · Right-sizing, autoscaling to zero, bin packing · Egress and cross-region transfer costs · Build vs buy vs managed service total cost of ownership… · Cost per request / per tenant / per order as a design metric</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="02-hld/14-cost-and-architect-leadership.html#part-r-architect--leadership-topics--lead-d-architect-l">PART R: Architect &amp; Leadership Topics  (Lead: D, Architect: L)</a> 🟢 <sub>20</sub>
+<sub>Enterprise architecture modeling · Model viewpoints · Traceability · Baseline, transition and target architectures · Architecture Decision Records (ADRs); RFC/design-doc… · Trade-off analysis frameworks (ATAM-style quality… · Build vs buy vs open source decisions; vendor lock-in… · Migration strategies · Monolith → microservices decomposition (and when not to) · Database migrations at scale · Multi-region / global architecture · Platform &amp; API strategy · Data architecture &amp; governance · Non-functional requirement negotiation with… · Technical debt management, deprecation &amp; sunset plans · Conway's law, team topologies, aligning architecture… · Risk management · Evolutionary architecture · Communicating architecture · Mentoring, raising the engineering bar, design-review…</sub></li>
+<li>Design doc &amp; ADR templates: 10. Design Document &amp; ADR Templates (Staff+ must write these</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="02-hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)</a></strong>
+<ul>
+<li>Problems: 149 HLD problems · 37 breakdowns</li>
+<li>Product-flavored problems by company: 1.13 Product-flavored problems by company (practice the ones</li>
+<li>What to practice per problem: Part 3: What to Practice per Problem (checklist)</li>
+</ul>
+</li>
+</ul>
+<h2 id="low-level-design">Low-Level Design</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="03-lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML Modeling</a></strong> — 3 topics · 43 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="03-lld/01-oop-solid-uml.html#part-a-object-oriented-fundamentals">PART A: Object-Oriented Fundamentals</a> 🔴 <sub>9</sub>
+<sub>State each type's representation invariant explicitly… · Define method preconditions, postconditions, frame… · Preserve invariants at every observable boundary · Treat equals as an equivalence relation and keep it… · Distinguish object identity, database identity and… · Apply behavioral subtyping, not merely shape compatibility · Prefer capability-specific interfaces when a mutable… · Java generics are invariant (List&lt;Dog&gt; is not… · Arrays are covariant and reified, so incompatible stores…</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="03-lld/01-oop-solid-uml.html#part-b-design-principles">PART B: Design Principles</a> 🔴 <sub>24</sub>
+<sub>Single Responsibility · Open/Closed · Liskov Substitution · Interface Segregation · Dependency Inversion · DRY, KISS, YAGNI; distinguish duplicated knowledge from… · Law of Demeter (talk to friends, not strangers; avoid… · Composition over inheritance; program to an interface · Tell, Don't Ask; Command–Query Separation (CQS) · Separation of concerns; high cohesion / low coupling · Fail fast, validate at boundaries; principle of least… · Encapsulate what varies · Hollywood principle (&quot;don't call us, we'll call you&quot; · Connascence (name, type, meaning, position, algorithm,… · Component/package principles · Information Expert · Creator · Controller · Low Coupling / High Cohesion · Polymorphism · Pure Fabrication · Indirection · Protected Variations · Use GRASP as a responsibility-assignment conversation</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="03-lld/01-oop-solid-uml.html#part-c-modeling--uml">PART C: Modeling &amp; UML</a> 🔴 <sub>10</sub>
+<sub>Requirements → model · Class diagrams · Sequence diagrams · State diagrams · Use case &amp; activity diagrams (lightweight) · ER diagrams for persistence mapping · CRC cards (Class, Responsibilities, Collaborators) · Choosing the right level of detail for a 45-min… · Sequence-diagram notation · Class-diagram precision</sub></li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="03-lld/02-design-patterns.html">Design Patterns (23 GoF + beyond GoF) with Java</a></strong> — 1 topics · 0 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="03-lld/02-design-patterns.html#part-d-design-patterns--details-in-02-design-patterns-catalogmd-java-snippets-for-the-most-used-patterns">PART D: Design Patterns  (details in <code>02-design-patterns-catalog.md</code>; Java snippets for the most-used patterns)</a> 🔴 <sub>0</sub></li>
+<li>Pattern catalog: 23 GoF + 14 beyond-GoF patterns + 24 Java snippets</li>
+<li>Pattern selection cheatsheet: 4. Pattern Selection Cheatsheet</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="03-lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines</a></strong> — 2 topics · 42 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="03-lld/03-concurrency-and-state-machines.html#part-e-concurrency-in-lld--sse-must-handle-make-it-thread-safe">PART E: Concurrency in LLD  (SSE must handle &quot;make it thread-safe&quot;)</a> 🟡 <sub>33</sub>
+<sub>Separate atomicity, visibility and ordering. A… · Know happens-before edges · Understand data races, allowed reorderings and why… · Safe publication of an object reference and its… · Final-field semantics are narrower · synchronized (intrinsic locks), ReentrantLock,… · Atomics (AtomicInteger, AtomicReference, LongAdder), CAS… · Concurrent collections · Fine- vs coarse-grained locking, lock… · Deadlock (four Coffman conditions), global lock… · Optimistic domain concurrency with immutable… · Synchronizers · Guarded blocks · Thread confinement &amp; ThreadLocal · ConcurrentHashMap.compute*/merge/computeIfAbsent… · Define the sequential contract before making it… · Name compound operations that must be atomic… · Progress vocabulary · State fairness, starvation and backpressure… · Executors and pools · CompletableFuture · Treat interruption as cooperative cancellation · Virtual threads simplify thread-per-task blocking… · Structured concurrency ties child-task lifetime,… · Scheduling · ForkJoinPool common pool · Reactive Streams semantics · Backpressure is an end-to-end capacity contract. Choose… · Preserve context explicitly across async boundaries… · Distinguish cold vs hot publishers, unicast vs… · Use blocking bridges only at controlled boundaries and… · Test concurrency with controlled barriers/latches and… · Diagnose from thread dumps, lock/park states, queue…</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="03-lld/03-concurrency-and-state-machines.html#part-f-state-machines--workflow-modeling">PART F: State Machines &amp; Workflow Modeling</a> 🔴 <sub>9</sub>
+<sub>Model states, events, transitions, guards and actions;… · Use statecharts for non-trivial lifecycles · Define run-to-completion semantics, event ordering,… · Implement with enum + exhaustive transition table, State… · State transition invariants and illegal-transition… · Persist current state with a version, transition/audit… · Plan failure semantics · Test transition tables systematically · Classic examples</sub></li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="03-lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing</a></strong> — 3 topics · 51 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="03-lld/04-api-clean-code-testing.html#part-g-api--interface-design-in-code">PART G: API / Interface Design in Code</a> 🔴 <sub>19</sub>
+<sub>Design a minimal, intention-revealing public surface… · Method contracts cover input domains, nullability,… · Prefer parameter objects over long lists and distinct… · Builder for complex construction; static factory methods… · Immutability by default; snapshots vs live unmodifiable… · Use Optional mainly for possibly absent return values;… · Choose a consistent error model (exceptions, result… · Validate at trust boundaries and enforce domain… · Fluent APIs, SPIs and hooks require… · Distinguish source compatibility, binary compatibility,… · Adding an interface method is source/binary sensitive… · Avoid exposing implementation classes, mutable… · Deprecate with replacement, rationale, migration example… · Verify compatibility with API/binary diff tools,… · Define ownership and lifecycle explicitly · AutoCloseable plus try-with-resources gives lexical… · Prevent listener/callback leaks with registration… · Exception design across layers · Exceptions in functional/async code </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="03-lld/04-api-clean-code-testing.html#part-h-clean-code--refactoring">PART H: Clean Code &amp; Refactoring</a> 🟡 <sub>14</sub>
+<sub>Naming, small functions, one level of abstraction and… · Code smells · Refactorings · Comments explain intent, constraints and surprising… · Refactoring changes internal structure while preserving… · Build a safety net using characterization tests,… · Make small, compilable steps; use compiler/IDE-supported… · For risky migrations use branch by abstraction, parallel… · Preserve transactional and concurrency semantics · Delete the old path only after equivalence evidence,… · More smells · Refactoring to patterns · Legacy-code techniques (Feathers) · Metrics &amp; tooling </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="03-lld/04-api-clean-code-testing.html#part-i-testing--testability">PART I: Testing &amp; Testability</a> 🟡 <sub>18</sub>
+<sub>Select test scope by feedback and confidence needs · Design for controllability and observability · Test doubles · TDD (red–green–refactor) is useful for contract… · Partition input domains; test boundary values, invalid… · Property-based testing · Model-based/stateful testing · Mutation testing · Contract/compatibility testing · Concurrency testing · Persistence testing · Async/reactive testing · Track flaky tests as defects; capture… · Test structure · Test data · Mocking discipline (Mockito) · Real-dependency tests · Coverage metrics </sub></li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="03-lld/05-ddd-persistence-architecture.html">DDD, Persistence Modeling &amp; Application Architecture</a></strong> — 3 topics · 47 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="03-lld/05-ddd-persistence-architecture.html#part-j-domain-driven-design-tactical--strategic">PART J: Domain-Driven Design (tactical + strategic)</a> 🟡 <sub>18</sub>
+<sub>Build a ubiquitous language with domain experts; reflect… · Entities have continuity/identity; Value Objects are… · An aggregate is a transactional consistency boundary,… · Design aggregates from true immediate invariants and… · Make commands atomic and intention-revealing; include… · Domain events express past-tense facts. Decide event… · Domain services contain stateless domain policy that… · Repositories expose aggregate-oriented operations and… · Use Specification for composable domain predicates only… · Event sourcing in code 🟢 · CQRS at class level · Identify bounded contexts by language/model boundaries… · Classify subdomains as core, supporting or generic to… · Build a context map that names upstream/downstream… · An anti-corruption layer translates semantics and… · Align team ownership and deployment boundaries where… · Evaluate model evolution across context boundaries · Discovery techniques </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="03-lld/05-ddd-persistence-architecture.html#part-k-persistence--data-modeling-in-lld">PART K: Persistence &amp; Data Modeling in LLD</a> 🟡 <sub>18</sub>
+<sub>Map domain needs to relational structures · A JPA persistence context is an identity map/unit of work · Distinguish persist, merge (returns/manages a copied… · Flush synchronizes pending changes but is not a commit;… · Lazy relationships often use proxies/collection wrappers… · Prevent N+1 with use-case-specific fetch joins/entity… · Define transaction boundaries around application use… · Know isolation anomalies relevant to the invariant · Use optimistic locking (@Version) for conflict detection… · Entity equality/hash design must handle generated IDs,… · Bulk JPQL/SQL updates bypass managed-object state and… · Repositories operate on aggregate roots; use… · Index for actual predicates, joins, ordering and… · Schema evolution uses backward-compatible… · Never hold a DB transaction (and its pooled connection)… · ID strategies · Pagination in repository APIs · Soft delete &amp; auditing </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="03-lld/05-ddd-persistence-architecture.html#part-l-application-architecture-in-code">PART L: Application Architecture in Code</a> 🟡 <sub>11</sub>
+<sub>Layered · Hexagonal (ports &amp; adapters) / Clean architecture · DTOs vs domain models vs persistence entities; mappers · Dependency injection (constructor injection, Spring… · Package structure · Configuration management in code; profiles · Event-driven in-process design (event bus / observer) · Cross-cutting concerns · Spring IoC specifics · Web layer in code · Modular monolith </sub></li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="03-lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD</a></strong> — 3 topics · 46 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="03-lld/06-extensibility-java-senior.html#part-m-extensibility--configurability--the-main-thing-lld-interviewers-probe">PART M: Extensibility &amp; Configurability  (the main thing LLD interviewers probe)</a> 🔴 <sub>8</sub>
+<sub>Identify axes of change in requirements (pricing rules,… · Strategy / plugin / rule engine to add new behavior… · Factory + registry for runtime selection · Config-driven behavior; feature flags in code · Hooks / template methods for frameworks · Versioning domain rules (effective dates) · Answering follow-ups like &quot;add a new vehicle type&quot;,… · Multi-tenant / multi-market variation in code </sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="03-lld/06-extensibility-java-senior.html#part-o-java-specific-knowledge-for-lld">PART O: Java-Specific Knowledge for LLD</a> 🟡 <sub>21</sub>
+<sub>Records (immutable data-carrier semantics, shallow… · Enums with fields/behavior; EnumMap/EnumSet; interfaces… · Streams · Collections choice and complexity; immutable snapshots… · Exceptions, suppressed exceptions and… · Generics/type erasure, bridge methods, reflection… · Money · Boxing &amp; equality pitfalls · Serialization · Source → bytecode/class files → class loading/linking… · HotSpot and other JVMs may tier compilation, inline,… · Understand warm-up, profiling/speculation, uncommon… · Reflection, method handles, dynamic proxies, generated… · Reason about heap generations/regions, thread stacks,… · GC correctness is automatic reclamation of unreachable… · Compare collectors by supported JDK/runtime, latency,… · Recognize allocation pressure, promotion,… · Start from symptoms and preserve evidence · CPU · Hangs · Benchmark with a harness such as JMH to control warm-up,…</sub></li>
+<li class="task"><input type="checkbox" class="chk"> <a href="03-lld/06-extensibility-java-senior.html#part-p-senior--lead--architect-lld-topics">PART P: Senior / Lead / Architect LLD Topics</a> 🟢 <sub>17</sub>
+<sub>Design libraries/SDKs with the smallest stable API,… · Frameworks need inversion of control, constrained… · Evolve with deprecation telemetry, adapters, branch by… · Modularize by coherent capability and stable dependency… · Model ownership and budgets for threads, connections,… · Resilience patterns (timeouts/deadlines, retries with… · Observability is part of the contract · Define trust boundaries and threat model; validate… · Avoid injection through parameterized APIs and… · Keep secrets out of code/logs, use managed rotation and… · Treat dependencies/plugins as supply-chain and… · Start with SLO/workload and measurement. Model latency… · Prefer algorithm/data-access improvements, batching and… · Apply backpressure and load shedding before saturation;… · Review contracts, invariants, failure/concurrency… · Use architecture rules/static analysis where they encode… · For Staff+ critique, identify coupling and missing…</sub></li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="03-lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example (Parking Lot)</a></strong> — 1 topics · 10 subtopics
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <a href="03-lld/07-machine-coding-method.html#part-n-machine-coding-round-skills--common-at-indianus-product-companies-walmart-uber-flipkart-swiggy-atlassian">PART N: Machine-Coding Round Skills  (common at Indian/US product companies, Walmart, Uber, Flipkart, Swiggy, Atlassian)</a> 🔴 <sub>10</sub>
+<sub>90–120 min · Time plan · Driver/main demo or tests showing flows; meaningful… · Handle invalid inputs &amp; edge cases; custom exceptions · Clean package structure (model, service, repository,… · Prioritize · Explain the design while coding; be ready for live… · Input-driven harness · Ruthless scoping · Progressive multi-level rounds (CodeSignal style) </sub></li>
+<li>Framework &amp; worked example: 1. LLD Interview Framework (45–60 min design round), Machine-coding round (90–120 min), Evaluation checklist (what interviewers score), Red flags, 2.1 Requirements (clarified), 2.2 Entities &amp; responsibilities, 2.3 Class diagram (text), 2.4 Code (Java 17+, compiled and tested), 2.5 Design decisions to explain, 2.6 Follow-ups to prepare, 3. Template Skeleton for Any LLD Problem</li>
+<li>What interviewers probe by level: Part 3: What Interviewers Probe (by level)</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="03-lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)</a></strong>
+<ul>
+<li>Problems: 111 LLD problems · 31 breakdowns</li>
+</ul>
+</li>
+</ul>
+<h2 id="interview-execution">Interview Execution</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="04-interview/01-coding-round-strategy.html">Coding-Round Strategy</a></strong>
+<ul>
+<li>In the room: 1. The 45-Minute Framework (use in EVERY practice problem), 2. What interviewers score, 3. Company-Specific Notes, 4. Mock Interview Plan, 5. Recommended Resources, 7. Senior / Lead / Architect — How the Coding Round Changes</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="04-interview/02-company-guide.html">Company-Specific Guide (14 companies)</a></strong>
+<ul>
+<li>Overview: 1. Overview Matrix</li>
+<li>Company notes: Google, Meta, Microsoft, Amazon, Apple, Netflix, Anthropic (Claude), OpenAI, Tesla, Nvidia, Uber, Stripe, Databricks, Walmart Global Tech</li>
+<li>Levels &amp; checklist: 3. Level Mapping (approximate), 4. Universal Prep Checklist per Company</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="04-interview/03-behavioral-and-leadership.html">Behavioral &amp; Leadership</a></strong>
+<ul>
+<li>Method: 1. Answer Format: STAR(+L), 2. Story Bank (prepare 10–12 stories, each reusable across t</li>
+<li>Question bank by level: SSE / Senior, Lead / Staff, Architect / Principal</li>
+<li>Values, Staff+ and closing: 4. Company Values to Map Your Stories To, 5. Staff+ Specific: Architecture Deep-Dive / &quot;Present Your S, 6. Questions to Ask Interviewers (shows seniority), 7. Red Flags to Avoid</li>
+<li>Coding-strategy view: 6. Behavioral (don't skip — it can sink an otherwise strong</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="04-interview/04-practical-rounds.html">Practical &amp; Specialized Rounds</a></strong>
+<ul>
+<li>Rounds: 1. Progressive / Multi-Level Coding (online assessment or on, 2. Code Review Round, 3. Debugging / Bug-Bash Round, 4. API Design Round, 5. Integration / &quot;Real-world&quot; Coding Round, 6. Take-Home Assignments, 7. Pair-Programming Round, 9. Systems Programming (Tesla firmware/Autopilot, Nvidia, in</li>
+</ul>
+</li>
+<li class="task"><input type="checkbox" class="chk"> <strong><a href="04-interview/05-ml-ai-coding.html">ML / AI-Engineering Coding</a></strong>
+<ul>
+<li>ML coding: 8. ML / AI-Engineering Coding (AI labs, ML infra, applied-AI</li>
+</ul>
+</li>
+</ul>
+</article>
+<nav class="pn"><a href="index.html">← Handbook (topic-first copy)</a><a href="99-coverage.html">Line coverage proof →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#start-here">Start here</a></li><li class="l2"><a href="#data-structures--algorithms">Data Structures &amp; Algorithms</a></li><li class="l2"><a href="#high-level-system-design">High-Level System Design</a></li><li class="l2"><a href="#low-level-design">Low-Level Design</a></li><li class="l2"><a href="#interview-execution">Interview Execution</a></li></ul></aside>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/items.js"></script>
+<script src="../assets/pages.js"></script>
+<script src="../assets/app.js"></script>
+</body></html>

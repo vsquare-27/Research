@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Projects: Stand Out to Top Tech Companies</title>
+<link rel="stylesheet" href="assets/roadmap.css">
+<style>
+  .lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#666;margin:12px 0 4px}
+  .project h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .lvl{font-size:12px;padding:2px 8px;border-radius:10px;font-weight:600;background:#f3f4f6;color:#444}
+  .lvl.Expert{background:#FFDDDD;color:#991b1b}.lvl.Advanced{background:var(--blue-soft);color:#1e40af}.lvl.Beginner{background:var(--green-soft);color:#065f46}
+  .obj{font-size:16px;margin:8px 0 0;color:#000 !important}
+  .why{background:var(--green-soft);border-radius:4px;padding:8px 12px;margin:8px 0 0;color:#000 !important;font-size:15px}
+  .concept{background:var(--blue-soft);border-radius:4px;padding:8px 12px;margin:8px 0 0;color:#000 !important;font-size:15px}
+  .project ul{margin:0;padding-left:20px;font-size:15px}.project ul li{margin:2px 0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .benefits{background:var(--yellow);border-radius:4px;padding:8px 12px;margin-top:12px;font-size:15px}
+  .stretch{font-size:14px;color:#555;margin-top:10px}
+  .built{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;cursor:pointer;user-select:none}
+  .built input{width:16px;height:16px;accent-color:var(--green)}
+  .project.isbuilt{background:#f6fbf8}
+  .side a.sub{padding-left:40px;font-size:14px;color:#333}
+  @media (max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<script src="assets/roadmap.js"></script>
+<script>
+/* =====================================================================
+   CONTENT: edit only this block
+   Portfolio project fields: t, lvl, flag, objective, why, build[], show[], achieve[], uses[], benefits[], stack[], stretch
+   Learn-by-building fields: t, lvl, model, concept, objective, dataset, build[], target, achieve[], uses[], benefits[], stack[], stretch
+   lvl: Beginner | Intermediate | Advanced | Expert
+   ===================================================================== */
+const CATEGORIES = [
+ { id: "agents", kind: "portfolio", label: "AI Agents", emoji: "🤖", roadmap: "agentic-ai-roadmap.html",
+   intro: "Agent projects stand out most when they are evaluated on real benchmarks, sandboxed and safe, and deployed like production software.",
+   projects: [
+    { flag: true, lvl: "Expert", t: "Autonomous Coding Agent Scored on SWE-bench",
+      objective: "Build an agent that turns a GitHub issue into a tested code fix, autonomously and safely.",
+      why: "Coding agents are the hottest agent category. A published SWE-bench score with a cost and failure analysis gives reviewers a real benchmark result to look at.",
+      build: ["Agent that reads an issue, explores the repo, writes a fix and runs tests", "Docker sandbox: no network, CPU / time limits", "Custom tools: search, view file, string-replace edit, run tests", "Trajectory logging + trace viewer"],
+      show: ["% resolved on a SWE-bench Verified subset", "$ cost and steps per issue", "Failure taxonomy chart", "Ablation of edit-tool designs"],
+      achieve: ["Design tools an LLM can use reliably", "Run untrusted code safely in sandboxes", "Evaluate agents on a real benchmark"],
+      uses: ["Automated bug fixing", "Dependency upgrades & migrations", "PR drafting for developers"],
+      benefits: ["Saves engineer hours on routine fixes", "Faster issue turnaround", "Mirrors tools like Copilot / Claude Code"],
+      stack: ["Python", "LangGraph or plain loop", "Docker", "Claude / OpenAI", "SWE-bench harness"],
+      stretch: "Open-source it, and write \"What I learned building a coding agent\" with real numbers." },
+    { flag: true, lvl: "Expert", t: "Multi-Agent Deep Research System",
+      objective: "Answer complex research questions with a cited report produced by parallel specialist agents.",
+      why: "Shows orchestration, parallelism, context engineering and the judgment to compare multi-agent against single-agent with data.",
+      build: ["Lead planner spawns 3–6 parallel sub-agents (LangGraph Send)", "Citation-verifier agent checks every claim", "Checkpointing + resume, streaming progress UI", "Single-agent baseline for comparison"],
+      show: ["Quality vs single agent (calibrated judge + human spot checks)", "Cost / latency Pareto chart", "Citation accuracy %", "50-question eval set (published)"],
+      achieve: ["Orchestrator-worker multi-agent design", "Context isolation & parallel fan-out", "Comparing architectures with data"],
+      uses: ["Market & competitor research", "Technical due diligence", "Literature reviews"],
+      benefits: ["Hours of research done in minutes", "Verifiable citations build trust", "Clear cost per report"],
+      stack: ["LangGraph", "FastAPI", "Postgres checkpointer", "Langfuse", "React / Streamlit"],
+      stretch: "Release the eval dataset so others can benchmark against it." },
+    { lvl: "Advanced", t: "Production MCP Server + Gateway",
+      objective: "Let any AI agent safely use company systems through one secure, audited MCP gateway.",
+      why: "MCP is how enterprises connect agents to systems. A secure gateway shows platform-engineering skills that big companies need.",
+      build: ["MCP server for a real API (GitHub / Jira / Postgres), with tools, resources and prompts", "Gateway: OAuth, per-tool RBAC, rate limits, audit logs", "Registry of multiple MCP servers", "Streamable HTTP + stdio"],
+      show: ["Number of tools, test coverage", "p95 latency through the gateway", "Security tests passed", "GitHub stars / installs"],
+      achieve: ["MCP protocol in depth", "OAuth, RBAC & audit logging for AI", "Platform engineering for many teams"],
+      uses: ["Connecting IDE agents to Jira / GitHub / DBs", "Central tool catalog for all agents", "Governed data access for AI"],
+      benefits: ["Build integrations once, reuse everywhere", "Security & compliance by default", "Full audit trail of agent actions"],
+      stack: ["MCP Python SDK (FastMCP)", "FastAPI", "OAuth 2.1", "Docker", "Kubernetes"],
+      stretch: "Get it listed in a public MCP server directory." },
+    { lvl: "Advanced", t: "Agent Evaluation & Observability Toolkit (Open Source)",
+      objective: "Give AI teams a reusable way to measure agent quality and block regressions automatically.",
+      why: "Evals are the skill AI teams lack most. A reusable open-source toolkit gets you noticed by AI platform teams.",
+      build: ["Datasets, parallel runner, trajectory evaluators", "LLM-as-judge with calibration workflow", "GitHub Action that blocks regressions", "HTML reports comparing versions"],
+      show: ["Judge-human agreement %", "Regressions caught in demo PRs", "Runtime for 1,000 cases", "Adoption: stars, forks"],
+      achieve: ["Eval-driven development", "LLM-as-judge calibration", "CI/CD for AI systems"],
+      uses: ["Pre-release quality gates", "Comparing models & prompts", "Monitoring production quality"],
+      benefits: ["Catch regressions before users do", "Faster, data-driven iteration", "Confidence to ship model upgrades"],
+      stack: ["Python", "pytest", "OpenTelemetry", "GitHub Actions", "Langfuse"],
+      stretch: "Add adapters for LangGraph, OpenAI Agents SDK and PydanticAI." },
+    { lvl: "Expert", t: "Agent Security Red-Team Toolkit",
+      objective: "Measure and reduce how easily AI agents can be hijacked by malicious content.",
+      why: "Prompt injection is unsolved and every company worries about it. Security research on agents is rare and very visible.",
+      build: ["Attack suite: indirect injection via docs, web pages, MCP tool descriptions", "Exfiltration tests (markdown images, URLs)", "Runs against several agent frameworks", "Defense layer: policy engine, egress allowlist, output validation"],
+      show: ["Attack success rate before / after defenses", "False-positive rate on benign traffic", "Findings report with severity"],
+      achieve: ["Threat modeling for agents (OWASP LLM Top 10)", "System-level defense design", "Security research & disclosure"],
+      uses: ["Pre-launch security reviews", "Continuous security testing in CI", "Framework / vendor assessment"],
+      benefits: ["Prevents data leaks & unsafe actions", "Meets compliance requirements", "Builds trust to deploy agents"],
+      stack: ["Python", "promptfoo / garak", "LangGraph", "Presidio", "Llama Guard"],
+      stretch: "Responsibly disclose findings to open-source projects and write it up." },
+    { lvl: "Advanced", t: "Text-to-SQL Data Analyst Agent on the BIRD Benchmark",
+      objective: "Let non-technical users ask data questions in plain English and get correct answers and charts.",
+      why: "Data agents are in demand. Scoring on a public benchmark (BIRD / Spider) makes the result credible.",
+      build: ["Schema retrieval, SQL generation, execution and self-correction", "Sandboxed pandas for charts", "Human approval for expensive queries", "Chat UI with tables and charts"],
+      show: ["Execution accuracy on a BIRD dev subset", "Accuracy vs cost for 3 models", "Self-correction lift"],
+      achieve: ["Schema-aware retrieval & SQL generation", "Self-correction loops", "Benchmark-driven evaluation"],
+      uses: ["Self-service analytics", "On-demand business reports", "Ops dashboards"],
+      benefits: ["Reduces analyst backlog", "Faster decisions", "Democratizes data access"],
+      stack: ["LangGraph", "DuckDB / Postgres", "Docker sandbox", "Streamlit"],
+      stretch: "Fine-tune a small model for SQL and compare it with frontier models." },
+    { lvl: "Advanced", t: "Browser Agent with a Safety Layer",
+      objective: "Automate multi-step web tasks with an agent that asks before doing anything irreversible.",
+      why: "Computer-use agents are a frontier area. Safety confirmations show product maturity.",
+      build: ["Playwright agent: accessibility tree first, screenshot fallback", "Human confirmation before submit / purchase", "Domain allowlist, kill switch, session recording"],
+      show: ["Success rate on 30 tasks (test sites)", "Steps & cost per task", "Failure modes"],
+      achieve: ["Browser / computer-use automation with LLMs", "Grounding actions in DOM & screenshots", "Safety UX design"],
+      uses: ["Form filling & data entry", "QA testing of web apps", "Back-office automation"],
+      benefits: ["Automates legacy apps without APIs", "Removes repetitive manual work", "Safe-by-design automation"],
+      stack: ["Playwright", "browser-use", "Vision LLM", "FastAPI"],
+      stretch: "Evaluate on WebArena-style tasks." },
+    { lvl: "Advanced", t: "Long-Term Memory Assistant",
+      objective: "Build an assistant that remembers users accurately across sessions, and forgets on request.",
+      why: "Memory is a core unsolved agent problem. Measured recall makes the project rigorous.",
+      build: ["Semantic, episodic and procedural memory", "Background extraction, dedup, conflict resolution", "User-visible memory editor, delete / forget", "Context compaction for long sessions"],
+      show: ["Fact recall after 100 simulated sessions", "Wrong / stale memory rate", "Zero cross-user leaks (tests)"],
+      achieve: ["Memory architectures", "Context engineering for long sessions", "Privacy-by-design"],
+      uses: ["Personal assistants", "Support bots with customer history", "Tutoring / coaching"],
+      benefits: ["Personalized experiences", "Users don't repeat themselves", "Privacy compliance"],
+      stack: ["LangGraph Store", "pgvector", "Mem0 (compare)", "FastAPI"],
+      stretch: "Publish a small memory benchmark." },
+    { lvl: "Advanced", t: "Realtime Voice Support Agent",
+      objective: "Handle customer calls end to end with a voice agent that looks things up and hands off to a human when needed.",
+      why: "Voice is one of the fastest-growing agent channels. Sub-second latency engineering is rare and impressive in a live demo.",
+      build: ["Streaming STT → LLM → TTS pipeline (or speech-to-speech API)", "Tool calls mid-conversation (order lookup, FAQ RAG)", "Interruptions (barge-in) & turn detection", "Human handoff with a conversation summary"],
+      show: ["Voice-to-voice latency p50 / p95", "Task success on 30 scripted calls", "Cost per call minute"],
+      achieve: ["Realtime streaming architectures", "Latency budgeting across stages", "Conversational UX design"],
+      uses: ["Customer support lines", "Appointment booking", "Store / drive-thru assistants"],
+      benefits: ["24/7 support at lower cost", "Shorter wait times", "Humans focus on complex calls"],
+      stack: ["Pipecat or LiveKit Agents", "Whisper / STT API", "TTS API", "OpenAI Realtime", "FastAPI"],
+      stretch: "Phone integration (SIP / WebRTC) and multilingual support." },
+    { lvl: "Advanced", t: "Cross-Framework Agent Network with A2A",
+      objective: "Make independently built agents discover each other and collaborate on a task using the A2A protocol.",
+      why: "Shows you understand how agents from different teams and vendors interoperate: the next enterprise problem after MCP.",
+      build: ["3 agents in different frameworks (LangGraph, OpenAI Agents SDK, PydanticAI)", "Agent Cards for discovery, task lifecycle, streaming updates", "Orchestrator delegates via A2A, uses tools via MCP", "Auth between agents"],
+      show: ["End-to-end task success", "Latency overhead per A2A hop", "Failure handling demo (agent down)"],
+      achieve: ["A2A vs MCP architecture", "Distributed agent systems", "Interoperability contracts"],
+      uses: ["Travel planner + booking + payment agents", "Cross-team enterprise workflows", "Vendor agent marketplaces"],
+      benefits: ["Reuse agents across teams", "Avoid framework lock-in", "Scales across the organization"],
+      stack: ["a2a-sdk", "LangGraph", "OpenAI Agents SDK", "PydanticAI", "MCP"],
+      stretch: "Add an agent registry with capability search." },
+    { lvl: "Intermediate", t: "Agent Workspace UI: Streaming, Tool Traces & Approvals",
+      objective: "Give users a clear, trustworthy interface to watch, steer and approve what an agent does.",
+      why: "Most AI engineers can't build the UI. A polished agent frontend shows product sense and full-stack ability.",
+      build: ["Streaming chat with live tool-call cards", "Approve / edit / reject buttons for risky actions", "Run history, replay and cost per run", "Feedback buttons wired into eval datasets"],
+      show: ["Time-to-first-token", "Approval-flow demo video", "Feedback from 5 test users"],
+      achieve: ["Streaming protocols (SSE / AG-UI)", "Human-in-the-loop UX patterns", "Frontend for AI (React)"],
+      uses: ["Internal copilots", "Ops automation consoles", "Customer-facing assistants"],
+      benefits: ["Users trust and adopt the agent", "Human control over risky actions", "Feedback loop improves quality"],
+      stack: ["React / Next.js", "Vercel AI SDK or CopilotKit", "FastAPI SSE", "LangGraph"],
+      stretch: "Time-travel UI to fork a run from any step." },
+   ] },
+
+ { id: "rag", kind: "portfolio", label: "RAG & Search", emoji: "🔎", roadmap: "rag.html",
+   intro: "Generic chat-with-PDF demos don't stand out. Measured ablations, scale, permissions and original benchmarks do.",
+   projects: [
+    { flag: true, lvl: "Advanced", t: "Enterprise RAG with a Published Ablation Study",
+      objective: "Build a company-docs Q&A system and prove, with numbers, which techniques actually improve it.",
+      why: "\"What actually improves RAG: 8 techniques measured\" is the kind of write-up hiring managers share. It proves you work from data.",
+      build: ["Structure-aware parsing & chunking", "Hybrid BM25 + vector + RRF, cross-encoder reranking", "Query rewriting, contextual retrieval, parent-doc", "Citations + abstention, ACL-aware retrieval"],
+      show: ["Ablation table: recall@5, faithfulness, latency, $ per query for each technique", "100-question golden set", "CI eval gate"],
+      achieve: ["Every major retrieval technique hands-on", "Rigorous ablation methodology", "Permission-aware search"],
+      uses: ["Internal knowledge assistants", "Customer support answer bots", "Policy / HR Q&A"],
+      benefits: ["Employees find answers in seconds", "Fewer support tickets", "Cited answers reduce hallucination risk"],
+      stack: ["pgvector", "sentence-transformers", "Docling", "RAGAS", "FastAPI", "Langfuse"],
+      stretch: "Publish the blog post + repo; present it internally." },
+    { flag: true, lvl: "Expert", t: "GraphRAG vs Vector RAG: Open Benchmark",
+      objective: "Find out when knowledge graphs beat vector search, and publish a reproducible answer.",
+      why: "Original research on a hot debate, with reproducible numbers. Very few people have done it carefully.",
+      build: ["Knowledge graph from a public corpus (Wikipedia subset / papers)", "Microsoft GraphRAG + Neo4j hybrid", "Question types: local, relational, global", "Cost-of-indexing analysis"],
+      show: ["Accuracy by question type for each approach", "Indexing & query cost", "When-to-use decision guide"],
+      achieve: ["Knowledge-graph construction with LLMs", "GraphRAG local vs global search", "Research-style experiment design"],
+      uses: ["Relationship questions (who depends on what)", "Investigations & compliance", "Summaries across large corpora"],
+      benefits: ["Answers questions vector RAG can't", "Clear cost / benefit guidance", "Public credibility"],
+      stack: ["Neo4j", "MS GraphRAG", "pgvector", "LangGraph"],
+      stretch: "Release the dataset and leaderboard." },
+    { lvl: "Advanced", t: "Codebase Q&A Assistant for Large Repos",
+      objective: "Answer questions about a huge codebase accurately, the way a senior engineer would.",
+      why: "Code understanding at scale is a big-tech problem. AST-aware retrieval shows depth.",
+      build: ["AST-aware chunking (functions / classes)", "Symbol & call graph + vector hybrid", "Answers \"where / how / why\" over a big repo (e.g., Kubernetes)", "IDE / CLI integration via MCP"],
+      show: ["Accuracy on 100 hand-written code questions", "Retrieval recall vs naive chunking", "Indexing time for 1M+ lines of code"],
+      achieve: ["AST-aware code parsing", "Hybrid graph + vector retrieval", "Developer-tool integration"],
+      uses: ["Onboarding new engineers", "Impact analysis before changes", "Code review assistance"],
+      benefits: ["Faster onboarding", "Fewer production mistakes", "Less time searching code"],
+      stack: ["tree-sitter", "pgvector", "Neo4j / networkx", "MCP"],
+      stretch: "Open-source it as an MCP server." },
+    { lvl: "Advanced", t: "Multimodal RAG over Charts, Tables & Slides",
+      objective: "Answer questions whose answers live inside charts, tables and slides.",
+      why: "Real enterprise docs are visual. Comparing OCR vs visual retrieval is cutting-edge.",
+      build: ["Text pipeline (Docling + table extraction)", "Visual retrieval (ColPali-style)", "Vision LLM answering with page citations"],
+      show: ["Accuracy on 50 chart / table questions per approach", "Cost & latency per query"],
+      achieve: ["Visual document retrieval", "Vision LLMs for grounded answers", "Objective pipeline comparison"],
+      uses: ["Financial reports", "Sales decks & analytics", "Technical manuals with diagrams"],
+      benefits: ["Unlocks data trapped in visuals", "Fewer wrong answers on numbers", "Saves manual lookup time"],
+      stack: ["Docling", "ColPali / byaldi", "Vision LLM", "Qdrant"],
+      stretch: "Router that picks text vs visual retrieval per question." },
+    { lvl: "Advanced", t: "Domain Embedding Fine-Tuning",
+      objective: "Improve search quality for a specialized domain by adapting the embedding model itself.",
+      why: "Shows you can improve retrieval at the model level, not just tune prompts.",
+      build: ["Synthetic query–passage pairs from a domain corpus", "Contrastive fine-tuning of an open embedding model", "Hard-negative mining"],
+      show: ["Recall@10 lift vs base & API embeddings", "Latency / cost comparison"],
+      achieve: ["Contrastive learning & hard negatives", "Synthetic training data", "Retrieval evaluation"],
+      uses: ["Legal / medical / product search", "Domain-specific RAG", "Duplicate detection"],
+      benefits: ["Higher recall on jargon-heavy queries", "Cheaper than API embeddings at scale", "You own the model"],
+      stack: ["sentence-transformers", "FAISS", "Hugging Face"],
+      stretch: "Publish the model with a model card (respecting licenses)." },
+    { lvl: "Expert", t: "Real-Time RAG over Streaming Data",
+      objective: "Keep a RAG system up to date within seconds of new information arriving.",
+      why: "Freshness at scale is a hard systems problem: streaming + indexing + SLAs.",
+      build: ["Kafka / Redpanda ingestion of a news / events stream", "Incremental embedding & indexing, dedup", "Freshness SLA monitoring"],
+      show: ["Index lag p95 (seconds)", "Throughput docs/sec", "Answer accuracy on fresh events"],
+      achieve: ["Streaming ingestion with Kafka", "Incremental indexing", "SLA monitoring"],
+      uses: ["News & market intelligence", "Incident / ops assistants", "Inventory & pricing Q&A"],
+      benefits: ["Answers reflect the latest data", "No costly full re-indexing", "Reliable freshness guarantees"],
+      stack: ["Kafka", "Qdrant / pgvector", "FastAPI", "Prometheus"],
+      stretch: "Blue / green re-index when the embedding model changes, with zero downtime." },
+   ] },
+
+ { id: "genai", kind: "portfolio", label: "Generative AI & LLMs", emoji: "✨", roadmap: "generative-ai.html",
+   intro: "Stand out by making models cheaper, faster or better on a task, with numbers. Wrappers around an API don't stand out.",
+   projects: [
+    { flag: true, lvl: "Expert", t: "Small Model That Beats a Frontier Model on One Task",
+      objective: "Show that a fine-tuned small open model can match a frontier model on one task at a fraction of the cost.",
+      why: "\"My 3B model matches GPT-class accuracy at 1/30th the cost\" is a headline result for any AI team.",
+      build: ["Pick a narrow task (extraction, classification, SQL)", "Synthetic data via distillation from a strong model", "QLoRA SFT (+ DPO) on an approved open model", "Serve with vLLM"],
+      show: ["Accuracy vs base vs frontier model", "Cost per 1k requests, latency", "Model card + eval report"],
+      achieve: ["Distillation & synthetic data", "LoRA / QLoRA fine-tuning", "Serving & cost analysis"],
+      uses: ["High-volume extraction / classification", "Private or on-prem deployments", "Latency-sensitive features"],
+      benefits: ["10–50× lower inference cost", "Data stays in-house", "Faster responses"],
+      stack: ["Unsloth", "TRL", "PEFT", "vLLM", "W&B"],
+      stretch: "Add GRPO with a verifiable reward and show the extra gain." },
+    { flag: true, lvl: "Advanced", t: "LLM Gateway with Cost-Aware Routing",
+      objective: "Cut LLM spend across teams without lowering quality, via smart routing and caching.",
+      why: "Every company overspends on LLMs. Proving X% savings at equal quality shows business impact.",
+      build: ["OpenAI-compatible proxy", "Difficulty router (small → frontier)", "Semantic cache, fallbacks, per-team budgets", "Usage dashboards"],
+      show: ["% cost reduction at ≤1% quality loss", "Cache hit rate", "p95 overhead latency"],
+      achieve: ["Model routing & cascades", "Caching strategies", "Usage governance"],
+      uses: ["Company-wide LLM platform", "Multi-provider failover", "Chargeback per team"],
+      benefits: ["Large cost savings", "Higher reliability", "Visibility into AI spend"],
+      stack: ["FastAPI", "Redis", "LiteLLM (compare)", "Prometheus / Grafana"],
+      stretch: "Open-source it with Helm charts." },
+    { lvl: "Expert", t: "GRPO Reasoning Model on a Verifiable Task",
+      objective: "Teach a small model to reason better on a task using reinforcement learning with automatic rewards.",
+      why: "RL with verifiable rewards is what drives modern reasoning models. Very few engineers have hands-on experience.",
+      build: ["Text-to-SQL or math reward function", "GRPO training on a 1–3B model", "Reward-hacking checks"],
+      show: ["Reward curves", "Accuracy before / after on a held-out set", "Examples of learned reasoning"],
+      achieve: ["RL for LLMs (GRPO / RLVR)", "Reward design", "Training on limited GPUs"],
+      uses: ["Text-to-SQL", "Math / logic tasks", "Code generation with tests"],
+      benefits: ["Better accuracy without human labels", "Understand how reasoning models are made", "Rare, in-demand skill"],
+      stack: ["TRL GRPOTrainer", "Unsloth", "DuckDB (SQL rewards)"],
+      stretch: "Write \"GRPO on a single GPU\" with reproducible code." },
+    { lvl: "Advanced", t: "LLM Inference Benchmark Report",
+      objective: "Find the fastest, cheapest way to serve an open model without hurting quality.",
+      why: "Shows systems depth: throughput, quantization and serving tradeoffs.",
+      build: ["Serve one model with vLLM, SGLang and Ollama", "FP16 vs AWQ vs GGUF quantization", "Load tests at different concurrency"],
+      show: ["TTFT, tokens/sec, throughput charts", "Quality impact of quantization", "Recommended configs"],
+      achieve: ["LLM serving internals", "Quantization tradeoffs", "Load testing & benchmarking"],
+      uses: ["Self-hosted LLM platforms", "Capacity planning", "Choosing serving stacks"],
+      benefits: ["Lower GPU bills", "Better user latency", "Data-driven infra decisions"],
+      stack: ["vLLM", "SGLang", "Ollama", "k6 / Locust"],
+      stretch: "Include speculative decoding and prefix caching." },
+    { lvl: "Advanced", t: "Document Intelligence Engine",
+      objective: "Turn messy documents into clean, validated structured data with minimal human review.",
+      why: "Structured extraction is the most common enterprise GenAI use case. Rigor makes it stand out.",
+      build: ["PDF / scan → JSON with schema validation & retries", "Confidence scores + human review queue", "Benchmark across 4 models"],
+      show: ["Field-level accuracy", "Cost per document", "Straight-through-processing rate"],
+      achieve: ["Structured outputs & validation", "Confidence & human-in-the-loop", "Model benchmarking"],
+      uses: ["Invoices & receipts", "Resumes & forms", "Contracts & claims"],
+      benefits: ["Removes manual data entry", "Faster processing", "Fewer errors"],
+      stack: ["Docling", "Instructor", "Pydantic", "FastAPI"],
+      stretch: "Fine-tuned small model for the extraction step." },
+    { lvl: "Intermediate", t: "Brand-Consistent Image Generation Pipeline",
+      objective: "Generate on-brand product images automatically, with quality checks before anything ships.",
+      why: "Shows multimodal skills with automated quality control, not just pretty pictures.",
+      build: ["Stable Diffusion + LoRA trained on a style", "Automatic checks: CLIP score, safety filter", "Batch generation API"],
+      show: ["CLIP-score distribution", "Human preference win-rate vs base model"],
+      achieve: ["Diffusion fine-tuning (LoRA)", "Automated image evaluation", "Batch generation pipelines"],
+      uses: ["Marketing creatives", "Product listing images", "Ad variations"],
+      benefits: ["Faster creative production", "Consistent brand style", "Lower design costs"],
+      stack: ["diffusers", "PEFT", "open_clip", "FastAPI"],
+      stretch: "ControlNet for layout-controlled product shots." },
+    { lvl: "Advanced", t: "Video & Image Understanding Agent",
+      objective: "Let users ask questions about images and long videos and get answers with exact timestamps or regions.",
+      why: "Multimodal agents are now standard in big tech. Video Q&A with grounded timestamps is a standout demo.",
+      build: ["Frame sampling + scene detection", "Vision-LLM captions + embedding index", "Agent answers with timestamps / bounding boxes", "Whisper transcript fused with visuals"],
+      show: ["Accuracy on 50 video Q&A pairs", "Timestamp precision", "Cost per video hour"],
+      achieve: ["Vision-language models", "Multimodal indexing & retrieval", "Audio + visual fusion"],
+      uses: ["Camera analytics (public data)", "Training-video search", "Content moderation"],
+      benefits: ["Search hours of video in seconds", "Automates manual review", "New insights from visual data"],
+      stack: ["Vision LLM API", "open_clip", "Whisper", "PySceneDetect", "Qdrant"],
+      stretch: "Real-time stream analysis with alerts." },
+    { lvl: "Intermediate", t: "Cloud-Native GenAI App on a Managed AI Platform",
+      objective: "Deploy a production GenAI app on a managed cloud AI platform with security and cost controls.",
+      why: "Many job descriptions require AWS Bedrock, Google Vertex AI or Azure AI Foundry. This proves cloud AI skills.",
+      build: ["RAG + agent app on one platform (Bedrock / Vertex / Azure AI Foundry)", "Managed vector store & guardrails", "Infrastructure as code (Terraform) + CI/CD", "Monitoring & budget alerts"],
+      show: ["One-command deploy from zero", "Monthly cost estimate", "p95 latency"],
+      achieve: ["Managed model & agent services", "Infrastructure as code for AI", "Cloud security (IAM, private networking)"],
+      uses: ["Enterprise chatbots", "Document processing", "Internal copilots"],
+      benefits: ["Fast, scalable production deploys", "Enterprise security built in", "Predictable costs"],
+      stack: ["AWS Bedrock / Vertex AI / Azure AI Foundry", "Terraform", "GitHub Actions"],
+      stretch: "Same app on two clouds with a cost / latency comparison." },
+   ] },
+
+ { id: "ml", kind: "portfolio", label: "Machine Learning", emoji: "📊", roadmap: "machine-learning.html",
+   intro: "Skip Titanic and Iris. Stand out with scale, real-time systems, business metrics and competition results.",
+   projects: [
+    { flag: true, lvl: "Advanced", t: "Retail Demand Forecasting at Scale (M5)",
+      objective: "Forecast daily sales for thousands of store-items accurately enough to drive inventory decisions.",
+      why: "Directly relevant to retail and supply chain. A strong M5 score with proper backtesting signals real ML maturity.",
+      build: ["Global LightGBM model across ~30k series", "Hierarchical forecasts + reconciliation", "Rolling-origin backtesting", "Forecast dashboard + inventory recommendations"],
+      show: ["WRMSSE vs Kaggle leaderboard", "Lift vs seasonal-naive / ETS baselines", "Training time & cost"],
+      achieve: ["Global forecasting models", "Hierarchical reconciliation", "Proper time-series validation"],
+      uses: ["Inventory & replenishment", "Staffing plans", "Promotion planning"],
+      benefits: ["Fewer stock-outs & less overstock", "Lower holding costs", "Better product availability"],
+      stack: ["LightGBM", "statsforecast", "Polars", "MLflow", "Streamlit"],
+      stretch: "Probabilistic forecasts (quantiles) and safety-stock simulation." },
+    { flag: true, lvl: "Expert", t: "Real-Time Fraud Detection System",
+      objective: "Score every transaction for fraud in real time and block risky ones at the right business threshold.",
+      why: "Combines ML + streaming + low-latency serving + business tradeoffs: exactly what big tech values.",
+      build: ["Streaming feature computation (Kafka)", "GBM + Isolation Forest ensemble", "Cost-based threshold optimization", "FastAPI scoring service + drift monitoring"],
+      show: ["p99 latency < 50 ms", "Precision / recall at business threshold, $ saved", "Throughput (requests/sec)", "Drift alerts demo"],
+      achieve: ["Streaming feature engineering", "Low-latency model serving", "Cost-sensitive decisions"],
+      uses: ["Payment fraud", "Account takeover detection", "Return / promo abuse"],
+      benefits: ["Prevents financial losses", "Fewer false declines for good customers", "Real-time protection"],
+      stack: ["Kafka", "LightGBM", "Feast", "FastAPI", "Evidently"],
+      stretch: "Add the GNN fraud-ring detector (Deep Learning category)." },
+    { lvl: "Advanced", t: "Two-Stage Recommender System",
+      objective: "Recommend the right products to each user with a production-style two-stage system.",
+      why: "Mirrors how real recommenders work: candidate generation + ranking.",
+      build: ["Candidates: ALS / item-CF (+ optional two-tower)", "Re-ranker: LightGBM LambdaMART", "Offline evaluation + simulated A/B test"],
+      show: ["NDCG@10, recall@50 vs baselines", "Coverage & diversity", "Latency per request"],
+      achieve: ["Candidate generation vs ranking", "Ranking metrics", "Fast recommendation serving"],
+      uses: ["Product recommendations", "Content feeds", "Email / push personalization"],
+      benefits: ["Higher conversion & basket size", "Better engagement", "Personalization at scale"],
+      stack: ["implicit", "LightGBM", "FAISS", "FastAPI"],
+      stretch: "Contextual bandit for exploration in the final slot." },
+    { lvl: "Advanced", t: "Uplift Modeling for Marketing ROI",
+      objective: "Find the customers whose behavior actually changes when targeted, not just those likely to churn.",
+      why: "Goes beyond \"who will churn\" to \"who should we target\". Causal thinking stands out.",
+      build: ["T-learner / X-learner uplift models", "Qini / uplift curves", "Budget-constrained targeting"],
+      show: ["Incremental ROI vs targeting by churn score", "Qini coefficient"],
+      achieve: ["Causal inference for marketing", "Uplift metrics", "Budget optimization"],
+      uses: ["Retention campaigns", "Coupon targeting", "Upsell offers"],
+      benefits: ["Higher ROI on marketing spend", "No wasted offers on sure-things", "Measurable incremental impact"],
+      stack: ["scikit-learn", "causalml / econml", "LightGBM"],
+      stretch: "Combine with a Thompson-sampling bandit for offers." },
+    { lvl: "Intermediate", t: "Contextual Bandit for Dynamic Offers",
+      objective: "Pick the best offer for each user automatically while still learning, instead of running long A/B tests.",
+      why: "Shows you understand online learning and the economics of experimentation.",
+      build: ["Simulator with realistic user responses", "ε-greedy vs UCB vs Thompson vs LinUCB"],
+      show: ["Cumulative regret curves", "Revenue lift vs fixed A/B test"],
+      achieve: ["Exploration vs exploitation", "Contextual bandits", "Regret analysis"],
+      uses: ["Homepage banners", "Pricing / promotions", "Notification timing"],
+      benefits: ["Less revenue lost to losing variants", "Faster optimization", "Personalization"],
+      stack: ["numpy", "vowpalwabbit", "matplotlib"],
+      stretch: "Off-policy evaluation using logged data." },
+    { lvl: "Advanced", t: "Mini ML Platform",
+      objective: "Automate the full model lifecycle: features, training, deployment, monitoring and retraining.",
+      why: "MLOps platform skills are what senior ML engineers are hired for.",
+      build: ["Feature store, training pipeline, model registry", "Automated retraining on drift", "CI/CD for models"],
+      show: ["Time from new data to deployed model", "Rollback demo", "Monitoring dashboard"],
+      achieve: ["MLOps architecture", "Model governance & versioning", "Automation & reliability"],
+      uses: ["Teams running many models", "Regulated model management", "Fast experimentation"],
+      benefits: ["Models reach production faster", "Fewer silent model failures", "Reproducibility & auditability"],
+      stack: ["Feast", "MLflow", "Prefect", "Evidently", "Docker"],
+      stretch: "Deploy on Kubernetes with canary model rollout." },
+    { lvl: "Advanced", t: "Kaggle Competition Medal",
+      objective: "Earn an objective, global ranking by competing against thousands of data scientists.",
+      why: "A medal is an objective, globally recognized signal of ML skill.",
+      build: ["Join an active tabular / time-series competition", "Strong CV strategy, feature engineering, ensembling", "Public write-up of your solution"],
+      show: ["Final rank / medal", "CV vs leaderboard correlation"],
+      achieve: ["Robust cross-validation", "Advanced feature engineering & ensembling", "Learning from top solutions"],
+      uses: ["Skill benchmarking", "Portfolio proof", "Rapid experimentation practice"],
+      benefits: ["Recognized credential", "Sharper practical ML instincts", "Community visibility"],
+      stack: ["LightGBM", "XGBoost", "CatBoost", "Optuna"],
+      stretch: "Become a Kaggle Expert (2+ medals)." },
+    { lvl: "Intermediate", t: "Responsible AI: Fairness & Explainability Audit",
+      objective: "Audit a decision model for bias, explain its predictions, and reduce unfairness with minimal accuracy loss.",
+      why: "Big-tech interviews ask about responsible AI. A concrete audit with mitigation shows maturity beyond accuracy.",
+      build: ["Credit / income model on a public dataset (e.g., Adult income)", "SHAP global & local explanations", "Fairness metrics across groups", "Mitigation (reweighing, thresholds) + model card"],
+      show: ["Fairness gap before / after", "Accuracy cost of mitigation", "Published model card"],
+      achieve: ["Fairness metrics & tradeoffs", "Explainability (SHAP)", "Responsible AI documentation"],
+      uses: ["Credit & lending", "Hiring screens", "Insurance pricing"],
+      benefits: ["Regulatory compliance", "Customer trust", "Lower legal & reputational risk"],
+      stack: ["scikit-learn", "LightGBM", "SHAP", "fairlearn"],
+      stretch: "Apply the same audit to an LLM-based classifier." },
+   ] },
+
+ { id: "dl", kind: "portfolio", label: "Deep Learning", emoji: "🧠", roadmap: "deep-learning.html",
+   intro: "Show from-scratch understanding plus deployment and efficiency. Reviewers look for depth and engineering together.",
+   projects: [
+    { flag: true, lvl: "Expert", t: "GPT from Scratch → Instruction-Tuned",
+      objective: "Build, train and instruction-tune your own small language model to deeply understand LLMs.",
+      why: "Building and training your own LM end to end proves you deeply understand the technology behind AI products.",
+      build: ["Tokenizer + decoder-only transformer in PyTorch", "Pretrain on a small corpus (e.g., TinyStories)", "Instruction-tune (SFT) and evaluate", "KV cache + sampling controls"],
+      show: ["Loss curves, perplexity", "Before / after SFT samples", "Tokens/sec with vs without KV cache"],
+      achieve: ["Transformer internals end to end", "Pretraining & SFT workflow", "Training diagnostics"],
+      uses: ["Foundation for LLM careers", "Custom small LMs", "Teaching / explaining LLMs"],
+      benefits: ["Deep understanding few engineers have", "Debug LLM behavior confidently", "Strong interview story"],
+      stack: ["PyTorch", "tokenizers", "W&B", "Gradio"],
+      stretch: "Blog post explaining every component with diagrams." },
+    { flag: true, lvl: "Advanced", t: "Visual Product Search at Scale (CLIP)",
+      objective: "Let shoppers search a million product images by text or by photo, in under 100 ms.",
+      why: "Retail-relevant multimodal search with real scale and latency targets.",
+      build: ["Index 1M+ product images (public datasets)", "Text→image and image→image search", "Fine-tune CLIP on product pairs", "HNSW index + FastAPI"],
+      show: ["Recall@10 base vs fine-tuned", "p95 latency at 1M images", "Index memory footprint"],
+      achieve: ["Contrastive vision-language models", "Vector search at scale", "Domain fine-tuning"],
+      uses: ["Visual product search", "Duplicate listing detection", "Similar-item recommendations"],
+      benefits: ["Higher search conversion", "Better discovery", "Cleaner catalog"],
+      stack: ["open_clip", "FAISS / Qdrant", "PyTorch", "FastAPI"],
+      stretch: "Re-rank with a vision-language model." },
+    { lvl: "Advanced", t: "Edge Object Detection (Quantized)",
+      objective: "Run accurate object detection on a cheap device in real time.",
+      why: "Deployment on constrained hardware shows efficiency engineering few people demonstrate.",
+      build: ["Train a detector on a custom dataset (e.g., shelf products)", "Quantize + export (ONNX / TFLite / Core ML)", "Run on a phone or Raspberry Pi"],
+      show: ["mAP before / after quantization", "FPS on device", "Model size"],
+      achieve: ["Object detection training", "Quantization & export", "On-device optimization"],
+      uses: ["Shelf monitoring", "Safety / PPE detection", "Checkout assistance"],
+      benefits: ["No cloud cost or latency", "Works offline", "Privacy: data stays on device"],
+      stack: ["YOLO (check license)", "ONNX Runtime", "OpenCV"],
+      stretch: "Out-of-stock detection demo video." },
+    { lvl: "Advanced", t: "Diffusion Model from Scratch",
+      objective: "Implement a diffusion model yourself to understand how modern image generators work.",
+      why: "Implementing DDPM yourself, with clear visuals, is rare and memorable.",
+      build: ["DDPM with U-Net + time embeddings", "DDIM fast sampling, classifier-free guidance", "Visualization of denoising steps"],
+      show: ["FID across training", "Samples grid & denoising GIF", "Sampling speed DDPM vs DDIM"],
+      achieve: ["Diffusion math & training", "U-Net denoisers", "Sampling & guidance"],
+      uses: ["Image generation", "Data augmentation", "Image editing / inpainting"],
+      benefits: ["Understand GenAI image models deeply", "Customize generation pipelines", "Standout technical write-up"],
+      stack: ["PyTorch", "diffusers (compare)", "pytorch-fid"],
+      stretch: "Latent diffusion version using a VAE." },
+    { lvl: "Advanced", t: "Visual Anomaly Detection (Manufacturing)",
+      objective: "Detect and localize product defects using only images of good products.",
+      why: "Real industrial use case with a standard benchmark (MVTec AD).",
+      build: ["Conv autoencoder baseline", "PatchCore-style feature method", "Heatmap localization UI"],
+      show: ["Image & pixel AUROC per category", "Inference latency"],
+      achieve: ["Unsupervised anomaly detection", "Feature-embedding methods", "Industrial evaluation metrics"],
+      uses: ["Manufacturing QA", "Package damage detection", "Infrastructure inspection"],
+      benefits: ["Catches defects humans miss", "No defect labels needed", "Fewer returns & less waste"],
+      stack: ["PyTorch", "timm", "anomalib (compare)"],
+      stretch: "Few-shot setting with only 10 normal images." },
+    { lvl: "Advanced", t: "Model Compression Study",
+      objective: "Make a deep model several times smaller and faster with minimal accuracy loss.",
+      why: "Big tech cares about serving cost. A clean Pareto analysis shows that you think about efficiency.",
+      build: ["Distill BERT / ViT into a student", "Quantization (int8 / int4) + pruning", "ONNX Runtime serving"],
+      show: ["Accuracy vs latency vs size Pareto chart", "Cost per 1M inferences"],
+      achieve: ["Distillation, quantization, pruning", "Accuracy-latency tradeoffs", "Optimized runtimes"],
+      uses: ["Mobile / edge apps", "High-traffic APIs", "In-browser ML"],
+      benefits: ["Lower serving costs", "Faster user experience", "Runs on cheaper hardware"],
+      stack: ["PyTorch", "ONNX Runtime", "torchao / bitsandbytes"],
+      stretch: "Run it in the browser with WebGPU." },
+    { lvl: "Expert", t: "PPO from Scratch → Mini RLHF",
+      objective: "Implement PPO from scratch, then use it to align a tiny language model to preferences.",
+      why: "Connects deep RL to how LLMs are aligned: a rare and valuable skill.",
+      build: ["PPO from scratch on LunarLander", "Reward model on preference pairs", "PPO / GRPO fine-tune of a tiny LM"],
+      show: ["Learning curves vs Stable-Baselines3", "Reward-model accuracy", "Before / after samples"],
+      achieve: ["Policy-gradient RL in depth", "Reward modeling", "The RLHF pipeline"],
+      uses: ["LLM alignment", "Game / control agents", "Recommendation policies"],
+      benefits: ["Understand how chat models are tuned", "Rare RL skills", "Research credibility"],
+      stack: ["PyTorch", "Gymnasium", "TRL"],
+      stretch: "Detailed write-up of the RLHF pipeline." },
+    { lvl: "Intermediate", t: "Production NER & Text Classification Pipeline",
+      objective: "Extract entities (brand, size, color, price) and classify text at high throughput with a fine-tuned transformer.",
+      why: "Classic NLP still powers search, compliance and analytics at every big company. Shipping it well shows practical depth.",
+      build: ["Fine-tune BERT / DeBERTa for NER on product titles", "Text classifier for categories / intents", "Active-learning loop to label hard examples", "Batch + real-time inference API"],
+      show: ["Entity-level F1 vs spaCy baseline", "Throughput (docs/sec)", "Labels saved by active learning"],
+      achieve: ["Token classification & sequence labeling", "Efficient fine-tuning", "Data labeling strategy"],
+      uses: ["Product catalog enrichment", "Search query understanding", "Support ticket routing"],
+      benefits: ["Cleaner, searchable data", "Better search relevance", "Automated routing saves time"],
+      stack: ["transformers", "datasets", "spaCy", "Label Studio", "ONNX Runtime"],
+      stretch: "Compare with an LLM + structured output on cost and accuracy." },
+    { lvl: "Advanced", t: "Fraud-Ring Detection with Graph Neural Networks",
+      objective: "Detect coordinated fraud rings by learning from the connections between accounts, devices and transactions.",
+      why: "Graph ML catches patterns tabular models miss. Few candidates show GNNs applied to a real problem.",
+      build: ["Heterogeneous graph: accounts, cards, devices, merchants (Elliptic or synthetic data)", "GraphSAGE / GAT node & link classification", "LightGBM tabular baseline", "Subgraph visualizations for investigators"],
+      show: ["PR-AUC vs tabular baseline", "Rings found that the baseline missed", "Inference time on 1M+ edges"],
+      achieve: ["Graph construction & GNN training", "Inductive learning on large graphs", "Explainability for investigators"],
+      uses: ["Payment fraud rings", "Fake account networks", "Collusion detection"],
+      benefits: ["Catches organized fraud earlier", "Fewer losses", "Investigators work faster"],
+      stack: ["PyTorch Geometric", "Neo4j / networkx", "LightGBM"],
+      stretch: "Temporal GNN for graphs that change over time." },
+   ] },
+
+ { id: "flagship", kind: "portfolio", label: "Flagship Capstones", emoji: "🏆", roadmap: "index.html",
+   intro: "One big, end-to-end system that combines everything. This is your portfolio centerpiece and interview story.",
+   projects: [
+    { flag: true, lvl: "Expert", t: "Enterprise Engineering Copilot",
+      objective: "Give engineering teams one AI copilot that triages issues, answers questions and drafts fixes with approval.",
+      why: "Combines agents, RAG, MCP, evals, security and production: the full stack of AI engineering in one demo.",
+      build: ["MCP servers for GitHub, a Jira-like tracker, docs (sample data)", "Multi-agent: triage, code (sandboxed), docs, reporter", "Advanced RAG over docs + code", "Human approval for PRs, durable execution"],
+      show: ["100+ case eval suite in CI", "Task success rate, $ per task", "Red-team results", "Deployed on Kubernetes + demo video"],
+      achieve: ["Integrating every AI engineering skill", "System design for multi-agent platforms", "Production operations"],
+      uses: ["Incident triage", "Developer Q&A", "Automated PR drafts"],
+      benefits: ["Faster incident response", "Higher developer productivity", "Shows end-to-end ownership"],
+      stack: ["LangGraph", "MCP", "pgvector", "FastAPI", "Kubernetes", "Langfuse"],
+      stretch: "Fine-tuned small model + router to cut cost 50%." },
+    { flag: true, lvl: "Expert", t: "Autonomous Retail Operations Analyst",
+      objective: "Detect retail anomalies, explain their root causes and recommend actions automatically.",
+      why: "Domain-relevant: forecasting (ML) + anomaly detection + agentic root-cause analysis + recommendations.",
+      build: ["Forecasting & anomaly models on public retail data", "Agent investigates anomalies via SQL + docs", "Recommends actions with human approval", "Executive summary generation"],
+      show: ["Anomaly precision / recall", "RCA accuracy on seeded scenarios", "Time-to-insight vs manual"],
+      achieve: ["Combining ML models with agents", "Root-cause analysis automation", "Decision support with HITL"],
+      uses: ["Store performance monitoring", "Supply-chain exceptions", "Pricing anomalies"],
+      benefits: ["Problems found in hours, not weeks", "Consistent analysis", "Managers focus on decisions"],
+      stack: ["LightGBM", "LangGraph", "DuckDB", "Streamlit / React"],
+      stretch: "Simulate the impact of recommended actions." },
+    { lvl: "Expert", t: "AI-Powered Learning Planner (extends your AAI assignment)",
+      objective: "Generate and continuously improve personalized learning plans from job and skill data.",
+      why: "Shows a full data pipeline + agents + evaluation for a real problem, and builds on work you've already done.",
+      build: ["Ingestion → quality gates → feature store", "Agents generate personalized plans & assessments", "Schedule listener + drift triggers"],
+      show: ["Plan quality (judge + human ratings)", "Pipeline reliability metrics", "Drift-trigger demo"],
+      achieve: ["Data pipelines with quality gates", "Agentic generation with evaluation", "Drift-triggered improvement"],
+      uses: ["Employee upskilling", "Onboarding plans", "Career development"],
+      benefits: ["Personalized growth at scale", "Measurable skill progress", "Builds on your own work"],
+      stack: ["Prefect / Dagster", "LangGraph", "Feast", "FastAPI"],
+      stretch: "Feedback flywheel that improves plans over time." },
+   ] },
+
+ /* ======================= LEARN-BY-BUILDING ======================= */
+ { id: "learn-dl", kind: "learn", label: "Deep Learning Models", emoji: "🧪", roadmap: "deep-learning.html",
+   intro: "One small project per model. Build each one while you study that model in the Deep Learning roadmap. 1–2 weeks each, mostly from scratch first.",
+   projects: [
+    { lvl: "Beginner", model: "MLP", t: "Handwritten Digit Recognizer (MLP from Scratch)",
+      concept: "Stacked fully-connected layers learn non-linear functions through backpropagation.",
+      objective: "Build a neural network from scratch to truly understand how networks learn.", dataset: "MNIST",
+      build: ["NumPy MLP: forward pass, backprop, SGD / Adam", "Re-implement in PyTorch and compare", "Visualize learned weights & mistakes"], target: "≥ 97% test accuracy",
+      achieve: ["Backpropagation & optimizers", "Training-loop fundamentals", "Reading learning curves"],
+      uses: ["Digit / cheque reading", "Classifier heads in every model", "Tabular prediction"],
+      benefits: ["Rock-solid fundamentals", "Know what frameworks automate"], stack: ["NumPy", "PyTorch", "matplotlib"] },
+    { lvl: "Beginner", model: "CNN", t: "Image Classifier with a CNN from Scratch",
+      concept: "Convolutions learn local visual patterns; pooling builds translation invariance.",
+      objective: "Classify images with your own convolutional network and see what each layer learns.", dataset: "CIFAR-10",
+      build: ["Conv → ReLU → Pool blocks + classifier head", "Data augmentation & BatchNorm", "Visualize filters & feature maps"], target: "≥ 85% test accuracy",
+      achieve: ["Convolution mechanics", "Regularization for vision", "Feature visualization"],
+      uses: ["Product image classification", "Quality inspection", "Medical imaging"],
+      benefits: ["Core computer-vision skill", "Foundation for detection & segmentation"], stack: ["PyTorch", "torchvision"] },
+    { lvl: "Intermediate", model: "ResNet / Transfer Learning", t: "Custom Image Classifier with ResNet Transfer Learning",
+      concept: "Skip connections enable very deep networks; pretrained features transfer to new tasks.",
+      objective: "Reach high accuracy on a new image task with very little data.", dataset: "Food-101 subset or your own photos",
+      build: ["Fine-tune a pretrained ResNet-50 (freeze → unfreeze)", "Compare with your scratch CNN", "Grad-CAM explanations + Gradio demo"], target: "≥ 90% accuracy with < 5k images",
+      achieve: ["Transfer-learning strategy", "Residual networks", "Model explainability (Grad-CAM)"],
+      uses: ["Retail product recognition", "Plant / skin disease detection", "Document type classification"],
+      benefits: ["High accuracy with little data", "Industry-standard workflow"], stack: ["timm", "PyTorch", "Gradio"] },
+    { lvl: "Intermediate", model: "YOLO (Object Detection)", t: "Retail Product Detector with YOLO",
+      concept: "Single-stage detectors predict boxes and classes in one pass for real-time speed.",
+      objective: "Detect and count products in shelf images in real time.", dataset: "SKU-110K subset or your own labeled photos",
+      build: ["Label ~300 images (Label Studio)", "Train & tune a YOLO model", "Evaluate mAP; export to ONNX"], target: "mAP@0.5 ≥ 0.7",
+      achieve: ["Anchors, IoU, non-max suppression", "Data labeling workflow", "Detection metrics"],
+      uses: ["Shelf monitoring", "Counting / inventory", "Safety detection"],
+      benefits: ["Real-time vision skills", "Directly applicable to retail"], stack: ["ultralytics (check license)", "Label Studio", "ONNX"] },
+    { lvl: "Intermediate", model: "U-Net (Segmentation)", t: "Pixel-Level Segmentation with U-Net",
+      concept: "An encoder-decoder with skip connections predicts a label for every pixel.",
+      objective: "Outline objects precisely, pixel by pixel.", dataset: "Oxford-IIIT Pets, or a satellite / medical dataset",
+      build: ["U-Net from scratch in PyTorch", "Dice + BCE loss", "Overlay predicted masks on images"], target: "Dice ≥ 0.85",
+      achieve: ["Pixel-level prediction", "Encoder-decoder design", "Segmentation losses & metrics"],
+      uses: ["Medical imaging", "Satellite mapping", "Background removal for product photos"],
+      benefits: ["Key architecture (also inside diffusion models)", "Precise localization skills"], stack: ["PyTorch", "albumentations"] },
+    { lvl: "Beginner", model: "RNN", t: "Character-Level Name Generator (Vanilla RNN)",
+      concept: "A hidden state carries information from one time step of a sequence to the next.",
+      objective: "Understand sequence modeling by generating new names one character at a time.", dataset: "Names dataset (~30k names)",
+      build: ["RNN cell from scratch, then nn.RNN", "Sampling with temperature", "Demonstrate vanishing gradients on long sequences"], target: "Plausible new names + loss curve",
+      achieve: ["Recurrence & backprop through time", "Sequence sampling", "Why RNNs struggle with long context"],
+      uses: ["Text generation", "Sensor signal modeling", "Sequence basics"],
+      benefits: ["Sequence models from first principles", "Sets up LSTM, GRU and attention"], stack: ["PyTorch"] },
+    { lvl: "Intermediate", model: "LSTM", t: "Energy / Sales Forecasting with LSTM",
+      concept: "Gates and a cell state let LSTMs remember long-range patterns.",
+      objective: "Forecast future values from history, and learn when LSTMs beat simpler models.", dataset: "UCI Household Power or Store Item Demand",
+      build: ["Sliding-window dataset", "Stacked LSTM forecaster", "Compare vs seasonal-naive & LightGBM"], target: "Beat seasonal-naive on MAE",
+      achieve: ["LSTM gates & cell state", "Time-series windowing", "Honest baselines"],
+      uses: ["Demand forecasting", "Predictive maintenance", "Signal anomaly detection"],
+      benefits: ["Know when DL helps time series (and when it doesn't)", "Strong sequence-modeling skill"], stack: ["PyTorch", "pandas", "LightGBM"] },
+    { lvl: "Intermediate", model: "GRU", t: "News Topic Classifier: GRU vs LSTM",
+      concept: "GRUs simplify LSTMs to two gates with fewer parameters.",
+      objective: "Classify news articles and compare GRU and LSTM on accuracy, speed and size.", dataset: "AG News",
+      build: ["Embedding + GRU classifier", "Same model with LSTM", "Compare accuracy, training time, parameters"], target: "≥ 90% accuracy",
+      achieve: ["GRU vs LSTM tradeoffs", "Text preprocessing & embeddings", "Padding & packed sequences"],
+      uses: ["Text classification", "Ticket routing", "Content tagging"],
+      benefits: ["Efficient sequence models", "Practical model-comparison skills"], stack: ["PyTorch", "HF datasets"] },
+    { lvl: "Intermediate", model: "Bidirectional LSTM", t: "Named-Entity Tagger with BiLSTM",
+      concept: "Reading a sequence in both directions gives each token full context.",
+      objective: "Tag people, places and organizations in text.", dataset: "CoNLL-2003",
+      build: ["BiLSTM token classifier", "Optional CRF layer", "Entity-level F1 evaluation"], target: "Entity F1 ≥ 0.85",
+      achieve: ["Sequence labeling", "Bidirectional context", "NER evaluation"],
+      uses: ["Information extraction", "Resume / invoice parsing", "Search query understanding"],
+      benefits: ["Classic NLP skill still widely used", "Baseline before transformers"], stack: ["PyTorch", "seqeval"] },
+    { lvl: "Intermediate", model: "Seq2Seq + Attention", t: "Translator with Seq2Seq + Attention",
+      concept: "An encoder summarizes the input; attention lets the decoder focus on relevant parts.",
+      objective: "Translate short sentences and visualize what the model attends to.", dataset: "English → French (Tatoeba, small)",
+      build: ["GRU encoder-decoder", "Bahdanau attention", "Attention heatmaps & BLEU score"], target: "BLEU clearly above the no-attention model",
+      achieve: ["Encoder-decoder architecture", "Where attention came from", "Teacher forcing & decoding"],
+      uses: ["Translation", "Summarization", "Text normalization"],
+      benefits: ["Bridge to transformers", "Understand why attention matters"], stack: ["PyTorch", "sacrebleu"] },
+    { lvl: "Advanced", model: "Transformer", t: "Transformer from Scratch (Toy Translation)",
+      concept: "Self-attention replaces recurrence for parallel, long-range modeling.",
+      objective: "Build the architecture behind all modern AI, piece by piece.", dataset: "Same corpus as the Seq2Seq project",
+      build: ["Multi-head attention, positional encoding, encoder-decoder blocks", "Masking & label smoothing", "Compare with your Seq2Seq model"], target: "Beat Seq2Seq BLEU",
+      achieve: ["Transformer internals", "Masking & positional encodings", "Training-stability tricks"],
+      uses: ["All modern NLP", "Vision & audio models", "LLMs"],
+      benefits: ["Core architecture of modern AI", "Interview-critical knowledge"], stack: ["PyTorch"] },
+    { lvl: "Intermediate", model: "BERT", t: "Intent Classifier by Fine-Tuning BERT",
+      concept: "Encoder-only transformers pretrained with masked language modeling transfer well to understanding tasks.",
+      objective: "Route user messages to the right intent with a fine-tuned transformer.", dataset: "CLINC150 or Banking77",
+      build: ["Fine-tune BERT / DistilBERT with HF Trainer", "Compare with TF-IDF + logistic regression", "Export to ONNX & serve"], target: "≥ 93% accuracy",
+      achieve: ["Fine-tuning workflow", "Tokenizers & attention masks", "Serving transformers"],
+      uses: ["Chatbot intent routing", "Sentiment analysis", "Content moderation"],
+      benefits: ["Most-used NLP pattern in industry", "Fast and cheap vs LLM calls"], stack: ["transformers", "datasets", "ONNX Runtime"] },
+    { lvl: "Advanced", model: "GPT (Decoder-only)", t: "Story Generator with a Mini GPT",
+      concept: "Decoder-only transformers learn to predict the next token.",
+      objective: "Train a small language model that writes short stories.", dataset: "TinyStories",
+      build: ["Tokenizer + decoder-only model", "Training with LR warmup + cosine decay", "Sampling: temperature, top-k, top-p"], target: "Coherent short stories; perplexity tracked",
+      achieve: ["Causal language modeling", "Sampling strategies", "Scaling intuitions"],
+      uses: ["Text generation", "Code completion", "Foundation of chat LLMs"],
+      benefits: ["Understand LLMs from the inside", "Explains hallucination & sampling"], stack: ["PyTorch", "tokenizers"] },
+    { lvl: "Intermediate", model: "Vision Transformer (ViT)", t: "Vision Transformer vs CNN",
+      concept: "Images are split into patches that become tokens for a transformer.",
+      objective: "Compare transformers and CNNs on images, and learn when each wins.", dataset: "CIFAR-10",
+      build: ["ViT from scratch (patch embedding + encoder)", "Fine-tune a pretrained ViT", "Compare with ResNet on accuracy & data needs"], target: "Pretrained ViT ≥ 95%",
+      achieve: ["Patch embeddings", "Inductive bias vs data hunger", "Attention maps for images"],
+      uses: ["Image classification", "Detection backbones", "Multimodal models"],
+      benefits: ["Modern vision architecture", "Links vision to transformers & CLIP"], stack: ["timm", "PyTorch"] },
+    { lvl: "Beginner", model: "Autoencoder", t: "Image Denoiser with a Convolutional Autoencoder",
+      concept: "Compress the input into a bottleneck, then reconstruct it.",
+      objective: "Remove noise from images and use reconstruction error to spot anomalies.", dataset: "Fashion-MNIST with added noise",
+      build: ["Conv encoder-decoder", "Denoising training (noisy → clean)", "Anomaly score from reconstruction error"], target: "Visibly denoised outputs; PSNR improvement",
+      achieve: ["Representation learning", "Reconstruction losses", "Anomaly-detection idea"],
+      uses: ["Denoising", "Anomaly detection", "Compression"],
+      benefits: ["Foundation for VAEs & latent diffusion", "Unsupervised learning skill"], stack: ["PyTorch"] },
+    { lvl: "Intermediate", model: "VAE", t: "Face / Digit Generator with a VAE",
+      concept: "Learn a smooth probabilistic latent space you can sample new data from.",
+      objective: "Generate new images and morph smoothly between them.", dataset: "MNIST or CelebA (small)",
+      build: ["Encoder → μ, σ; reparameterization; decoder", "ELBO loss (reconstruction + KL)", "Latent interpolation grid"], target: "Smooth interpolations; realistic new samples",
+      achieve: ["Probabilistic generative modeling", "Reparameterization trick", "KL regularization"],
+      uses: ["Data generation", "Latent-space editing", "Inside Stable Diffusion"],
+      benefits: ["Core generative concept", "Understand latent spaces"], stack: ["PyTorch"] },
+    { lvl: "Intermediate", model: "GAN (DCGAN)", t: "Fashion / Face Generator with DCGAN",
+      concept: "A generator and a discriminator compete until the fakes look real.",
+      objective: "Generate realistic images and learn to stabilize adversarial training.", dataset: "Fashion-MNIST or CelebA",
+      build: ["DCGAN generator & discriminator", "Stable-training tricks", "Track FID over epochs"], target: "Recognizable samples; falling FID",
+      achieve: ["Adversarial training", "Diagnosing mode collapse", "Generative evaluation (FID)"],
+      uses: ["Synthetic data", "Image synthesis", "Data augmentation"],
+      benefits: ["Understand adversarial learning", "Classic generative model knowledge"], stack: ["PyTorch", "pytorch-fid"] },
+    { lvl: "Advanced", model: "Conditional GAN / CycleGAN", t: "Image-to-Image Translation (Pix2Pix / CycleGAN)",
+      concept: "Conditional GANs translate images between domains, even without paired data.",
+      objective: "Turn one kind of image into another (maps ↔ satellite, horse ↔ zebra).", dataset: "Maps or horse2zebra",
+      build: ["Pix2Pix with a U-Net generator (paired data)", "CycleGAN with cycle-consistency loss (unpaired)", "Side-by-side results gallery"], target: "Convincing translations",
+      achieve: ["Conditional generation", "Cycle-consistency", "Generator architectures"],
+      uses: ["Style transfer", "Sketch → product image", "Domain adaptation"],
+      benefits: ["Advanced GAN skills", "Creative applications"], stack: ["PyTorch"] },
+    { lvl: "Advanced", model: "Diffusion (DDPM)", t: "Sprite Generator with a Diffusion Model",
+      concept: "Learn to reverse a gradual noising process to generate new data.",
+      objective: "Generate images with the same technique behind modern image AI.", dataset: "16×16 sprites or MNIST",
+      build: ["Noise schedule & forward process", "U-Net noise predictor with time embedding", "DDPM vs DDIM sampling + classifier-free guidance"], target: "Clean samples + denoising GIF",
+      achieve: ["Diffusion training & sampling", "Time conditioning", "Guidance"],
+      uses: ["Image generation", "Audio generation", "Image editing"],
+      benefits: ["Understand modern image AI", "Very visual portfolio piece"], stack: ["PyTorch", "diffusers (compare)"] },
+    { lvl: "Intermediate", model: "CLIP / Contrastive Learning", t: "Text-to-Image Search with CLIP",
+      concept: "Contrastive training puts images and text in one shared embedding space.",
+      objective: "Search photos using plain-English queries.", dataset: "Your photo folder or Flickr30k",
+      build: ["Embed images & queries with CLIP", "FAISS index + search UI", "Zero-shot classification demo"], target: "Recall@5 measured on 100 queries",
+      achieve: ["Contrastive learning", "Multimodal embeddings", "Vector search"],
+      uses: ["Photo / product search", "Zero-shot tagging", "Content moderation"],
+      benefits: ["Multimodal skills", "Foundation for multimodal RAG"], stack: ["open_clip", "FAISS", "Gradio"] },
+    { lvl: "Intermediate", model: "GNN (GCN / GAT)", t: "Paper Topic Classifier with GCN & GAT",
+      concept: "Each node learns from its neighbors through message passing.",
+      objective: "Classify nodes in a graph and see when graph structure helps.", dataset: "Cora citation graph",
+      build: ["GCN from scratch, then PyTorch Geometric", "GAT with attention", "Compare with an MLP that ignores edges"], target: "GCN ≥ 80% accuracy",
+      achieve: ["Message passing", "Graph data handling", "When structure helps"],
+      uses: ["Fraud rings", "Recommendations", "Molecules / drug discovery"],
+      benefits: ["Rare, valuable skill", "Opens graph-ML career paths"], stack: ["PyTorch Geometric"] },
+    { lvl: "Intermediate", model: "DQN", t: "Game-Playing Agent with DQN",
+      concept: "A neural network estimates Q-values; a replay buffer and target network stabilize learning.",
+      objective: "Train an agent that learns to play from rewards alone.", dataset: "Gymnasium CartPole → LunarLander",
+      build: ["DQN from scratch: replay buffer, target network, ε-greedy", "Double DQN variant", "Learning curves + agent video"], target: "Solve CartPole (475+) and LunarLander (200+)",
+      achieve: ["Value-based deep RL", "Stabilization tricks", "RL debugging"],
+      uses: ["Games", "Resource scheduling", "Recommendation policies"],
+      benefits: ["Deep RL foundations", "Bridge to RLHF"], stack: ["PyTorch", "Gymnasium"] },
+    { lvl: "Advanced", model: "PPO (Actor-Critic)", t: "Continuous-Control Agent with PPO",
+      concept: "A policy-gradient method with clipped updates for stable learning.",
+      objective: "Implement the most important RL algorithm, the one behind RLHF.", dataset: "Gymnasium LunarLanderContinuous / BipedalWalker",
+      build: ["PPO from scratch (actor-critic, GAE, clipping)", "Compare with Stable-Baselines3", "Hyperparameter sensitivity study"], target: "Match the SB3 learning curve",
+      achieve: ["Policy gradients & actor-critic", "Advantage estimation (GAE)", "The algorithm behind RLHF"],
+      uses: ["Robotics / control", "LLM alignment", "Bidding / trading agents"],
+      benefits: ["Most important RL algorithm", "Direct link to LLM training"], stack: ["PyTorch", "Gymnasium", "stable-baselines3"] },
+   ] },
+
+ { id: "learn-ml", kind: "learn", label: "Machine Learning Models", emoji: "🧪", roadmap: "machine-learning.html",
+   intro: "One small project per classic model. Build each one while you study that model in the Machine Learning roadmap. 3–7 days each, implementing the core algorithm from scratch where marked.",
+   projects: [
+    { lvl: "Beginner", model: "Linear Regression", t: "House Price Predictor (Linear Regression from Scratch)",
+      concept: "Fit a line / plane that minimizes squared error.", objective: "Predict house prices and understand how models learn from data.", dataset: "California Housing",
+      build: ["Gradient descent & normal equation in NumPy", "Compare with scikit-learn", "Residual plots & coefficient interpretation"], target: "R² ≥ 0.6, residuals analyzed",
+      achieve: ["Loss functions & optimization", "Feature scaling", "Model assumptions"], uses: ["Price estimation", "Demand drivers", "Budget forecasting"],
+      benefits: ["Foundation of all ML", "Interpretable baseline"], stack: ["NumPy", "scikit-learn"] },
+    { lvl: "Beginner", model: "Polynomial, Ridge, Lasso", t: "Regularization Explorer: Polynomial, Ridge & Lasso",
+      concept: "Penalties shrink coefficients to prevent overfitting.", objective: "See overfitting happen, and fix it with regularization.", dataset: "California Housing or Ames Housing",
+      build: ["Polynomial features that overfit on purpose", "Ridge vs Lasso vs ElasticNet with CV", "Coefficient path plots"], target: "Lower validation error than plain linear",
+      achieve: ["Bias-variance tradeoff", "L1 vs L2 behavior", "Cross-validation"], uses: ["High-dimensional data", "Feature selection", "Marketing mix models"],
+      benefits: ["Prevents overfitting", "Simpler, more robust models"], stack: ["scikit-learn"] },
+    { lvl: "Beginner", model: "Logistic Regression", t: "Loan Default Predictor (Logistic Regression)",
+      concept: "A linear model + sigmoid outputs class probabilities.", objective: "Predict who will default and choose a sensible decision threshold.", dataset: "German Credit or Lending Club sample",
+      build: ["Logistic regression from scratch", "scikit-learn pipeline with encoding & scaling", "ROC / PR curves & threshold choice"], target: "ROC-AUC ≥ 0.75",
+      achieve: ["Probabilistic classification", "Log loss", "Threshold tuning"], uses: ["Credit risk", "Churn", "Click prediction"],
+      benefits: ["Fast, interpretable baseline", "Calibrated probabilities"], stack: ["NumPy", "scikit-learn"] },
+    { lvl: "Beginner", model: "K-Nearest Neighbors", t: "Digit Recognizer & Similar-Item Finder (KNN)",
+      concept: "Predict from the k most similar examples.", objective: "Classify digits and find similar products with the simplest model there is.", dataset: "scikit-learn digits + a product dataset",
+      build: ["KNN from scratch", "Choose k & distance metric with CV", "Similar-item recommendations"], target: "≥ 97% on digits",
+      achieve: ["Distance metrics", "Curse of dimensionality", "Lazy learning"], uses: ["Recommendations", "Anomaly scoring", "Simple classification"],
+      benefits: ["Intuition for similarity search", "Baseline for embeddings"], stack: ["NumPy", "scikit-learn"] },
+    { lvl: "Beginner", model: "Naive Bayes", t: "SMS Spam Filter (Naive Bayes)",
+      concept: "Bayes' rule with an independence assumption across features.", objective: "Filter spam messages with a fast probabilistic model.", dataset: "SMS Spam Collection",
+      build: ["Bag-of-words / TF-IDF features", "Multinomial Naive Bayes from scratch", "Compare with logistic regression"], target: "Spam F1 ≥ 0.95",
+      achieve: ["Bayes theorem in practice", "Text vectorization", "Precision / recall tradeoffs"], uses: ["Spam filtering", "Document categorization", "Sentiment baselines"],
+      benefits: ["Fast, strong text baseline", "Probabilistic thinking"], stack: ["scikit-learn"] },
+    { lvl: "Intermediate", model: "Support Vector Machine", t: "Text / Image Classifier with SVM",
+      concept: "Find the maximum-margin boundary; kernels handle non-linear data.", objective: "Classify high-dimensional data and understand margins and kernels.", dataset: "20 Newsgroups or Fashion-MNIST subset",
+      build: ["Linear vs RBF kernel", "Tune C and gamma", "Decision-boundary plots on 2D toy data"], target: "Beat the logistic-regression baseline",
+      achieve: ["Margins & support vectors", "Kernel trick", "Hyperparameter tuning"], uses: ["Text classification", "Bioinformatics", "Small-data image classification"],
+      benefits: ["Strong on small, high-dimensional data", "Geometric intuition"], stack: ["scikit-learn"] },
+    { lvl: "Intermediate", model: "Decision Tree", t: "Bank Marketing Classifier (Decision Tree from Scratch)",
+      concept: "Recursive splits on the features that best separate the classes.", objective: "Predict who subscribes to an offer and explain the result as readable rules.", dataset: "UCI Bank Marketing",
+      build: ["CART with Gini / entropy from scratch", "Pruning & depth control", "Visualize the tree as rules"], target: "Match scikit-learn accuracy",
+      achieve: ["Impurity & information gain", "Overfitting in trees", "Rule extraction"], uses: ["Credit decisions", "Customer-targeting rules", "Triage"],
+      benefits: ["Fully interpretable models", "Foundation of RF & boosting"], stack: ["NumPy", "scikit-learn"] },
+    { lvl: "Intermediate", model: "Random Forest", t: "Credit Risk Model (Random Forest)",
+      concept: "Average many decorrelated trees to reduce variance.", objective: "Build a robust risk model and learn feature-importance pitfalls.", dataset: "Give Me Some Credit (Kaggle)",
+      build: ["Random forest with out-of-bag evaluation", "Impurity vs permutation importance", "Tune n_estimators, depth, max_features"], target: "ROC-AUC ≥ 0.85",
+      achieve: ["Bagging & randomness", "Importance pitfalls", "Robust defaults"], uses: ["Risk scoring", "Churn prediction", "Feature screening"],
+      benefits: ["Strong default model", "Little tuning needed"], stack: ["scikit-learn"] },
+    { lvl: "Intermediate", model: "XGBoost / LightGBM / CatBoost", t: "Customer Churn with Gradient Boosting",
+      concept: "Trees are added one after another to fix the previous trees' errors.", objective: "Get best-in-class accuracy on tabular data and explain the predictions.", dataset: "Telco Customer Churn",
+      build: ["Train XGBoost, LightGBM and CatBoost", "Optuna tuning + early stopping", "SHAP explanations"], target: "Beat random-forest ROC-AUC",
+      achieve: ["Gradient boosting internals", "Hyperparameter optimization", "Explainability"], uses: ["Churn & retention", "Fraud", "Pricing"],
+      benefits: ["Best accuracy on tabular data", "Most-used model family in industry"], stack: ["xgboost", "lightgbm", "catboost", "optuna", "shap"] },
+    { lvl: "Beginner", model: "K-Means", t: "Customer Segmentation (K-Means)",
+      concept: "Assign points to the nearest of k centroids, repeatedly.", objective: "Group customers into actionable segments.", dataset: "Online Retail II (UCI)",
+      build: ["RFM feature engineering", "K-means from scratch + scikit-learn", "Elbow & silhouette; segment personas"], target: "4–6 actionable segments",
+      achieve: ["Clustering mechanics", "Scaling for distance-based models", "Turning clusters into insights"], uses: ["Marketing segmentation", "Store clustering", "Inventory grouping"],
+      benefits: ["Targeted campaigns", "Better business understanding"], stack: ["scikit-learn", "pandas"] },
+    { lvl: "Intermediate", model: "Hierarchical & DBSCAN", t: "Store Location Clustering (Hierarchical & DBSCAN)",
+      concept: "Bottom-up merging and density-based clustering find natural groups and noise.", objective: "Cluster locations on a map and detect outliers.", dataset: "Public store / point-of-interest coordinates",
+      build: ["Agglomerative clustering + dendrogram", "DBSCAN / HDBSCAN on geo data", "Map of clusters & outliers"], target: "Meaningful regional clusters",
+      achieve: ["Linkage methods", "Density-based clustering", "Choosing algorithms by data shape"], uses: ["Location planning", "Delivery zones", "Geo anomaly detection"],
+      benefits: ["Handles odd shapes & noise", "No need to pick k (DBSCAN)"], stack: ["scikit-learn", "hdbscan", "folium"] },
+    { lvl: "Intermediate", model: "PCA", t: "Eigenfaces & Image Compression (PCA)",
+      concept: "Project data onto the directions of maximum variance.", objective: "Compress face images and see linear algebra in action.", dataset: "Olivetti or LFW faces",
+      build: ["PCA from scratch via SVD", "Eigenfaces visualization", "Reconstruction quality vs number of components"], target: "95% variance with few components",
+      achieve: ["Linear algebra in practice", "Dimensionality reduction", "Explained variance"], uses: ["Compression", "Noise reduction", "Feature reduction"],
+      benefits: ["Faster models", "Visual intuition for linear algebra"], stack: ["NumPy", "scikit-learn"] },
+    { lvl: "Beginner", model: "t-SNE & UMAP", t: "Visualize High-Dimensional Data (t-SNE & UMAP)",
+      concept: "Non-linear embeddings preserve local neighborhoods in 2D.", objective: "Explore clusters in complex data, and learn how to read these plots correctly.", dataset: "MNIST or product-review embeddings",
+      build: ["t-SNE vs UMAP vs PCA plots", "Perplexity / n_neighbors experiments", "Interactive Plotly explorer"], target: "Clear visualizations with documented caveats",
+      achieve: ["Manifold learning", "Hyperparameter effects", "Correct interpretation"], uses: ["Embedding exploration", "Cluster discovery", "Data QA"],
+      benefits: ["Understand your data & embeddings", "Spot labeling issues"], stack: ["scikit-learn", "umap-learn", "plotly"] },
+    { lvl: "Intermediate", model: "Isolation Forest & LOF", t: "Credit-Card Fraud Detection (Isolation Forest & LOF)",
+      concept: "Anomalies are easier to isolate with random splits.", objective: "Find fraudulent transactions without using labels.", dataset: "Kaggle Credit Card Fraud",
+      build: ["Isolation Forest & LOF (unsupervised)", "Evaluate with the hidden labels", "Precision at top-k alerts"], target: "Precision@100 well above random",
+      achieve: ["Unsupervised anomaly detection", "Extreme class imbalance", "Alert-based evaluation"], uses: ["Fraud", "System monitoring", "Quality control"],
+      benefits: ["Detects new attack types", "No labels needed"], stack: ["scikit-learn", "pyod"] },
+    { lvl: "Beginner", model: "Apriori / FP-Growth", t: "Market Basket Analysis (Apriori / FP-Growth)",
+      concept: "Find items frequently bought together and derive rules.", objective: "Discover product bundles and cross-sell opportunities.", dataset: "Instacart or Groceries dataset",
+      build: ["Frequent itemsets with Apriori & FP-Growth", "Support, confidence, lift", "Top bundles & cross-sell recommendations"], target: "10 actionable rules with lift > 2",
+      achieve: ["Association rule mining", "Rule-quality metrics", "Turning patterns into actions"], uses: ["Cross-selling", "Store layout", "Promotion bundles"],
+      benefits: ["Bigger baskets", "Simple, explainable insights"], stack: ["mlxtend", "pandas"] },
+    { lvl: "Intermediate", model: "ARIMA / ETS", t: "Sales Forecasting with ARIMA & Exponential Smoothing",
+      concept: "Model trend, seasonality and autocorrelation in a single series.", objective: "Forecast sales with classic, explainable models and honest backtests.", dataset: "Store Item Demand (Kaggle) or airline passengers",
+      build: ["Decomposition, stationarity tests, ACF / PACF", "SARIMA & Holt-Winters", "Rolling backtest vs naive"], target: "Beat seasonal-naive MAPE",
+      achieve: ["Classical time-series modeling", "Backtesting", "Forecast metrics"], uses: ["Sales & demand forecasting", "Capacity planning", "Finance"],
+      benefits: ["Strong, explainable baselines", "Essential retail skill"], stack: ["statsmodels", "statsforecast"] },
+    { lvl: "Intermediate", model: "Collaborative Filtering & Matrix Factorization", t: "Movie Recommender (CF & Matrix Factorization)",
+      concept: "Users who agreed before will agree again; latent factors capture taste.", objective: "Recommend movies each user is likely to enjoy.", dataset: "MovieLens 100K / 1M",
+      build: ["User- & item-based CF", "Matrix factorization (SVD / ALS)", "Evaluate RMSE & NDCG@10"], target: "Beat the popularity baseline on NDCG",
+      achieve: ["Similarity-based recommendations", "Latent-factor models", "Ranking evaluation"], uses: ["Product recommendations", "Content feeds", "Playlists"],
+      benefits: ["Core e-commerce skill", "Personalization basics"], stack: ["surprise", "implicit", "pandas"] },
+    { lvl: "Beginner", model: "Multi-Armed Bandits", t: "Ad / Banner Optimizer (Multi-Armed Bandits)",
+      concept: "Balance exploring options against exploiting the current best one.", objective: "Pick the best banner automatically while losing as little as possible.", dataset: "Simulated click-through environment",
+      build: ["ε-greedy, UCB, Thompson sampling", "Regret curves vs a fixed A/B test", "Contextual extension (LinUCB)"], target: "Lower regret than A/B testing",
+      achieve: ["Exploration vs exploitation", "Bayesian updating", "Online learning"], uses: ["Ad selection", "Homepage personalization", "Dynamic pricing"],
+      benefits: ["Earn more while experimenting", "Faster decisions than A/B tests"], stack: ["NumPy", "matplotlib"] },
+    { lvl: "Intermediate", model: "Q-Learning / SARSA", t: "Taxi & FrozenLake Agent (Q-Learning)",
+      concept: "Learn action values from rewards through trial and error.", objective: "Train an agent to solve navigation tasks and understand RL foundations.", dataset: "Gymnasium FrozenLake, Taxi",
+      build: ["Value iteration on a gridworld", "Q-learning & SARSA agents", "Learning curves & policy visualization"], target: "Solve Taxi (average reward > 7)",
+      achieve: ["MDPs & Bellman equations", "TD learning", "Exploration strategies"], uses: ["Routing / navigation", "Inventory control", "Game AI"],
+      benefits: ["RL foundations", "Prepares you for DQN & PPO"], stack: ["Gymnasium", "NumPy"] },
+   ] },
+];
+
+/* Technology → projects that demonstrate it (Coverage Matrix page) */
+const COVERAGE = [
+  ["LLM APIs, structured output, tool calling", "Text-to-SQL Agent · Document Intelligence Engine"],
+  ["Prompt & context engineering", "Coding Agent · Long-Term Memory Assistant"],
+  ["Agent loops, planning, tool design", "Coding Agent · Browser Agent"],
+  ["LangGraph, checkpoints, human-in-the-loop", "Deep Research System · Agent Workspace UI · Engineering Copilot"],
+  ["Multi-agent orchestration", "Deep Research System · A2A Agent Network · Engineering Copilot"],
+  ["MCP", "MCP Server + Gateway · Codebase Q&A · Engineering Copilot"],
+  ["A2A (agent-to-agent)", "A2A Agent Network"],
+  ["Agent memory", "Long-Term Memory Assistant"],
+  ["Code / browser agents, sandboxing", "Coding Agent · Browser Agent"],
+  ["Evals & observability", "Agent Eval Toolkit · every flagship"],
+  ["AI security & guardrails", "Red-Team Toolkit · Engineering Copilot"],
+  ["Voice / realtime agents", "Realtime Voice Support Agent"],
+  ["Full-stack AI UX", "Agent Workspace UI"],
+  ["RAG: hybrid, rerank, citations", "Enterprise RAG Ablation"],
+  ["GraphRAG & knowledge graphs", "GraphRAG Benchmark · Codebase Q&A"],
+  ["Multimodal: vision, video, documents", "Multimodal RAG · Video Understanding Agent · CLIP Visual Search"],
+  ["Fine-tuning (LoRA, DPO) & distillation", "Small Model Beats Frontier · NER Pipeline"],
+  ["RL: GRPO, PPO, bandits, Q-learning", "GRPO Reasoning Model · PPO → RLHF · Contextual Bandit · DQN / PPO / Q-learning builds"],
+  ["Inference, quantization, cost routing", "Inference Benchmark · LLM Gateway · Compression Study · Edge Detection"],
+  ["Cloud AI platforms & IaC", "Cloud-Native GenAI App"],
+  ["Classic NLP (NER, classification)", "NER Pipeline · BiLSTM / BERT builds"],
+  ["Forecasting", "M5 Demand Forecasting · LSTM / ARIMA builds"],
+  ["Recommenders & ranking", "Two-Stage Recommender · CF / MF build"],
+  ["Causal inference", "Uplift Modeling"],
+  ["Anomaly & fraud detection", "Real-Time Fraud System · GNN Fraud Rings · Visual Anomaly Detection"],
+  ["Computer vision: CNN, detection, segmentation", "Edge Detection · Visual Anomaly · CNN / ResNet / YOLO / U-Net builds"],
+  ["Sequence models: RNN, LSTM, GRU, Seq2Seq", "RNN / LSTM / GRU / BiLSTM / Seq2Seq builds"],
+  ["Transformers: BERT, GPT, ViT", "GPT from Scratch · Transformer / BERT / GPT / ViT builds"],
+  ["Generative: autoencoder, VAE, GAN, diffusion", "Diffusion from Scratch · Image Generation Pipeline · AE / VAE / GAN / CycleGAN / DDPM builds"],
+  ["Graph ML", "GNN Fraud Rings · GCN / GAT build"],
+  ["Classic ML: regression, trees, boosting, clustering, PCA", "All Machine Learning model builds · Kaggle Medal"],
+  ["Responsible AI & fairness", "Fairness & Explainability Audit"],
+  ["MLOps & monitoring", "Mini ML Platform · Real-Time Fraud System"],
+  ["Streaming / real-time systems", "Real-Time Fraud System · Real-Time RAG"],
+  ["Data pipelines & quality gates", "AI Learning Planner · Real-Time RAG"],
+];
+/* ===================================================================== */
+
+const esc = RM_esc, tags = RM_tags, $ = (s) => document.querySelector(s);
+document.body.innerHTML = RM_shell("portfolio", false);
+document.querySelector(".top .btn").setAttribute("href", "#overview");
+document.querySelector(".top .btn").textContent = "Start here";
+const KEY = "portfolio-built";
+const built = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+const save = () => localStorage.setItem(KEY, JSON.stringify([...built]));
+const ALL = CATEGORIES.flatMap((c) => c.projects.map((p, i) => ({ c, p, key: `${c.id}-${i}` })));
+const PORT = ALL.filter((x) => x.c.kind === "portfolio"), LEARN = ALL.filter((x) => x.c.kind === "learn");
+const PAGES = [{ id: "overview", title: "What Makes a Project Stand Out" },
+  ...CATEGORIES.map((c) => ({ id: c.id, title: c.label, c })),
+  { id: "coverage", title: "Coverage Matrix" }, { id: "present", title: "How to Present Your Work" }];
+
+function navBtns(id) {
+  const i = PAGES.findIndex((p) => p.id === id), prev = PAGES[i - 1], next = PAGES[i + 1];
+  return `<div class="navbtns">${prev ? `<a class="btn btn-outline" href="#${prev.id}">❮ Previous</a>` : `<a class="btn btn-outline" href="index.html">❮ Home</a>`}${next ? `<a class="btn btn-green" href="#${next.id}">Next ❯</a>` : `<a class="btn btn-green" href="index.html">All roadmaps ❯</a>`}</div>`;
+}
+const ul = (a) => `<ul>${(a || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+
+function card(p, key, learn) {
+  return `<div class="project ${p.flag ? "must" : ""} ${built.has(key) ? "isbuilt" : ""}" id="p-${key}">
+    <h3>${p.flag ? "🏆 " : ""}${esc(p.t)} <span class="badge">${learn ? esc(p.model) : p.flag ? "Flagship" : "Strong pick"}</span><span class="lvl ${p.lvl}">${p.lvl}</span></h3>
+    <p class="obj">🎯 <b>Objective:</b> ${esc(p.objective)}</p>
+    ${learn ? `<p class="concept">🧠 <b>Model concept:</b> ${esc(p.concept)}</p>` : `<p class="why">💡 <b>Why it stands out:</b> ${esc(p.why)}</p>`}
+    <div class="two">
+      <div><div class="lbl">🛠 What to build</div>${ul(p.build)}</div>
+      ${learn ? `<div><div class="lbl">📂 Dataset</div><ul><li>${esc(p.dataset)}</li></ul><div class="lbl">📏 Success metric</div><ul><li>${esc(p.target)}</li></ul></div>`
+              : `<div><div class="lbl">📊 Numbers to show</div>${ul(p.show)}</div>`}
+    </div>
+    <div class="two">
+      <div><div class="lbl">🎓 What you'll achieve (skills)</div>${ul(p.achieve)}</div>
+      <div><div class="lbl">🌍 Real-world use cases</div>${ul(p.uses)}</div>
+    </div>
+    <div class="benefits">✅ <b>Benefits:</b> ${(p.benefits || []).map(esc).join(" · ")}</div>
+    <div class="lbl">🧰 Tech stack</div><div>${tags(p.stack)}</div>
+    ${p.stretch ? `<div class="stretch">🚀 <b>Stretch:</b> ${esc(p.stretch)}</div>` : ""}
+    <label class="built"><input type="checkbox" data-k="${key}" ${built.has(key) ? "checked" : ""}> I've built this</label>
+  </div>`;
+}
+
+const pages = {
+  overview() {
+    const flags = PORT.filter((x) => x.p.flag);
+    return `<h1>Portfolio Projects</h1>${navBtns("overview")}
+    <div class="hero">
+      <div class="l"><h3>★ Stand out to top tech companies</h3>
+        <p><b>Portfolio projects</b> show depth, rigor and production skill. <b>Learn-by-Building</b> projects give you one hands-on build for every model you study (CNN, RNN, LSTM, GAN, diffusion, XGBoost, K-means…).</p>
+        <a class="btn btn-green" href="#agents">Browse projects ❯</a></div>
+      <div class="r"><div class="eyebrow">At a glance</div><h3>Your Project Plan</h3>
+        <div class="stat"><div><b>${PORT.length}</b>portfolio</div><div><b>${flags.length}</b>flagships</div><div><b>${LEARN.length}</b>model builds</div><div><b>${built.size}</b>built</div></div></div>
+    </div>
+    <h2>Every Project Card Tells You</h2>
+    <table class="w3"><tr><th>Section</th><th>What it answers</th></tr>
+      <tr><td><b>🎯 Objective</b></td><td>What problem are we solving?</td></tr>
+      <tr><td><b>💡 Why it stands out / 🧠 Model concept</b></td><td>Why reviewers care / the core idea of the model</td></tr>
+      <tr><td><b>🛠 What to build</b></td><td>The concrete components to implement</td></tr>
+      <tr><td><b>📊 Numbers to show / 📏 Success metric</b></td><td>How you prove it works</td></tr>
+      <tr><td><b>🎓 What you'll achieve</b></td><td>Skills you'll have when done</td></tr>
+      <tr><td><b>🌍 Real-world use cases</b></td><td>Where companies use this</td></tr>
+      <tr><td><b>✅ Benefits</b></td><td>Business value: what it saves or improves</td></tr>
+      <tr><td><b>🧰 Tech stack · 🚀 Stretch</b></td><td>Tools to use · how to go further</td></tr></table>
+    <h2>What Makes Reviewers Stop Scrolling</h2>
+    <table class="w3"><tr><th style="width:40px">#</th><th>Signal</th><th>What it looks like</th></tr>
+      <tr><td>1</td><td><b>Real numbers</b></td><td>Benchmarks, before/after tables, ablations, cost and latency</td></tr>
+      <tr><td>2</td><td><b>Production quality</b></td><td>Deployed, tests, CI, Docker, monitoring, clean README</td></tr>
+      <tr><td>3</td><td><b>Scale</b></td><td>1M documents, 100+ requests/sec, 30k time series, p99 latency targets</td></tr>
+      <tr><td>4</td><td><b>Original insight</b></td><td>A comparison or finding nobody has published clearly</td></tr>
+      <tr><td>5</td><td><b>Public benchmarks</b></td><td>SWE-bench, BIRD, M5, MVTec, Kaggle: objective, comparable scores</td></tr>
+      <tr><td>6</td><td><b>Adoption</b></td><td>Open-source stars, users, blog shares, talks</td></tr></table>
+    <div class="note red"><b>⛔ Avoid (these don't stand out)</b>${tags(["Generic chat-with-PDF demos", "Titanic / Iris / MNIST as your showcase", "Tutorial clones", "Notebook-only work", "API wrappers with no evaluation", "10 half-finished repos"])}</div>
+    <div class="note green"><b>Learn-by-Building vs Portfolio</b>Model builds (MNIST, CIFAR, MovieLens…) are for <b>learning</b>: put them in one "ml-from-scratch" repo. <b>Showcase</b> only the portfolio projects on your profile.</div>
+    <h2>🏆 The Flagship Shortlist</h2>
+    <p style="color:#555;margin:0">If you only build a few, build these. Aim for <b>1 flagship per category + 1 capstone</b>, about 6 portfolio pieces in total.</p>
+    <table class="w3"><tr><th>Category</th><th>Flagship project</th><th style="width:110px">Level</th></tr>
+      ${flags.map(({ c, p, key }) => `<tr><td>${c.emoji} ${esc(c.label)}</td><td><a href="#${c.id}" data-scroll="p-${key}" style="color:var(--green);font-weight:600">${esc(p.t)}</a></td><td><span class="lvl ${p.lvl}">${p.lvl}</span></td></tr>`).join("")}</table>
+    <div class="note yellow"><b>Important</b>Use public datasets and personal accounts only. Never use Walmart data, code or credentials in personal projects. Check model and library licenses before publishing.</div>
+    ${navBtns("overview")}`;
+  },
+  category(c) {
+    const learn = c.kind === "learn";
+    const done = c.projects.filter((_, i) => built.has(`${c.id}-${i}`)).length;
+    return `<h1>${c.emoji} ${esc(c.label)} ${learn ? "(Learn-by-Building)" : "Projects"}</h1>${navBtns(c.id)}
+    <div class="note green"><b>${learn ? "How to use" : "What stands out here"}</b>${esc(c.intro)}</div>
+    <p style="font-size:14px;color:#555">${c.projects.length} projects${learn ? "" : ` · ${c.projects.filter((p) => p.flag).length} flagships`} · ${done} built &nbsp;·&nbsp; Learn the skills in the <a href="${c.roadmap}" style="color:var(--green);font-weight:600">${c.id === "flagship" ? "roadmaps" : "roadmap"} ❯</a></p>
+    ${learn ? `<table class="w3"><tr><th style="width:40px">#</th><th>Model</th><th>Project</th><th style="width:110px">Level</th></tr>${c.projects.map((p, i) => `<tr><td>${i + 1}</td><td><b>${esc(p.model)}</b></td><td><a href="#${c.id}" data-scroll="p-${c.id}-${i}" style="color:var(--green)">${esc(p.t)}</a></td><td><span class="lvl ${p.lvl}">${p.lvl}</span></td></tr>`).join("")}</table>` : ""}
+    ${c.projects.map((p, i) => card(p, `${c.id}-${i}`, learn)).join("")}
+    ${navBtns(c.id)}`;
+  },
+  coverage() {
+    return `<h1>Coverage Matrix</h1>${navBtns("coverage")}
+    <div class="note green"><b>How to use</b>Every important AI technology, and which projects demonstrate it. Use this to check that your portfolio has no gaps.</div>
+    <table class="w3"><tr><th style="width:38%">Technology</th><th>Demonstrated by</th></tr>
+      ${COVERAGE.map(([t, p]) => `<tr><td><b>${esc(t)}</b></td><td>${esc(p)}</td></tr>`).join("")}</table>
+    <h2>Minimum Set That Covers ~95%</h2>
+    <div class="example"><div class="inner"><ol class="learn">
+      <li>Coding Agent (SWE-bench)</li><li>Enterprise RAG Ablation</li><li>Small Model Beats Frontier</li>
+      <li>Real-Time Fraud System</li><li>CLIP Visual Search</li><li>Engineering Copilot (capstone)</li>
+      <li>Realtime Voice Agent (small)</li><li>A2A Agent Network (small)</li><li>Fairness Audit (small)</li></ol></div></div>
+    <p style="color:#555">Add the Learn-by-Building model projects (in one learning repo) to cover every algorithm hands-on.</p>
+    ${navBtns("coverage")}`;
+  },
+  present() {
+    return `<h1>How to Present Your Work</h1>${navBtns("present")}
+    <div class="note green"><b>Rule</b>A great project that's badly presented gets ignored. Spend about 20% of project time on presentation.</div>
+    <h2>README Template</h2>
+    <div class="example"><div class="inner"><ol class="learn">
+      <li><b>One-line pitch</b> with the headline number</li><li><b>Demo</b>: GIF or 2-min video at the top</li>
+      <li><b>Objective</b> & why it matters</li><li><b>Architecture diagram</b></li>
+      <li><b>Results table</b>: baseline vs yours</li><li><b>Cost & latency</b></li>
+      <li><b>How to run</b>: one command (Docker)</li><li><b>Design decisions</b> & tradeoffs</li>
+      <li><b>Use cases & benefits</b></li><li><b>Limitations & lessons learned</b></li></ol></div></div>
+    <h2>Resume Bullet Formula</h2>
+    <div class="example"><h3>Built [what] using [how], achieving [measurable result]</h3><div class="inner">
+      <ul style="margin:0;padding-left:20px">
+        <li>"Built a sandboxed coding agent that resolves <b>X%</b> of SWE-bench Verified tasks at <b>$Y</b> per issue"</li>
+        <li>"Improved RAG recall@5 from <b>0.61 → 0.86</b> via hybrid search + reranking; published an 8-technique ablation"</li>
+        <li>"Fine-tuned a 3B model matching frontier accuracy on extraction at <b>30× lower cost</b>"</li>
+        <li>"Shipped a fraud scoring service at <b>p99 &lt; 50 ms</b> with drift monitoring"</li></ul></div></div>
+    <h2>Make It Visible</h2>
+    <table class="w3"><tr><th>Channel</th><th>What to do</th></tr>
+      <tr><td><b>GitHub profile</b></td><td>Pin the 6 flagships; profile README with a one-line summary for each + headline numbers</td></tr>
+      <tr><td><b>Learning repo</b></td><td>One "ml-dl-from-scratch" repo containing all Learn-by-Building projects, with a results table</td></tr>
+      <tr><td><b>Blog</b></td><td>One post per flagship: problem → approach → results → lessons</td></tr>
+      <tr><td><b>LinkedIn</b></td><td>Short post + demo video for each finished project</td></tr>
+      <tr><td><b>Talks</b></td><td>Internal tech talks, local meetups, then conference CFPs</td></tr>
+      <tr><td><b>Open source</b></td><td>Contribute fixes / examples to LangGraph, MCP servers, vLLM, eval tools</td></tr></table>
+    <h2>Interview Story (STAR + Numbers)</h2>
+    <div class="note yellow"><b>For each flagship, prepare</b>The problem · 2 key design decisions and their alternatives · the hardest bug or failure · results with numbers · what you'd do differently at 10× scale.</div>
+    ${navBtns("present")}`;
+  },
+};
+
+function renderSide(cur) {
+  const cnt = (c) => c.projects.filter((_, i) => built.has(`${c.id}-${i}`)).length;
+  const link = (p) => `<a href="#${p.id}" class="${cur === p.id ? "active" : ""}">${p.c ? p.c.emoji + " " : ""}${esc(p.title)}${p.c ? `<span class="tick">${cnt(p.c) ? cnt(p.c) + "/" + p.c.projects.length : ""}</span>` : ""}</a>`;
+  const subs = (p) => (p.id === cur ? p.c.projects.map((x, i) => `<a class="sub" href="#${cur}" data-scroll="p-${cur}-${i}" data-s="${esc((x.t + " " + (x.model || "")).toLowerCase())}">${x.flag ? "🏆 " : "• "}${esc(x.model || x.t)}</a>`).join("") : "");
+  const group = (kind) => PAGES.filter((p) => p.c && p.c.kind === kind).map((p) => link(p) + subs(p)).join("");
+  $("#side").innerHTML = `<h4>Start Here</h4>${link(PAGES[0])}
+    <h4>Portfolio Projects</h4>${group("portfolio")}
+    <h4>Learn-by-Building</h4>${group("learn")}
+    <h4>Finish</h4>${PAGES.filter((p) => ["coverage", "present"].includes(p.id)).map(link).join("")}`;
+  $("#progTxt").textContent = `${built.size} of ${ALL.length} built`;
+  $("#progBar").style.width = `${(built.size / ALL.length) * 100}%`;
+}
+
+function rightPanel() {
+  const pb = PORT.filter((x) => built.has(x.key)).length, lb = LEARN.filter((x) => built.has(x.key)).length;
+  const fb = PORT.filter((x) => x.p.flag && built.has(x.key)).length, ft = PORT.filter((x) => x.p.flag).length;
+  const pct = Math.round((built.size / ALL.length) * 100);
+  return `<div class="box"><h4>Project Progress</h4><div class="big">${pct}%</div><div class="rbar"><div style="width:${pct}%"></div></div>
+    <ul><li>${pb} / ${PORT.length} portfolio projects</li><li>${fb} / ${ft} flagships</li><li>${lb} / ${LEARN.length} model builds</li></ul>
+    <hr style="margin:16px 0"><h4 style="font-size:17px">Target</h4><ul><li>1 🏆 flagship per category</li><li>1 capstone</li><li>Every model build in one learning repo</li><li>1 blog post per flagship</li></ul>
+    <hr style="margin:16px 0"><h4 style="font-size:17px">Levels</h4><ul><li><span class="lvl Beginner">Beginner</span> 3–7 days</li><li><span class="lvl Intermediate">Intermediate</span> 1–3 weeks</li><li><span class="lvl Advanced">Advanced</span> 3–6 weeks</li><li><span class="lvl Expert">Expert</span> 6–10 weeks</li></ul></div>`;
+}
+
+let pendingScroll = null;
+function route(scrollTo) {
+  const id = location.hash.slice(1) || "overview";
+  const c = CATEGORIES.find((x) => x.id === id);
+  $("#main").innerHTML = c ? pages.category(c) : (pages[id] && id !== "category" ? pages[id] : pages.overview)();
+  $("#right").innerHTML = rightPanel();
+  renderSide(c || pages[id] ? id : "overview");
+  document.querySelectorAll("[data-scroll]").forEach((a) => a.addEventListener("click", (e) => {
+    const target = a.dataset.scroll;
+    if (location.hash === a.getAttribute("href")) { e.preventDefault(); document.getElementById(target)?.scrollIntoView({ behavior: "smooth" }); }
+    else pendingScroll = target;
+  }));
+  document.querySelectorAll(".built input").forEach((cb) => cb.addEventListener("change", () => {
+    cb.checked ? built.add(cb.dataset.k) : built.delete(cb.dataset.k); save();
+    const y = window.scrollY; route(); window.scrollTo(0, y);
+  }));
+  const q = $("#q");
+  if (q) { q.placeholder = "Filter projects on this page..."; q.value = ""; q.oninput = () => { const v = q.value.trim().toLowerCase();
+    document.querySelectorAll(".side a.sub").forEach((a) => a.classList.toggle("hide", !!v && !a.dataset.s.includes(v)));
+    document.querySelectorAll("#main .project").forEach((d) => { d.style.display = !v || d.textContent.toLowerCase().includes(v) ? "" : "none"; }); }; }
+  if (scrollTo) setTimeout(() => document.getElementById(scrollTo)?.scrollIntoView({ behavior: "smooth" }), 30); else window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", () => { const s = pendingScroll; pendingScroll = null; route(s); });
+route();
+</script>
+</body>
+</html>

@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Infrastructure &amp; Cloud Roadmap</title>
+<link rel="stylesheet" href="assets/roadmap.css">
+<style>
+  .svc td:first-child{width:26%}
+  .svc td:last-child{width:110px}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px;color:#555;margin:8px 0}
+  table.w3 tr.hide{display:none}
+  .cmp td:first-child{font-weight:600;width:20%}
+</style>
+</head>
+<body>
+<script>
+/* ============================================================
+   AI Infrastructure & Cloud: standalone page using roadmap.css
+   ============================================================ */
+const NAV = [
+  ["index.html", "Home"], ["python.html", "Python"], ["machine-learning.html", "Machine Learning"],
+  ["deep-learning.html", "Deep Learning"], ["generative-ai.html", "Generative AI"], ["rag.html", "RAG"],
+  ["agentic-ai-roadmap.html", "AI Agents"], ["ai-infra-cloud.html", "AI Infra & Cloud"], ["portfolio.html", "★ Portfolio Projects"], ["course-map.html", "Course Map"],
+];
+
+/* ---------------- Training & Infrastructure stages ---------------- */
+const STAGES = [
+  { short: "GPU Fundamentals", t: "GPU & Hardware Fundamentals", w: 1, group: "core",
+    goal: "Understand what limits AI workloads (compute, memory, bandwidth) and do memory math on a whiteboard.",
+    learn: ["CPU vs GPU: SMs, warps, tensor cores", "GPU memory hierarchy: HBM, L2, shared memory, registers", "FLOPs vs memory bandwidth", "Roofline model & arithmetic intensity", "Precision formats: fp32, tf32, bf16, fp16, fp8, fp4", "Training memory: weights + grads + Adam states (~16 bytes/param) + activations", "Inference memory: weights + KV cache", "Interconnects: PCIe, NVLink/NVSwitch, InfiniBand/RoCE", "GPU generations: A100, H100, H200, B200/GB200, L4/L40S", "Alternatives: TPU, Trainium/Inferentia, AMD MI300X", "MFU (model FLOPs utilization)"],
+    use: ["nvidia-smi", "nvtop", "torch.cuda memory APIs"], opt: ["Nsight Systems", "GPU spec sheets"],
+    skip: ["Graphics pipeline internals", "Gaming/crypto GPU advice"],
+    tip: "Most training and serving decisions come down to memory math. Be able to estimate memory for any model size in 2 minutes.",
+    projects: [[1, "GPU memory calculator", "CLI that estimates training and inference memory (params, grads, optimizer, activations, KV cache) for any model; verify against torch.cuda.max_memory_allocated."], [1, "Matmul roofline benchmark", "Measure achieved TFLOPs for fp32/bf16/fp8 matmuls of many sizes vs the GPU's theoretical peak; plot a roofline."]] },
+
+  { short: "Single-GPU Speed", t: "Efficient Single-GPU Training", w: 2, group: "core",
+    goal: "Make one GPU go 3–5x faster before you ever touch multiple GPUs.",
+    learn: ["Mixed precision: bf16 autocast, GradScaler for fp16", "torch.compile", "FlashAttention via scaled_dot_product_attention", "Gradient accumulation", "Activation (gradient) checkpointing", "Fused and 8-bit optimizers", "DataLoader tuning: workers, pin_memory, prefetch", "Avoiding host-device syncs (.item(), prints)", "CUDA graphs basics", "PyTorch profiler & reading traces", "Batch size and learning-rate scaling", "Throughput metrics: tokens/sec, MFU"],
+    use: ["PyTorch 2.x", "torch.compile", "torch.profiler"], opt: ["bitsandbytes", "Liger Kernel", "Nsight Systems"],
+    skip: ["Apex AMP (legacy)", "Hand-written fp16 loss scaling"],
+    projects: [[1, "Make GPT training 5x faster", "Start from a baseline nanoGPT; add bf16, torch.compile, SDPA FlashAttention, fused AdamW and accumulation; table of tokens/sec and MFU after each change."], [1, "Profile and fix a slow training loop", "Use the PyTorch profiler to find a dataloader bottleneck and hidden syncs; show before/after traces."], [0, "Fine-tune a 7B model on a 24 GB GPU", "QLoRA + gradient checkpointing + paged optimizer; record peak memory and speed."]] },
+
+  { short: "Distributed Training", t: "Distributed Training (DDP, FSDP, ZeRO, 3D Parallelism)", w: 3, group: "core",
+    goal: "Train models that don't fit on one GPU, and explain which parallelism to use and why.",
+    learn: ["Collectives: all-reduce, all-gather, reduce-scatter, broadcast", "NCCL & process groups", "torchrun & launch configuration", "DDP: gradient buckets, compute/communication overlap", "ZeRO stages 1 / 2 / 3", "FSDP2 (fully_shard), sharding strategies, CPU offload", "Tensor parallelism (column / row parallel)", "Pipeline parallelism (1F1B schedule, bubbles)", "Sequence / context parallelism (ring attention)", "Expert parallelism for MoE", "Combining them: 3D / 4D parallelism", "Distributed (sharded) checkpointing", "Elastic & fault-tolerant training", "Debugging multi-node hangs (NCCL_DEBUG)"],
+    use: ["torch.distributed", "FSDP2", "torchrun", "DeepSpeed"], opt: ["Megatron-LM / Megatron Core", "torchtitan", "Accelerate", "Ray Train", "Nanotron"],
+    skip: ["Horovod", "Parameter-server training", "Writing your own NCCL"],
+    tip: "Rent 2–8 spot GPUs for a weekend (cloud spot, Modal, RunPod or Lambda). One real multi-GPU run teaches more than a month of reading. Set a budget alert first.",
+    projects: [[1, "DDP vs FSDP2 vs ZeRO-3 benchmark", "Same ~1B model on 2–8 GPUs; table of throughput, peak memory and scaling efficiency, with an explanation of the differences."], [1, "DDP from scratch", "Use torch.distributed all_reduce on gradient buckets; match the loss curve of real DDP."], [0, "Tensor-parallel MLP by hand", "Column/row parallel linear layers with DTensor; verify numerics vs a single GPU."], [0, "Fault-tolerant training", "Kill a worker mid-run; resume automatically from a sharded checkpoint with torchrun elastic."]] },
+
+  { short: "Inference Serving", t: "Inference Serving & Optimization", w: 3, group: "core",
+    goal: "Serve LLMs fast and cheap, and explain every latency and cost number.",
+    learn: ["Prefill vs decode phases", "Metrics: TTFT, TPOT/ITL, throughput, goodput", "KV cache & PagedAttention", "Continuous batching", "Prefix caching", "Quantization: FP8, INT8, AWQ, GPTQ, GGUF", "Speculative decoding (draft model, EAGLE)", "Tensor-parallel serving", "Disaggregated prefill / decode", "Multi-LoRA serving", "Structured-output decoding", "Autoscaling on queue depth and KV-cache usage", "Load testing", "Cost per 1M tokens"],
+    use: ["vLLM", "SGLang", "llm-compressor"], opt: ["TensorRT-LLM", "NVIDIA Dynamo", "llama.cpp", "Ollama", "LMCache", "KServe", "Ray Serve"],
+    skip: ["HF generate() in production", "TorchServe (limited maintenance)"],
+    projects: [[1, "LLM serving benchmark", "vLLM vs SGLang on the same model; TTFT, TPOT and throughput at concurrency 1–256, plus cost per 1M tokens."], [1, "Quantization trade-off report", "BF16 vs FP8 vs AWQ int4 vs GGUF: eval scores vs speed vs memory, with a recommendation."], [0, "Speculative decoding speedup", "Add a draft model or EAGLE; measure speedup by prompt type."], [0, "Multi-LoRA serving", "Serve 20 LoRA adapters on one base model; measure overhead."]] },
+
+  { short: "ML Platform & K8s", t: "ML Platform on Kubernetes", w: 3, group: "core",
+    goal: "Run training jobs and model servers on a GPU Kubernetes cluster with one command.",
+    learn: ["Docker for GPUs: CUDA base images, NVIDIA Container Toolkit", "Kubernetes: pods, deployments, services, jobs", "GPU scheduling: NVIDIA GPU Operator, device plugin", "Sharing GPUs: MIG & time-slicing", "Job queues: Kueue, Volcano, Slurm", "Ray & KubeRay (train, serve, data)", "Model serving on K8s: KServe, vLLM production stack", "Gateway API Inference Extension (LLM-aware routing)", "Experiment tracking & model registry (MLflow)", "Workflow orchestration: Kubeflow Pipelines, Airflow, Argo", "Feature store basics (Feast)", "Terraform for clusters, GitOps with Argo CD", "Multi-tenancy, quotas & priorities"],
+    use: ["Docker", "Kubernetes", "Helm", "Terraform", "MLflow", "Ray / KubeRay"], opt: ["Kueue", "KServe", "Kubeflow", "Argo CD", "Slurm", "SkyPilot"],
+    skip: ["Docker Swarm", "Mesos", "Building your own scheduler"],
+    tip: "Your Java backend and Kubernetes experience is a real head start here. This is where you can be stronger than most ML people.",
+    projects: [[1, "ML platform on Kubernetes", "Local kind/k3d first, then a managed GPU cluster: GPU node pool, KubeRay, MLflow, vLLM/KServe, all with Terraform and one-command deploy."], [1, "Training job queue", "Kueue (or Slurm) schedules multiple jobs with priorities, quotas and preemption."], [0, "Train → register → deploy pipeline", "GitHub Actions + MLflow registry + canary rollout of the new model."]] },
+
+  { short: "Cost & Reliability", t: "Cost, Reliability & GPU Observability", w: 1, group: "core",
+    goal: "Know what every run and every request costs, and keep GPUs busy.",
+    learn: ["GPU metrics via DCGM: utilization, SM activity, memory, power", "Tracking MFU over a run", "Checkpoint frequency & auto-resume", "Detecting NaNs and loss spikes", "Spot / preemptible strategy", "On-demand vs reserved vs capacity blocks", "Cost per training run and per 1M tokens", "API vs self-hosting break-even", "Right-sizing GPUs (L4 vs A100 vs H100)", "Autoscaling & scale-to-zero", "Inference SLOs (p95 TTFT)", "FinOps: budgets, tags, alerts"],
+    use: ["DCGM exporter", "Prometheus", "Grafana", "OpenTelemetry"], opt: ["OpenCost / Kubecost", "W&B system metrics", "SkyPilot"],
+    skip: ["Over-provisioning \"just in case\""],
+    projects: [[1, "GPU observability dashboard", "DCGM exporter + Prometheus + Grafana: utilization, memory, power and MFU panels with alerts."], [1, "API vs self-host cost model", "Compare API pricing vs self-hosted (spot and on-demand) at different traffic levels; break-even chart and write-up."], [0, "Spot-resilient training", "Training that auto-resumes after preemption with no lost progress beyond the last checkpoint."]] },
+
+  { short: "Cloud AI Platforms", t: "Cloud AI Platforms (AWS / GCP / Azure)", w: 3, group: "core",
+    goal: "Ship training, serving, RAG and agents on one cloud deeply, and map them to the other two.",
+    learn: ["Pick one primary cloud (see \"Which Cloud?\")", "Account setup with budgets & alerts first", "IAM, roles, workload identity", "Networking: VPC, private endpoints", "Object storage for datasets & checkpoints", "Managed Kubernetes with GPU nodes", "Foundation model APIs: Bedrock / Vertex AI / Foundry", "Managed RAG & vector search", "Agent runtimes: AgentCore / Agent Engine / Foundry Agent Service", "Managed training jobs & endpoints: SageMaker / Vertex AI / Azure ML", "Guardrails & content safety", "Monitoring, tracing & cost tools", "Terraform for everything"],
+    use: ["One cloud deeply", "Terraform", "Cloud CLI & SDK"], opt: ["The other two clouds at mapping level"],
+    skip: ["Learning all three clouds deeply", "Click-ops without infrastructure as code"],
+    tip: "Use the AWS, GCP and Azure pages in the sidebar as your checklist. Start with the \"Must know\" rows only.",
+    projects: [[1, "Fine-tune and deploy on a managed platform", "SageMaker / Vertex AI / Azure ML: training job → model registry → autoscaling endpoint, all in Terraform."], [1, "RAG agent on a managed agent runtime", "Deploy your agent with managed RAG, guardrails, tracing and budget alerts on your primary cloud."], [0, "Same agent on a second cloud", "Port it to another cloud; compare developer experience, latency and cost."], [0, "Pass one cloud AI certification", "See the Certifications page."]] },
+
+  { short: "Data at Scale", t: "Data Pipelines at Scale", w: 2, group: "adv",
+    goal: "Prepare and stream terabyte-scale training data without starving the GPUs.",
+    learn: ["Streaming datasets (WebDataset, MosaicML Streaming)", "Tokenization at scale & sequence packing", "Deduplication: exact, MinHash / LSH", "Quality filtering: heuristics & classifiers", "PII removal & licensing", "Data mixtures & curriculum", "Synthetic data generation at scale", "Distributed processing: Ray Data, Spark", "Batch embedding / inference at scale", "Dataset versioning & lineage"],
+    use: ["Ray Data", "Hugging Face datasets", "datatrove"], opt: ["WebDataset", "MosaicML Streaming", "Spark", "DVC", "Lance"],
+    skip: ["Pandas for multi-GB data", "Hand-rolled multiprocessing pipelines"],
+    projects: [[1, "Pretraining data pipeline", "A slice of FineWeb: dedup (MinHash), quality filter, tokenize, shard and stream to training at full GPU utilization."], [0, "Embed 10M documents", "Ray Data batch inference across GPUs; report docs/sec and cost."]] },
+
+  { short: "Pretrain & Post-train", t: "Pretraining & Post-Training at Scale", w: 3, group: "adv",
+    goal: "Run the full LLM lifecycle at small scale: pretrain, SFT, preference tuning and RL.",
+    learn: ["Scaling laws (Kaplan, Chinchilla) & compute budgets", "Model size vs token budget", "LR schedules: warmup + cosine, WSD", "Initialization & μP basics", "Stability: loss spikes, gradient clipping, z-loss, QK-norm", "MoE training basics: routing, load balancing", "Long-context extension (RoPE scaling)", "Post-training: SFT → DPO → RL (GRPO / PPO)", "RL infrastructure: vLLM rollouts, reward models, verifiers", "Evaluation at scale: lm-evaluation-harness, contamination", "Checkpoint averaging & model merging"],
+    use: ["nanoGPT / nanochat", "torchtitan", "TRL", "lm-evaluation-harness"], opt: ["Megatron-LM", "Nanotron", "verl", "OpenRLHF", "Axolotl", "MergeKit"],
+    skip: ["Pretraining >1B params on a personal budget", "Chasing leaderboard scores"],
+    projects: [[1, "Pretrain a 125M–350M GPT", "Follow scaling laws, use a WSD schedule, log loss curves and evaluate with lm-evaluation-harness; write up loss spikes and fixes."], [1, "GRPO on multiple GPUs", "Post-train a small model for math with TRL or verl; reward curves plus before/after evals."], [0, "Mini scaling-law study", "Train 5 model sizes, fit a power law and predict the next size's loss."]] },
+
+  { short: "GPU Kernels", t: "GPU Programming & Kernels (CUDA, Triton)", w: 3, group: "adv",
+    goal: "Write and benchmark custom GPU kernels when PyTorch isn't fast enough.",
+    learn: ["CUDA model: grids, blocks, threads, warps", "Memory coalescing & shared-memory tiling", "Occupancy & bank conflicts", "Tiled matrix multiplication", "Reductions & softmax", "Kernel fusion", "Triton: programs, blocks, autotuning", "FlashAttention algorithm (online softmax, tiling)", "Custom PyTorch ops (torch.library)", "Profiling with Nsight Compute", "Quantized kernel basics (int4 / fp8 GEMM)"],
+    use: ["Triton", "PyTorch custom ops", "Nsight Compute"], opt: ["CUDA C++", "CUTLASS / CuTe", "ThunderKittens"],
+    skip: ["PTX / SASS by hand", "OpenCL"],
+    tip: "Optional for most AI engineers. Do it if you target inference or infrastructure roles at big tech; it's a strong differentiator.",
+    projects: [[1, "Fused Triton kernels", "Fused softmax, LayerNorm and matmul in Triton; benchmark vs PyTorch eager and torch.compile."], [0, "CUDA from vector add to tiled matmul", "Write it in CUDA C++ and analyze with Nsight Compute."], [0, "FlashAttention forward in Triton", "Simplified version; compare speed and memory vs naive attention."]] },
+];
+
+const STACK = [
+  ["Training framework", "PyTorch 2.x, torch.compile", "JAX (for TPUs)", "TensorFlow for new work"],
+  ["Distributed training", "torchrun, DDP, FSDP2", "DeepSpeed, Megatron-LM, torchtitan, Ray Train", "Horovod, parameter servers"],
+  ["Fine-tuning at scale", "TRL, PEFT, Accelerate", "Axolotl, Unsloth, verl, OpenRLHF", "Building RLHF infra from scratch"],
+  ["Profiling", "PyTorch profiler, nvidia-smi, nvtop", "Nsight Systems, Nsight Compute", "Guessing without profiling"],
+  ["Kernels", "Triton", "CUDA C++, CUTLASS", "PTX by hand"],
+  ["Inference engines", "vLLM", "SGLang, TensorRT-LLM, llama.cpp, NVIDIA Dynamo", "HF generate() in production"],
+  ["Model serving", "vLLM server + FastAPI, KServe", "Ray Serve, NVIDIA Triton Inference Server, BentoML", "Flask model servers"],
+  ["Orchestration", "Kubernetes, Ray / KubeRay", "Slurm, Kueue, Kubeflow, SkyPilot", "Docker Swarm, Mesos"],
+  ["Data at scale", "Ray Data, HF datasets", "datatrove, WebDataset, Spark", "Pandas for TB-scale data"],
+  ["Experiment tracking", "MLflow or W&B", "TensorBoard", "Spreadsheets"],
+  ["Infrastructure as code", "Terraform", "Pulumi, CDK, Bicep", "Click-ops in consoles"],
+  ["Observability", "Prometheus, Grafana, DCGM exporter, OpenTelemetry", "OpenCost", "No metrics"],
+  ["Cloud", "One of AWS / GCP / Azure deeply", "The other two at mapping level", "All three deeply"],
+];
+
+/* ---------------- Cloud services ---------------- */
+/* row: [service, what it does, use it for, priority must|good|aware] */
+const CLOUDS = {
+  aws: { name: "AWS", full: "Amazon Web Services", emoji: "🟧",
+    intro: "Largest cloud by market share and job postings. Strongest for multi-model GenAI (Bedrock, including Claude) and mature MLOps (SageMaker AI).",
+    order: ["IAM & Budgets", "VPC", "S3", "EKS / Lambda", "Bedrock", "Knowledge Bases", "AgentCore", "SageMaker AI", "CloudWatch", "CDK / Terraform"],
+    cats: [
+      ["Compute & AI Chips", [
+        ["EC2 GPU instances (P5/P5e/P5en, P6, G6/G6e)", "VMs with NVIDIA H100/H200/B200 and L4/L40S GPUs", "Training and self-hosted inference", "must"],
+        ["EC2 Spot Instances", "Spare capacity at a large discount; can be reclaimed", "Fault-tolerant training, batch jobs", "must"],
+        ["AWS Trainium & Inferentia (Trn2, Inf2)", "AWS-designed AI chips, programmed with the Neuron SDK", "Lower-cost training and inference at scale", "good"],
+        ["EC2 Capacity Blocks for ML", "Reserve GPU clusters for a fixed time window", "Short runs that need guaranteed GPUs", "good"],
+        ["AWS ParallelCluster / AWS Batch", "Slurm HPC clusters / managed batch jobs", "Multi-node training, HPC-style workloads", "aware"]]],
+      ["Containers & Serverless", [
+        ["Amazon EKS", "Managed Kubernetes", "GPU node groups, Ray, vLLM, KServe, ML platforms", "must"],
+        ["AWS Lambda", "Serverless functions", "Agent tools, event-driven glue, light APIs", "must"],
+        ["Amazon ECR", "Container registry", "Training and serving images", "must"],
+        ["Amazon ECS + Fargate", "Simpler container orchestration, serverless containers", "APIs and agents without Kubernetes", "good"]]],
+      ["Storage", [
+        ["Amazon S3", "Object storage", "Datasets, checkpoints, model artifacts, data lakes", "must"],
+        ["Amazon S3 Vectors", "Native vector storage and query inside S3", "Low-cost, large-scale vector storage for RAG", "good"],
+        ["Amazon FSx for Lustre", "High-throughput parallel file system linked to S3", "Feeding GPUs in large training jobs", "good"],
+        ["Amazon EFS", "Shared NFS file system", "Shared files across instances", "aware"]]],
+      ["Databases & Vector Search", [
+        ["Aurora / RDS PostgreSQL (pgvector)", "Managed Postgres with vector search", "RAG with SQL filters, app data", "must"],
+        ["Amazon OpenSearch Service", "Search engine with k-NN vectors and hybrid search", "Hybrid RAG, log analytics", "must"],
+        ["Amazon DynamoDB", "Serverless key-value / document database", "Agent session state, chat history", "good"],
+        ["ElastiCache / MemoryDB (Valkey, Redis)", "In-memory cache; MemoryDB adds vector search", "Semantic cache, rate limits, fast state", "good"],
+        ["Amazon Neptune", "Graph database", "GraphRAG, knowledge graphs", "aware"]]],
+      ["Generative AI: Amazon Bedrock", [
+        ["Amazon Bedrock (models)", "One API for Claude, Llama, Mistral, Amazon Nova and more", "LLM apps without hosting models", "must"],
+        ["Bedrock Knowledge Bases", "Managed RAG: ingest, chunk, embed, retrieve", "Fast production RAG", "must"],
+        ["Amazon Bedrock AgentCore", "Agent runtime, memory, gateway (tools/MCP), identity and observability, for any framework", "Running LangGraph / Strands / custom agents in production", "must"],
+        ["Bedrock Guardrails", "Content filters, PII redaction, grounding checks", "Safe GenAI apps", "must"],
+        ["Bedrock Agents", "Configuration-based managed agents", "Simple tool-using agents", "good"],
+        ["Bedrock customization & evaluation", "Fine-tuning, distillation, model/RAG evaluation", "Domain tuning and quality checks", "good"],
+        ["Bedrock Flows / Prompt Management", "Visual workflows and prompt versioning", "Low-code orchestration", "aware"],
+        ["Amazon Q (Business / Developer)", "AI assistants for enterprise data and developers", "Know it exists", "aware"]]],
+      ["ML Platform: Amazon SageMaker AI", [
+        ["SageMaker Training Jobs", "Managed training on GPU clusters, with spot support", "Repeatable training runs", "must"],
+        ["SageMaker Endpoints", "Real-time, serverless and async inference", "Hosting custom and open models", "must"],
+        ["SageMaker HyperPod", "Resilient large-scale clusters (Slurm or EKS) with auto-recovery", "Multi-node LLM training and fine-tuning", "good"],
+        ["SageMaker Pipelines + Model Registry", "MLOps workflows and model versioning", "Train → evaluate → register → deploy", "good"],
+        ["SageMaker JumpStart", "Pretrained and open models with one-click deploy", "Quick open-model deployment", "good"],
+        ["SageMaker Studio / Unified Studio", "IDE, notebooks, data + AI workspace", "Experimentation", "good"],
+        ["Feature Store / Clarify / Model Monitor", "Features, bias/explainability, drift monitoring", "Classic ML production", "aware"]]],
+      ["Pre-built AI Services", [
+        ["Amazon Textract", "OCR, forms and tables from documents", "Document ingestion for RAG", "good"],
+        ["Amazon Transcribe / Polly", "Speech-to-text / text-to-speech", "Voice agents", "good"],
+        ["Amazon Rekognition", "Image and video analysis", "Vision features", "aware"],
+        ["Amazon Comprehend / Translate", "NLP and translation APIs", "Classic NLP tasks", "aware"],
+        ["Amazon Kendra / Personalize", "Enterprise search / managed recommenders", "Know they exist", "aware"]]],
+      ["Data & Integration", [
+        ["SQS / SNS / EventBridge", "Queues, pub/sub, event bus", "Async agent jobs, event-driven pipelines", "must"],
+        ["AWS Step Functions", "Workflow orchestration", "Deterministic AI workflows, retries", "good"],
+        ["AWS Glue / Amazon Athena", "ETL + data catalog / SQL over S3", "Data prep for training and RAG", "good"],
+        ["Kinesis / Amazon MSK (Kafka)", "Streaming data", "Real-time features and events", "good"],
+        ["Redshift / EMR", "Data warehouse / managed Spark", "Large-scale analytics", "aware"]]],
+      ["Security & Networking", [
+        ["IAM", "Users, roles, least-privilege policies", "Everything", "must"],
+        ["VPC + PrivateLink", "Private networking and private endpoints", "Keep model traffic off the internet", "must"],
+        ["Secrets Manager / KMS", "Secrets and encryption keys", "API keys, data encryption", "must"],
+        ["API Gateway", "Managed API front door, auth, throttling", "Exposing LLM / agent APIs", "must"],
+        ["WAF / CloudFront", "Web firewall / CDN", "Public-facing apps", "aware"]]],
+      ["Operations, IaC & Cost", [
+        ["CloudWatch / X-Ray", "Metrics, logs, alarms, tracing", "Monitoring apps and GPU jobs", "must"],
+        ["AWS CDK / CloudFormation (or Terraform)", "Infrastructure as code", "Reproducible environments", "must"],
+        ["Cost Explorer & AWS Budgets", "Spend analysis and alerts", "Avoid surprise GPU bills", "must"],
+        ["CloudTrail", "Audit log of API calls", "Security and compliance", "good"],
+        ["Savings Plans / Reserved Instances", "Commitment discounts", "Steady production workloads", "aware"]]],
+    ] },
+
+  gcp: { name: "GCP", full: "Google Cloud", emoji: "🟦",
+    intro: "Strongest for TPUs, Gemini, BigQuery and Kubernetes (GKE). Vertex AI is a single platform for models, agents and MLOps.",
+    order: ["IAM & Budgets", "VPC", "Cloud Storage", "GKE / Cloud Run", "Gemini on Vertex AI", "RAG Engine / Vector Search", "ADK + Agent Engine", "Vertex AI Training", "Cloud Monitoring", "Terraform"],
+    cats: [
+      ["Compute & AI Chips", [
+        ["Compute Engine GPU VMs (A3, A4, A4X, G2)", "VMs with NVIDIA H100/H200/B200/GB200 and L4 GPUs", "Training and self-hosted inference", "must"],
+        ["Spot VMs", "Discounted preemptible capacity", "Fault-tolerant training, batch jobs", "must"],
+        ["Cloud TPU (v5e, v5p, Trillium, Ironwood)", "Google's AI accelerators, used with JAX or PyTorch/XLA", "Large-scale training and cheap inference", "good"],
+        ["Dynamic Workload Scheduler", "Queue for GPU/TPU capacity (flex-start, calendar mode)", "Getting scarce GPUs for jobs", "good"],
+        ["AI Hypercomputer / Cluster Director", "Integrated GPU/TPU supercomputer clusters with Slurm or GKE", "Very large training clusters", "aware"]]],
+      ["Containers & Serverless", [
+        ["Google Kubernetes Engine (GKE)", "Managed Kubernetes (Standard / Autopilot) with GPU and TPU node pools", "ML platforms, vLLM, Ray, Kueue", "must"],
+        ["Cloud Run (with GPUs)", "Serverless containers, including L4 GPUs and scale-to-zero", "Agent APIs, small model serving", "must"],
+        ["Artifact Registry", "Container and package registry", "Training and serving images", "must"],
+        ["Cloud Run functions", "Serverless functions (formerly Cloud Functions)", "Agent tools, event glue", "good"]]],
+      ["Storage", [
+        ["Cloud Storage (GCS)", "Object storage", "Datasets, checkpoints, model artifacts", "must"],
+        ["Cloud Storage FUSE / Anywhere Cache", "Mount buckets as files; cache near GPUs", "Streaming training data", "good"],
+        ["Hyperdisk ML", "Read-only disk shared by many VMs", "Fast model-weight loading for inference fleets", "aware"],
+        ["Parallelstore / Managed Lustre / Filestore", "High-performance and shared file systems", "Large training jobs, shared files", "aware"]]],
+      ["Databases & Vector Search", [
+        ["AlloyDB / Cloud SQL for PostgreSQL", "Managed Postgres with pgvector (AlloyDB adds ScaNN index)", "RAG with SQL filters, app data", "must"],
+        ["Vertex AI Vector Search", "Managed approximate nearest-neighbor search at billion scale", "Large-scale RAG and recommendations", "good"],
+        ["Firestore", "Serverless document database with vector search", "Chat history, session state", "good"],
+        ["Memorystore (Valkey, Redis)", "Managed in-memory cache", "Semantic cache, rate limits", "good"],
+        ["Spanner / Bigtable", "Global SQL (with Spanner Graph) / wide-column", "GraphRAG, huge-scale serving", "aware"]]],
+      ["Generative AI: Vertex AI & Gemini", [
+        ["Gemini API on Vertex AI", "Gemini models with enterprise controls", "LLM apps, multimodal", "must"],
+        ["Vertex AI Model Garden", "Catalog of Google, partner (incl. Claude) and open models; one-click deploy", "Picking and deploying models", "must"],
+        ["Agent Development Kit (ADK)", "Google's open-source agent framework (multi-agent, tools, A2A)", "Building agents", "must"],
+        ["Vertex AI Agent Engine", "Managed agent runtime with sessions and memory bank", "Running agents in production", "must"],
+        ["Vertex AI RAG Engine", "Managed RAG pipeline", "Fast production RAG", "good"],
+        ["Vertex AI Search", "Google-quality managed search and RAG over your data", "Enterprise search", "good"],
+        ["Gen AI Evaluation Service", "Model, RAG and agent evaluation", "Quality checks", "good"],
+        ["Model Armor", "Screens prompts/responses for injection, jailbreaks and data leaks", "AI security", "good"],
+        ["Vertex AI tuning", "Supervised fine-tuning for Gemini and open models", "Domain tuning", "good"],
+        ["Gemini Enterprise", "Enterprise agent platform for employees (formerly Agentspace)", "Know it exists", "aware"],
+        ["Imagen / Veo / Chirp", "Image, video and speech generation models", "Multimodal generation", "aware"]]],
+      ["ML Platform: Vertex AI", [
+        ["Vertex AI Training (custom jobs)", "Managed training on GPUs/TPUs", "Repeatable training runs", "must"],
+        ["Vertex AI Prediction (endpoints)", "Online and batch prediction with autoscaling", "Hosting models", "must"],
+        ["Vertex AI Pipelines", "Managed Kubeflow pipelines", "Train → evaluate → register → deploy", "good"],
+        ["Model Registry / Experiments", "Model versioning and experiment tracking", "MLOps", "good"],
+        ["Workbench / Colab Enterprise", "Managed notebooks", "Experimentation", "good"],
+        ["Feature Store / Model Monitoring", "Features and drift monitoring", "Classic ML production", "aware"]]],
+      ["Pre-built AI APIs", [
+        ["Document AI", "OCR, forms, tables and document parsers", "Document ingestion for RAG", "good"],
+        ["Speech-to-Text / Text-to-Speech", "Speech APIs (Chirp models)", "Voice agents", "good"],
+        ["Vision AI / Video Intelligence", "Image and video analysis", "Vision features", "aware"],
+        ["Translation / Natural Language", "Translation and NLP APIs", "Classic NLP tasks", "aware"]]],
+      ["Data & Analytics", [
+        ["BigQuery (+ BigQuery ML, vector search, AI functions)", "Serverless data warehouse with ML and LLM functions in SQL", "Analytics, features, RAG over tables", "must"],
+        ["Pub/Sub", "Messaging and event streaming", "Async jobs, event-driven pipelines", "must"],
+        ["Dataflow (Apache Beam)", "Batch and stream processing", "Large data prep, embeddings at scale", "good"],
+        ["Cloud Composer / Workflows", "Managed Airflow / serverless workflows", "Pipeline orchestration", "good"],
+        ["Dataproc / Dataplex", "Managed Spark / data governance", "Spark jobs, catalogs", "aware"]]],
+      ["Security & Networking", [
+        ["IAM, service accounts, Workload Identity", "Identity and least-privilege access", "Everything", "must"],
+        ["VPC + VPC Service Controls", "Private networking and data-exfiltration perimeters", "Keeping data and models private", "must"],
+        ["Secret Manager / Cloud KMS", "Secrets and encryption keys", "API keys, data encryption", "must"],
+        ["API Gateway / Apigee", "API management, auth, quotas", "Exposing LLM / agent APIs", "good"],
+        ["Cloud Armor", "Web firewall and DDoS protection", "Public-facing apps", "aware"]]],
+      ["Operations, IaC & Cost", [
+        ["Cloud Monitoring / Logging / Trace", "Metrics, logs, alerts, tracing", "Monitoring apps and GPU jobs", "must"],
+        ["Terraform (or Infrastructure Manager)", "Infrastructure as code", "Reproducible environments", "must"],
+        ["Billing budgets & alerts", "Spend tracking and alerts", "Avoid surprise GPU bills", "must"],
+        ["Cloud Build / Cloud Deploy", "CI/CD", "Build and release pipelines", "good"],
+        ["Committed use discounts", "Commitment discounts", "Steady production workloads", "aware"]]],
+    ] },
+
+  azure: { name: "Azure", full: "Microsoft Azure", emoji: "🟪",
+    intro: "Strongest for enterprise GenAI: OpenAI models with enterprise controls, Microsoft Foundry, Azure AI Search and Entra ID integration.",
+    order: ["Entra ID & Budgets", "VNet", "Blob Storage", "AKS / Container Apps", "Azure OpenAI in Foundry", "Azure AI Search", "Foundry Agent Service", "Azure ML", "Azure Monitor", "Bicep / Terraform"],
+    cats: [
+      ["Compute & AI Chips", [
+        ["ND-series GPU VMs (ND H100 v5, ND H200 v5, ND GB200 v6, ND MI300X v5)", "Large GPU VMs with InfiniBand", "Multi-node training, large inference", "must"],
+        ["Spot VMs", "Discounted evictable capacity", "Fault-tolerant training, batch jobs", "must"],
+        ["NC / NV-series GPU VMs", "Smaller GPU VMs (A100, H100 NVL, A10, T4)", "Fine-tuning, inference, dev boxes", "good"],
+        ["Azure CycleCloud / Azure Batch", "Slurm HPC clusters / batch jobs", "HPC-style training", "aware"],
+        ["Azure Maia / Cobalt", "Microsoft's custom AI and CPU chips", "Know they exist", "aware"]]],
+      ["Containers & Serverless", [
+        ["Azure Kubernetes Service (AKS)", "Managed Kubernetes with GPU node pools (plus KAITO for model deployment)", "ML platforms, vLLM, Ray", "must"],
+        ["Azure Container Apps", "Serverless containers, including serverless GPUs", "Agent APIs, small model serving", "must"],
+        ["Azure Functions", "Serverless functions", "Agent tools, event glue", "must"],
+        ["Azure Container Registry (ACR)", "Container registry", "Training and serving images", "must"],
+        ["Azure App Service", "Managed web app hosting", "Simple web apps and APIs", "good"]]],
+      ["Storage", [
+        ["Blob Storage / ADLS Gen2", "Object storage / data-lake storage", "Datasets, checkpoints, model artifacts", "must"],
+        ["Azure Managed Lustre", "High-performance parallel file system", "Large training jobs", "aware"],
+        ["Azure Files / NetApp Files", "Shared file systems", "Shared files across VMs", "aware"]]],
+      ["Databases & Vector Search", [
+        ["Azure AI Search", "Vector + keyword hybrid search, semantic ranker, integrated vectorization", "Production RAG", "must"],
+        ["Azure Database for PostgreSQL (pgvector, DiskANN)", "Managed Postgres with vector search", "RAG with SQL filters, app data", "must"],
+        ["Azure Cosmos DB", "Global NoSQL database with vector search", "Chat history, agent state, RAG", "good"],
+        ["Azure Managed Redis", "In-memory cache", "Semantic cache, rate limits", "good"],
+        ["Azure SQL Database (vector type)", "SQL Server with vector support", "RAG on existing SQL data", "aware"]]],
+      ["Generative AI: Microsoft Foundry", [
+        ["Microsoft Foundry (formerly Azure AI Foundry)", "Unified portal and SDK for models, agents, evaluation and tracing", "Building GenAI apps on Azure", "must"],
+        ["Azure OpenAI in Foundry Models", "OpenAI models with enterprise SLAs, plus a large model catalog", "LLM apps", "must"],
+        ["Foundry Agent Service", "Managed agents with tools, threads, MCP and multi-agent workflows", "Running agents in production", "must"],
+        ["Azure AI Content Safety / Prompt Shields", "Harm filters and prompt-injection detection", "AI security", "must"],
+        ["Microsoft Agent Framework", "Open-source agent SDK (successor to Semantic Kernel + AutoGen)", "Building agents in Python / .NET", "good"],
+        ["Foundry evaluations & tracing", "Quality, safety and agent evaluation; OpenTelemetry traces", "Quality checks", "good"],
+        ["Fine-tuning in Foundry", "Supervised and preference fine-tuning", "Domain tuning", "good"],
+        ["Copilot Studio", "Low-code agents for Microsoft 365", "Know it exists", "aware"],
+        ["Prompt flow", "Visual LLM workflows (older approach)", "Legacy projects only", "aware"]]],
+      ["ML Platform: Azure Machine Learning", [
+        ["Azure ML workspaces & compute clusters", "Managed training on GPU clusters", "Repeatable training runs", "must"],
+        ["Managed online / batch endpoints", "Model hosting with autoscaling and blue/green", "Hosting custom and open models", "must"],
+        ["Azure ML pipelines & registries", "MLOps workflows and model sharing", "Train → evaluate → register → deploy", "good"],
+        ["Azure Databricks", "Spark + MLflow lakehouse platform", "Large data + ML (very common in enterprises)", "good"],
+        ["Responsible AI dashboard", "Fairness, explainability and error analysis", "Model audits", "aware"]]],
+      ["Pre-built AI Services", [
+        ["Azure AI Document Intelligence", "OCR, layout, forms and tables", "Document ingestion for RAG", "good"],
+        ["Azure AI Speech", "Speech-to-text, text-to-speech, real-time voice", "Voice agents", "good"],
+        ["Azure AI Vision", "Image analysis and OCR", "Vision features", "aware"],
+        ["Azure AI Language / Translator", "NLP and translation APIs", "Classic NLP tasks", "aware"]]],
+      ["Data & Integration", [
+        ["Service Bus / Event Grid", "Queues and event routing", "Async agent jobs, event-driven pipelines", "must"],
+        ["Event Hubs", "Kafka-compatible event streaming", "Real-time events", "good"],
+        ["Microsoft Fabric (OneLake)", "Unified analytics platform", "Data engineering and BI", "good"],
+        ["Azure Data Factory", "ETL / data movement", "Data prep pipelines", "good"],
+        ["Logic Apps / Synapse Analytics", "Low-code workflows / older analytics (Fabric is the successor)", "Know they exist", "aware"]]],
+      ["Security & Identity", [
+        ["Microsoft Entra ID + Managed Identities", "Identity, SSO, keyless auth between services", "Everything", "must"],
+        ["Azure RBAC", "Role-based access control", "Least-privilege access", "must"],
+        ["Key Vault", "Secrets, keys and certificates", "API keys, encryption", "must"],
+        ["VNet + Private Link", "Private networking and private endpoints", "Keep model traffic private", "must"],
+        ["API Management (AI gateway)", "Token limits, load balancing and logging for LLM APIs", "Governing LLM usage", "must"],
+        ["Defender for Cloud / Purview", "Security posture / data governance", "Enterprise compliance", "aware"]]],
+      ["Operations, IaC & Cost", [
+        ["Azure Monitor / Application Insights / Log Analytics", "Metrics, logs, alerts, tracing", "Monitoring apps and GPU jobs", "must"],
+        ["Bicep / ARM (or Terraform)", "Infrastructure as code", "Reproducible environments", "must"],
+        ["Cost Management + Budgets", "Spend analysis and alerts", "Avoid surprise GPU bills", "must"],
+        ["Azure DevOps / GitHub Actions", "CI/CD", "Build and release pipelines", "good"],
+        ["Reservations / Savings Plans", "Commitment discounts", "Steady production workloads", "aware"]]],
+    ] },
+};
+
+const MAP = [
+  ["GPU virtual machines", "EC2 P5 / P6 / G6e", "Compute Engine A3 / A4 / G2", "ND H100/H200 v5, NC-series"],
+  ["Custom AI chips", "Trainium, Inferentia", "Cloud TPU", "Maia (limited)"],
+  ["Discounted GPUs", "Spot, Capacity Blocks", "Spot VMs, Dynamic Workload Scheduler", "Spot VMs"],
+  ["HPC / Slurm clusters", "ParallelCluster, SageMaker HyperPod", "Cluster Director / Cluster Toolkit", "CycleCloud"],
+  ["Managed Kubernetes", "EKS", "GKE", "AKS"],
+  ["Serverless containers", "ECS Fargate", "Cloud Run", "Container Apps"],
+  ["Serverless functions", "Lambda", "Cloud Run functions", "Azure Functions"],
+  ["Container registry", "ECR", "Artifact Registry", "ACR"],
+  ["Object storage", "S3", "Cloud Storage", "Blob / ADLS Gen2"],
+  ["High-performance file system", "FSx for Lustre", "Parallelstore / Managed Lustre", "Azure Managed Lustre"],
+  ["Foundation model API", "Bedrock", "Vertex AI (Gemini, Model Garden)", "Foundry (Azure OpenAI)"],
+  ["Agent framework", "Strands Agents (open source)", "Agent Development Kit (ADK)", "Microsoft Agent Framework"],
+  ["Managed agent runtime", "Bedrock AgentCore", "Vertex AI Agent Engine", "Foundry Agent Service"],
+  ["Managed RAG", "Bedrock Knowledge Bases", "Vertex AI RAG Engine / Vertex AI Search", "Azure AI Search (+ Foundry)"],
+  ["Vector database", "OpenSearch, Aurora pgvector, S3 Vectors", "Vector Search, AlloyDB AI", "AI Search, Cosmos DB, PostgreSQL pgvector"],
+  ["Guardrails / AI safety", "Bedrock Guardrails", "Model Armor", "AI Content Safety, Prompt Shields"],
+  ["ML platform", "SageMaker AI", "Vertex AI", "Azure Machine Learning"],
+  ["Managed training", "SageMaker Training Jobs", "Vertex AI custom training", "Azure ML compute clusters"],
+  ["Model endpoints", "SageMaker Endpoints", "Vertex AI Prediction", "Azure ML managed endpoints"],
+  ["ML pipelines", "SageMaker Pipelines", "Vertex AI Pipelines", "Azure ML pipelines"],
+  ["Document AI / OCR", "Textract", "Document AI", "Document Intelligence"],
+  ["Speech", "Transcribe / Polly", "Speech-to-Text / Text-to-Speech", "Azure AI Speech"],
+  ["Data warehouse", "Redshift", "BigQuery", "Fabric / Synapse"],
+  ["Streaming", "Kinesis, MSK", "Pub/Sub, Dataflow", "Event Hubs"],
+  ["Queues & events", "SQS, SNS, EventBridge", "Pub/Sub, Eventarc", "Service Bus, Event Grid"],
+  ["Workflow orchestration", "Step Functions, MWAA (Airflow)", "Workflows, Cloud Composer", "Logic Apps, Data Factory"],
+  ["Identity & access", "IAM", "IAM, Workload Identity", "Entra ID, RBAC, Managed Identity"],
+  ["Secrets & keys", "Secrets Manager, KMS", "Secret Manager, Cloud KMS", "Key Vault"],
+  ["API gateway", "API Gateway", "API Gateway / Apigee", "API Management"],
+  ["Monitoring & tracing", "CloudWatch, X-Ray", "Cloud Monitoring, Logging, Trace", "Azure Monitor, App Insights"],
+  ["Infrastructure as code", "CDK, CloudFormation", "Infrastructure Manager (Terraform)", "Bicep, ARM"],
+  ["Cost control", "Cost Explorer, Budgets", "Billing budgets & reports", "Cost Management + Budgets"],
+];
+
+const CERTS = [
+  ["AWS", "AWS Certified Machine Learning Engineer – Associate", "Associate", "must", "Best AWS cert for ML engineers: SageMaker, deployment, MLOps."],
+  ["AWS", "AWS Certified AI Practitioner", "Foundational", "aware", "Skip if you already know the basics."],
+  ["GCP", "Professional Machine Learning Engineer", "Professional", "must", "Respected; covers Vertex AI, MLOps and GenAI."],
+  ["GCP", "Professional Cloud Architect", "Professional", "good", "Good for system-design interviews."],
+  ["GCP", "Generative AI Leader", "Foundational", "aware", "Business-focused; skip as an engineer."],
+  ["Azure", "Azure AI Engineer Associate (AI-102 or its successor)", "Associate", "must", "Foundry, Azure OpenAI, AI Search, agents."],
+  ["Azure", "Azure Data Scientist Associate (DP-100)", "Associate", "good", "Azure ML training and deployment."],
+  ["Azure", "Azure AI Fundamentals (AI-900)", "Foundational", "aware", "Skip if you already know the basics."],
+  ["Any", "Certified Kubernetes Administrator (CKA)", "Professional", "good", "Proves the Kubernetes skills used for ML platforms."],
+  ["Any", "NVIDIA-Certified (Generative AI LLMs / AI Infrastructure)", "Associate / Professional", "aware", "Nice for GPU/infra roles."],
+];
+
+const RESOURCES = [
+  ["Book", "The Ultra-Scale Playbook (Hugging Face, free)", "Distributed training: DDP → ZeRO → 3D parallelism"],
+  ["Book", "How to Scale Your Model (Google DeepMind, free)", "TPUs/GPUs, parallelism math, inference costs"],
+  ["Book", "Machine Learning Engineering Open Book (Stas Bekman)", "Hardware, training at scale, debugging"],
+  ["Book", "AI Engineering (Chip Huyen)", "Inference optimization, platform design"],
+  ["Book", "Programming Massively Parallel Processors (Hwu, Kirk, El Hajj)", "CUDA fundamentals"],
+  ["Blog", "Making Deep Learning Go Brrrr From First Principles (Horace He)", "Compute vs memory vs overhead intuition"],
+  ["Course", "GPU MODE lectures", "CUDA, Triton, kernel optimization"],
+  ["Code", "nanoGPT / nanochat (Andrej Karpathy)", "Pretraining end to end"],
+  ["Code", "torchtitan (PyTorch)", "Reference for FSDP2 + tensor/pipeline parallelism"],
+  ["Docs", "PyTorch Distributed docs (DDP, FSDP2, DTensor, DCP)", "Distributed training"],
+  ["Docs", "DeepSpeed & Megatron-LM docs", "ZeRO and 3D parallelism"],
+  ["Docs", "Triton tutorials", "Writing GPU kernels in Python"],
+  ["Docs", "vLLM & SGLang docs", "Inference serving"],
+  ["Docs", "Kubernetes, KubeRay, Kueue, KServe docs", "ML platform"],
+  ["Learn", "AWS Skill Builder / Google Cloud Skills Boost / Microsoft Learn", "Cloud services and certification prep"],
+  ["GPUs", "Colab, Kaggle (free); Modal, RunPod, Lambda, cloud spot (cheap rentals)", "Hands-on practice"],
+];
+
+/* ============================ Renderer ============================ */
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const tags = (a) => (a || []).map((x) => `<span class="tag">${esc(x)}</span>`).join("");
+  const PRI = { must: "Must know", good: "Good to know", aware: "Aware" };
+  const pri = (p) => `<span class="pri ${p}">${PRI[p]}</span>`;
+  const KEY = "roadmap-done-infra";
+  const done = (() => { try { return new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch { return new Set(); } })();
+  const save = () => localStorage.setItem(KEY, JSON.stringify([...done]));
+  const weekStart = []; { let w = 1; STAGES.forEach((s) => { weekStart.push(w); w += s.w; }); }
+  const totalWeeks = STAGES.reduce((a, s) => a + s.w, 0) + 3;
+  const countSvc = (c) => c.cats.reduce((a, [, rows]) => a + rows.length, 0);
+  const countMust = (c) => c.cats.reduce((a, [, rows]) => a + rows.filter((r) => r[3] === "must").length, 0);
+
+  document.title = "AI Infrastructure & Cloud Roadmap";
+  document.body.innerHTML = `
+    <header class="top">
+      <a class="logo" href="index.html"><span class="mark">AI</span><span>AI School<small>Learning Roadmaps</small></span></a>
+      <div class="search"><span>⌕</span><input id="q" placeholder="Search topics, services..."></div>
+      <div class="spacer"></div>
+      <div class="prog"><span id="progTxt"></span><div class="bar"><div id="progBar"></div></div></div>
+      <a class="btn btn-green" href="#stage-1">Start learning</a>
+    </header>
+    <nav class="topics">${NAV.map(([f, l]) => `<a href="${f}" class="${f === "ai-infra-cloud.html" ? "active" : ""}">${l}</a>`).join("")}</nav>
+    <div class="layout"><aside class="side" id="side"></aside><main id="main"></main><aside class="right" id="right"></aside></div>`;
+
+  const PAGES = [
+    { id: "home", title: "Infra & Cloud Home", sec: "start" },
+    { id: "choose", title: "Which Cloud?", sec: "start" },
+    { id: "stack", title: "Tech Stack", sec: "start" },
+    ...STAGES.map((s, i) => ({ id: `stage-${i + 1}`, title: s.t, short: s.short, sec: s.group, idx: i })),
+    { id: "aws", title: "🟧 AWS Services", sec: "cloud", cloud: "aws" },
+    { id: "gcp", title: "🟦 GCP Services", sec: "cloud", cloud: "gcp" },
+    { id: "azure", title: "🟪 Azure Services", sec: "cloud", cloud: "azure" },
+    { id: "compare", title: "Side-by-Side Map", sec: "cloud" },
+    { id: "certs", title: "Certifications", sec: "cloud" },
+    { id: "capstone", title: "Capstone Project", sec: "finish" },
+    { id: "projects", title: "All Projects", sec: "finish" },
+    { id: "resources", title: "Resources", sec: "finish" },
+  ];
+  const SECTIONS = [["start", "Getting Started"], ["core", "Training & Infra: Core"], ["adv", "Training & Infra: Advanced"], ["cloud", "Cloud Services"], ["finish", "Finish"]];
+
+  function searchText(p) {
+    if (p.idx !== undefined) { const s = STAGES[p.idx]; return [p.title, ...s.learn, ...s.use, ...(s.opt || [])].join(" "); }
+    if (p.cloud) return p.title + " " + CLOUDS[p.cloud].cats.map(([n, rows]) => n + " " + rows.map((r) => r[0] + " " + r[1]).join(" ")).join(" ");
+    if (p.id === "compare") return p.title + " " + MAP.flat().join(" ");
+    return p.title;
+  }
+  function renderSide(cur) {
+    $("#side").innerHTML = SECTIONS.map(([k, label]) => {
+      const items = PAGES.filter((p) => p.sec === k);
+      return `<h4>${esc(label)}</h4>` + items.map((p) => `<a href="#${p.id}" class="${cur === p.id ? "active" : ""}" data-s="${esc(searchText(p).toLowerCase())}">${esc(p.idx !== undefined ? `${p.idx + 1}. ${p.short}` : p.title)}${p.idx !== undefined && done.has(p.idx) ? '<span class="tick">✓</span>' : ""}</a>`).join("");
+    }).join("");
+    $("#progTxt").textContent = `${done.size} of ${STAGES.length} stages`;
+    $("#progBar").style.width = `${(done.size / STAGES.length) * 100}%`;
+    filter();
+  }
+  function filter() {
+    const q = ($("#q").value || "").trim().toLowerCase();
+    document.querySelectorAll(".side a").forEach((a) => a.classList.toggle("hide", !!q && !a.dataset.s.includes(q)));
+    document.querySelectorAll("table.filterable tr[data-s]").forEach((tr) => tr.classList.toggle("hide", !!q && !tr.dataset.s.includes(q)));
+  }
+  $("#q").addEventListener("input", filter);
+
+  function navBtns(id) {
+    const i = PAGES.findIndex((p) => p.id === id), prev = PAGES[i - 1], next = PAGES[i + 1];
+    return `<div class="navbtns">${prev ? `<a class="btn btn-outline" href="#${prev.id}">❮ Previous</a>` : `<a class="btn btn-outline" href="agentic-ai-roadmap.html">❮ AI Agents</a>`}${next ? `<a class="btn btn-green" href="#${next.id}">Next ❯</a>` : `<a class="btn btn-green" href="portfolio.html">Portfolio Projects ❯</a>`}</div>`;
+  }
+
+  function rightPanel(page) {
+    const pct = Math.round((done.size / STAGES.length) * 100);
+    let h = `<div class="box"><h4>Your Progress</h4><div class="big">${pct}%</div><div class="rbar"><div style="width:${pct}%"></div></div>
+      <div style="font-size:14px;color:#555">${done.size} of ${STAGES.length} stages complete</div>`;
+    if (page.idx !== undefined) {
+      const s = STAGES[page.idx];
+      h += `<hr style="margin:16px 0"><h4 style="font-size:17px">This stage</h4><ul><li>${s.w} week${s.w > 1 ? "s" : ""} (week ${weekStart[page.idx]}–${weekStart[page.idx] + s.w - 1})</li><li>${s.learn.length} topics</li><li>${s.projects.filter((p) => p[0]).length} must-build projects</li></ul>`;
+    } else if (page.cloud) {
+      const c = CLOUDS[page.cloud];
+      h += `<hr style="margin:16px 0"><h4 style="font-size:17px">${c.name} at a glance</h4><ul><li>${countSvc(c)} services listed</li><li>${countMust(c)} must-know</li><li>Learn the must-know rows first</li></ul>`;
+    } else {
+      h += `<hr style="margin:16px 0"><h4 style="font-size:17px">Golden rule</h4><ul><li>Learn <b>one</b> cloud deeply</li><li>Map the other two</li><li>Budget alerts before any GPU</li><li>Terraform, not console clicks</li></ul>`;
+    }
+    return h + `<hr style="margin:16px 0"><h4 style="font-size:17px">Up next</h4><a href="portfolio.html" style="color:var(--green);font-weight:600">★ Portfolio Projects ❯</a></div>`;
+  }
+
+  const card = (s, i) => `<a class="card ${done.has(i) ? "done" : ""}" href="#stage-${i + 1}"><div class="n">STAGE ${i + 1} · ${s.w} WK${s.w > 1 ? "S" : ""}${done.has(i) ? " · ✓ DONE" : ""}</div><h3>${esc(s.short)}</h3><p>${esc(s.goal)}</p></a>`;
+  const cloudCard = (id) => { const c = CLOUDS[id]; return `<a class="card" href="#${id}"><div class="emoji">${c.emoji}</div><div class="n">${countSvc(c)} SERVICES · ${countMust(c)} MUST-KNOW</div><h3>${c.full}</h3><p>${esc(c.intro)}</p></a>`; };
+
+  const pages = {
+    home() {
+      const nProj = STAGES.reduce((a, s) => a + s.projects.length, 0) + 1;
+      const grp = (k) => STAGES.map((s, i) => (s.group === k ? card(s, i) : "")).join("");
+      return `<h1>AI Infrastructure &amp; Cloud</h1>${navBtns("home")}
+      <div class="hero">
+        <div class="l"><h3>⚙️ Train, scale and serve models</h3>
+          <p>Fills the <b>Model Training &amp; Infrastructure</b> gap: GPUs, distributed training, inference serving, ML platforms on Kubernetes, cost, and the AI services on <b>AWS, GCP and Azure</b>.</p>
+          <p>This is the layer between "I can build an AI app" and "I can run AI at scale". Big tech hires heavily for it.</p>
+          <a class="btn btn-green" href="#stage-1" style="margin-top:8px">Start Stage 1 ❯</a></div>
+        <div class="r"><div class="eyebrow">At a glance</div><h3>Your Learning Plan</h3>
+          <div class="stat"><div><b>${STAGES.length + 1}</b>stages</div><div><b>~${Math.round(totalWeeks / 4.3)}</b>months</div><div><b>${nProj}</b>projects</div><div><b>${countSvc(CLOUDS.aws) + countSvc(CLOUDS.gcp) + countSvc(CLOUDS.azure)}</b>cloud services</div></div>
+          <p style="font-size:14px;margin:14px 0 0"><b>Prerequisites:</b> Python, PyTorch basics (Deep Learning stages 1–4), Docker, basic Linux.</p></div>
+      </div>
+      <h2>Training &amp; Infra: Core</h2><p style="color:#555;margin:0">Every AI engineer who targets big tech should know these.</p><div class="cards">${grp("core")}</div>
+      <h2>Training &amp; Infra: Advanced</h2><p style="color:#555;margin:0">For ML infrastructure, inference and LLM training roles.</p>
+      <div class="cards">${grp("adv")}<a class="card" href="#capstone"><div class="n">FINAL</div><h3>🏆 Capstone</h3><p>Mini LLM platform, end to end.</p></a></div>
+      <h2>Cloud Services</h2><div class="cards">${["aws", "gcp", "azure"].map(cloudCard).join("")}
+        <a class="card" href="#compare"><div class="emoji">🔀</div><div class="n">${MAP.length} CONCEPTS</div><h3>Side-by-Side Map</h3><p>The same concept on all three clouds, so you can switch fast.</p></a></div>
+      <div class="note yellow" style="margin-top:24px"><b>Important</b>Use personal accounts with budget alerts for learning. Never use Walmart data, code, credentials or cloud accounts for personal projects. At work, use WCNP, approved cloud accounts, approved models and the approved LLM gateway (Element AI).</div>
+      ${navBtns("home")}`;
+    },
+    choose() {
+      return `<h1>Which Cloud Should I Learn?</h1>${navBtns("choose")}
+      <div class="note green"><b>Rule</b>Learn <b>one</b> cloud deeply (about 70% of your cloud time). For the other two, learn only the Side-by-Side Map. The concepts transfer; only the names change.</div>
+      <table class="w3"><tr><th>Cloud</th><th>Strongest for AI</th><th>Pick it if</th></tr>
+        <tr><td><b>🟧 AWS</b></td><td>Bedrock (many models incl. Claude), AgentCore, SageMaker AI, Trainium. Largest market share.</td><td>You want the most job postings across companies and startups.</td></tr>
+        <tr><td><b>🟦 GCP</b></td><td>Gemini, TPUs, Vertex AI, ADK + Agent Engine, BigQuery, GKE.</td><td>You lean toward data/ML-heavy work, Kubernetes or Google.</td></tr>
+        <tr><td><b>🟪 Azure</b></td><td>Azure OpenAI, Microsoft Foundry, Azure AI Search, Entra ID, enterprise integration.</td><td>You target Microsoft or enterprise GenAI roles.</td></tr></table>
+      <div class="example"><h3>🎯 Recommendation for you</h3><div class="inner">
+        <p style="margin:0 0 8px"><b>Primary:</b> Azure or GCP. Walmart runs a hybrid cloud (its own private cloud plus Azure and Google Cloud), so either one helps you internally, and both match Microsoft / Google interviews.</p>
+        <p style="margin:0"><b>Secondary:</b> AWS at mapping level (Bedrock, SageMaker AI, EKS, S3, IAM), since it shows up in most job descriptions elsewhere.</p></div></div>
+      <h2>Learning Order (any cloud)</h2>
+      <div class="example"><div class="inner"><div class="path">${["Account + budget alerts", "IAM", "Networking", "Object storage", "Kubernetes + serverless", "Model API", "Managed RAG / vector", "Agent runtime", "Training jobs", "Endpoints", "Monitoring", "Terraform"].map((x) => `<a>${x}</a>`).join("<span>→</span>")}</div></div></div>
+      <div class="note red"><b>⛔ Don't</b>Learn all three clouds deeply · Leave GPU instances running overnight · Click through consoles without Terraform · Store API keys in code.</div>
+      ${navBtns("choose")}`;
+    },
+    stack() {
+      return `<h1>Tech Stack</h1>${navBtns("stack")}
+      <p>Libraries and tools by category. <b>Learn deeply</b> = master it. <b>Optional</b> = know it. <b>Skip</b> = don't spend time on it.</p>
+      <table class="w3"><tr><th>Category</th><th>✅ Learn deeply</th><th>👀 Optional</th><th>⛔ Skip</th></tr>
+      ${STACK.map((r) => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td style="color:#a00">${esc(r[3])}</td></tr>`).join("")}</table>
+      ${navBtns("stack")}`;
+    },
+    stage(i) {
+      const s = STAGES[i], id = `stage-${i + 1}`, must = s.projects.filter((p) => p[0]).length;
+      return `<h1>${esc(s.t)}</h1>${navBtns(id)}
+      <div class="hero">
+        <div class="l"><h3>Stage ${i + 1}</h3><p>${esc(s.goal)}</p>
+          <button class="btn btn-green" onclick="document.getElementById('proj').scrollIntoView({behavior:'smooth'})">See projects ❯</button></div>
+        <div class="r"><div class="eyebrow">Stage overview</div><h3>${esc(s.short)}</h3>
+          <div class="stat"><div><b>${s.w}</b>week${s.w > 1 ? "s" : ""}</div><div><b>${s.learn.length}</b>topics</div><div><b>${must}</b>must-build</div></div></div>
+      </div>
+      <h2>What to Learn</h2>
+      <div class="example"><h3>Topics (in order)</h3><div class="inner"><ol class="learn">${s.learn.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></div></div>
+      <h2>Libraries &amp; Tools</h2>
+      <table class="w3"><tr><th style="width:160px">Type</th><th>Libraries</th></tr>
+        <tr><td><b>✅ Learn deeply</b></td><td>${tags(s.use)}</td></tr>
+        ${s.opt && s.opt.length ? `<tr><td><b>👀 Optional</b></td><td>${tags(s.opt)}</td></tr>` : ""}</table>
+      <div class="note red"><b>⛔ Don't learn (skip)</b>${tags(s.skip)}</div>
+      ${s.tip ? `<div class="note green"><b>💡 Tip</b>${esc(s.tip)}</div>` : ""}
+      <h2 id="proj">Projects to Build</h2>
+      ${s.projects.map(([m, t, d]) => `<div class="project ${m ? "must" : ""}"><h3>${esc(t)}<span class="badge">${m ? "★ Must build" : "Optional"}</span></h3><p>${esc(d)}</p></div>`).join("")}
+      <div class="note yellow"><b>Done when</b>Every must-build project has a README, a results table (throughput, memory, latency, cost), the exact hardware used, and is pushed to GitHub.</div>
+      <div class="complete"><div><b>Finished this stage?</b><div style="font-size:14px;color:#555">Mark it complete to track your progress.</div></div>
+        <button class="btn ${done.has(i) ? "btn-dark" : "btn-green"}" id="doneBtn">${done.has(i) ? "✓ Completed (undo)" : "Mark as complete"}</button></div>
+      <hr>${navBtns(id)}`;
+    },
+    cloud(id) {
+      const c = CLOUDS[id];
+      return `<h1>${c.emoji} ${esc(c.full)}: AI &amp; Cloud Services</h1>${navBtns(id)}
+      <div class="hero">
+        <div class="l"><h3>${c.emoji} ${c.name}</h3><p>${esc(c.intro)}</p></div>
+        <div class="r"><div class="eyebrow">At a glance</div><h3>${c.name} for AI engineers</h3>
+          <div class="stat"><div><b>${countSvc(c)}</b>services</div><div><b>${countMust(c)}</b>must-know</div><div><b>${c.cats.length}</b>categories</div></div></div>
+      </div>
+      <h2>Learn in This Order</h2>
+      <div class="example"><div class="inner"><div class="path">${c.order.map((x) => `<a>${esc(x)}</a>`).join("<span>→</span>")}</div></div></div>
+      <div class="legend">Priority: ${pri("must")} learn and use it ${pri("good")} use when needed ${pri("aware")} know it exists</div>
+      ${c.cats.map(([name, rows]) => `<h2>${esc(name)}</h2>
+        <table class="w3 svc filterable"><tr><th>Service</th><th>What it does</th><th>Use it for</th><th>Priority</th></tr>
+        ${rows.map((r) => `<tr data-s="${esc((r[0] + " " + r[1] + " " + r[2] + " " + name).toLowerCase())}"><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${pri(r[3])}</td></tr>`).join("")}</table>`).join("")}
+      <div class="note yellow"><b>Cost safety</b>Set a budget alert before creating anything. Delete GPU instances, endpoints and clusters when you finish. Prefer spot and scale-to-zero for learning.</div>
+      <div class="note green"><b>Tip</b>Service names change often. The concepts don't. Check the official docs for current names and limits.</div>
+      ${navBtns(id)}`;
+    },
+    compare() {
+      return `<h1>Side-by-Side Map: AWS vs GCP vs Azure</h1>${navBtns("compare")}
+      <p>Same concept, three names. Learn your primary cloud deeply, then use this table to work on the other two.</p>
+      <table class="w3 cmp filterable"><tr><th>Concept</th><th>🟧 AWS</th><th>🟦 GCP</th><th>🟪 Azure</th></tr>
+      ${MAP.map((r) => `<tr data-s="${esc(r.join(" ").toLowerCase())}"><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join("")}</table>
+      <div class="note green"><b>Portable skills</b>Kubernetes, Terraform, vLLM, Ray, MLflow, OpenTelemetry and Postgres + pgvector work the same on every cloud. Build on these to avoid lock-in.</div>
+      ${navBtns("compare")}`;
+    },
+    certs() {
+      return `<h1>Cloud &amp; Infra Certifications</h1>${navBtns("certs")}
+      <div class="note green"><b>Advice</b>Get <b>one</b> certification for your primary cloud. It helps with recruiters and internal moves, but projects matter more in interviews.</div>
+      <table class="w3"><tr><th>Cloud</th><th>Certification</th><th>Level</th><th>Priority</th><th>Notes</th></tr>
+      ${CERTS.map((r) => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${pri(r[3])}</td><td>${esc(r[4])}</td></tr>`).join("")}</table>
+      <div class="note yellow"><b>Check before booking</b>Exam codes and versions change often. Confirm the current exam on the official certification page.</div>
+      ${navBtns("certs")}`;
+    },
+    capstone() {
+      return `<h1>Capstone Project</h1>${navBtns("capstone")}
+      <div class="note green"><b>Goal</b>A mini LLM platform, end to end, with numbers for every step. This is the project that proves infrastructure skills in interviews.</div>
+      <div class="project must"><h3>🏆 Mini LLM Platform<span class="badge">★ Must build · 3 weeks</span></h3>
+        <p><b>Build:</b> fine-tune (or pretrain a small) model on 2–8 GPUs with FSDP2 → evaluate with lm-evaluation-harness → quantize (FP8 / AWQ) → serve with vLLM on Kubernetes on your primary cloud → autoscaling on queue depth → GPU dashboards → cost per 1M tokens report. Everything in Terraform, one-command deploy and teardown.</p></div>
+      <h2>Must Include</h2><div class="example"><div class="inner">${tags(["Multi-GPU training (FSDP2)", "MFU + throughput table", "Evals before/after", "Quantization trade-offs", "vLLM on Kubernetes", "Autoscaling", "Grafana GPU dashboard", "Load test (TTFT, TPOT)", "Cost per 1M tokens", "Terraform", "README + architecture diagram"])}</div></div>
+      <h2>Then Specialize</h2>
+      <table class="w3"><tr><th>Track</th><th>Go deep on</th></tr>
+        <tr><td><b>Inference engineer</b></td><td>vLLM/SGLang internals, speculative decoding, disaggregated serving, kernels</td></tr>
+        <tr><td><b>Training infrastructure</b></td><td>3D parallelism, Megatron, fault tolerance, large-cluster debugging</td></tr>
+        <tr><td><b>ML platform engineer</b></td><td>Kubernetes, Kueue/Ray, multi-tenancy, cost, internal developer platforms</td></tr>
+        <tr><td><b>Cloud AI architect</b></td><td>Managed AI services, security, networking, multi-cloud design</td></tr></table>
+      ${navBtns("capstone")}`;
+    },
+    projects() {
+      let rows = "";
+      STAGES.forEach((s, i) => s.projects.forEach(([m, t, d]) => { rows += `<tr><td><a href="#stage-${i + 1}" style="color:var(--green);font-weight:600">${i + 1}. ${esc(s.short)}</a></td><td><b>${esc(t)}</b><br><span style="color:#555;font-size:14px">${esc(d)}</span></td><td>${m ? '<span style="color:var(--green);font-weight:700">★ Must</span>' : "Optional"}</td></tr>`; }));
+      return `<h1>All Projects</h1>${navBtns("projects")}
+      <p>Every project in one list. Build all <b>★ Must</b> projects; optional ones add depth.</p>
+      <table class="w3"><tr><th style="width:190px">Stage</th><th>Project</th><th style="width:100px">Type</th></tr>${rows}
+      <tr><td><a href="#capstone" style="color:var(--green);font-weight:600">🏆 Capstone</a></td><td><b>Mini LLM Platform</b></td><td><span style="color:var(--green);font-weight:700">★ Must</span></td></tr></table>
+      ${navBtns("projects")}`;
+    },
+    resources() {
+      return `<h1>Resources</h1>${navBtns("resources")}
+      <table class="w3"><tr><th style="width:90px">Type</th><th>Resource</th><th>Use for</th></tr>
+      ${RESOURCES.map((r) => `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td></tr>`).join("")}</table>
+      <div class="note yellow"><b>Tip</b>Prefer official docs and recent material; this area changes every few months.</div>
+      <div class="note green"><b>Finished?</b>Add your capstone to <a href="portfolio.html" style="font-weight:700;text-decoration:underline">★ Portfolio Projects</a>.</div>
+      ${navBtns("resources")}`;
+    },
+  };
+
+  function route() {
+    const id = location.hash.slice(1) || "home";
+    const page = PAGES.find((p) => p.id === id) || PAGES[0];
+    let html;
+    if (page.idx !== undefined) html = pages.stage(page.idx);
+    else if (page.cloud) html = pages.cloud(page.cloud);
+    else html = pages[page.id]();
+    $("#main").innerHTML = html;
+    $("#right").innerHTML = rightPanel(page);
+    renderSide(page.id);
+    const b = $("#doneBtn");
+    if (b) b.onclick = () => { done.has(page.idx) ? done.delete(page.idx) : done.add(page.idx); save(); route(); };
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>

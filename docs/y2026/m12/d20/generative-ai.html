@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generative AI Roadmap</title>
+<link rel="stylesheet" href="assets/roadmap.css">
+</head>
+<body>
+<script>
+window.ROADMAP = {
+  id: "genai", title: "Generative AI", emoji: "✨",
+  intro: `<p>Become a <b>Generative AI engineer</b> who builds reliable LLM applications and knows when to prompt, retrieve or fine-tune.</p>
+          <p>Covers LLMs, prompting, LLM app development, fine-tuning, image/audio generation, evaluation, LLMOps and responsible AI.</p>`,
+  prereq: "Python roadmap stages 1–4 and 7. Deep Learning \"Transformers\" stage recommended.",
+  groups: { core: { label: "GenAI Core", sub: "Weeks 1–12 · LLMs, prompting, apps, LangChain, embeddings, RAG basics and classic GenAI apps." },
+            adv:  { label: "Advanced GenAI", sub: "Weeks 13–22 · fine-tuning, media generation, evals, LLMOps and safety." } },
+  stages: [
+    { short: "LLM Basics", t: "GenAI Landscape & How LLMs Work", w: 1, group: "core",
+      goal: "Understand what LLMs can and can't do, and how to choose models.",
+      learn: ["What GenAI is: text, image, audio, video", "Tokens & next-token prediction", "Context window & its limits", "Pretraining vs instruction tuning vs RLHF", "Closed models (GPT, Claude, Gemini)", "Open-weight models (Llama, Gemma, Mistral, gpt-oss)", "Reasoning models", "Why hallucinations happen", "Cost, latency & rate limits", "Reading benchmarks & leaderboards critically"],
+      use: ["OpenAI / Anthropic playgrounds", "Ollama"], opt: ["Hugging Face Hub"],
+      skip: ["Hype articles", "Chasing every new model weekly"],
+      tip: "At work, use only models and gateways approved by your organization.",
+      projects: [[1, "Model comparison notebook", "Same 20 prompts across 4 models; compare quality, cost and latency in a table."]] },
+
+    { short: "Prompting", t: "Prompt Engineering", w: 2, group: "core",
+      goal: "Write prompts that are clear, testable and reliable.",
+      learn: ["Clear instructions & context", "System vs user prompts", "Zero-shot vs few-shot", "Delimiters & XML tags", "Chain-of-thought", "Self-consistency", "Prompt chaining", "Output formatting", "Prompt templates (Jinja2)", "Prompt versioning in Git", "Testing prompts against examples", "Prompt injection awareness"],
+      use: ["jinja2", "openai", "anthropic"], opt: ["promptfoo"],
+      skip: ["\"Magic phrase\" lists", "Jailbreak collections", "No-code prompt marketplaces"],
+      projects: [[1, "Tested prompt library", "Prompts for summarize, classify, extract, rewrite and translate, each with 10 test cases and pass rates."], [0, "Prompt A/B experiment", "Compare 3 prompt versions on a fixed eval set and report the winner."]] },
+
+    { short: "LLM Apps", t: "LLM APIs & App Development", w: 2, group: "core",
+      goal: "Build reliable LLM applications with streaming, tools and structured output.",
+      learn: ["OpenAI Responses & Anthropic Messages APIs", "Chat state & multi-turn", "Streaming responses", "Structured outputs (JSON schema, Pydantic)", "Function / tool calling", "Error handling, retries, rate limits", "Token counting & cost tracking", "Prompt caching", "Multi-provider abstraction", "Local models (Ollama)", "Chat UIs (Streamlit / Gradio)"],
+      use: ["openai", "anthropic", "instructor", "pydantic", "streamlit"], opt: ["litellm", "google-genai", "gradio", "chainlit"],
+      skip: ["OpenAI Assistants API (deprecated)", "Heavy frameworks for simple apps"],
+      projects: [[1, "Multi-provider streaming chatbot", "Streamlit chat with history, provider switch, cost display and system-prompt presets."], [1, "Email → JSON extractor", "Extract structured fields from 200 emails; measure field accuracy."], [0, "Tool-calling assistant", "LLM with calculator, weather and SQL tools."]] },
+
+    { short: "LangChain Essentials", t: "LangChain Essentials: LCEL, Loaders, Vector Stores & Memory", w: 2, group: "core",
+      goal: "Use LangChain's building blocks the modern way, and know which old APIs to avoid.",
+      learn: ["LangChain 1.x layout: langchain-core + partner packages (langchain-openai, langchain-ollama, langchain-groq, langchain-huggingface)", "Chat models & message types", "Prompt templates & MessagesPlaceholder", "Output parsers & with_structured_output", "LCEL: Runnables and the | pipe operator", "RunnableParallel, RunnablePassthrough, RunnableLambda", "Streaming, batch and async", "Document loaders: PDF, web, text, Wikipedia, YouTube transcripts", "Text splitters: recursive, token, markdown", "Embeddings: OpenAI, Ollama, Hugging Face", "Vector stores & retrievers: FAISS, Chroma, AstraDB, pgvector", "Chat message history & RunnableWithMessageHistory", "Trimming and summarizing long conversations", "Tools & create_agent (LangChain 1.x)", "Tracing with LangSmith", "Serving chains: FastAPI (LangServe is in maintenance mode)"],
+      use: ["langchain-core", "langchain (1.x)", "langchain-openai", "langchain-ollama", "langchain-groq", "FAISS", "Chroma", "LangSmith"], opt: ["langchain-huggingface", "langchain-astradb", "langchain-community loaders", "LangServe"],
+      skip: ["LLMChain / SequentialChain (legacy)", "ConversationBufferMemory and old memory classes", "initialize_agent / AgentType (legacy agents)", "LLMMathChain (deprecated)"],
+      tip: "Many video courses still teach legacy LangChain APIs. Learn the idea from the course, then write it the modern way: LCEL runnables, RunnableWithMessageHistory (or LangGraph checkpointers) for memory, and create_agent or LangGraph for agents.",
+      projects: [[1, "LCEL app behind FastAPI", "prompt | model | parser chain that works with OpenAI and Ollama, streamed through a FastAPI endpoint, traced in LangSmith."], [1, "Chatbot with message history", "Per-session history with trimming and a Streamlit UI; switch between OpenAI, Groq and Ollama with one setting."]] },
+
+    { short: "Embeddings", t: "Embeddings & Semantic Search", w: 1, group: "core",
+      goal: "Use embeddings for search, clustering and classification.",
+      learn: ["What embeddings are", "Embedding models (API vs open)", "Cosine similarity", "Vector databases (basics)", "Semantic search", "Clustering with embeddings", "Classification with embeddings", "Multilingual embeddings"],
+      use: ["sentence-transformers", "OpenAI embeddings", "pgvector"], opt: ["faiss", "qdrant", "umap-learn"],
+      skip: ["Comparing embeddings from different models"],
+      projects: [[1, "Semantic FAQ search", "Embed 500 FAQs; search by meaning; measure hit@3."], [1, "Review topic clustering", "Cluster 5k customer reviews by embedding; LLM-generated cluster labels."]] },
+
+    { short: "RAG Basics", t: "RAG Basics (Chat With Your Data)", w: 1, group: "core",
+      goal: "Ground LLM answers in your own documents.",
+      learn: ["Why RAG (fresh & private knowledge)", "Load → chunk → embed → store", "Retrieve top-k", "Grounded prompts & citations", "Saying \"I don't know\"", "Basic RAG evaluation"],
+      use: ["pgvector", "sentence-transformers", "Docling"], opt: ["LlamaIndex"],
+      skip: ["Legacy LangChain RetrievalQA chains"],
+      tip: "This is an intro. The RAG roadmap goes deep (12 stages).",
+      projects: [[1, "Chat with your docs", "PDF Q&A with citations and a 30-question test set."]] },
+
+    { short: "LangChain App Projects", t: "Classic GenAI Apps with LangChain, Groq & Ollama", w: 3, group: "core",
+      goal: "Build and deploy the classic GenAI app set (chatbots, PDF chat, search agents, SQL chat, summarizers) the modern way.",
+      learn: ["Streamlit chat UIs & session state", "Conversational RAG: history-aware retriever", "PDF chat with uploaded files", "Groq for low-latency open-model inference", "Ollama for local models, including code models", "Hugging Face models via langchain-huggingface", "Search agents with tools: Wikipedia, Arxiv, web search (Tavily / DuckDuckGo)", "Text-to-SQL: SQLDatabase, SQL agents, read-only safety", "Summarization: stuff vs map-reduce vs refine; long docs, YouTube and web pages", "Math with tools: calculator / Python tool instead of LLM arithmetic", "Cloud vector DBs: AstraDB, Pinecone", "Deployment: Streamlit Community Cloud, Hugging Face Spaces, Docker", "Secrets management for API keys"],
+      use: ["Streamlit", "langchain", "langchain-groq", "langchain-ollama", "FAISS / Chroma", "Tavily"], opt: ["AstraDB", "Pinecone", "Gradio", "Hugging Face Spaces"],
+      skip: ["API keys in code or Git repos", "SQL agents with write access", "Copying course code without updating deprecated APIs"],
+      projects: [[1, "End-to-end Q&A chatbot", "Streamlit + OpenAI / Ollama with model picker and temperature / max-token controls, deployed to Streamlit Community Cloud."], [1, "Conversational PDF chat with history", "Upload PDFs, history-aware retrieval, cited answers and per-session memory."], [1, "RAG document Q&A with Groq", "Fast RAG over a document set with an open model on Groq; latency comparison vs OpenAI."], [1, "Search engine agent", "Tools: Wikipedia, Arxiv and web search; streams the agent's steps in Streamlit."], [1, "Chat with a SQL database", "Read-only SQL agent over SQLite / MySQL that shows the generated SQL and blocks unsafe queries."], [0, "YouTube & website summarizer", "Stuff vs map-reduce vs refine on long content; compare quality, cost and latency."], [0, "Math word-problem solver", "LLM + calculator / Python tool; accuracy on a 50-question set vs the LLM alone."], [0, "Local code assistant with Ollama", "Open code model (Code Llama or a newer one) served locally with a Streamlit / Gradio UI."], [0, "PDF RAG on AstraDB", "Same PDF RAG using a cloud vector DB (AstraDB) instead of FAISS."], [0, "Deploy to Hugging Face Spaces", "Ship one app as a public Space with secrets configured."]] },
+
+    { short: "Fine-Tuning", t: "Fine-Tuning LLMs", w: 3, group: "adv",
+      goal: "Know when to fine-tune, and do it efficiently with LoRA.",
+      learn: ["Prompt vs RAG vs fine-tune decision", "Dataset formats & chat templates", "Synthetic data generation", "Supervised fine-tuning (SFT)", "LoRA & QLoRA", "Hyperparameters: rank, alpha, LR", "DPO (preference tuning)", "Managed fine-tuning APIs", "Evaluating fine-tuned models", "Merging & serving adapters"],
+      use: ["transformers", "peft", "trl", "unsloth", "datasets"], opt: ["axolotl", "MLX-LM (Mac)", "OpenAI fine-tuning API"],
+      skip: ["Full fine-tuning big models", "Fine-tuning to add knowledge (use RAG)", "Pretraining"],
+      projects: [[1, "QLoRA domain model", "Fine-tune a small open model for a fixed output format / style; beat the base model on evals."], [1, "Prompt vs RAG vs fine-tune", "Same task three ways; compare accuracy, cost and latency."], [0, "DPO experiment", "Preference pairs → DPO; measure win rate vs SFT."]] },
+
+    { short: "Image & Audio", t: "Image, Audio & Video Generation", w: 2, group: "adv",
+      goal: "Build with diffusion, speech and multimodal models.",
+      learn: ["Diffusion models (intuition)", "Text-to-image models", "Image-to-image & inpainting", "ControlNet & conditioning", "LoRA for image styles", "Vision-language models (image input)", "Speech-to-text (Whisper)", "Text-to-speech", "Video generation (awareness)", "Copyright, consent & deepfake ethics"],
+      use: ["diffusers", "openai-whisper / faster-whisper", "Vision LLM APIs"], opt: ["ComfyUI", "TTS APIs"],
+      skip: ["Training diffusion from scratch", "Voice cloning without consent"],
+      projects: [[1, "Brand-style image generator", "Stable Diffusion + LoRA trained on a style; batch product imagery."], [1, "Podcast summarizer", "Audio → Whisper transcript → LLM summary + chapters → TTS recap."]] },
+
+    { short: "Evaluation", t: "Evaluating GenAI Systems", w: 2, group: "adv",
+      goal: "Measure quality objectively and catch regressions.",
+      learn: ["Why evals matter", "Error analysis from real outputs", "Golden & synthetic test sets", "Code-based checks (schema, regex)", "LLM-as-judge (binary pass/fail)", "Judge calibration with human labels", "Hallucination & faithfulness checks", "Safety evals", "A/B testing & user feedback", "Evals in CI"],
+      use: ["pytest", "promptfoo", "Langfuse"], opt: ["DeepEval", "RAGAS", "LangSmith"],
+      skip: ["BLEU / ROUGE for open-ended text", "1–10 vibe scores"],
+      projects: [[1, "Eval suite + calibrated judge", "100 test cases for your chatbot, a judge with ≥85% human agreement, and a CI gate."]] },
+
+    { short: "LLMOps", t: "LLMOps & Deployment", w: 2, group: "adv",
+      goal: "Run GenAI apps in production: observable, fast and cost-controlled.",
+      learn: ["Serving open models (vLLM, Ollama)", "FastAPI + SSE streaming", "Caching (exact, semantic, prompt)", "Model routing & fallbacks", "Rate limiting & budgets", "Tracing & observability", "Prompt management & versioning", "Cost dashboards", "Docker & Kubernetes deploys", "Canary releases for prompts / models"],
+      use: ["fastapi", "vllm", "Langfuse", "redis", "docker"], opt: ["litellm proxy", "SGLang", "Helicone"],
+      skip: ["Serverless for long-running generation", "No tracing in production"],
+      projects: [[1, "Production chatbot deploy", "FastAPI + streaming + caching + rate limits + Langfuse tracing + cost dashboard, Dockerized."], [0, "Self-hosted model benchmark", "vLLM vs Ollama throughput and latency for an open model."]] },
+
+    { short: "Responsible AI", t: "Responsible AI & Security", w: 1, group: "adv",
+      goal: "Build GenAI that is safe, fair, private and secure.",
+      learn: ["Bias & toxicity", "PII & privacy", "Prompt injection (direct & indirect)", "Jailbreaks", "Output validation & guardrails", "Copyright & model licenses", "Watermarking & content provenance", "Regulation: EU AI Act, NIST AI RMF", "Enterprise AI policies"],
+      use: ["presidio", "Llama Guard", "promptfoo red-team"], opt: ["NeMo Guardrails", "garak"],
+      skip: ["System-prompt-only \"security\""],
+      projects: [[1, "Guardrails + red-team report", "Add PII redaction, moderation and output checks; red-team your chatbot and report attack success before / after."]] },
+  ],
+  stack: [
+    ["LLM APIs", "OpenAI Responses, Anthropic Messages", "Gemini, LiteLLM", "Assistants API"],
+    ["Open models", "Llama, Gemma, Mistral, gpt-oss (approved list)", "Phi", "Unapproved models"],
+    ["Local runtime", "Ollama", "llama.cpp, MLX", "—"],
+    ["Structured output", "Pydantic + Instructor", "Outlines", "Regex-parsing free text"],
+    ["App framework", "Plain SDK + FastAPI", "LangChain, LlamaIndex", "Legacy LangChain chains"],
+    ["UI", "Streamlit", "Gradio, Chainlit, Vercel AI SDK", "—"],
+    ["Embeddings & vectors", "sentence-transformers, pgvector", "Qdrant, FAISS", "Many vector DBs"],
+    ["Fine-tuning", "PEFT, TRL, Unsloth", "Axolotl, MLX-LM, managed APIs", "Full fine-tune, pretraining"],
+    ["Image generation", "diffusers", "ComfyUI", "Outdated web UIs"],
+    ["Speech", "Whisper / faster-whisper", "TTS APIs", "—"],
+    ["Evals", "pytest + promptfoo", "DeepEval, RAGAS, LangSmith", "BLEU / ROUGE"],
+    ["Observability", "Langfuse", "LangSmith, Helicone, Phoenix", "No tracing"],
+    ["Serving", "vLLM, FastAPI", "SGLang, TGI", "—"],
+    ["Guardrails", "Presidio, Llama Guard", "NeMo Guardrails", "Prompt-only rules"],
+  ],
+  capstone: { weeks: 4,
+    goal: "A production-grade GenAI application with measured quality, cost and safety.",
+    req: ["Clear user problem", "Structured outputs", "RAG or fine-tuning (justified)", "Streaming UI", "100+ eval cases", "Calibrated LLM judge", "Tracing + cost dashboard", "Guardrails", "Dockerized deploy", "Write-up with metrics"],
+    ideas: [["Marketing Content Studio", "Generate product copy + brand-style images, with human approval and brand-rule checks."], ["Meeting Assistant", "Transcribe → summarize → action items → follow-up email drafts."], ["Enterprise Knowledge Chatbot", "Cited answers over internal-style docs with access control (sample data only)."]],
+    tracks: [["LLM App Engineer", "Product-grade LLM apps, UX, evals"], ["Fine-Tuning Specialist", "SFT, DPO, RL, distillation"], ["Generative Media", "Image, audio and video generation pipelines"], ["LLMOps", "Serving, routing, observability, cost"], ["Next: RAG & AI Agents", "Continue to the RAG and AI Agents roadmaps"]] },
+  resources: [
+    ["Course", "DeepLearning.AI: Generative AI for Everyone + short courses", "LLM Basics, Prompting"],
+    ["Course", "Google Cloud: Introduction to Generative AI learning path", "LLM Basics"],
+    ["Docs", "Anthropic prompt engineering guide & interactive tutorial", "Prompting"],
+    ["Docs", "OpenAI Cookbook & platform docs", "LLM Apps"],
+    ["Book", "AI Engineering (Chip Huyen)", "All stages"],
+    ["Book", "Hands-On Large Language Models (Alammar & Grootendorst)", "LLM Basics, Embeddings"],
+    ["Course", "Hugging Face LLM Course & Diffusion Course", "Fine-Tuning, Image"],
+    ["Docs", "Unsloth & TRL docs", "Fine-Tuning"],
+    ["Article", "Hamel Husain: Your AI Product Needs Evals", "Evaluation"],
+    ["Docs", "OWASP Top 10 for LLM Applications", "Responsible AI"],
+  ],
+};
+</script>
+<script src="assets/roadmap.js"></script>
+</body>
+</html>

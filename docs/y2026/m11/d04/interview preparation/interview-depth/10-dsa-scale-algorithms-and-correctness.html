@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSA at Scale — Heavy Hitters, Cost Models, and Correctness · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for DSA at Scale — Heavy Hitters, Cost Models, and Correctness.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-root="../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html" class="active">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../index.html">Home</a> › Interview Depth &amp; Specialist Tracks</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><h1 id="dsa-at-scale--heavy-hitters-cost-models-and-correctness">DSA at Scale — Heavy Hitters, Cost Models, and Correctness</h1>
+<p><a href="../sources/dsa/01-topics-and-subtopics.html">DSA topic inventory</a></p>
+<blockquote>
+<p>One case, studied across memory, storage, distribution, streaming, and windows: identify keys responsible for a large fraction of an event stream. The objective is not to list techniques; it is to state the contract each technique actually satisfies, prove it, and account for the resource that dominates at scale.</p>
+</blockquote>
+<h2 id="learning-outcomes">Learning outcomes</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Distinguish exact top-<code>k</code>, exact threshold heavy hitters, and approximate heavy hitters with a gray zone.</li>
+<li class="task"><input type="checkbox" class="chk"> Derive exact in-memory, external-memory, and distributed solutions from the same contract.</li>
+<li class="task"><input type="checkbox" class="chk"> State and prove the deterministic guarantees of Misra–Gries and Space-Saving.</li>
+<li class="task"><input type="checkbox" class="chk"> State the one-sided probabilistic error guarantee of Count-Min Sketch, including its per-query probability scope.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain why a sketch that estimates counts does not necessarily discover candidate keys.</li>
+<li class="task"><input type="checkbox" class="chk"> Define sliding-window time, expiration, lateness, and boundary error before choosing an algorithm.</li>
+<li class="task"><input type="checkbox" class="chk"> Report CPU, memory, I/O, shuffle bytes, message count, rounds, skew, and coordinator costs rather than only Big-O time.</li>
+<li class="task"><input type="checkbox" class="chk"> Verify exact and approximate implementations against an oracle with adversarial, metamorphic, merge, and overflow tests.</li>
+<li class="task"><input type="checkbox" class="chk"> Match proof depth and operational depth to software engineer, senior, staff, and specialist roles.</li>
+</ul>
+<h2 id="1-the-case-and-its-contracts">1. The case and its contracts</h2>
+<p>A telemetry service receives logical events:</p>
+<pre><code class="language-text">(eventId, eventTime, key)
+</code></pre>
+<p>Examples of <code>key</code> are a product ID, search query, error signature, or customer-visible feature. The service must answer:</p>
+<ol>
+<li><strong>All-time threshold:</strong> which keys occur more than <code>φN</code> times among <code>N</code> accepted logical events?</li>
+<li><strong>Top-k:</strong> which <code>k</code> keys have the largest frequencies?</li>
+<li><strong>Sliding window:</strong> which keys are heavy in the last <code>W</code> minutes by event time?</li>
+</ol>
+<p>Assume unit, insertion-only updates until a section explicitly adds expiration. Weighted or negative updates require different guarantees.</p>
+<h3 id="11-identity-and-ingestion-contract">1.1 Identity and ingestion contract</h3>
+<p>Before discussing an algorithm, define:</p>
+<ul>
+<li><strong>Logical key identity:</strong> opaque stable ID, raw bytes, Unicode code points, or normalized text. If text is accepted, specify charset, Unicode normalization, case-folding/locale, and maximum encoded size.</li>
+<li><strong>Logical event identity:</strong> retries with the same <code>eventId</code> are deduplicated, or duplicates intentionally count again. A sketch cannot repair an undefined delivery contract.</li>
+<li><strong>Acceptance point:</strong> <code>N</code> counts accepted logical events, not transport attempts or events merely read from a queue.</li>
+<li><strong>Ordering:</strong> all-time insertion-only algorithms need no total order; event-time windows need timestamp and lateness semantics.</li>
+<li><strong>Tie policy:</strong> top-<code>k</code> must define deterministic tie-breaking or permit any <code>k</code> tied keys.</li>
+<li><strong>Threshold strictness:</strong> this page uses <code>f(x) &gt; φN</code>; changing <code>&gt;</code> to <code>≥</code> changes boundary cases.</li>
+<li><strong>Count width:</strong> <code>N</code> and frequencies are nonnegative wide integers. Do not let a 32-bit counter silently wrap.</li>
+</ul>
+<h3 id="12-three-different-answer-contracts">1.2 Three different answer contracts</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Contract</th>
+<th>Required result</th>
+<th>Important consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exact threshold</td>
+<td>Return exactly <code>{x : f(x) &gt; φN}</code></td>
+<td>Requires exact counts for all possible winners or a lossless candidate pass plus exact verification</td>
+</tr>
+<tr>
+<td>Exact top-<code>k</code></td>
+<td>Return the <code>k</code> largest <code>(key, f)</code> pairs under the tie rule</td>
+<td>A threshold sketch does not automatically preserve exact rank near ties</td>
+</tr>
+<tr>
+<td><code>(φ, ε)</code> approximate threshold</td>
+<td>Include every <code>x</code> with <code>f(x) &gt; φN</code>; exclude every <code>x</code> with <code>f(x) ≤ (φ-ε)N</code>; either answer is allowed in between</td>
+<td>The gray zone is part of the API, not an implementation defect</td>
+</tr>
+</tbody>
+</table></div>
+<p>For randomized structures, add a failure probability <code>δ</code> and say whether it applies to one fixed query, all keys in one report, or the service over a time period. A claim such as “99% accurate” is not a usable contract.</p>
+<p>Unless a narrower section says otherwise, approximation parameters satisfy <code>0 &lt; ε ≤ φ ≤ 1</code> and <code>0 &lt; δ &lt; 1</code>. Capacities and dimensions such as <code>m</code>, <code>w</code>, <code>d</code>, and bucket count <code>b</code> are positive integers; window duration <code>W</code> is positive. For top-<code>k</code>, require <code>0 ≤ k ≤ U</code> or define clamping when <code>k &gt; U</code>.</p>
+<h2 id="2-start-with-the-exact-in-memory-solution">2. Start with the exact in-memory solution</h2>
+<p>Maintain a map from canonical key to count and a wide integer <code>N</code>.</p>
+<pre><code class="language-text">accept(key):
+    x = canonicalize(key)
+    count[x] = count.getOrDefault(x, 0) + 1
+    N = N + 1
+
+thresholdReport(phi):
+    return every (x, c) in count where c &gt; phi * N
+
+topK(k):
+    scan count and retain the best k entries in a min-heap
+</code></pre>
+<p>Avoid floating-point threshold comparison. For rational <code>φ = p/q</code>, compare <code>q*c &gt; p*N</code> with checked wide multiplication or big integers if the product can overflow.</p>
+<h3 id="21-correctness">2.1 Correctness</h3>
+<p><strong>Invariant:</strong> after processing any prefix of accepted logical events, <code>N</code> equals the prefix length and <code>count[x]</code> equals the exact number of events whose canonical key is <code>x</code>.</p>
+<p>It holds for the empty prefix. One update increments exactly the counter corresponding to the next canonical key and increments <code>N</code>, preserving the invariant. At termination, scanning with the contract's exact comparison returns every and only heavy key. For top-<code>k</code>, the heap invariant is that after scanning <code>j</code> distinct keys it contains the best <code>min(k,j)</code> entries under the total tie order.</p>
+<h3 id="22-cost">2.2 Cost</h3>
+<p>Let <code>U</code> be the number of distinct canonical keys.</p>
+<ul>
+<li>Updates: expected <code>O(1)</code> with a hash table; worst-case assumptions depend on hashing and collision defenses.</li>
+<li>Threshold report: <code>O(U)</code> time and output space.</li>
+<li>Top-<code>k</code>: <code>O(U log k)</code> time and <code>O(k)</code> auxiliary space after counting.</li>
+<li>State: <code>O(U)</code> entries, but bytes matter: object headers, references, load-factor slack, encoded keys, allocator fragmentation, and GC can dominate the integer counters.</li>
+</ul>
+<p>If <code>U</code> fits in memory, this is usually the correctness oracle and the simplest production choice. Approximation is not automatically better.</p>
+<h2 id="3-exact-when-data-exceeds-memory">3. Exact when data exceeds memory</h2>
+<h3 id="31-external-sort-and-aggregate">3.1 External sort and aggregate</h3>
+<p>Write canonical keys to durable input, externally sort them by key, then scan each equal-key run to count it. A second pass over aggregated <code>(key,count)</code> records yields the threshold or top-<code>k</code>.</p>
+<p>Under the standard external-memory comparison model, assume:</p>
+<ul>
+<li><code>N ≥ 1</code>: fixed-size records to sort;</li>
+<li><code>B ≥ 1</code>: records transferred per block;</li>
+<li><code>M ≥ 3B</code>: records that fit in memory, leaving one output and at least two input block buffers and giving merge fan-in <code>Θ(M/B) ≥ 2</code>;</li>
+<li>one I/O transfers one block between external storage and memory; CPU work and file-open limits are accounted for separately.</li>
+</ul>
+<p>Initial run generation reads up to <code>M</code> records at a time, sorts them, and writes <code>⌈N/M⌉</code> sorted runs. Let <code>F ≤ ⌊M/B⌋-1</code> be the usable merge fan-in after reserving an output buffer and applying file-handle limits; require <code>F ≥ 2</code>. The standard bound below assumes enough handles and buffers for <code>F = Θ(M/B)</code>. With the logarithm clamped so in-memory/small inputs still cost a scan:</p>
+<pre><code class="language-text">Scan(N) = Θ(⌈N/B⌉) I/Os
+Sort(N) = Θ(Scan(N) · (1 + ⌈log_(M/B)(max(1, ⌈N/M⌉))⌉)) I/Os
+</code></pre>
+<p>For <code>N ≫ M</code> and the usual divisibility/tall-cache simplifications, this is commonly written <code>Θ((N/B) log_(M/B)(N/B))</code>; that shorthand must not be applied when its logarithm is below one. If file-handle or buffer limits force <code>F = o(M/B)</code>, replace the logarithm's base by the actual <code>F</code>. The aggregate scan adds <code>Θ(Scan(N))</code> I/Os. Temporary storage is <code>Θ(N)</code> records, often more during safe pass transitions. CPU work, key decoding/comparison, compression, checksums, and durable writes must be reported separately.</p>
+<p><strong>Correctness:</strong> sorting makes all occurrences of a canonical key contiguous. The run scan counts every occurrence once, so the emitted aggregate equals the in-memory frequency map.</p>
+<h3 id="32-external-hash-aggregation">3.2 External hash aggregation</h3>
+<p>Hash-partition records into buckets expected to fit in memory, aggregate each bucket, and recursively repartition overflow buckets. This often reduces comparison CPU, but the expected I/O claim depends on hash quality and adequate memory. One hot key, adversarial hashes, or poor partition estimates can create overflow and random-I/O amplification.</p>
+<h3 id="33-operational-requirements">3.3 Operational requirements</h3>
+<ul>
+<li>Write pass output to new files; publish a manifest only after checksums and counts validate.</li>
+<li>Record input offsets and canonicalization version for restartability.</li>
+<li>Bound merge fan-in by buffers and file descriptors, not only asymptotic memory.</li>
+<li>Validate <code>sum(aggregate counts) = N</code> before publishing.</li>
+<li>Clean temporary files only after the next pass is durable and referenced.</li>
+</ul>
+<h2 id="4-exact-distributed-counting">4. Exact distributed counting</h2>
+<p>Partition input across <code>P</code> workers. Each mapper performs exact local combining and emits <code>(key, localCount)</code>. A partitioner routes every record for one canonical key to the same reducer, which sums with checked wide arithmetic.</p>
+<h3 id="41-correctness-conditions">4.1 Correctness conditions</h3>
+<p>The distributed result is exact if:</p>
+<ol>
+<li>every accepted logical event belongs to exactly one logical input record after deduplication;</li>
+<li>canonicalization and hash/partition versions are identical on all workers;</li>
+<li>all partial counts for a key reach one logical reduction;</li>
+<li>retries are idempotent or identified by attempt so the same partial is not applied twice;</li>
+<li>reducer addition does not overflow;</li>
+<li>the reported <code>N</code> is computed from the same accepted-event snapshot as the per-key counts.</li>
+</ol>
+<p>Associativity allows regrouping integer addition; it does not solve duplicate application, snapshot mismatch, or overflow.</p>
+<h3 id="42-cost-model">4.2 Cost model</h3>
+<p>Let <code>U_j</code> be distinct keys on worker <code>j</code>, and let <code>S = Σ U_j</code> after local combining.</p>
+<ul>
+<li>Local CPU: <code>Θ(N/P)</code> only under balanced input; hot partitions and heterogeneous workers change wall time.</li>
+<li>Mapper memory: <code>O(U_j)</code> unless maps spill.</li>
+<li>Shuffle records: <code>S</code>, not necessarily <code>N</code>; encoded bytes include keys, counts, framing, replication, and retransmission.</li>
+<li>Reducer CPU: sum of received partials; the hottest key and hottest partition bound tail latency.</li>
+<li>Messages: implementation-dependent batching means record count is not network message count; report both if relevant.</li>
+<li>Rounds: normally one shuffle/reduce stage after local combine, plus a small global top-<code>k</code> merge or threshold publication stage.</li>
+<li>Coordinator: merging <code>P</code> local top-<code>k</code> lists costs <code>O(Pk log k)</code> and <code>O(k)</code> heap state, but this is exact only after each key already has a globally exact count.</li>
+</ul>
+<p><strong>Common error:</strong> unioning each shard's local top-<code>k</code> can miss a globally top-<code>k</code> key that is moderately frequent on every shard. Local top-<code>k</code> is not a lossless global candidate rule.</p>
+<p>For a threshold <code>φ</code>, a different two-pass fact is useful: if <code>f(x) &gt; φN</code>, then on at least one shard <code>f_j(x) &gt; φN_j</code>; otherwise summing the shard inequalities contradicts global heaviness. Exact local threshold candidates are therefore lossless, but every shard must then provide exact counts for the union of candidates. Candidate-set and second-round message costs can still be large.</p>
+<h2 id="5-misragries-deterministic-candidate-reduction">5. Misra–Gries: deterministic candidate reduction</h2>
+<p>Maintain <code>m</code> key counters.</p>
+<pre><code class="language-text">update(x):
+    if x is tracked:
+        counter[x] += 1
+    else if fewer than m keys are tracked:
+        counter[x] = 1
+    else:
+        decrement every tracked counter by 1
+        remove counters that become 0
+</code></pre>
+<p>A direct implementation can cost <code>O(m)</code> on a decrement step. Offset/lazy or ordered-counter implementations improve update cost but add invariants; do not claim <code>O(1)</code> merely from the pseudocode.</p>
+<h3 id="51-guarantee-and-proof">5.1 Guarantee and proof</h3>
+<p>Let <code>D</code> be the number of decrement-all operations. Each such operation can be viewed as deleting a group of <code>m+1</code> distinct stream occurrences: the untracked arriving occurrence and one occurrence represented by each tracked counter. Hence:</p>
+<pre><code class="language-text">D ≤ N/(m+1)
+</code></pre>
+<p>For every key <code>x</code>, its final counter <code>ĉ(x)</code>—zero if absent—satisfies:</p>
+<pre><code class="language-text">ĉ(x) ≤ f(x)
+f(x) - ĉ(x) ≤ D ≤ N/(m+1)
+</code></pre>
+<p>Therefore every key with <code>f(x) &gt; N/(m+1)</code> must be tracked at the end. For positive capacity <code>m = max(1, ceil(1/ε) - 1)</code>, the additive error bound is an undercount of at most <code>εN</code>.</p>
+<p>The counters are <strong>not exact frequencies</strong>. A second pass makes a threshold report exact only when the candidate capacity is lossless for that report: for <code>f(x) &gt; φN</code>, choose <code>m</code> so <code>1/(m+1) ≤ φ</code>. Then every possible answer is retained, replayable input can be scanned to count those candidates exactly, and exact threshold filtering is sound and complete. Without that retention condition or a second pass, report intervals <code>[ĉ(x), ĉ(x)+N/(m+1)]</code> (or a valid looser <code>εN</code> bound) and honor the gray-zone contract.</p>
+<p>Recounting retained candidates does <strong>not</strong> generally produce exact top-<code>k</code>: an unretained key can belong in the top <code>k</code> when frequencies are near-tied below the retention threshold. It is exact only with a separate proof that every possible top-<code>k</code> key is retained, such as a known lower bound on the final <code>k</code>th frequency that exceeds <code>N/(m+1)</code>.</p>
+<h3 id="52-merge-and-distribution">5.2 Merge and distribution</h3>
+<p>Misra–Gries is mergeable only with a defined weighted-summary reduction: combine summary counters as weighted updates, then reduce back to <code>m</code> counters while preserving the residual-error accounting. Blindly unioning key sets, adding matching counters, or taking local top entries has no stated guarantee. Track the total mass/error discarded at every merge, and use the same canonical-key contract.</p>
+<h2 id="6-space-saving-practical-frequent-item-tracking">6. Space-Saving: practical frequent-item tracking</h2>
+<p>Maintain <code>m</code> entries <code>(key, estimate, error)</code> and a way to find a minimum-estimate entry.</p>
+<pre><code class="language-text">update(x):
+    if x is tracked:
+        estimate[x] += 1
+    else if a slot is free:
+        insert (x, estimate=1, error=0)
+    else:
+        y = a minimum-estimate entry with value c
+        replace y with (x, estimate=c+1, error=c)
+</code></pre>
+<p>For a monitored key, the recorded interval is:</p>
+<pre><code class="language-text">estimate(x) - error(x) ≤ f(x) ≤ estimate(x)
+</code></pre>
+<p>The estimate is an upper bound because a replacement inherits possible count from the evicted key. The stored error records that inherited uncertainty. The minimum-counter argument gives maximum overestimate at most <code>N/m</code>, and every key with frequency greater than <code>N/m</code> is monitored.</p>
+<p>Space-Saving often gives better practical top-item estimates than Misra–Gries because it increments rather than globally decrementing, but the contract is still approximate. A min-heap plus index map gives <code>O(log m)</code> update; specialized bucket structures can obtain constant-time updates with more implementation complexity.</p>
+<p>As with Misra–Gries, an exact recount is complete only when retention covers every possible answer. Every key with <code>f(x) &gt; N/m</code> is monitored, so choosing <code>1/m ≤ φ</code> makes the retained set lossless for an exact second-pass <code>f(x) &gt; φN</code> threshold report. It does not make arbitrary top-<code>k</code> exact near ties; that requires a separate lower bound proving the final <code>k</code>th frequency exceeds <code>N/m</code>, or another lossless candidate source.</p>
+<p>Merging independent summaries is not ordinary map addition. Use a specified, proven merge procedure that propagates each input interval and any reduction/pruning error. The merged summary must expose a union-stream inclusion threshold and per-key lower/upper bounds; if an implementation cannot compute those certificates, it must not claim the single-stream <code>N/m</code> bound after merge.</p>
+<h2 id="7-count-min-sketch-probabilistic-point-estimates">7. Count-Min Sketch: probabilistic point estimates</h2>
+<p>For <code>0 &lt; ε ≤ 1</code> and <code>0 &lt; δ &lt; 1</code>, choose positive integer dimensions:</p>
+<pre><code class="language-text">width  w = ceil(e/ε) ≥ 1
+depth  d = ceil(ln(1/δ)) ≥ 1
+</code></pre>
+<p>Use <code>d</code> suitably independent hash functions, one per row. Each update increments one counter in every row. Query returns the minimum selected counter.</p>
+<pre><code class="language-text">update(x):
+    for r in 0..d-1:
+        table[r][h_r(x) mod w] += 1
+
+estimate(x):
+    return min over r of table[r][h_r(x) mod w]
+</code></pre>
+<h3 id="71-guarantee-and-proof-sketch">7.1 Guarantee and proof sketch</h3>
+<p>In an insertion-only stream, collisions only add mass, so:</p>
+<pre><code class="language-text">f(x) ≤ estimate(x)
+</code></pre>
+<p>For one row, expected collision mass for fixed <code>x</code> is at most approximately <code>N/w ≤ εN/e</code>. Markov's inequality bounds the probability that collision mass exceeds <code>εN</code> by at most <code>1/e</code>. With independent rows, all <code>d</code> rows are bad with probability at most <code>e^-d ≤ δ</code>. Therefore, for a fixed queried key:</p>
+<pre><code class="language-text">Pr[estimate(x) ≤ f(x) + εN] ≥ 1 - δ
+</code></pre>
+<p>This is a <strong>fixed-query</strong> guarantee. For a report over <code>Q</code> predetermined keys, a union bound gives total failure probability at most <code>Qδ</code>; size each row-level contract accordingly. Adaptive queries or adversarially selected keys require stronger hash/threat assumptions and careful analysis.</p>
+<h3 id="72-what-cms-does-not-provide">7.2 What CMS does not provide</h3>
+<ul>
+<li>It does not store key identities, so it cannot enumerate heavy hitters by itself.</li>
+<li>A heap updated from CMS estimates is a candidate mechanism with its own stale-entry, tie, and admission behavior; it is not part of the basic CMS proof.</li>
+<li>Conservative update can improve empirical error but changes merge and update reasoning; do not silently substitute it into a proof for ordinary linear CMS.</li>
+<li>Decrementing counters for expiration or deletion can destroy the insertion-only one-sided guarantee unless the turnstile/window algorithm explicitly supports it.</li>
+</ul>
+<p>For distributed merging, all sketches must have identical dimensions, row/hash functions, seeds, counter semantics, and canonicalization. Cell-wise checked addition then equals sketching the concatenated insertion streams.</p>
+<p>Counter overflow is a validity boundary. Silent wraparound is incorrect, but saturating at the maximum is not a semantics-preserving repair: after a cell saturates, later occurrences can leave <code>estimate(x) &lt; f(x)</code>, invalidating both one-sidedness and the <code>εN</code> error contract; saturation during merge has the same problem. Use counters wide enough plus checked addition. On an update or merge that would overflow, fail closed before publishing a result, or persist a sticky <code>invalid</code> state and return no contract-bearing estimate until the sketch is rebuilt with wider counters.</p>
+<h2 id="8-choosing-among-the-streaming-methods">8. Choosing among the streaming methods</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align:right">State</th>
+<th style="text-align:right">Update</th>
+<th>Estimate direction</th>
+<th>Core guarantee</th>
+<th>Enumerates candidates?</th>
+<th>Exact after verification pass?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exact map</td>
+<td style="text-align:right"><code>O(U)</code></td>
+<td style="text-align:right">Expected <code>O(1)</code></td>
+<td>Exact</td>
+<td>Exact counts</td>
+<td>Yes</td>
+<td>Already exact</td>
+</tr>
+<tr>
+<td>Misra–Gries, <code>m</code> counters</td>
+<td style="text-align:right"><code>O(m)</code></td>
+<td style="text-align:right"><code>O(m)</code> direct; better variants exist</td>
+<td>Underestimate</td>
+<td>Error at most <code>N/(m+1)</code>, deterministic</td>
+<td>Yes</td>
+<td>Threshold only if <code>1/(m+1) ≤ φ</code>; not arbitrary top-<code>k</code></td>
+</tr>
+<tr>
+<td>Space-Saving, <code>m</code> counters</td>
+<td style="text-align:right"><code>O(m)</code></td>
+<td style="text-align:right"><code>O(log m)</code> with heap</td>
+<td>Overestimate for tracked keys</td>
+<td>Error at most about <code>N/m</code>, deterministic</td>
+<td>Yes</td>
+<td>Threshold only if <code>1/m ≤ φ</code>; not arbitrary top-<code>k</code></td>
+</tr>
+<tr>
+<td>CMS, <code>w×d</code> counters</td>
+<td style="text-align:right"><code>O((1/ε) log(1/δ))</code></td>
+<td style="text-align:right"><code>O(log(1/δ))</code></td>
+<td>Overestimate</td>
+<td>At most <code>εN</code> extra for a fixed query with probability <code>≥1-δ</code></td>
+<td>No</td>
+<td>Only with a separate lossless candidate source</td>
+</tr>
+</tbody>
+</table></div>
+<p>Decision sequence:</p>
+<ol>
+<li>If exact state fits, use the exact map.</li>
+<li>If input is replayable and memory is bounded, use a deterministic candidate summary plus exact second pass.</li>
+<li>If arbitrary point-frequency queries dominate, CMS is a natural estimator.</li>
+<li>If top candidates must be emitted in one pass, Misra–Gries or Space-Saving supplies identities; CMS alone does not.</li>
+<li>If input is adversarial, prefer deterministic guarantees or explicitly defend/rotate secret hash seeds and bound adaptive exposure.</li>
+</ol>
+<h2 id="9-sliding-windows-change-the-problem">9. Sliding windows change the problem</h2>
+<p>“All events in the last 15 minutes” is incomplete. Define:</p>
+<ul>
+<li>processing-time or event-time window;</li>
+<li>half-open boundary, for example <code>(T-W, T]</code>;</li>
+<li>query time <code>T</code> and clock source;</li>
+<li>allowed lateness and watermark policy;</li>
+<li>whether late events update a previously published answer;</li>
+<li>duplicate/retraction behavior;</li>
+<li>maximum event rate or a boundary-error budget.</li>
+</ul>
+<h3 id="91-exact-window">9.1 Exact window</h3>
+<p>Keep accepted events in timestamp order in a deque and exact per-key counts. On watermark/query advancement, remove expired events and decrement their key counts.</p>
+<ul>
+<li>Each event enters and leaves once: amortized <code>O(1)</code> update/expiration.</li>
+<li>Memory: <code>O(E_W + U_W)</code>, where <code>E_W</code> is retained events and <code>U_W</code> distinct active keys.</li>
+<li>Out-of-order data needs a reorder buffer, indexed expiration structure, or bounded-lateness admission rule; a simple deque is correct only for nondecreasing effective timestamps.</li>
+</ul>
+<p>A ring of time buckets with exact per-key maps reduces timestamp overhead but is exact only if boundary buckets can be inspected at event granularity. Including the whole oldest overlapping bucket overcounts; excluding it undercounts.</p>
+<h3 id="92-bucketed-count-min-sketch-window">9.2 Bucketed Count-Min Sketch window</h3>
+<p>Use a positive number <code>b</code> of fixed-duration buckets, each containing ordinary CMS with identical positive dimensions and hashes. Clear a bucket only after it is wholly outside the retention policy. For a query <code>(T-W,T]</code>, include every bucket that intersects the window; cell-wise sum those sketches and query the sum.</p>
+<p>Unless both query boundaries align to bucket boundaries, a covering bucket can contribute out-of-window mass at either end. Let:</p>
+<ul>
+<li><code>R_left</code> be represented events in included buckets with event time <code>≤ T-W</code>;</li>
+<li><code>R_right</code> be represented events in included buckets with event time <code>&gt; T</code>;</li>
+<li><code>N_cover</code> be all events represented by the included buckets.</li>
+</ul>
+<p>Assuming the chosen snapshot represents every accepted in-window event, ordinary insertion-only CMS gives, for a fixed key:</p>
+<pre><code class="language-text">f_window(x) ≤ estimate(x) ≤ f_window(x) + R_left + R_right + εN_cover
+</code></pre>
+<p>with probability at least <code>1-δ</code>. The first two extra terms are deterministic time-bucketing error; the third is sketch collision error. It is valid to omit <code>R_right</code> only under an explicit rule such as “the query runs after ingest has been cut at <code>T</code>, so no represented event has event time later than <code>T</code>.” If both boundaries are bucket-aligned, both boundary terms are zero. A time duration alone does not bound either mass under bursty traffic, so bound event rate, choose adaptive buckets, retain exact boundary data, or state error in event mass rather than minutes.</p>
+<h3 id="93-hierarchical-windows">9.3 Hierarchical windows</h3>
+<p>Exponential histograms and smooth-histogram-style methods summarize older data with geometrically coarser buckets and are useful when many fixed buckets are too expensive. Their guarantees are algorithm- and query-specific. A scalar-count exponential histogram is not automatically a heavy-hitter solution; candidate identities and per-key error still need a proof.</p>
+<p>Misra–Gries and Space-Saving summaries are not directly invertible. Subtracting an expired summary from a current summary is generally invalid. Use a proven window-summary construction, combine retained bucket summaries with explicit accumulated error, and obtain exact verification from retained input if the final answer must be exact.</p>
+<h3 id="94-distributed-window-semantics">9.4 Distributed window semantics</h3>
+<p>Workers must agree on watermark, window ID, canonicalization, and retry identity. A global watermark commonly depends on the slowest non-idle partition; idle detection and late-partition recovery are correctness decisions, not only latency tuning. Merge only summaries with compatible parameters, and never combine counts from different logical window snapshots while claiming one exact report.</p>
+<h2 id="10-error-contract-templates">10. Error-contract templates</h2>
+<p>Use one of these forms in an interview or design document.</p>
+<h3 id="exact-threshold">Exact threshold</h3>
+<blockquote>
+<p>For snapshot <code>S</code>, return every and only key with <code>f_S(x) &gt; φN_S</code>. Input is deduplicated by <code>eventId</code>; canonicalization version <code>v</code> defines identity. Counts use checked 64-bit arithmetic, with promotion to arbitrary precision before overflow.</p>
+</blockquote>
+<h3 id="deterministic-approximate-threshold">Deterministic approximate threshold</h3>
+<blockquote>
+<p>Return all keys with frequency above <code>φN</code>; return no key at or below <code>(φ-ε)N</code>; keys in the gray zone may appear. The guarantee is deterministic for insertion-only unit updates with <code>0 &lt; ε ≤ φ ≤ 1</code>. A replay verification pass converts this candidate set to an exact <code>φ</code>-threshold report only because candidate capacity was chosen to retain every key above <code>φN</code>; it does not imply exact top-<code>k</code>.</p>
+</blockquote>
+<h3 id="probabilistic-point-query">Probabilistic point query</h3>
+<blockquote>
+<p>For any fixed key chosen independently of sketch randomness, the insertion-only estimate never undercounts and exceeds the true count by at most <code>εN</code> with probability at least <code>1-δ</code>. Parameters, hashes, seeds, and canonicalization are identical across merged shards.</p>
+</blockquote>
+<h3 id="bucketed-window-query">Bucketed window query</h3>
+<blockquote>
+<p>For half-open event-time window <code>(T-W,T]</code>, include all intersecting buckets. The fixed-key estimate is an upper bound and, with probability at least <code>1-δ</code>, excess is at most <code>εN_cover + R_left + R_right</code>, where the boundary terms count represented event mass outside the left and right ends. <code>R_right=0</code> only because this report's input snapshot contains no represented event later than <code>T</code>. Events later than watermark minus <code>L</code> are dropped to a named side output and do not modify a final report.</p>
+</blockquote>
+<h2 id="11-proof-obligations-interviewers-look-for">11. Proof obligations interviewers look for</h2>
+<h3 id="111-exact-path">11.1 Exact path</h3>
+<ul>
+<li>Map invariant proves one increment per accepted canonical key.</li>
+<li>External sort proves equal keys are contiguous and run totals conserve <code>N</code>.</li>
+<li>Distributed reduce proves each logical partial is included once in one key's sum.</li>
+<li>Heap invariant proves the retained exact counts are the best <code>k</code> under the tie order.</li>
+</ul>
+<h3 id="112-approximate-path">11.2 Approximate path</h3>
+<ul>
+<li>Misra–Gries identifies the cancellation group of <code>m+1</code> and derives the residual error.</li>
+<li>Space-Saving explains inherited count/error on replacement and the estimate interval.</li>
+<li>CMS proves one-sidedness, one-row collision expectation, tail bound, and row amplification.</li>
+<li>Candidate discovery is proved separately from count estimation.</li>
+<li>Mergeability follows from the actual summary operation, not from wishful associativity.</li>
+<li>Window proofs include expiration/boundary mass and lateness, not only sketch collision.</li>
+</ul>
+<h3 id="113-lower-bound-intuition">11.3 Lower-bound intuition</h3>
+<p>Exact arbitrary-key frequency reporting requires distinguishing enough possible frequency vectors; in the worst case that means state proportional to distinct keys or external/distributed work that materializes equivalent information. A sublinear-memory one-pass algorithm therefore relaxes exactness, restricts queries, assumes replay, or uses approximation/probability. State which resource or guarantee was traded away.</p>
+<h2 id="12-verification-strategy">12. Verification strategy</h2>
+<h3 id="121-oracle-and-differential-tests">12.1 Oracle and differential tests</h3>
+<p>Build a small exact map oracle using the identical canonicalization and deduplication rules. For generated streams, compare:</p>
+<ul>
+<li>exact map, external aggregation, and distributed reduction for equality;</li>
+<li>every Misra–Gries true heavy hitter against the candidate set, and exact threshold output only when <code>1/(m+1) ≤ φ</code>;</li>
+<li>for every positive Space-Saving capacity <code>m</code>, every key with <code>f(x) &gt; N/m</code> is monitored and every monitored true count lies in <code>[estimate-error, estimate]</code>;</li>
+<li>for the supported Space-Saving merge procedure, split a stream into shards, vary merge tree/order, and compare with the exact union map: every retained merged interval must contain the union frequency, and every key above the procedure's documented merged inclusion threshold must be retained after propagated pruning/error mass is applied;</li>
+<li>CMS against <code>f(x) ≤ estimate(x)</code> for every tested key and measure empirical tail failures separately from deterministic assertions;</li>
+<li>window output against an exact event-time deque oracle.</li>
+</ul>
+<p>Statistical tests can detect severe randomization defects, but passing a finite sample does not prove a probability guarantee.</p>
+<h3 id="122-property-based-and-metamorphic-testing">12.2 Property-based and metamorphic testing</h3>
+<ul>
+<li>Permuting an all-time insertion stream does not change exact frequencies.</li>
+<li>Splitting and recombining exact shard counts preserves results.</li>
+<li>Cell-wise merging compatible ordinary CMS instances equals sketching concatenated streams.</li>
+<li>Duplicating every event doubles exact counts and <code>N</code>; threshold membership under the same <code>φ</code> is unchanged.</li>
+<li>Renaming keys by a bijection renames, but does not otherwise change, the answer.</li>
+<li>Advancing a window past every event yields empty state.</li>
+<li>Replaying the same attempt ID does not change logical results under an idempotent ingestion contract.</li>
+</ul>
+<p>Do not assert order invariance for a particular Misra–Gries or Space-Saving summary state; their candidate estimates may depend on stream order even though their guarantees remain valid.</p>
+<h3 id="123-adversarial-cases">12.3 Adversarial cases</h3>
+<ul>
+<li><code>N=0</code>, one event, <code>k=0</code>, <code>k&gt;U</code>, and <code>φ</code> at <code>0</code> or <code>1</code> if allowed.</li>
+<li>Frequency exactly equal to <code>φN</code> and <code>(φ-ε)N</code>.</li>
+<li>All keys unique; one dominant key; <code>m+1</code> keys cycling; near-ties around the cutoff.</li>
+<li>One enormous hot key and many singletons causing reducer skew.</li>
+<li>Hash-collision families and repeated adaptive queries.</li>
+<li>Unicode canonically equivalent spellings, surrogate pairs, malformed UTF-8, and locale-sensitive case mappings.</li>
+<li>Counter values near 32- and 64-bit limits; threshold multiplication near overflow; CMS update and merge attempts that would saturate.</li>
+<li>Events exactly on either window boundary; represented events just before <code>T-W</code> and just after <code>T</code>; delayed, duplicated, and out-of-order events; bursts concentrated in each boundary bucket.</li>
+<li>Worker retry after shuffle send, reducer retry after partial output, and mixed sketch seeds or dimensions.</li>
+</ul>
+<h3 id="124-production-validation">12.4 Production validation</h3>
+<ul>
+<li>Shadow approximate output against sampled exact batches.</li>
+<li>Monitor conservation (<code>Σ exact counts = N</code>) where an exact path exists.</li>
+<li>Record algorithm/version, <code>φ</code>, <code>ε</code>, <code>δ</code>, dimensions, seeds/seed IDs, window/watermark, and canonicalization version with each report.</li>
+<li>Fail updates/merges closed and block publication on counter saturation; also alert on bucket reuse before finalization, late-event rate, candidate-capacity pressure, skew, spills, and merge incompatibility.</li>
+<li>Roll out parameter changes as versioned state; do not merge incompatible versions.</li>
+</ul>
+<h2 id="13-must-know-runtime-numerical-and-testing-pitfalls">13. Must-know runtime, numerical, and testing pitfalls</h2>
+<h3 id="runtime-and-representation">Runtime and representation</h3>
+<ul>
+<li>Java <code>HashMap&lt;String,Long&gt;</code> can consume many times the payload size because of objects, references, strings, table slack, and boxing; measure retained bytes, not entry count alone.</li>
+<li>Hash-table <code>O(1)</code> is expected under hash assumptions. Collision attacks, poor key hashes, resizing pauses, and GC alter latency.</li>
+<li>Canonicalizing after partitioning sends equivalent keys to different reducers. Canonicalize once before hashing and version the rule.</li>
+<li>Java <code>String.length()</code> and <code>charAt</code> use UTF-16 code units. Truncating or hashing by <code>char</code> can split surrogate pairs or disagree with a code-point contract.</li>
+<li>CMS dimensions stated as counters are not bytes. Counter width, row padding, cache lines, alignment, and serialization metadata matter.</li>
+<li>Naive Misra–Gries decrement-all is <code>O(m)</code> per such event; a claimed constant-time implementation needs its lazy-offset data structure and proof.</li>
+<li>A heap plus mutable estimates needs indexed updates or stale-entry validation; otherwise duplicate heap nodes can produce incorrect candidate output or unbounded state.</li>
+</ul>
+<h3 id="numerical-correctness">Numerical correctness</h3>
+<ul>
+<li>Use checked wide addition for frequencies, <code>N</code>, merged cells, and <code>flow × count</code>-style products. Silent wraparound invalidates every bound.</li>
+<li>Do not compute <code>c/N</code> in integer arithmetic or compare thresholds with an unexamined binary floating approximation.</li>
+<li>For <code>φ=p/q</code>, compare cross-products with enough width. If <code>φ</code> arrives as decimal text, define decimal parsing and rounding.</li>
+<li>CMS <code>εN</code> is an additive count bound, not an approximation ratio and not “<code>ε</code> percent relative error for every key.” Relative error can be huge for rare keys.</li>
+<li><code>δ</code> is not the fraction of wrong counters or keys. It bounds a defined bad event under defined randomness and query scope.</li>
+<li>Avoid floating subtraction of nearly equal cumulative measurements when deriving rates or windows: catastrophic cancellation can erase significant digits, and subtracting insertion-only sketches is invalid independently of floating-point error.</li>
+<li>Saturating CMS counters prevent wraparound but can make an estimate smaller than the true count, invalidating the original one-sided and <code>εN</code> contracts. Fail the update/merge closed or mark the sketch and every derived result invalid; a “degraded” contract requires a new proof.</li>
+</ul>
+<h3 id="testing-discipline">Testing discipline</h3>
+<ul>
+<li>Never unit-test a randomized guarantee by requiring every run to stay within its probabilistic bound. Test deterministic invariants, use fixed-seed reproducibility, and run a separately calibrated statistical experiment.</li>
+<li>Fixed seeds are valuable for regression but can hide seed-specific weaknesses; test multiple recorded seeds.</li>
+<li>Mock distribution frameworks rarely expose duplicate attempts, partial writes, skew, spills, or snapshot mismatch; inject them explicitly.</li>
+<li>An exact oracle must share key identity and event acceptance semantics but should not share the same counting implementation.</li>
+<li>Performance tests need realistic key lengths, cardinality, skew, serialization, warm-up, allocation, storage, and network behavior; uniform integer keys are not representative.</li>
+</ul>
+<h2 id="14-role-depth-expectations">14. Role-depth expectations</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Expected depth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Software engineer</td>
+<td>Implement exact map and one streaming algorithm; state invariant, time/space, boundary cases, and basic error guarantee</td>
+</tr>
+<tr>
+<td>Senior engineer</td>
+<td>Compare exact, MG, Space-Saving, and CMS; derive parameters; handle external sort, shard merge, skew, retries, windows, and verification</td>
+</tr>
+<tr>
+<td>Staff / architect</td>
+<td>Define product error/SLO contract; choose cost model; reason about adversarial inputs, versioned merges, failure recovery, state migration, observability, and organizational ownership</td>
+</tr>
+<tr>
+<td>Data / streaming specialist</td>
+<td>Prove merge/window semantics; quantify shuffle/I/O and tail behavior; handle event time, watermarks, retractions, adaptive queries, and statistically valid monitoring</td>
+</tr>
+<tr>
+<td>Storage / performance specialist</td>
+<td>Derive I/O bounds, lay out counters and runs, control cache/write amplification, benchmark with realistic distributions, and design crash-safe manifests</td>
+</tr>
+</tbody>
+</table></div>
+<p>A strong senior answer does not recite every algorithm. It selects the simplest method satisfying the contract, names the failure modes that invalidate its proof, and quantifies the dominant resource.</p>
+<h2 id="15-interview-drills">15. Interview drills</h2>
+<h3 id="drill-a--exact-baseline-15-minutes">Drill A — exact baseline, 15 minutes</h3>
+<p>A single process receives 50 million events per hour and has enough memory for all distinct keys.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Clarify identity, duplicate, threshold/top-<code>k</code>, tie, and snapshot contracts.</li>
+<li class="task"><input type="checkbox" class="chk"> Derive the exact map and heap solution with invariants.</li>
+<li class="task"><input type="checkbox" class="chk"> Estimate bytes per distinct key rather than saying only <code>O(U)</code>.</li>
+<li class="task"><input type="checkbox" class="chk"> Test cutoff equality, overflow, Unicode identity, and duplicates.</li>
+</ul>
+<h3 id="drill-b--one-terabyte-on-one-machine-20-minutes">Drill B — one terabyte on one machine, 20 minutes</h3>
+<p>The immutable event file is much larger than RAM but resides on fast local SSD.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Compare external sort/aggregate with hash partitioning.</li>
+<li class="task"><input type="checkbox" class="chk"> State <code>N</code>, <code>M</code>, <code>B</code>, run count, fan-in, I/O bound, and temporary-space requirement.</li>
+<li class="task"><input type="checkbox" class="chk"> Define restart manifests, checksums, and conservation checks.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain when a second exact verification pass is affordable.</li>
+</ul>
+<h3 id="drill-c--distributed-exact-count-25-minutes">Drill C — distributed exact count, 25 minutes</h3>
+<p>Count product views across 2,000 partitions with retries and a highly skewed best seller.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Draw local combine, partition, shuffle, reduce, and final report stages.</li>
+<li class="task"><input type="checkbox" class="chk"> State shuffle records/bytes, rounds, reducer memory, and coordinator cost.</li>
+<li class="task"><input type="checkbox" class="chk"> Preserve exactly-once logical counting under task retries.</li>
+<li class="task"><input type="checkbox" class="chk"> Mitigate a hot key without changing its exact total.</li>
+<li class="task"><input type="checkbox" class="chk"> Explain why local top-<code>k</code> union is not generally exact.</li>
+</ul>
+<h3 id="drill-d--bounded-memory-stream-25-minutes">Drill D — bounded-memory stream, 25 minutes</h3>
+<p>Memory allows 10,000 counters; input cannot be replayed.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Choose Misra–Gries, Space-Saving, CMS plus candidates, or a combination from an explicit output contract.</li>
+<li class="task"><input type="checkbox" class="chk"> Derive <code>ε</code>, <code>δ</code>, counter dimensions, and candidate capacity.</li>
+<li class="task"><input type="checkbox" class="chk"> Prove estimate direction and heavy-hitter inclusion.</li>
+<li class="task"><input type="checkbox" class="chk"> State what cannot be exact near the cutoff.</li>
+<li class="task"><input type="checkbox" class="chk"> Define compatible shard merge and reject incompatible state.</li>
+</ul>
+<h3 id="drill-e--event-time-sliding-window-30-minutes">Drill E — event-time sliding window, 30 minutes</h3>
+<p>Report heavy search queries for <code>(T-15m,T]</code>; events can arrive eight minutes late and traffic is bursty.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Define watermark, allowed lateness, correction/finalization, duplicate, and boundary policies.</li>
+<li class="task"><input type="checkbox" class="chk"> Compare exact deque/map, fixed sketch buckets, and hierarchical summaries.</li>
+<li class="task"><input type="checkbox" class="chk"> Separate collision error from boundary-bucket mass.</li>
+<li class="task"><input type="checkbox" class="chk"> Handle idle/late partitions and consistent global windows.</li>
+<li class="task"><input type="checkbox" class="chk"> Design an exact oracle and late-event failure injection.</li>
+</ul>
+<h3 id="drill-f--production-review-20-minutes">Drill F — production review, 20 minutes</h3>
+<p>A proposal says: “Use Count-Min Sketch; it is 99% accurate, mergeable, and gives top-100 for the last hour.”</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Identify every undefined or false claim.</li>
+<li class="task"><input type="checkbox" class="chk"> Rewrite it as a measurable error contract.</li>
+<li class="task"><input type="checkbox" class="chk"> Add candidate discovery and window-expiration mechanisms.</li>
+<li class="task"><input type="checkbox" class="chk"> Specify seeds, dimensions, counter widths, state versioning, and merge checks.</li>
+<li class="task"><input type="checkbox" class="chk"> Define rollout, shadow validation, dashboards, and rollback triggers.</li>
+</ul>
+<h2 id="16-scoring-rubric">16. Scoring rubric</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>0 — Missing</th>
+<th>1 — Developing</th>
+<th>2 — Interview-ready</th>
+<th>3 — Strong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contract</td>
+<td>Conflates top-<code>k</code> and heavy hitters</td>
+<td>Names threshold only</td>
+<td>Defines identity, snapshot, ties, <code>φ</code>, <code>ε</code>, and <code>δ</code></td>
+<td>Defines probability scope, gray zone, delivery, adversary, and window semantics</td>
+</tr>
+<tr>
+<td>Exact algorithms</td>
+<td>Gives only a hash map</td>
+<td>Mentions disk/distribution</td>
+<td>Proves map and explains external/distributed exact paths</td>
+<td>Quantifies I/O, messages, retries, skew, recovery, and lower-bound trade-offs</td>
+</tr>
+<tr>
+<td>Streaming algorithms</td>
+<td>Name-drops sketches</td>
+<td>Gives vague approximate claims</td>
+<td>States MG/Space-Saving/CMS update rules and bounds</td>
+<td>Derives proofs, candidate limits, merge conditions, and adversarial assumptions</td>
+</tr>
+<tr>
+<td>Window reasoning</td>
+<td>Says “use buckets”</td>
+<td>Mentions expiration</td>
+<td>Defines event time, boundaries, lateness, and bucket error</td>
+<td>Separates every error source and handles global watermarks/corrections</td>
+</tr>
+<tr>
+<td>Correctness</td>
+<td>No invariant or wrong guarantee</td>
+<td>Intuitive explanation</td>
+<td>Gives exact invariant and valid approximation proof sketch</td>
+<td>Covers probability scope, mergeability, overflow, and failure semantics</td>
+</tr>
+<tr>
+<td>Cost model</td>
+<td>Gives CPU Big-O only</td>
+<td>Adds memory</td>
+<td>Includes dominant I/O or shuffle costs</td>
+<td>Includes bytes, messages, rounds, skew, tail latency, coordinator and recovery cost</td>
+</tr>
+<tr>
+<td>Verification</td>
+<td>Happy path only</td>
+<td>A few edge cases</td>
+<td>Exact oracle plus boundary/adversarial tests</td>
+<td>Differential, metamorphic, statistical, failure-injection, and production validation</td>
+</tr>
+<tr>
+<td>Judgment</td>
+<td>Chooses fashionable sketch</td>
+<td>Chooses from data size alone</td>
+<td>Selects simplest method satisfying contract</td>
+<td>Connects product error budget, threat model, operations, and migration strategy</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pass rule:</strong> no score below 2 in contract or correctness; average at least 2.2. For senior infrastructure/data roles, exact/distributed cost and verification must also score at least 2.</p>
+<h2 id="17-final-self-check">17. Final self-check</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> I can explain why exact top-<code>k</code>, exact heavy hitters, and approximate threshold reports are different APIs.</li>
+<li class="task"><input type="checkbox" class="chk"> I can prove the exact-map invariant and derive external-sort I/O complexity.</li>
+<li class="task"><input type="checkbox" class="chk"> I can account for shuffle bytes, messages, rounds, skew, retries, and coordinator memory.</li>
+<li class="task"><input type="checkbox" class="chk"> I can derive the Misra–Gries <code>N/(m+1)</code> bound.</li>
+<li class="task"><input type="checkbox" class="chk"> I can explain Space-Saving's estimate/error interval.</li>
+<li class="task"><input type="checkbox" class="chk"> I can derive CMS dimensions and its fixed-query one-sided guarantee.</li>
+<li class="task"><input type="checkbox" class="chk"> I can explain why CMS alone cannot emit key identities.</li>
+<li class="task"><input type="checkbox" class="chk"> I can merge only compatible summaries and state the merge proof.</li>
+<li class="task"><input type="checkbox" class="chk"> I can give a sliding-window error bound containing sketch error and out-of-window mass from both boundary buckets, or state the alignment/snapshot rule that makes a boundary term zero.</li>
+<li class="task"><input type="checkbox" class="chk"> I can test deterministic invariants separately from probabilistic claims.</li>
+<li class="task"><input type="checkbox" class="chk"> I can identify Unicode, integer overflow, hash-adversary, heap-staleness, GC, and state-version pitfalls.</li>
+</ul>
+</article>
+<nav class="pn"><a href="09-enterprise-integration-and-data-ha.html">← Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA</a><a href="11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#learning-outcomes">Learning outcomes</a></li><li class="l2"><a href="#1-the-case-and-its-contracts">1. The case and its contracts</a></li><li class="l3"><a href="#11-identity-and-ingestion-contract">1.1 Identity and ingestion contract</a></li><li class="l3"><a href="#12-three-different-answer-contracts">1.2 Three different answer contracts</a></li><li class="l2"><a href="#2-start-with-the-exact-in-memory-solution">2. Start with the exact in-memory solution</a></li><li class="l3"><a href="#21-correctness">2.1 Correctness</a></li><li class="l3"><a href="#22-cost">2.2 Cost</a></li><li class="l2"><a href="#3-exact-when-data-exceeds-memory">3. Exact when data exceeds memory</a></li><li class="l3"><a href="#31-external-sort-and-aggregate">3.1 External sort and aggregate</a></li><li class="l3"><a href="#32-external-hash-aggregation">3.2 External hash aggregation</a></li><li class="l3"><a href="#33-operational-requirements">3.3 Operational requirements</a></li><li class="l2"><a href="#4-exact-distributed-counting">4. Exact distributed counting</a></li><li class="l3"><a href="#41-correctness-conditions">4.1 Correctness conditions</a></li><li class="l3"><a href="#42-cost-model">4.2 Cost model</a></li><li class="l2"><a href="#5-misragries-deterministic-candidate-reduction">5. Misra–Gries: deterministic candidate reduction</a></li><li class="l3"><a href="#51-guarantee-and-proof">5.1 Guarantee and proof</a></li><li class="l3"><a href="#52-merge-and-distribution">5.2 Merge and distribution</a></li><li class="l2"><a href="#6-space-saving-practical-frequent-item-tracking">6. Space-Saving: practical frequent-item tracking</a></li><li class="l2"><a href="#7-count-min-sketch-probabilistic-point-estimates">7. Count-Min Sketch: probabilistic point estimates</a></li><li class="l3"><a href="#71-guarantee-and-proof-sketch">7.1 Guarantee and proof sketch</a></li><li class="l3"><a href="#72-what-cms-does-not-provide">7.2 What CMS does not provide</a></li><li class="l2"><a href="#8-choosing-among-the-streaming-methods">8. Choosing among the streaming methods</a></li><li class="l2"><a href="#9-sliding-windows-change-the-problem">9. Sliding windows change the problem</a></li><li class="l3"><a href="#91-exact-window">9.1 Exact window</a></li><li class="l3"><a href="#92-bucketed-count-min-sketch-window">9.2 Bucketed Count-Min Sketch window</a></li><li class="l3"><a href="#93-hierarchical-windows">9.3 Hierarchical windows</a></li><li class="l3"><a href="#94-distributed-window-semantics">9.4 Distributed window semantics</a></li><li class="l2"><a href="#10-error-contract-templates">10. Error-contract templates</a></li><li class="l3"><a href="#exact-threshold">Exact threshold</a></li><li class="l3"><a href="#deterministic-approximate-threshold">Deterministic approximate threshold</a></li><li class="l3"><a href="#probabilistic-point-query">Probabilistic point query</a></li><li class="l3"><a href="#bucketed-window-query">Bucketed window query</a></li><li class="l2"><a href="#11-proof-obligations-interviewers-look-for">11. Proof obligations interviewers look for</a></li><li class="l3"><a href="#111-exact-path">11.1 Exact path</a></li><li class="l3"><a href="#112-approximate-path">11.2 Approximate path</a></li><li class="l3"><a href="#113-lower-bound-intuition">11.3 Lower-bound intuition</a></li><li class="l2"><a href="#12-verification-strategy">12. Verification strategy</a></li><li class="l3"><a href="#121-oracle-and-differential-tests">12.1 Oracle and differential tests</a></li><li class="l3"><a href="#122-property-based-and-metamorphic-testing">12.2 Property-based and metamorphic testing</a></li><li class="l3"><a href="#123-adversarial-cases">12.3 Adversarial cases</a></li><li class="l3"><a href="#124-production-validation">12.4 Production validation</a></li><li class="l2"><a href="#13-must-know-runtime-numerical-and-testing-pitfalls">13. Must-know runtime, numerical, and testing pitfalls</a></li><li class="l3"><a href="#runtime-and-representation">Runtime and representation</a></li><li class="l3"><a href="#numerical-correctness">Numerical correctness</a></li><li class="l3"><a href="#testing-discipline">Testing discipline</a></li><li class="l2"><a href="#14-role-depth-expectations">14. Role-depth expectations</a></li><li class="l2"><a href="#15-interview-drills">15. Interview drills</a></li><li class="l3"><a href="#drill-a--exact-baseline-15-minutes">Drill A — exact baseline, 15 minutes</a></li><li class="l3"><a href="#drill-b--one-terabyte-on-one-machine-20-minutes">Drill B — one terabyte on one machine, 20 minutes</a></li><li class="l3"><a href="#drill-c--distributed-exact-count-25-minutes">Drill C — distributed exact count, 25 minutes</a></li><li class="l3"><a href="#drill-d--bounded-memory-stream-25-minutes">Drill D — bounded-memory stream, 25 minutes</a></li><li class="l3"><a href="#drill-e--event-time-sliding-window-30-minutes">Drill E — event-time sliding window, 30 minutes</a></li><li class="l3"><a href="#drill-f--production-review-20-minutes">Drill F — production review, 20 minutes</a></li><li class="l2"><a href="#16-scoring-rubric">16. Scoring rubric</a></li><li class="l2"><a href="#17-final-self-check">17. Final self-check</a></li></ul></aside>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/items.js"></script>
+<script src="../assets/pages.js"></script>
+<script src="../assets/app.js"></script>
+</body></html>

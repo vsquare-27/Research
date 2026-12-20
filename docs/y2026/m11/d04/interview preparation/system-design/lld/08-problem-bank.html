@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLD Problem Bank (111 problems + 31 breakdowns) · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for LLD Problem Bank (111 problems + 31 breakdowns).">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="system-design/lld/08-problem-bank.html" data-root="../../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>System Design · LLD</summary><ul>
+<li><a href="01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html" class="active">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../../index.html">Home</a> › System Design · LLD</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><h1 id="lld-problem-bank-111-problems--31-breakdowns">LLD Problem Bank (111 problems + 31 breakdowns)</h1>
+<p>🔗 <strong>Related pages:</strong> <a href="../../data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)</a></p>
+<h2 id="problems">Problems</h2>
+<h3 id="11-classic-ood-most-asked">1.1 Classic OOD (most asked)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">✓</th>
+<th>#</th>
+<th>Problem</th>
+<th>Tier</th>
+<th>MC</th>
+<th>Key entities</th>
+<th>Patterns / concepts</th>
+<th>Breakdown</th>
+<th>Planner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:1"></td>
+<td>1</td>
+<td><strong>Parking Lot</strong></td>
+<td>T1</td>
+<td>✅</td>
+<td>ParkingLot, Floor, Spot (types), Vehicle (types), Ticket, Gate, FeeStrategy</td>
+<td>Strategy (fee, spot allocation), Factory, Singleton, concurrency on spots</td>
+<td>L1</td>
+<td>📅 <a href="../../plan/month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:2"></td>
+<td>2</td>
+<td><strong>Elevator System</strong></td>
+<td>T1</td>
+<td>✅</td>
+<td>ElevatorController, Elevator, Request, Direction, Floor buttons</td>
+<td>State, Strategy (scheduling: SCAN/LOOK/nearest), Observer</td>
+<td>L2</td>
+<td>📅 <a href="../../plan/month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:3"></td>
+<td>3</td>
+<td><strong>Vending Machine</strong></td>
+<td>T1</td>
+<td>✅</td>
+<td>Machine, Inventory, Product, Coin/Note, State</td>
+<td>State pattern, inventory management</td>
+<td>L3</td>
+<td>📅 <a href="../../plan/month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:4"></td>
+<td>4</td>
+<td><strong>ATM</strong></td>
+<td>T1</td>
+<td>✅</td>
+<td>ATM, Card, Account, Transaction, CashDispenser</td>
+<td>State, Chain of Responsibility (note dispensing), transactions</td>
+<td>L16</td>
+<td>📅 <a href="../../plan/month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:5"></td>
+<td>5</td>
+<td><strong>Library Management</strong></td>
+<td>T1</td>
+<td>✅</td>
+<td>Book, BookItem, Member, Loan, Reservation, Fine</td>
+<td>Repository, Observer (availability), fine strategy</td>
+<td>L17</td>
+<td>📅 <a href="../../plan/month-1/week-04.html">W04</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:6"></td>
+<td>6</td>
+<td><strong>Tic-Tac-Toe</strong></td>
+<td>T1</td>
+<td>✅</td>
+<td>Game, Board, Player, Move, WinningStrategy</td>
+<td>O(1) win check (row/col/diag counters), Strategy</td>
+<td>L18</td>
+<td>📅 <a href="../../plan/month-1/week-01.html">W01</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:7"></td>
+<td>7</td>
+<td><strong>Snake &amp; Ladder</strong></td>
+<td>T1</td>
+<td>✅</td>
+<td>Game, Board, Snake, Ladder, Player, Dice</td>
+<td>Simple modeling, extensibility (multiple dice, rules)</td>
+<td>L19</td>
+<td>📅 <a href="../../plan/month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:8"></td>
+<td>8</td>
+<td><strong>Chess</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Game, Board, Piece (subtypes), Move, Player, Rules</td>
+<td>Polymorphism per piece, Command (move history/undo), validation</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:9"></td>
+<td>9</td>
+<td><strong>Hotel Management / Booking</strong></td>
+<td>T1</td>
+<td>✅</td>
+<td>Hotel, Room (types), Booking, Guest, Payment, Invoice</td>
+<td>Date-range availability, concurrency, Strategy (pricing)</td>
+<td>L20</td>
+<td>📅 <a href="../../plan/month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:10"></td>
+<td>10</td>
+<td><strong>Movie Ticket Booking (BookMyShow)</strong></td>
+<td>T1</td>
+<td>✅</td>
+<td>Cinema, Screen, Show, Seat, Booking, SeatLock, Payment</td>
+<td>Seat hold with TTL, concurrency (per-seat locking), State</td>
+<td>L4</td>
+<td>📅 <a href="../../plan/month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:11"></td>
+<td>11</td>
+<td><strong>Restaurant / Food Ordering</strong></td>
+<td>T1</td>
+<td>✅</td>
+<td>Restaurant, Menu, Item, Order, Table, Kitchen</td>
+<td>State (order), Observer (kitchen)</td>
+<td>L21</td>
+<td>📅 <a href="../../plan/month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:12"></td>
+<td>12</td>
+<td><strong>Splitwise (expense sharing)</strong></td>
+<td>T1</td>
+<td>✅</td>
+<td>User, Group, Expense, Split (Equal/Exact/Percent), BalanceSheet</td>
+<td>Strategy (split types), simplify debts (graph/heap; greedy ≤ n−1 transfers, true minimum is NP-hard)</td>
+<td>L5</td>
+<td>📅 <a href="../../plan/month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:13"></td>
+<td>13</td>
+<td><strong>Car Rental</strong></td>
+<td>T1</td>
+<td>✅</td>
+<td>Vehicle, Branch, Reservation, Customer, Pricing</td>
+<td>Availability by date, Strategy</td>
+<td>L22</td>
+<td>📅 <a href="../../plan/month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:14"></td>
+<td>14</td>
+<td><strong>Online Shopping Cart / E-commerce</strong></td>
+<td>T1</td>
+<td>✅</td>
+<td>Product, Cart, CartItem, Order, Payment, Coupon</td>
+<td>Strategy (payment, discounts), State (order), Observer</td>
+<td>L23</td>
+<td>📅 <a href="../../plan/month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:15"></td>
+<td>15</td>
+<td><strong>Cab Booking (Uber LLD)</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Rider, Driver, Trip, Location, Matching strategy, Fare strategy</td>
+<td>Strategy (matching, surge), State (trip), concurrency on driver assignment</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:16"></td>
+<td>16</td>
+<td><strong>Food Delivery (Swiggy/Zomato LLD)</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Restaurant, Order, DeliveryAgent, Assignment strategy</td>
+<td>Strategy, State, Observer</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:17"></td>
+<td>17</td>
+<td><strong>Meeting Room Scheduler / Calendar</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Room, Meeting, Interval, Calendar, Scheduler</td>
+<td>Interval overlap (TreeMap), Strategy (room selection), concurrency</td>
+<td>L14</td>
+<td>📅 <a href="../../plan/month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:18"></td>
+<td>18</td>
+<td><strong>Airline Reservation</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Flight, FlightInstance, Seat, Booking, Passenger</td>
+<td>Seat inventory, concurrency, State</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:19"></td>
+<td>19</td>
+<td><strong>Stack Overflow</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>User, Question, Answer, Comment, Vote, Tag, Reputation</td>
+<td>Observer (reputation), search</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:20"></td>
+<td>20</td>
+<td><strong>Social Network / Facebook LLD</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>User, Post, Comment, FriendRequest, Feed</td>
+<td>Observer, feed generation strategy</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:21"></td>
+<td>21</td>
+<td><strong>LinkedIn LLD</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Profile, Connection, Job, Application, Message</td>
+<td>Graph traversal (degrees), search</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:22"></td>
+<td>22</td>
+<td><strong>Online Auction</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Auction, Item, Bid, Bidder, Seller</td>
+<td>Observer (outbid alerts), concurrency on bids, State</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:23"></td>
+<td>23</td>
+<td><strong>Cricket / Sports Scoreboard (Cricbuzz)</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Match, Innings, Over, Ball, Player, Scorecard</td>
+<td>Observer (live updates), aggregation</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:24"></td>
+<td>24</td>
+<td><strong>Card Game (UNO / Blackjack / Poker)</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Deck, Card, Player, Hand, Rules</td>
+<td>Strategy (rules), State, shuffling</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:25"></td>
+<td>25</td>
+<td><strong>Traffic Signal Controller</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Intersection, Signal, Phase, Timer</td>
+<td>State, Observer, scheduling</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:26"></td>
+<td>26</td>
+<td><strong>Coffee Machine</strong></td>
+<td>T1</td>
+<td>✅</td>
+<td>Machine, Beverage, Ingredient, Recipe</td>
+<td>Decorator (add-ons), inventory, concurrency (multiple outlets)</td>
+<td>L24</td>
+<td>📅 <a href="../../plan/month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:27"></td>
+<td>27</td>
+<td><strong>Hospital / Clinic Appointment</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Doctor, Patient, Slot, Appointment</td>
+<td>Slot booking, concurrency, notifications</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:28"></td>
+<td>28</td>
+<td><strong>Learning Management (Coursera)</strong></td>
+<td>T2</td>
+<td></td>
+<td>Course, Module, Enrollment, Progress, Quiz</td>
+<td>Composite, Observer</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:29"></td>
+<td>29</td>
+<td><strong>Job Portal</strong></td>
+<td>T2</td>
+<td></td>
+<td>Job, Company, Candidate, Application, Search</td>
+<td>Search/filter (Specification), State</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:30"></td>
+<td>30</td>
+<td><strong>Payroll / HR System</strong></td>
+<td>T2</td>
+<td></td>
+<td>Employee types, Salary components, Payslip</td>
+<td>Strategy, Template Method</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-6/week-25.html">W25</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:101"></td>
+<td>101</td>
+<td><strong>Amazon Locker / Package Pickup</strong> </td>
+<td>T2</td>
+<td>✅</td>
+<td>Locker, Slot (sizes), Package, PickupCode, LockerLocation</td>
+<td>Strategy (slot fit), code expiry, State (slot), concurrency on slot assignment</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-1/week-03.html">W03</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:102"></td>
+<td>102</td>
+<td><strong>Chat / Messaging App (WhatsApp / Slack LLD)</strong> </td>
+<td>T2</td>
+<td>✅</td>
+<td>User, Conversation (1:1/group), Message, Receipt (sent/delivered/read)</td>
+<td>Observer, Mediator, State (message status), per-conversation ordering</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:103"></td>
+<td>103</td>
+<td><strong>Issue Tracker / Kanban (Jira / Trello)</strong> </td>
+<td>T2</td>
+<td>✅</td>
+<td>Project, Board, Issue, Workflow, Transition, Sprint, Watcher</td>
+<td>Configurable state machine, Observer (watchers), Specification (filters), Command (audit)</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:104"></td>
+<td>104</td>
+<td><strong>Music Player / Playlist (Spotify LLD)</strong> </td>
+<td>T1</td>
+<td>✅</td>
+<td>Song, Playlist, Player, PlayQueue, RepeatMode</td>
+<td>Iterator, Strategy (shuffle/repeat), State (play/pause), Command</td>
+<td>L25</td>
+<td>📅 <a href="../../plan/month-2/week-05.html">W05</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:105"></td>
+<td>105</td>
+<td><strong>Grid games: Snake / Minesweeper / Connect Four / 2048</strong> </td>
+<td>T1</td>
+<td>✅</td>
+<td>Board, Cell, Game, Player, Move</td>
+<td>State, Strategy (rules), deque + set for O(1) collision, flood fill</td>
+<td>L26</td>
+<td>📅 <a href="../../plan/month-1/week-02.html">W02</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:106"></td>
+<td>106</td>
+<td><strong>Customer Support Ticketing / Call-Center Routing</strong> </td>
+<td>T2</td>
+<td></td>
+<td>Ticket, Agent (tiers), Queue, EscalationPolicy, SLA</td>
+<td>Chain of Responsibility (escalation), Strategy (routing), State, SLA timers</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-3/week-09.html">W09</a></td>
+</tr>
+</tbody>
+</table></div>
+<details><summary>🧩 Breakdown L1: Parking Lot (T1): full Java solution in `04-interview-framework-and-worked-example.md` (problem #1)</summary>
+<p><strong>L1. Parking Lot (T1): full Java solution in <code>04-interview-framework-and-worked-example.md</code></strong></p>
+<ul>
+<li><strong>Req:</strong> multiple floors; spot types (motorcycle, compact, large, EV); vehicle types; entry/exit gates issue tickets; fee by duration and vehicle type; show availability.</li>
+<li><strong>Classes:</strong> <code>ParkingLot</code>, <code>ParkingFloor</code>, <code>ParkingSpot</code> (type, occupied), <code>Vehicle</code> (type, plate), <code>Ticket</code>, <code>SpotAllocationStrategy</code>, <code>FeeStrategy</code>, <code>ParkingService</code>.</li>
+<li><strong>Patterns:</strong> Strategy (allocation: nearest/first-free; fee: hourly/flat/weekend), Factory (spots), Singleton/DI (lot).</li>
+<li><strong>Concurrency:</strong> two gates grabbing the same spot → atomic claim per spot (<code>AtomicBoolean</code>/CAS) or lock per floor.</li>
+<li><strong>Follow-ups:</strong> EV charging, reservations, multiple entrances, payments, display boards (Observer), dynamic pricing.</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L2: Elevator System (T1) (problem #2)</summary>
+<p><strong>L2. Elevator System (T1)</strong></p>
+<ul>
+<li><strong>Req:</strong> N elevators, M floors; hall calls (up/down) and car calls; efficient scheduling; display status.</li>
+<li><strong>Classes:</strong> <code>ElevatorController</code>, <code>Elevator</code> (currentFloor, direction, state, request sets), <code>Request</code> (floor, direction, type), <code>SchedulingStrategy</code>.</li>
+<li><strong>Patterns:</strong> State (IDLE, MOVING_UP, MOVING_DOWN, DOORS_OPEN, MAINTENANCE), Strategy (assignment: nearest idle, SCAN/LOOK, least loaded), Observer (displays).</li>
+<li><strong>Concurrency:</strong> controller thread + elevator threads; requests queued in thread-safe structures (<code>ConcurrentSkipListSet</code> for up/down stops).</li>
+<li><strong>Follow-ups:</strong> VIP/express elevators, weight limits, emergency mode, energy saving, peak-time zoning.</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L3: Vending Machine (T1) (problem #3)</summary>
+<p><strong>L3. Vending Machine (T1)</strong></p>
+<ul>
+<li><strong>Req:</strong> select product, insert coins/notes, dispense item and change, refund, restock, handle out-of-stock.</li>
+<li><strong>Classes:</strong> <code>VendingMachine</code>, <code>Inventory</code>, <code>Product</code>, <code>Coin</code>, <code>VendingState</code> (Idle, HasMoney, Dispensing, OutOfService).</li>
+<li><strong>Patterns:</strong> <strong>State</strong> (core), Strategy (change-making algorithm: greedy with available denominations).</li>
+<li><strong>Follow-ups:</strong> card payments (Adapter), multiple selections, admin mode, telemetry.</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L16: ATM (T1) (problem #4)</summary>
+<p><strong>L16. ATM (T1)</strong></p>
+<ul>
+<li><strong>Req:</strong> insert card; PIN auth (card retained after 3 failures); balance inquiry, withdraw, deposit, transfer, mini statement; dispense cash from available denominations; talk to the bank over a network; out-of-service mode.</li>
+<li><strong>Classes:</strong> <code>ATM</code> (state, <code>CardReader</code>, <code>CashDispenser</code>, <code>Screen</code>, <code>BankClient</code>), <code>ATMState</code> (Idle, CardInserted, Authenticated, InTransaction, OutOfService), <code>Card</code>, <code>Account</code>, <code>Transaction</code> (Withdraw/Deposit/Transfer; id, amount, status), <code>CashDispenser</code> (chain of <code>NoteHandler</code> per denomination with counts), <code>BankService</code> (<code>authenticate</code>, <code>debit</code>, <code>reverse</code>).</li>
+<li><strong>Patterns:</strong> <strong>State</strong> (session flow; each state rejects illegal operations), <strong>Chain of Responsibility</strong> (note dispensing: 2000 → 500 → 200 → 100), Command (transactions, so they can be logged and reversed), Adapter (bank network protocol).</li>
+<li><strong>Concurrency:</strong> one session per machine, so the ATM itself is effectively single-threaded; the real race is at the <strong>account</strong> (joint holders withdrawing at two ATMs): the bank does an atomic conditional debit and uses idempotent transaction IDs. Order is debit/hold → dispense → confirm; if the dispenser jams, issue a compensating <code>reverse</code>.</li>
+<li><strong>Key method:</strong> plan the whole note breakdown before moving any cash, so a failed dispense never happens halfway. Greedy can fail when note counts are limited (600 with 1x500 and 3x200); fall back to a bounded DP.</li>
+</ul>
+<pre><code class="language-java">Map&lt;Integer, Integer&gt; plan(int amount, Map&lt;Integer, Integer&gt; out) {   // in NoteHandler
+    int use = Math.min(amount / denom, available);
+    if (use &gt; 0) out.put(denom, use);
+    int rem = amount - use * denom;
+    if (rem == 0) return out;
+    if (next == null) throw new CannotDispenseException(amount);
+    return next.plan(rem, out);
+}
+</code></pre>
+<ul>
+<li><strong>Follow-ups:</strong> daily withdrawal limits, cardless (OTP) withdrawal, multi-currency, low-cash alerts (Observer), offline/stand-in mode, receipt printing.</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L17: Library Management (T1) (problem #5)</summary>
+<p><strong>L17. Library Management (T1)</strong></p>
+<ul>
+<li><strong>Req:</strong> catalog search (title/author/subject); members borrow and return copies; loan limits and due dates; reservations when no copy is available; fines for late returns; renewals.</li>
+<li><strong>Classes:</strong> <code>Book</code> (ISBN, title, authors) vs <code>BookItem</code> (barcode, status, rack): this distinction is the key modeling point; <code>Member</code> (type, active loans, limit), <code>Loan</code> (item, member, issuedAt, dueAt, returnedAt), <code>Reservation</code> (FIFO queue per <code>Book</code>, not per copy), <code>Fine</code>, <code>Catalog</code> (index maps by title/author/subject), <code>LibraryService</code>.</li>
+<li><strong>Patterns:</strong> Repository (books, members, loans), <strong>Observer</strong> (tell the next reserver when a copy comes back), Strategy (fine calculation: per-day with a cap; loan policy per member type), State (<code>BookItem</code>: AVAILABLE, LOANED, ON_HOLD, LOST).</li>
+<li><strong>Concurrency:</strong> two members checking out the last copy → atomic status CAS on <code>BookItem</code> (AVAILABLE → LOANED). On return, the status change and the hand-off to the head of the reservation queue (→ ON_HOLD with hold expiry) must be one atomic step, so a walk-in borrower cannot take the copy in between.</li>
+<li><strong>Follow-ups:</strong> block renewal if reservations exist, hold expiry that passes the copy to the next reserver, e-books with a limit on concurrent licenses, RFID self-checkout, overdue reminders.</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L18: Tic-Tac-Toe (T1) (problem #6)</summary>
+<p><strong>L18. Tic-Tac-Toe (T1)</strong></p>
+<ul>
+<li><strong>Req:</strong> N x N board; two (or more) players; validate moves; detect win/draw in O(1) per move; undo; pluggable human/AI players.</li>
+<li><strong>Classes:</strong> <code>Game</code> (board, players, turn index, status), <code>Board</code> (n, cells), <code>Player</code> (symbol, <code>MoveStrategy</code>: Human/Random/Minimax), <code>Move</code> (row, col, player), <code>WinningStrategy</code>, <code>GameStatus</code> (IN_PROGRESS, WON, DRAW).</li>
+<li><strong>Patterns:</strong> Strategy (win detection; player move selection), Command (moves on a stack for undo: undo just reverses the counter updates), State (game status), Factory (players).</li>
+<li><strong>Concurrency:</strong> none in the offline game. For an online version: one lock or actor per game, reject out-of-turn moves on the server, and version moves so a duplicate submit does nothing.</li>
+<li><strong>Key method:</strong> keep a counter per row, per column and per diagonal; player A adds +1 and player B adds -1, so a line is won when its counter reaches +/-n. Draw = <code>moves == n * n</code> with no win.</li>
+</ul>
+<pre><code class="language-java">boolean move(int r, int c, int p) {          // p = +1 or -1
+    rows[r] += p; cols[c] += p;
+    if (r == c) diag += p;
+    if (r + c == n - 1) anti += p;
+    int target = p * n;
+    return rows[r] == target || cols[c] == target || diag == target || anti == target;
+}
+</code></pre>
+<ul>
+<li><strong>Follow-ups:</strong> K-in-a-row on N x M (counters no longer work: scan the 4 directions from the last move, O(k)), minimax with alpha-beta, more than 2 players (one counter array per player), LC <a class="lcref d2" data-lc="348" href="https://leetcode.com/problems/design-tic-tac-toe/" target="_blank" rel="noopener" title="Design Tic-Tac-Toe · Medium · Premium">348</a>.</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L19: Snake & Ladder (T1) (problem #7)</summary>
+<p><strong>L19. Snake &amp; Ladder (T1)</strong></p>
+<ul>
+<li><strong>Req:</strong> board of N cells (default 100); configurable snakes and ladders; multiple players taking turns; one or more dice; optional rules (exact roll needed to finish, a six gives an extra turn, three sixes forfeits the turn); declare winner(s).</li>
+<li><strong>Classes:</strong> <code>Game</code> (board, <code>Deque&lt;Player&gt;</code> turn queue, dice, <code>RuleSet</code>), <code>Board</code> (size, <code>Map&lt;Integer, Integer&gt; jumps</code>), <code>Jump</code> (start, end; one type covers both snakes (end &lt; start) and ladders), <code>Player</code> (id, position), <code>Dice</code> (count, injectable <code>Random</code>), <code>GameEvent</code>.</li>
+<li><strong>Patterns:</strong> simple modeling first; Strategy (dice, movement/win rules), Builder (board config + validation), Observer (move log / UI).</li>
+<li><strong>Validation:</strong> no jump starts at cell 1 or at the last cell; no two jumps share a start; a jump cannot end on another jump's start (no chains or cycles); positions stay within bounds.</li>
+<li><strong>Concurrency:</strong> none needed; one game loop per game. Run many games side by side as independent objects with no static mutable state. Inject the <code>Random</code> seed so tests are repeatable.</li>
+<li><strong>Follow-ups:</strong> fewest dice rolls to finish (BFS, LC <a class="lcref d2" data-lc="909" href="https://leetcode.com/problems/snakes-and-ladders/" target="_blank" rel="noopener" title="Snakes and Ladders · Medium">909</a>), power-ups/special cells, online multiplayer, save/resume.</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L20: Hotel Management / Booking (T1) (problem #9)</summary>
+<p><strong>L20. Hotel Management / Booking (T1)</strong></p>
+<ul>
+<li><strong>Req:</strong> search availability by dates, room type and guests; book, modify, cancel; check-in/out; invoice with nightly rate, add-on services and taxes; pricing that changes by season, weekend and occupancy.</li>
+<li><strong>Classes:</strong> <code>Hotel</code>, <code>Room</code> (number, <code>RoomType</code>, floor), <code>Booking</code> (guest, rooms, <code>[checkIn, checkOut)</code>, status), <code>Guest</code>, <code>Payment</code>, <code>Invoice</code> (lines: nights, services, tax), <code>PricingStrategy</code>, <code>AvailabilityService</code>, <code>BookingService</code>.</li>
+<li><strong>Patterns:</strong> Strategy (pricing), State (booking: HELD → CONFIRMED → CHECKED_IN → CHECKED_OUT; CANCELLED, NO_SHOW), Observer (confirmations), Builder (search criteria).</li>
+<li><strong>Availability model:</strong> a per-room calendar (<code>TreeMap&lt;LocalDate, Booking&gt;</code>) when booking a specific room, vs room-type inventory per night (<code>Map&lt;RoomType, Map&lt;LocalDate, Integer&gt;&gt;</code>) when booking a type and assigning the physical room at check-in. Real hotels use the second. Always use half-open date ranges.</li>
+<li><strong>Concurrency:</strong> per-room monitor, or all-or-nothing decrement of (type, night) counters taken in date order; hold with a TTL while payment runs, released on failure or timeout.</li>
+<li><strong>Key method:</strong> O(log n) overlap check on a per-room calendar. Bookings never overlap, so only the latest booking starting before <code>out</code> can clash.</li>
+</ul>
+<pre><code class="language-java">synchronized boolean tryBook(LocalDate in, LocalDate out, Booking b) {   // per-Room monitor
+    Map.Entry&lt;LocalDate, Booking&gt; prev = byCheckIn.lowerEntry(out);
+    if (prev != null &amp;&amp; prev.getValue().checkOut().isAfter(in)) return false;
+    byCheckIn.put(in, b);
+    return true;
+}
+</code></pre>
+<ul>
+<li><strong>Follow-ups:</strong> controlled overbooking, cancellation policies (free until T-24h), multi-room bookings, loyalty pricing, syncing inventory with OTAs (channel manager).</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L4: BookMyShow / Movie Ticket Booking (T1) (problem #10)</summary>
+<p><strong>L4. BookMyShow / Movie Ticket Booking (T1)</strong></p>
+<ul>
+<li><strong>Req:</strong> search movies/shows by city; view seat layout; select seats; hold for N minutes; pay; confirm; cancellations.</li>
+<li><strong>Classes:</strong> <code>City</code>, <code>Cinema</code>, <code>Screen</code>, <code>Seat</code>, <code>Show</code>, <code>ShowSeat</code> (status: AVAILABLE/HELD/BOOKED), <code>Booking</code>, <code>SeatLockProvider</code>, <code>PaymentService</code>.</li>
+<li><strong>Patterns:</strong> Strategy (pricing per seat type/time), State (booking), Observer (notifications).</li>
+<li><strong>Concurrency:</strong> <strong>seat hold must be atomic across multiple seats</strong>: lock seats in a consistent order (sorted seat IDs) or use a <code>SeatLockProvider</code> with <code>putIfAbsent</code> + expiry; release on timeout/payment failure.</li>
+<li><strong>Follow-ups:</strong> distributed locking (Redis), waitlists, offers/coupons, partial cancellations.</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L21: Restaurant / Food Ordering (T1) (problem #11)</summary>
+<p><strong>L21. Restaurant / Food Ordering (T1)</strong></p>
+<ul>
+<li><strong>Req:</strong> menu with categories and item availability; dine-in table assignment or takeaway; place orders with modifiers; kitchen receives and prepares items; track order status; bill with tax/tip; split bill.</li>
+<li><strong>Classes:</strong> <code>Restaurant</code>, <code>Menu</code>, <code>MenuItem</code> (price, available, modifiers), <code>Table</code> (capacity, status), <code>Order</code> (lines, table, status), <code>OrderLine</code> (item, qty, notes, status), <code>Kitchen</code> / <code>KitchenStation</code> (grill, bar), <code>Chef</code>, <code>Bill</code>, <code>PaymentSplitStrategy</code>.</li>
+<li><strong>Patterns:</strong> <strong>State</strong> (order: PLACED → ACCEPTED → PREPARING → READY → SERVED → PAID; CANCELLED allowed only before PREPARING), <strong>Observer</strong> (kitchen display and waiter notified on state changes), Strategy (table allocation, bill split: equal/by item), Command (order tickets routed to stations).</li>
+<li><strong>Concurrency:</strong> kitchen as producer–consumer: a <code>BlockingQueue</code> of tickets per station with chef worker threads; table assignment is an atomic claim; order state changes happen under the order's lock (or CAS on status) so a cancel cannot race with &quot;start preparing&quot;.</li>
+<li><strong>Follow-ups:</strong> routing order lines to stations and combining them when the order is ready, prep-time estimates, waitlist for tables, inventory deduction per recipe, online delivery integration.</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L5: Splitwise (T1) (problem #12)</summary>
+<p><strong>L5. Splitwise (T1)</strong></p>
+<ul>
+<li><strong>Req:</strong> add users/groups; add expenses with EQUAL/EXACT/PERCENT splits; show balances; simplify debts.</li>
+<li><strong>Classes:</strong> <code>User</code>, <code>Group</code>, <code>Expense</code> (paidBy, amount, splits), <code>Split</code> (abstract: EqualSplit, ExactSplit, PercentSplit), <code>SplitStrategy</code> validation, <code>BalanceSheet</code> (<code>Map&lt;User, Map&lt;User, Amount&gt;&gt;</code>).</li>
+<li><strong>Patterns:</strong> Strategy/Factory (split types), Observer (notifications).</li>
+<li><strong>Key detail:</strong> money as <code>long</code> cents or <code>BigDecimal</code>; rounding remainders; <strong>debt simplification</strong> with net balances + two heaps (max creditor, max debtor) — guarantees ≤ n−1 transfers; the true minimum number of transfers is NP-hard.</li>
+<li><strong>Follow-ups:</strong> multi-currency, recurring expenses, settle-up history, activity feed.</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L22: Car Rental (T1) (problem #13)</summary>
+<p><strong>L22. Car Rental (T1)</strong></p>
+<ul>
+<li><strong>Req:</strong> search vehicles by branch, dates and category; reserve; pick up and return (possibly at another branch); add-ons (insurance, GPS, child seat); late, fuel and damage charges; cancellation.</li>
+<li><strong>Classes:</strong> <code>Branch</code>, <code>Vehicle</code> (VIN, category, status, mileage), <code>VehicleCategory</code>, <code>Customer</code> (license, verified), <code>Reservation</code> (category, pickup/drop branch, interval, status), <code>RentalAgreement</code> (actual vehicle, odometer/fuel in and out), <code>Invoice</code>, <code>PricingStrategy</code>, <code>AddOn</code>.</li>
+<li><strong>Patterns:</strong> Strategy (pricing: daily/weekly/weekend/one-way surcharge), Decorator (add-ons layered on the base rate), State (reservation: RESERVED → PICKED_UP → RETURNED; CANCELLED, NO_SHOW; vehicle: AVAILABLE, RENTED, MAINTENANCE), Factory.</li>
+<li><strong>Availability:</strong> reserve a <strong>category</strong>, not a specific car (count per category, per branch, per day), and assign the actual vehicle at pickup. That keeps availability checks cheap and tolerates cars going into maintenance.</li>
+<li><strong>Concurrency:</strong> all-or-nothing reservation of the per-day category counters (lock in date order, or a single lock per branch-category); vehicle assignment at pickup is a CAS on vehicle status.</li>
+<li><strong>Follow-ups:</strong> fleet rebalancing after one-way rentals, maintenance scheduling by mileage, loyalty tiers, damage inspection workflow, driver age rules.</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L23: Online Shopping Cart / E-commerce (T1) (problem #14)</summary>
+<p><strong>L23. Online Shopping Cart / E-commerce (T1)</strong></p>
+<ul>
+<li><strong>Req:</strong> browse products; add/update/remove cart items; apply coupons; checkout (address, payment); create order; track order; cancel/return; notifications.</li>
+<li><strong>Classes:</strong> <code>Product</code>, <code>Sku</code> (variant), <code>Inventory</code>, <code>Cart</code> (<code>Map&lt;SkuId, CartItem&gt;</code>), <code>CartItem</code>, <code>Order</code> (a snapshot of prices and addresses at checkout), <code>OrderItem</code>, <code>Payment</code>, <code>Coupon</code>, <code>Shipment</code>, <code>CheckoutService</code>.</li>
+<li><strong>Patterns:</strong> Strategy (payment methods, discount types), <strong>State</strong> (order: CREATED → PAYMENT_PENDING → PAID → SHIPPED → DELIVERED; CANCELLED, RETURNED), Observer (order events → email, inventory, analytics), Facade (<code>CheckoutService</code> coordinates cart, inventory, pricing, payment).</li>
+<li><strong>Concurrency:</strong> prevent overselling: reserve stock at checkout with an atomic conditional decrement (<code>qty &gt;= n</code> check-and-set, the same as <code>UPDATE ... WHERE qty &gt;= ?</code>), with a reservation TTL. Sequence is reserve all lines → charge → commit reservation; on payment failure, release (compensate). Place-order requires an idempotency key so a double click does not create two orders.</li>
+<li><strong>Follow-ups:</strong> guest vs logged-in cart merge, price changed since added to cart (re-price at checkout), split shipments, partial cancellation, wishlist, saved-for-later.</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L14: Meeting Room Scheduler (T2) (problem #17)</summary>
+<p><strong>L14. Meeting Room Scheduler (T2)</strong></p>
+<ul>
+<li><strong>Req:</strong> book rooms for intervals; prevent overlaps; find free rooms by capacity/time; recurring meetings; notifications.</li>
+<li><strong>Classes:</strong> <code>Room</code>, <code>Meeting</code>, <code>Interval</code>, <code>RoomCalendar</code> (<code>TreeMap&lt;start, Meeting&gt;</code> for O(log n) overlap checks), <code>Scheduler</code>, <code>RoomSelectionStrategy</code>.</li>
+<li><strong>Concurrency:</strong> lock per room calendar.</li>
+<li><strong>Follow-ups:</strong> recurring meetings, time zones (<code>java.time</code>), cancellation, waitlists.</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L24: Coffee Machine (T1) (problem #26)</summary>
+<p><strong>L24. Coffee Machine (T1)</strong></p>
+<ul>
+<li><strong>Req:</strong> menu of beverages (espresso, latte, cappuccino); add-ons (milk, sugar, extra shot, syrup); ingredient inventory with refill; N outlets serving at the same time; report a beverage as unavailable when an ingredient runs short; low-stock alerts.</li>
+<li><strong>Classes:</strong> <code>CoffeeMachine</code> (outlets, inventory, state), <code>Beverage</code> (interface: <code>cost()</code>, <code>recipe()</code>, <code>description()</code>), concrete beverages, <code>AddOnDecorator</code> (Milk, Sugar, ExtraShot), <code>Recipe</code> (<code>Map&lt;Ingredient, Integer&gt;</code>), <code>Ingredient</code>, <code>Inventory</code>, <code>Outlet</code>.</li>
+<li><strong>Patterns:</strong> <strong>Decorator</strong> (add-ons wrap a beverage, merging cost and recipe), Factory (beverage from menu code), State (machine: READY, BREWING, MAINTENANCE), Observer (low-stock alerts).</li>
+<li><strong>Concurrency:</strong> <code>Semaphore(N)</code> limits brews in progress to the number of outlets; the ingredient check-and-deduct for a whole recipe must be <strong>atomic</strong> across all ingredients (otherwise two outlets each pass the milk check and the second one runs out partway through): a <code>synchronized reserve(recipe)</code> that checks every ingredient first, then deducts them all.</li>
+<li><strong>Follow-ups:</strong> suggest what can still be made from current stock, per-ingredient locks (lock in a consistent order), payment integration, cleaning cycles, recipe config loaded from a file.</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L25: Music Player / Playlist (Spotify LLD) (T1) (problem #104)</summary>
+<p><strong>L25. Music Player / Playlist (Spotify LLD) (T1)</strong></p>
+<ul>
+<li><strong>Req:</strong> library of songs; create and edit playlists; play/pause/next/previous/seek; shuffle; repeat (off/one/all); add to queue (&quot;play next&quot;); playback history.</li>
+<li><strong>Classes:</strong> <code>Song</code> (id, title, artist, duration), <code>Playlist</code> (ordered <code>List&lt;Song&gt;</code>), <code>Player</code> (state, current position), <code>PlayQueue</code> (play order as an index array over the source list + a user &quot;up next&quot; deque), <code>RepeatMode</code> (OFF, ONE, ALL), <code>ShuffleStrategy</code>, <code>History</code> (stack for previous).</li>
+<li><strong>Patterns:</strong> <strong>Iterator</strong> (the queue walks the source list without exposing it), <strong>Strategy</strong> (shuffle: Fisher–Yates over indices with the current song pinned first; repeat behavior), <strong>State</strong> (PLAYING, PAUSED, STOPPED; each handles play/pause differently), Command (UI and remote controls send commands), Observer (now-playing UI, scrobbling).</li>
+<li><strong>Concurrency:</strong> playback engine thread vs UI commands → serialize all commands through one event loop/queue; editing a playlist while it plays → the queue works on an index snapshot (copy-on-write) or applies edits through the same loop.</li>
+<li><strong>Key method:</strong> auto-advance at track end. The user pressing &quot;next&quot; under REPEAT_ONE usually skips forward anyway; ask the interviewer.</li>
+</ul>
+<pre><code class="language-java">Optional&lt;Song&gt; next() {
+    if (!upNext.isEmpty()) return Optional.of(upNext.poll());
+    if (repeat == RepeatMode.ONE) return current();
+    if (pos + 1 &lt; order.length) pos++;
+    else if (repeat == RepeatMode.ALL) { pos = 0; if (shuffled) reshuffle(); }
+    else return Optional.empty();
+    return Optional.of(songs.get(order[pos]));
+}
+</code></pre>
+<ul>
+<li><strong>Follow-ups:</strong> gapless/crossfade, &quot;previous&quot; restarts the track if more than 3s in, smart shuffle (avoid the same artist back to back), offline downloads, sync of playback across devices.</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L26: Grid games: Snake / Minesweeper / Connect Four / 2048 (T1) (problem #105)</summary>
+<p><strong>L26. Grid games: Snake / Minesweeper / Connect Four / 2048 (T1)</strong></p>
+<ul>
+<li><strong>Req (shared):</strong> board of cells; game loop that accepts moves; validate moves; detect win/loss; score; restart. Each variant has one trick the interviewer is looking for.</li>
+<li><strong>Classes:</strong> <code>Game</code> (board, status, score), <code>Board</code> (rows, cols, cells), <code>Cell</code> (record: r, c; must implement equals/hashCode), <code>Move</code>/<code>Direction</code>, <code>Player</code>, <code>RuleSet</code>.</li>
+<li><strong>Patterns:</strong> State (IN_PROGRESS, WON, LOST), Strategy (rules, AI opponent, food/tile spawning with an injectable <code>Random</code>), Template Method (<code>playTurn</code>: validate → apply → check end → spawn).</li>
+<li><strong>Variant tricks:</strong>
+<ul>
+<li><strong>Snake:</strong> <code>Deque&lt;Cell&gt;</code> body + <code>HashSet&lt;Cell&gt;</code> occupied gives O(1) moves. The tail leaves before the collision check, so moving into the old tail cell is legal (unless the snake is eating).</li>
+<li><strong>Minesweeper:</strong> place mines after the first click (first click is always safe); precompute adjacent-mine counts; revealing a 0 floods outward with BFS (iterative, so a large board cannot overflow the stack); win = revealed cells equal total minus mines.</li>
+<li><strong>Connect Four:</strong> <code>heights[col]</code> gives O(1) drop; check for a win only around the last move: 4 directions, count both ways, bounded O(1).</li>
+<li><strong>2048:</strong> slide-and-merge one row at a time (compress → merge adjacent equal tiles once → compress); reuse one direction via rotate/transpose; spawn a tile only if the board changed; lost = no empty cell and no adjacent equal pair.</li>
+</ul>
+</li>
+<li><strong>Concurrency:</strong> single-threaded game loop. In Snake the tick timer and keyboard input are different threads → buffer the next direction in a volatile/queue field read once per tick, and ignore 180-degree reversals.</li>
+<li><strong>Key method (Snake):</strong></li>
+</ul>
+<pre><code class="language-java">boolean move(Direction d) {
+    Cell head = body.peekFirst().step(d);
+    if (!inBounds(head)) return false;
+    boolean eat = head.equals(food);
+    if (!eat) occupied.remove(body.pollLast());    // tail leaves first
+    if (!occupied.add(head)) return false;          // self-collision
+    body.addFirst(head);
+    if (eat) placeFood();
+    return true;
+}
+</code></pre>
+<ul>
+<li><strong>Follow-ups:</strong> LC <a class="lcref d2" data-lc="353" href="https://leetcode.com/problems/design-snake-game/" target="_blank" rel="noopener" title="Design Snake Game · Medium · Premium">353</a> (Design Snake Game), LC <a class="lcref d2" data-lc="529" href="https://leetcode.com/problems/minesweeper/" target="_blank" rel="noopener" title="Minesweeper · Medium">529</a> (Minesweeper), undo in 2048 (Memento), Connect Four AI (minimax), configurable board sizes and win lengths.</li>
+</ul>
+</details>
+<h3 id="12-infrastructure--systems-in-code-very-common-for-backend-roles">1.2 Infrastructure &amp; &quot;systems in code&quot; (very common for backend roles)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">✓</th>
+<th>#</th>
+<th>Problem</th>
+<th>Tier</th>
+<th>MC</th>
+<th>Key concepts</th>
+<th>Breakdown</th>
+<th>Planner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:31"></td>
+<td>31</td>
+<td><strong>LRU Cache</strong> (and generic cache with pluggable eviction)</td>
+<td>T1</td>
+<td>✅</td>
+<td>HashMap + DLL, Strategy for eviction (LRU/LFU/FIFO), thread safety</td>
+<td>L6</td>
+<td>📅 <a href="../../plan/month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:32"></td>
+<td>32</td>
+<td><strong>Rate Limiter</strong> (pluggable algorithms)</td>
+<td>T1</td>
+<td>✅</td>
+<td>Token bucket / sliding window / fixed window strategies, per-key, concurrency</td>
+<td>L7</td>
+<td>📅 <a href="../../plan/month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:33"></td>
+<td>33</td>
+<td><strong>Logger / Logging framework</strong></td>
+<td>T1</td>
+<td>✅</td>
+<td>Chain of Responsibility (levels), Strategy/Adapter (sinks), async logging (producer-consumer), Singleton</td>
+<td>L8</td>
+<td>📅 <a href="../../plan/month-2/week-06.html">W06</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:34"></td>
+<td>34</td>
+<td><strong>Pub-Sub / Message Queue (in-memory Kafka)</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Topics, partitions, consumer groups, offsets, Observer, concurrency</td>
+<td>L9</td>
+<td>📅 <a href="../../plan/month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:35"></td>
+<td>35</td>
+<td><strong>Task Scheduler / Job Scheduler</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Priority queue by time, recurring jobs, worker pool, cancellation</td>
+<td>L10</td>
+<td>📅 <a href="../../plan/month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:36"></td>
+<td>36</td>
+<td><strong>Key-Value Store with TTL + transactions</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>HashMap, expiry (lazy + active), nested transactions (stack of maps)</td>
+<td>L11</td>
+<td>📅 <a href="../../plan/month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:37"></td>
+<td>37</td>
+<td><strong>In-memory File System</strong> (mkdir, ls, add content)</td>
+<td>T2</td>
+<td>✅</td>
+<td>Composite, path parsing, trie</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:38"></td>
+<td>38</td>
+<td><strong>Notification Service</strong> (multi-channel)</td>
+<td>T1</td>
+<td>✅</td>
+<td>Strategy/Factory per channel, templates, retries, preferences</td>
+<td>L27</td>
+<td>📅 <a href="../../plan/month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:39"></td>
+<td>39</td>
+<td><strong>URL Shortener (LLD)</strong></td>
+<td>T1</td>
+<td>✅</td>
+<td>ID generation strategy (base62), repository, expiry</td>
+<td>L28</td>
+<td>📅 <a href="../../plan/month-2/week-07.html">W07</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:40"></td>
+<td>40</td>
+<td><strong>Distributed-ish ID Generator (Snowflake LLD)</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Bit packing, thread safety, clock rollback</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:41"></td>
+<td>41</td>
+<td><strong>Thread Pool</strong> (implement your own)</td>
+<td>T2</td>
+<td>✅</td>
+<td>BlockingQueue, workers, shutdown, rejection policy</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:42"></td>
+<td>42</td>
+<td><strong>Connection Pool</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Object pool, borrow/return, timeouts, validation, max size</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:43"></td>
+<td>43</td>
+<td><strong>Circuit Breaker library</strong></td>
+<td>T3</td>
+<td>✅</td>
+<td>State machine (closed/open/half-open), sliding window failure rate, thread safety</td>
+<td>L15</td>
+<td>📅 <a href="../../plan/month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:44"></td>
+<td>44</td>
+<td><strong>Retry library with backoff</strong></td>
+<td>T3</td>
+<td>✅</td>
+<td>Policies (fixed/exponential/jitter), predicates, Strategy, Decorator</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:45"></td>
+<td>45</td>
+<td><strong>Event Bus</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Observer, async dispatch, ordering, error isolation</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:46"></td>
+<td>46</td>
+<td><strong>Dependency Injection container (mini Spring)</strong></td>
+<td>T3</td>
+<td></td>
+<td>Reflection, registry, lifecycle, scopes, cycle detection</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:47"></td>
+<td>47</td>
+<td><strong>Feature Flag library</strong> (server-side rules engine; #99 is the client SDK)</td>
+<td>T3</td>
+<td>✅</td>
+<td>Rules engine, percentage rollouts (consistent hashing), caching, refresh</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:48"></td>
+<td>48</td>
+<td><strong>Metrics library (counters, timers, histograms)</strong></td>
+<td>T3</td>
+<td></td>
+<td>Lock-free counters (<code>LongAdder</code>), percentiles, exporters</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-20.html">W20</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:49"></td>
+<td>49</td>
+<td><strong>Rules / Workflow Engine</strong></td>
+<td>T3</td>
+<td></td>
+<td>Interpreter/Specification, Chain, State, DAG execution</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:50"></td>
+<td>50</td>
+<td><strong>Text Editor with undo/redo</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Command, Memento, rope/gap buffer (concept)</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:51"></td>
+<td>51</td>
+<td><strong>JSON parser / Expression evaluator</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Recursive descent, Interpreter, Composite</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:52"></td>
+<td>52</td>
+<td><strong>Version Control (mini Git)</strong></td>
+<td>T3</td>
+<td></td>
+<td>Content-addressable storage, commits DAG, branching, diff</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:53"></td>
+<td>53</td>
+<td><strong>Distributed Cache Client (consistent hashing)</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Hash ring, node add/remove, Strategy</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:54"></td>
+<td>54</td>
+<td><strong>Load Balancer (LLD)</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Strategy (round robin, least connections, weighted), health checks</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:55"></td>
+<td>55</td>
+<td><strong>API Gateway / Middleware pipeline</strong></td>
+<td>T3</td>
+<td></td>
+<td>Chain of Responsibility (filters), routing, auth, rate limit</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:56"></td>
+<td>56</td>
+<td><strong>Web Crawler (multithreaded LLD)</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>BFS, thread pool, concurrent visited set, politeness</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-6/week-23.html">W23</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:57"></td>
+<td>57</td>
+<td><strong>Inventory Management System</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Reservations, concurrency per SKU, Observer (low stock)</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:58"></td>
+<td>58</td>
+<td><strong>Payment Gateway / Wallet</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Adapter (providers), State (payment), idempotency, ledger entries</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:59"></td>
+<td>59</td>
+<td><strong>Stock Exchange Order Book (matching engine)</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Price-time priority (TreeMap of price → queue), order types, partial fills</td>
+<td>L12</td>
+<td>📅 <a href="../../plan/month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:60"></td>
+<td>60</td>
+<td><strong>Leaderboard</strong></td>
+<td>T1</td>
+<td>✅</td>
+<td>TreeMap/heap, rank queries, ties</td>
+<td>L29</td>
+<td>📅 <a href="../../plan/month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:107"></td>
+<td>107</td>
+<td><strong>Unix <code>find</code> / File Search API</strong> </td>
+<td>T2</td>
+<td>✅</td>
+<td>Composite tree, Specification filters (name/size/ext with and/or/not), Visitor/Iterator traversal, new filters without edits</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:108"></td>
+<td>108</td>
+<td><strong>Spreadsheet (Excel) with formulas</strong> </td>
+<td>T2</td>
+<td>✅</td>
+<td>Cell, Expression (Interpreter), dependency graph, topological recalculation, cycle detection, Observer</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-4/week-15.html">W15</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:109"></td>
+<td>109</td>
+<td><strong>In-memory relational DB (tables, indexes, select/where)</strong> </td>
+<td>T2</td>
+<td>✅</td>
+<td>Typed schema, row store, hash/tree indexes, predicate Specification/Interpreter, transactions</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-6/week-23.html">W23</a></td>
+</tr>
+</tbody>
+</table></div>
+<details><summary>🧩 Breakdown L6: LRU Cache with pluggable eviction (T1) (problem #31)</summary>
+<p><strong>L6. LRU Cache with pluggable eviction (T1)</strong></p>
+<ul>
+<li><strong>Req:</strong> <code>get/put</code> O(1), capacity, pluggable policies (LRU, LFU, FIFO), thread-safe, optional TTL.</li>
+<li><strong>Classes:</strong> <code>Cache&lt;K,V&gt;</code> interface, <code>Storage&lt;K,V&gt;</code>, <code>EvictionPolicy&lt;K&gt;</code> (<code>keyAccessed</code>, <code>evictKey</code>), <code>LRUEvictionPolicy</code> (DLL + map), <code>LFUEvictionPolicy</code>.</li>
+<li><strong>Patterns:</strong> Strategy (eviction), Decorator (TTL, metrics, synchronization), Factory.</li>
+<li><strong>Concurrency:</strong> coarse lock (simple, correct) vs segmented caches (striping) vs <code>ConcurrentHashMap</code> + approximate LRU.</li>
+<li><strong>Follow-ups:</strong> write-through to DB, statistics (hit ratio), distributed version (consistent hashing).</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L7: Rate Limiter (T1) (problem #32)</summary>
+<p><strong>L7. Rate Limiter (T1)</strong></p>
+<ul>
+<li><strong>Req:</strong> limit per client key; support token bucket and sliding window; configurable per API; thread-safe.</li>
+<li><strong>Classes:</strong> <code>RateLimiter</code> interface (<code>tryAcquire(key)</code>), <code>TokenBucketLimiter</code>, <code>SlidingWindowLogLimiter</code>, <code>FixedWindowLimiter</code>, <code>RateLimiterFactory</code>, <code>RuleConfig</code>.</li>
+<li><strong>Patterns:</strong> Strategy, Factory, Decorator (metrics), Proxy (rate-limited client).</li>
+<li><strong>Concurrency:</strong> <code>ConcurrentHashMap&lt;String, Bucket&gt;</code> + per-bucket synchronization or CAS.</li>
+<li><strong>Follow-ups:</strong> distributed limiter with Redis, hierarchical limits (user + global), dynamic rule reload, clock injection for tests.</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L8: Logger Framework (T1) (problem #33)</summary>
+<p><strong>L8. Logger Framework (T1)</strong></p>
+<ul>
+<li><strong>Req:</strong> log levels; multiple sinks (console, file, remote); formatting; async non-blocking; configurable per package.</li>
+<li><strong>Classes:</strong> <code>Logger</code>, <code>LogLevel</code>, <code>LogMessage</code>, <code>Appender</code>/<code>Sink</code> (Console, File, Remote), <code>Formatter</code>, <code>LoggerConfig</code>, <code>AsyncDispatcher</code>.</li>
+<li><strong>Patterns:</strong> Chain of Responsibility (level filtering), Strategy (formatters), Observer/Adapter (sinks), Singleton (LoggerFactory), Producer–Consumer (async).</li>
+<li><strong>Follow-ups:</strong> log rotation, backpressure when the queue is full (drop/block), structured JSON logs, MDC/correlation IDs.</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L9: Pub-Sub / In-memory Message Queue (T2) (problem #34)</summary>
+<p><strong>L9. Pub-Sub / In-memory Message Queue (T2)</strong></p>
+<ul>
+<li><strong>Req:</strong> create topics; publish; multiple subscribers/consumer groups; each group gets every message once; offsets; replay.</li>
+<li><strong>Classes:</strong> <code>Topic</code> (list of messages / partitions), <code>Message</code>, <code>Publisher</code>, <code>ConsumerGroup</code> (offset per partition), <code>Subscriber</code>, <code>Broker</code>.</li>
+<li><strong>Patterns:</strong> Observer, Strategy (partitioning), Iterator (consumption).</li>
+<li><strong>Concurrency:</strong> append-only list with read offsets; per-partition locks; consumer worker threads; <code>wait/notify</code> or <code>BlockingQueue</code> signalling.</li>
+<li><strong>Follow-ups:</strong> retention, DLQ, at-least-once ack, ordering guarantees per key.</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L10: Task Scheduler (T2) (problem #35)</summary>
+<p><strong>L10. Task Scheduler (T2)</strong></p>
+<ul>
+<li><strong>Req:</strong> schedule one-time tasks at a time/after delay; recurring tasks (fixed rate/delay); cancel; worker pool.</li>
+<li><strong>Classes:</strong> <code>Scheduler</code>, <code>ScheduledTask</code> (runAt, period, Runnable), <code>TaskQueue</code> (PriorityQueue by runAt), <code>Worker</code> threads.</li>
+<li><strong>Concurrency:</strong> single dispatcher thread waiting on <code>Condition.awaitNanos(until next task)</code>; signal when an earlier task arrives; workers execute via executor.</li>
+<li><strong>Follow-ups:</strong> persistence, retries, priorities, distributed scheduling (leases).</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L11: KV Store with TTL + Transactions (T2) (problem #36)</summary>
+<p><strong>L11. KV Store with TTL + Transactions (T2)</strong></p>
+<ul>
+<li><strong>Req:</strong> <code>set/get/delete</code>, TTL expiry, <code>begin/commit/rollback</code> nested.</li>
+<li><strong>Design:</strong> base <code>HashMap</code>; expiry map + min-heap for active expiry and lazy check on read; transaction stack of overlay maps with tombstones (see <code>../../dsa/04</code> template 53).</li>
+<li><strong>Follow-ups:</strong> snapshots, persistence (WAL), concurrent access (MVCC concept).</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L27: Notification Service (multi-channel) (T1) (problem #38)</summary>
+<p><strong>L27. Notification Service (multi-channel) (T1)</strong></p>
+<ul>
+<li><strong>Req:</strong> send notifications over email, SMS, push and in-app; templates with parameters and localization; user preferences (opt-in per channel and category, quiet hours); priorities (transactional before marketing); retries; deduplication; delivery status.</li>
+<li><strong>Classes:</strong> <code>Notification</code> (recipient, category, templateId, params, priority, idempotencyKey), <code>Channel</code> / <code>ChannelSender</code> (Email, Sms, Push, InApp), <code>ChannelFactory</code>, <code>ProviderAdapter</code> (SES, Twilio, FCM), <code>TemplateEngine</code>, <code>UserPreferences</code>, <code>RetryPolicy</code> (exponential backoff + jitter, max attempts), <code>DeliveryRecord</code> (status per channel), <code>Dispatcher</code>, <code>DeadLetterQueue</code>.</li>
+<li><strong>Patterns:</strong> <strong>Strategy/Factory</strong> (channel), Adapter (providers; failover between them), <strong>Chain of Responsibility</strong> (pipeline of filters: preference check → dedup → per-user rate limit → quiet hours → render), Template Method (render → send → record), Observer (delivery-status callbacks).</li>
+<li><strong>Concurrency:</strong> a priority queue + worker pool <strong>per channel</strong> (bulkhead: an SMS provider outage must not starve email); dedup by <code>putIfAbsent(idempotencyKey)</code> in a map with TTL; retries scheduled on a <code>ScheduledExecutorService</code> rather than sleeping in a worker; delivery status updates must be idempotent because provider callbacks can repeat.</li>
+<li><strong>Follow-ups:</strong> digest/batching (one email instead of 20), open/click tracking, provider failover with a health-checked circuit breaker, scheduled sends in the user's time zone, at-least-once vs exactly-once delivery semantics.</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L28: URL Shortener (LLD) (T1) (problem #39)</summary>
+<p><strong>L28. URL Shortener (LLD) (T1)</strong></p>
+<ul>
+<li><strong>Req:</strong> <code>shorten(longUrl, [alias], [ttl])</code> → short code; <code>resolve(code)</code> → long URL (or not-found/expired); custom aliases; expiry; delete; hit counts.</li>
+<li><strong>Classes:</strong> <code>UrlMapping</code> (code, longUrl, ownerId, createdAt, expiresAt, hits), <code>CodeGenerator</code> (interface: <code>CounterBase62Generator</code>, <code>RandomBase62Generator</code>, <code>HashTruncateGenerator</code>), <code>UrlRepository</code> (interface; <code>InMemoryUrlRepository</code>), <code>ShortenerService</code>, <code>AliasValidator</code>, <code>Clock</code>.</li>
+<li><strong>Patterns:</strong> <strong>Strategy</strong> (code generation), Repository, Factory, Decorator (caching repository, analytics).</li>
+<li><strong>Trade-offs:</strong> counter + base62 never collides but codes are sequential and can be enumerated (scramble with a bijection, e.g. multiply by a constant coprime to 62^k mod 62^k, or a small Feistel network); random codes need a collision-retry loop; hash-truncate gives the same code for the same URL (built-in dedup) but can collide.</li>
+<li><strong>Concurrency:</strong> <code>AtomicLong</code> counter (or pre-allocated ID ranges per instance); <code>putIfAbsent</code> for custom aliases so two users cannot claim the same one; <code>LongAdder</code> for hit counts; expiry checked lazily on read plus a background sweeper. Base62 encoding = repeated <code>id % 62</code> / <code>id / 62</code>, digits reversed; 7 chars covers about 3.5e12 IDs.</li>
+<li><strong>Follow-ups:</strong> 301 (cacheable, loses analytics) vs 302, blocking malicious URLs, per-user quotas, analytics by referrer/geo, the HLD version (KGS, sharding, cache).</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L15: Circuit Breaker Library (T3) (problem #43)</summary>
+<p><strong>L15. Circuit Breaker Library (T3)</strong></p>
+<ul>
+<li><strong>Req:</strong> wrap calls; open after failure-rate threshold within a sliding window; half-open after cooldown with limited trial calls; metrics; thread-safe.</li>
+<li><strong>Classes:</strong> <code>CircuitBreaker</code> (<code>execute(Supplier&lt;T&gt;)</code>), <code>CircuitState</code> (CLOSED/OPEN/HALF_OPEN), <code>SlidingWindow</code> (count- or time-based ring buffer), <code>CircuitBreakerConfig</code> (builder), <code>Clock</code>.</li>
+<li><strong>Patterns:</strong> State, Builder, Decorator/Proxy, Observer (state-change events).</li>
+<li><strong>Concurrency:</strong> atomic state transitions (CAS on state), lock-free counters.</li>
+<li><strong>Follow-ups:</strong> per-endpoint breakers, fallback functions, integration with retry &amp; bulkhead ordering.</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L12: Stock Exchange Order Book (T2) (problem #59)</summary>
+<p><strong>L12. Stock Exchange Order Book (T2)</strong></p>
+<ul>
+<li><strong>Req:</strong> limit/market orders, buy/sell, match by price-time priority, partial fills, cancel.</li>
+<li><strong>Classes:</strong> <code>Order</code>, <code>OrderBook</code> (bids: <code>TreeMap&lt;price, Deque&lt;Order&gt;&gt;</code> descending; asks ascending), <code>MatchingEngine</code>, <code>Trade</code>.</li>
+<li><strong>Concurrency:</strong> single-threaded matching per symbol (sequencer); input via queue.</li>
+<li><strong>Follow-ups:</strong> stop orders, order modification, market data feed (Observer), persistence/replay.</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L29: Leaderboard (T1) (problem #60)</summary>
+<p><strong>L29. Leaderboard (T1)</strong></p>
+<ul>
+<li><strong>Req:</strong> <code>addScore(player, delta)</code>, <code>top(k)</code>, <code>rank(player)</code>, <code>reset(player)</code>; tie handling; players near me (&quot;around me&quot;); daily/weekly boards.</li>
+<li><strong>Classes:</strong> <code>Leaderboard</code>, <code>Entry</code> (playerId, score, achievedAt), <code>byId: Map&lt;String, Entry&gt;</code>, <code>ranking: TreeSet&lt;Entry&gt;</code> with comparator (score desc, achievedAt asc, playerId), <code>RankingPolicy</code> (dense &quot;1223&quot; vs standard competition &quot;1224&quot;), <code>Clock</code>.</li>
+<li><strong>Patterns:</strong> Strategy (tie-break / rank policy), Observer (rank-change events), Factory (time-windowed boards keyed by period).</li>
+<li><strong>Complexity:</strong> update and <code>top(k)</code> are O(log n + k) with a <code>TreeSet</code>; exact <code>rank</code> is O(n) because <code>TreeSet.headSet().size()</code> walks the elements. For O(log n) rank use a Fenwick tree over a bounded score range (count of scores greater than s), an order-statistic tree, or a skip list with span counts (how Redis ZSET does <code>ZRANK</code>).</li>
+<li><strong>Concurrency:</strong> <code>ReadWriteLock</code> (many readers, occasional writers); an update is remove-old + insert-new inside one write-lock section. <strong>Never mutate an entry while it is inside the <code>TreeSet</code></strong>, because its sort key changes and the set becomes corrupt.</li>
+<li><strong>Key method:</strong></li>
+</ul>
+<pre><code class="language-java">void addScore(String id, long delta) {
+    lock.writeLock().lock();
+    try {
+        Entry old = byId.get(id);
+        if (old != null) ranking.remove(old);                  // remove BEFORE changing the key
+        Entry e = new Entry(id, (old == null ? 0 : old.score()) + delta, clock.millis());
+        byId.put(id, e); ranking.add(e);
+    } finally { lock.writeLock().unlock(); }
+}
+</code></pre>
+<ul>
+<li><strong>Follow-ups:</strong> LC <a class="lcref d2" data-lc="1244" href="https://leetcode.com/problems/design-a-leaderboard/" target="_blank" rel="noopener" title="Design A Leaderboard · Medium · Premium">1244</a>, sharded/global boards (Redis ZSET per shard + merge top-k), approximate percentile ranks for millions of players, anti-cheat validation of score deltas.</li>
+</ul>
+</details>
+<h3 id="13-walmart--retail-domain-lld">1.3 Walmart / retail-domain LLD</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">✓</th>
+<th>#</th>
+<th>Problem</th>
+<th>Tier</th>
+<th>MC</th>
+<th>Key concepts</th>
+<th>Breakdown</th>
+<th>Planner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:61"></td>
+<td>61</td>
+<td><strong>Coupon / Promotion Engine</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Specification (eligibility), Strategy (discount types), stacking rules, Chain</td>
+<td>L13</td>
+<td>📅 <a href="../../plan/month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:62"></td>
+<td>62</td>
+<td><strong>Grocery Pickup Slot Booking</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Capacity per slot, holds with expiry, concurrency, waitlist</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:63"></td>
+<td>63</td>
+<td><strong>Shopping Cart with pricing &amp; tax</strong> (pricing-engine focus of #14)</td>
+<td>T1</td>
+<td>✅</td>
+<td>Composite pricing, Strategy (tax by region), Decorator (fees)</td>
+<td>L30</td>
+<td>📅 <a href="../../plan/month-3/week-10.html">W10</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:64"></td>
+<td>64</td>
+<td><strong>Order Lifecycle / OMS (LLD)</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>State machine, domain events, split shipments, cancellation rules</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:65"></td>
+<td>65</td>
+<td><strong>Returns Processing</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>State, Chain (eligibility checks), refund strategies</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:66"></td>
+<td>66</td>
+<td><strong>Store Inventory Reservation (BOPIS)</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Per-store per-SKU reservations, TTL, concurrency</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-4/week-16.html">W16</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:67"></td>
+<td>67</td>
+<td><strong>Price Engine (rollbacks, clearance, member price)</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Effective-dated rules, priority resolution, Strategy</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-4/week-14.html">W14</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:68"></td>
+<td>68</td>
+<td><strong>Warehouse Picking / Bin Allocation</strong></td>
+<td>T3</td>
+<td></td>
+<td>Strategy (allocation), optimization heuristics</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-6/week-24.html">W24</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:69"></td>
+<td>69</td>
+<td><strong>Delivery Driver Assignment</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Strategy (nearest/least loaded), State (delivery)</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-3/week-13.html">W13</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:70"></td>
+<td>70</td>
+<td><strong>Self-checkout / POS</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Scanner → Cart → Payment (Adapter), State, receipts</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-4/week-17.html">W17</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:110"></td>
+<td>110</td>
+<td><strong>Membership / Subscription Billing (Walmart+)</strong> </td>
+<td>T2</td>
+<td>✅</td>
+<td>Subscription state (trial/active/paused/past-due/cancelled), proration, renewal scheduler, dunning retries, idempotent charges</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:111"></td>
+<td>111</td>
+<td><strong>Product Catalog with variants &amp; attributes</strong> </td>
+<td>T2</td>
+<td></td>
+<td>Type Object (item types), Composite (bundles), typed attributes vs EAV, Builder, Specification (search filters)</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-3/week-12.html">W12</a></td>
+</tr>
+</tbody>
+</table></div>
+<details><summary>🧩 Breakdown L13: Coupon / Promotion Engine (T2, Walmart-relevant) (problem #61)</summary>
+<p><strong>L13. Coupon / Promotion Engine (T2, Walmart-relevant)</strong></p>
+<ul>
+<li><strong>Req:</strong> coupons with eligibility rules (category, min cart value, member tier, date range), discount types (percent, flat, BOGO), stacking rules, usage limits.</li>
+<li><strong>Classes:</strong> <code>Promotion</code>, <code>EligibilityRule</code> (Specification: <code>and/or/not</code>), <code>DiscountStrategy</code>, <code>PromotionEngine</code> (evaluate, pick best/stack), <code>UsageTracker</code>.</li>
+<li><strong>Patterns:</strong> Specification, Strategy, Chain of Responsibility, Factory (from config).</li>
+<li><strong>Concurrency:</strong> usage limits → atomic counters / reservations.</li>
+<li><strong>Follow-ups:</strong> priority/exclusivity, explainability (&quot;why this discount&quot;), A/B testing promos.</li>
+</ul>
+</details>
+<details><summary>🧩 Breakdown L30: Shopping Cart with pricing & tax (T1) (problem #63)</summary>
+<p><strong>L30. Shopping Cart with pricing &amp; tax (T1)</strong></p>
+<ul>
+<li><strong>Req:</strong> price a cart deterministically: base/list price → item markdowns (rollback, clearance, member price) → cart-level promos → coupons → fees (bag, delivery, bottle deposit) → tax by jurisdiction and category → totals; explain every adjustment on the receipt. Focus here is the pricing engine, not cart CRUD (that is L23).</li>
+<li><strong>Classes:</strong> <code>PricingContext</code> (immutable cart snapshot, customer, region, coupons, price-book version), <code>PricedLine</code> (unit price, qty, list of adjustments), <code>PricingRule</code> (interface: <code>apply(ctx) → ctx</code>), <code>PricingPipeline</code> (ordered <code>List&lt;PricingRule&gt;</code>), <code>Promotion</code> (priority, exclusivity group), <code>FeeRule</code>, <code>TaxStrategy</code> (per jurisdiction; rate by category; tax-exempt items), <code>Adjustment</code> (ruleId, amount, reason), <code>Money</code> (wraps <code>BigDecimal</code> + currency).</li>
+<li><strong>Patterns:</strong> <strong>Chain/Pipeline</strong> (ordered rules), <strong>Strategy</strong> (tax by region; discount type), Decorator (fees layered on the subtotal), Composite (bundles priced as one unit or split into their parts), Specification (promo eligibility).</li>
+<li><strong>Stacking order matters:</strong> on $100, &quot;10% off&quot; then &quot;$5 off&quot; = $85.00, but &quot;$5 off&quot; then &quot;10% off&quot; = $85.50. Fix the order explicitly (usually item-level before cart-level, percent before fixed, coupons last), plus exclusivity groups and &quot;best of&quot; where promos conflict. Tax is computed on the post-discount amount (manufacturer coupons may be taxed on the pre-discount amount in some jurisdictions), and some fees are taxable.</li>
+<li><strong>Rounding:</strong> <code>BigDecimal</code> only (never <code>double</code>), with the scale set explicitly; choose <code>HALF_UP</code> vs <code>HALF_EVEN</code> per jurisdiction; round per line vs per invoice and stay consistent. Allocate cart-level discounts back to lines so per-line tax and later partial returns add up exactly.</li>
+<li><strong>Concurrency:</strong> pricing is a pure function over an immutable snapshot, so it is naturally thread-safe and cacheable; the rule set is immutable and hot-swapped via <code>AtomicReference&lt;PricingPipeline&gt;</code>; stamp the price-book version on the order so the totals can be reproduced later (audits, returns).</li>
+<li><strong>Key method:</strong> proportional allocation of a cart discount; the last line absorbs the rounding remainder so the shares sum exactly. Largest-remainder allocation is the stricter alternative.</li>
+</ul>
+<pre><code class="language-java">List&lt;BigDecimal&gt; allocate(BigDecimal discount, List&lt;BigDecimal&gt; lines, BigDecimal total) {
+    List&lt;BigDecimal&gt; out = new ArrayList&lt;&gt;(); BigDecimal used = BigDecimal.ZERO;
+    for (int i = 0; i &lt; lines.size(); i++) {
+        BigDecimal s = (i == lines.size() - 1) ? discount.subtract(used)
+            : discount.multiply(lines.get(i)).divide(total, 2, RoundingMode.HALF_UP);
+        out.add(s); used = used.add(s);
+    }
+    return out;
+}
+</code></pre>
+<ul>
+<li><strong>Follow-ups:</strong> multi-currency, tax-inclusive (VAT) vs tax-exclusive display, re-pricing after partial returns (claw back threshold promos), adding a new rule type without editing existing ones (Open/Closed), golden-file tests per jurisdiction.</li>
+</ul>
+</details>
+<h3 id="14-concurrency-focused-problems-lead-level-probes">1.4 Concurrency-focused problems (Lead-level probes)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">✓</th>
+<th>#</th>
+<th>Problem</th>
+<th>Tier</th>
+<th>Key concepts</th>
+<th>Breakdown</th>
+<th>Planner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:71"></td>
+<td>71</td>
+<td>Bounded blocking queue</td>
+<td>T2</td>
+<td>Locks + conditions, spurious wakeups</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:72"></td>
+<td>72</td>
+<td>Thread-safe LRU cache</td>
+<td>T2</td>
+<td>Lock striping vs global lock, <code>ConcurrentHashMap</code> + <code>ConcurrentLinkedDeque</code> trade-offs</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:73"></td>
+<td>73</td>
+<td>Read-write lock implementation</td>
+<td>T2</td>
+<td>Writer starvation, fairness</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:74"></td>
+<td>74</td>
+<td>Print odd/even with two threads; FizzBuzz multithreaded</td>
+<td>T1</td>
+<td>Coordination, semaphores</td>
+<td>L31</td>
+<td>📅 <a href="../../plan/month-2/week-08.html">W08</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:75"></td>
+<td>75</td>
+<td>Dining philosophers</td>
+<td>T2</td>
+<td>Deadlock avoidance (ordering, arbitrator)</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:76"></td>
+<td>76</td>
+<td>Delayed task executor (<code>schedule(task, delay)</code>)</td>
+<td>T2</td>
+<td><code>DelayQueue</code>/PQ + condition with timed wait</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:77"></td>
+<td>77</td>
+<td>Concurrent seat booking without double booking</td>
+<td>T2</td>
+<td>Per-seat locks / CAS / optimistic versioning</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-3/week-09.html">W09</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:78"></td>
+<td>78</td>
+<td>Producer–consumer log writer with batching</td>
+<td>T2</td>
+<td>Batching, flush intervals, backpressure</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:79"></td>
+<td>79</td>
+<td>Rate limiter shared by many threads</td>
+<td>T2</td>
+<td>Atomic operations, <code>synchronized</code> vs CAS</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:80"></td>
+<td>80</td>
+<td>Parallel web crawler with depth limit (concurrency/termination focus of #56)</td>
+<td>T2</td>
+<td>Executor, concurrent set, termination detection</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-19.html">W19</a></td>
+</tr>
+</tbody>
+</table></div>
+<details><summary>🧩 Breakdown L31: Print odd/even with two threads; FizzBuzz multithreaded (T1) (problem #74)</summary>
+<p><strong>L31. Print odd/even with two threads; FizzBuzz multithreaded (T1)</strong></p>
+<ul>
+<li><strong>Req:</strong> two threads print 1..n in order, one odd and one even; variant: four threads (<code>fizz</code>, <code>buzz</code>, <code>fizzbuzz</code>, <code>number</code>) print the FizzBuzz sequence in order. Related LeetCode: LC <a class="lcref d1" data-lc="1114" href="https://leetcode.com/problems/print-in-order/" target="_blank" rel="noopener" title="Print in Order · Easy">1114</a> (Print in Order), LC <a class="lcref d2" data-lc="1116" href="https://leetcode.com/problems/print-zero-even-odd/" target="_blank" rel="noopener" title="Print Zero Even Odd · Medium">1116</a> (Print Zero Even Odd), LC <a class="lcref d2" data-lc="1195" href="https://leetcode.com/problems/fizz-buzz-multithreaded/" target="_blank" rel="noopener" title="Fizz Buzz Multithreaded · Medium">1195</a> (Fizz Buzz Multithreaded); also LC <a class="lcref d2" data-lc="1115" href="https://leetcode.com/problems/print-foobar-alternately/" target="_blank" rel="noopener" title="Print FooBar Alternately · Medium">1115</a> (Print FooBar Alternately).</li>
+<li><strong>Classes:</strong> <code>OddEvenPrinter</code> (n, coordination primitive), <code>FizzBuzz</code> (n, one semaphore per role), <code>IntConsumer</code> printers injected so tests can capture output.</li>
+<li><strong>Patterns:</strong> passing a turn token between threads; the turn is either the semaphore permit or a predicate on shared state.</li>
+<li><strong>Concurrency (options):</strong>
+<ul>
+<li><strong>Semaphores:</strong> one per thread; each thread acquires its own and releases the next one. No shared counter and no spurious-wakeup handling needed.</li>
+<li><strong>wait/notify:</strong> shared <code>cur</code> under one monitor; each thread runs <code>while (cur &lt;= n &amp;&amp; cur % 2 != parity) wait();</code>, then prints, <code>cur++</code>, <code>notifyAll()</code>. Always use <code>while</code>, not <code>if</code> (spurious wakeups); use <code>notifyAll</code> once there are more than 2 threads, because <code>notify</code> can wake the wrong thread and every thread ends up waiting forever (lost-wakeup deadlock); exit when <code>cur &gt; n</code> so the last waiter terminates.</li>
+<li><strong><code>ReentrantLock</code> + one <code>Condition</code> per role:</strong> <code>signal</code> exactly the thread whose turn is next, which avoids the thundering herd of <code>notifyAll</code>.</li>
+<li>Avoid busy-spinning on an <code>AtomicInteger</code> (burns CPU) and <code>Thread.sleep</code> &quot;coordination&quot; (does not guarantee order).</li>
+</ul>
+</li>
+<li><strong>Key method (odd/even with semaphores):</strong></li>
+</ul>
+<pre><code class="language-java">Semaphore odd = new Semaphore(1), even = new Semaphore(0);
+void printOdd() throws InterruptedException {
+    for (int i = 1; i &lt;= n; i += 2) { odd.acquire(); out.accept(i); even.release(); }
+}
+void printEven() throws InterruptedException {
+    for (int i = 2; i &lt;= n; i += 2) { even.acquire(); out.accept(i); odd.release(); }
+}
+</code></pre>
+<ul>
+<li><strong>FizzBuzz (LC <a class="lcref d2" data-lc="1195" href="https://leetcode.com/problems/fizz-buzz-multithreaded/" target="_blank" rel="noopener" title="Fizz Buzz Multithreaded · Medium">1195</a>):</strong> <code>num = Semaphore(1)</code>, <code>fizz/buzz/fizzbuzz = Semaphore(0)</code>. The <code>number</code> thread loops i = 1..n: <code>num.acquire()</code>, then either prints i and releases <code>num</code>, or releases the matching role's semaphore. Each role thread also loops 1..n but acquires only on its own numbers (e.g. <code>i % 3 == 0 &amp;&amp; i % 5 != 0</code>), prints, and releases <code>num</code>. Because every thread knows exactly how many turns it gets, all of them terminate cleanly.</li>
+<li><strong>Follow-ups:</strong> generalize to k threads printing round-robin (array of semaphores, thread i releases (i+1) % k), handling <code>InterruptedException</code> (restore the interrupt flag), why <code>volatile</code> alone does not work (gives visibility but no turn-taking), <code>CyclicBarrier</code>/<code>Phaser</code>-based versions.</li>
+</ul>
+</details>
+<h3 id="15-ai-era-lld-problems-ai-labs-ai-platform-teams">1.5 AI-era LLD problems (AI labs, AI platform teams)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">✓</th>
+<th>#</th>
+<th>Problem</th>
+<th>Tier</th>
+<th>MC</th>
+<th>Key concepts</th>
+<th>Breakdown</th>
+<th>Planner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:81"></td>
+<td>81</td>
+<td><strong>LLM client SDK</strong> (retries, backoff, rate-limit handling, streaming, timeouts)</td>
+<td>T2</td>
+<td>✅</td>
+<td>Builder (config), Strategy (retry policy), Iterator/generator (stream), Decorator (logging/metrics), idempotency</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:82"></td>
+<td>82</td>
+<td><strong>Tool registry &amp; agent executor</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Command (tool calls), Registry/Factory, schema validation, timeouts, budgets, Chain (pre/post hooks)</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:83"></td>
+<td>83</td>
+<td><strong>Conversation memory manager with token budget</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Strategy (truncate/summarize/sliding window), token counting, LRU of sessions</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:84"></td>
+<td>84</td>
+<td><strong>Prompt template engine</strong> (variables, partials, versioning)</td>
+<td>T2</td>
+<td>✅</td>
+<td>Interpreter, Composite, immutable templates, validation</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:85"></td>
+<td>85</td>
+<td><strong>Evaluation harness</strong> (run test cases against model versions, score, report)</td>
+<td>T2</td>
+<td>✅</td>
+<td>Strategy (scorers), Template Method (eval pipeline), parallel execution, result aggregation</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-18.html">W18</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:86"></td>
+<td>86</td>
+<td><strong>Streaming response parser</strong> (SSE events → typed deltas, tool-call assembly)</td>
+<td>T2</td>
+<td>✅</td>
+<td>State machine, incremental parsing, error recovery</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:87"></td>
+<td>87</td>
+<td><strong>Token-bucket rate limiter by tokens/min and requests/min</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Multi-dimensional limits, refunds after actual usage, concurrency</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:88"></td>
+<td>88</td>
+<td><strong>Request batcher</strong> (collect requests up to N or T ms, dispatch together)</td>
+<td>T2</td>
+<td>✅</td>
+<td>Producer–consumer, futures/promises, timeouts, backpressure</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-19.html">W19</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:89"></td>
+<td>89</td>
+<td><strong>Embedding cache with TTL &amp; dedup</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Content hashing, LRU + TTL, single-flight for concurrent misses</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-19.html">W19</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="16-tesla--automotive--iot-lld-problems">1.6 Tesla / automotive / IoT LLD problems</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">✓</th>
+<th>#</th>
+<th>Problem</th>
+<th>Tier</th>
+<th>MC</th>
+<th>Key concepts</th>
+<th>Breakdown</th>
+<th>Planner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:90"></td>
+<td>90</td>
+<td><strong>EV charging session manager</strong> (plug-in → authorize → charge → stop → bill)</td>
+<td>T2</td>
+<td>✅</td>
+<td>State pattern, pricing Strategy, events, idempotent stop</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:91"></td>
+<td>91</td>
+<td><strong>Supercharger stall queue manager</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Priority queue, reservations with expiry, Observer (notify driver)</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:92"></td>
+<td>92</td>
+<td><strong>OTA update manager on the device</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>State machine (download → verify → install → reboot → confirm/rollback), resumable downloads</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:93"></td>
+<td>93</td>
+<td><strong>Vehicle remote-command service</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Command pattern, auth checks, retries with idempotency keys, offline queue</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:94"></td>
+<td>94</td>
+<td><strong>Sensor data buffer</strong> (ring buffer with drop policies, batch upload)</td>
+<td>T2</td>
+<td>✅</td>
+<td>Circular buffer, Strategy (drop oldest/newest), thread safety</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-21.html">W21</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:95"></td>
+<td>95</td>
+<td><strong>Smart home / device hub</strong></td>
+<td>T2</td>
+<td>✅</td>
+<td>Observer, Command, Adapter (device protocols), Mediator</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-21.html">W21</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="17-api-design-style-problems-stripe-ai-labs-platform-teams">1.7 API-design style problems (Stripe, AI labs, platform teams)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">✓</th>
+<th>#</th>
+<th>Problem</th>
+<th>Tier</th>
+<th>Key concepts</th>
+<th>Breakdown</th>
+<th>Planner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:96"></td>
+<td>96</td>
+<td>Design the API + SDK for payments and refunds</td>
+<td>T2</td>
+<td>Idempotency keys, state machine, errors, pagination, webhooks</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:97"></td>
+<td>97</td>
+<td>Design a webhook delivery library/service</td>
+<td>T2</td>
+<td>Signing (HMAC), retries with backoff, DLQ, ordering, replay</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:98"></td>
+<td>98</td>
+<td>Design a pagination library (cursor encoding, stable sort)</td>
+<td>T2</td>
+<td>Opaque cursors, base64 JSON, consistency</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:99"></td>
+<td>99</td>
+<td>Design a feature-flag SDK</td>
+<td>T3</td>
+<td>Local evaluation, rules, percentage rollouts (consistent hashing), background refresh</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-22.html">W22</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="lp:100"></td>
+<td>100</td>
+<td>Design a plugin system for an application</td>
+<td>T3</td>
+<td>SPI/ServiceLoader, lifecycle, isolation, versioning</td>
+<td>—</td>
+<td>📅 <a href="../../plan/month-5/week-22.html">W22</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="source-notes-reference">📎 Source notes (reference)</h2>
+<details><summary>From `sd/lld/03-problems.md`</summary>
+<p><strong>LLD / Machine-Coding: Important Problems</strong></p>
+<p>Tier: <strong>T1</strong> = SSE must-do · <strong>T2</strong> = harder / Lead-level extensibility &amp; concurrency · <strong>T3</strong> = framework/library design (Lead/Architect)
+MC = good for a 90–120 min machine-coding round (runnable code expected)</p>
+<p><strong>Part 1: Problem Catalog</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th style="text-align:center">MC</th>
+<th>Key entities</th>
+<th>Patterns / concepts</th>
+</tr>
+</thead>
+</table></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th style="text-align:center">MC</th>
+<th>Key concepts</th>
+</tr>
+</thead>
+</table></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th style="text-align:center">MC</th>
+<th>Key concepts</th>
+</tr>
+</thead>
+</table></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th>Key concepts</th>
+</tr>
+</thead>
+</table></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th style="text-align:center">MC</th>
+<th>Key concepts</th>
+</tr>
+</thead>
+</table></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th style="text-align:center">MC</th>
+<th>Key concepts</th>
+</tr>
+</thead>
+</table></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th>Key concepts</th>
+</tr>
+</thead>
+</table></div>
+<p><strong>Part 2: Detailed Breakdowns</strong></p>
+<blockquote>
+<p>Format: <strong>Requirements → Core classes → Patterns → Concurrency → Likely follow-ups</strong>.</p>
+</blockquote>
+</details>
+</article>
+<nav class="pn"><a href="07-machine-coding-method.html">← Interview Method, Machine Coding &amp; Worked Example</a><a href="../../interviews/01-coding-round-strategy.html">Coding-Round Strategy →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#problems">Problems</a></li><li class="l3"><a href="#11-classic-ood-most-asked">1.1 Classic OOD (most asked)</a></li><li class="l3"><a href="#12-infrastructure--systems-in-code-very-common-for-backend-roles">1.2 Infrastructure &amp; &quot;systems in code&quot; (very common for backend ro</a></li><li class="l3"><a href="#13-walmart--retail-domain-lld">1.3 Walmart / retail-domain LLD</a></li><li class="l3"><a href="#14-concurrency-focused-problems-lead-level-probes">1.4 Concurrency-focused problems (Lead-level probes)</a></li><li class="l3"><a href="#15-ai-era-lld-problems-ai-labs-ai-platform-teams">1.5 AI-era LLD problems (AI labs, AI platform teams)</a></li><li class="l3"><a href="#16-tesla--automotive--iot-lld-problems">1.6 Tesla / automotive / IoT LLD problems</a></li><li class="l3"><a href="#17-api-design-style-problems-stripe-ai-labs-platform-teams">1.7 API-design style problems (Stripe, AI labs, platform teams)</a></li><li class="l2"><a href="#source-notes-reference">📎 Source notes (reference)</a></li></ul></aside>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/items.js"></script>
+<script src="../../assets/pages.js"></script>
+<script src="../../assets/app.js"></script>
+</body></html>

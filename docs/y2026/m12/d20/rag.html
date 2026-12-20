@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG Roadmap</title>
+<link rel="stylesheet" href="assets/roadmap.css">
+</head>
+<body>
+<script>
+window.ROADMAP = {
+  id: "rag", title: "RAG", emoji: "🔎",
+  intro: `<p>Master <b>Retrieval-Augmented Generation</b>: build search-grounded AI systems that are accurate, cited and production-ready.</p>
+          <p>Covers ingestion, chunking, embeddings, vector databases, advanced retrieval, evaluation, agentic RAG, GraphRAG and production RAG.</p>`,
+  prereq: "Python roadmap + Generative AI stages 1–4.",
+  groups: { core: { label: "RAG Core", sub: "Weeks 1–10 · the full pipeline, done properly." },
+            adv:  { label: "Advanced & Production RAG", sub: "Weeks 11–19 · evaluation, agentic RAG, GraphRAG, multimodal and production." } },
+  stages: [
+    { short: "Fundamentals", t: "RAG Fundamentals", w: 1, group: "core",
+      goal: "Understand why RAG exists and build a minimal one by hand.",
+      learn: ["LLM limits: knowledge cutoff, hallucination, private data", "The RAG pipeline: ingest → index → retrieve → generate", "RAG vs fine-tuning vs long context", "Naive RAG and its failure modes", "Grounded prompts", "Citations"],
+      use: ["numpy", "openai / anthropic", "sentence-transformers"], opt: ["Ollama"],
+      skip: ["Frameworks (on purpose)", "Fine-tuning to add knowledge"],
+      projects: [[1, "100-line RAG from scratch", "No framework: embed docs with NumPy, cosine search, grounded answers with citations."]] },
+
+    { short: "Ingestion", t: "Document Ingestion & Parsing", w: 2, group: "core",
+      goal: "Turn messy real-world documents into clean, structured text and metadata.",
+      learn: ["Loaders: PDF, DOCX, HTML, Markdown, PPTX", "Layout-aware PDF parsing", "Table extraction", "OCR for scanned docs", "Metadata extraction (title, date, author, section)", "Cleaning & deduplication", "Connectors: Confluence, SharePoint, Git, Drive", "Incremental sync & deletes", "Document versioning"],
+      use: ["docling", "pymupdf", "beautifulsoup4", "unstructured"], opt: ["tesseract / easyocr", "markitdown", "LlamaParse"],
+      skip: ["Plain-text extraction of complex PDFs", "Ignoring tables & headings"],
+      tip: "Bad parsing produces bad RAG. Most quality problems start here.",
+      projects: [[1, "Parser benchmark", "3 parsers on 20 tricky PDFs (tables, multi-column, scans); score text quality and table accuracy."], [1, "Incremental ingestion pipeline", "Sync a folder / Git repo: detect new, changed and deleted docs; keep a structured audit log."]] },
+
+    { short: "Chunking", t: "Chunking Strategies", w: 1, group: "core",
+      goal: "Split documents so that each chunk is meaningful and retrievable.",
+      learn: ["Fixed-size chunking", "Recursive character splitting", "Sentence-based chunking", "Structure / heading-aware chunking", "Semantic chunking", "Chunk size & overlap tradeoffs", "Parent-child (small-to-big) chunks", "Late chunking (concept)", "Per-chunk metadata"],
+      use: ["your own splitter", "langchain-text-splitters"], opt: ["chonkie", "LlamaIndex node parsers"],
+      skip: ["One-size-fits-all chunk size", "Chunking without testing retrieval"],
+      projects: [[1, "Chunking experiment", "Compare 5 strategies × 3 sizes on recall@5 using a labeled question set."]] },
+
+    { short: "Embeddings", t: "Embedding Models", w: 1, group: "core",
+      goal: "Choose, evaluate and adapt embedding models for your data.",
+      learn: ["How embedding models work", "API vs open-source models", "MTEB leaderboard (read critically)", "Dimensions & Matryoshka embeddings", "Normalization & distance metrics", "Multilingual embeddings", "Cost & throughput", "Fine-tuning embeddings for a domain", "Re-embedding migrations"],
+      use: ["sentence-transformers", "OpenAI embeddings"], opt: ["Cohere embed", "FlagEmbedding-style open models (approved list)"],
+      skip: ["Picking a model purely by leaderboard rank", "Mixing embeddings from different models"],
+      projects: [[1, "Embedding model bake-off", "4 models on your own data: recall@5, latency, cost per 1M tokens."], [0, "Fine-tuned embeddings", "Contrastive fine-tune on domain Q-doc pairs; measure the recall gain."]] },
+
+    { short: "Vector DBs", t: "Vector Databases & Indexing", w: 2, group: "core",
+      goal: "Store and search millions of vectors fast, with filters and tenants.",
+      learn: ["Exact vs approximate nearest neighbor (ANN)", "HNSW (M, ef parameters)", "IVF & product quantization", "Cosine vs dot product vs L2", "Metadata filtering", "Hybrid (vector + keyword) indexes", "Multi-tenancy & namespaces", "Scaling: sharding, replicas", "pgvector deep dive", "Index tuning: recall vs latency"],
+      use: ["pgvector", "qdrant", "faiss"], opt: ["Elasticsearch / OpenSearch", "Weaviate"],
+      skip: ["Learning 6 vector DBs", "Vendor-specific tutorials before the concepts"],
+      projects: [[1, "Vector DB benchmark", "pgvector vs Qdrant vs FAISS on 1M vectors: recall, p95 latency, memory."], [1, "Multi-tenant index", "Per-tenant filtering with a test proving zero cross-tenant results."]] },
+
+    { short: "Retrieval", t: "Advanced Retrieval Techniques", w: 2, group: "core",
+      goal: "Retrieve the right context with high recall and precision.",
+      learn: ["Dense retrieval", "Sparse retrieval: BM25", "Hybrid search + Reciprocal Rank Fusion", "Reranking: cross-encoders", "Query rewriting & multi-query", "HyDE", "Query decomposition & step-back", "Contextual retrieval (chunk context)", "Parent-document retrieval", "MMR for diversity", "ColBERT / late interaction (concept)"],
+      use: ["rank_bm25 / Postgres FTS", "sentence-transformers CrossEncoder", "pgvector"], opt: ["Cohere Rerank", "SPLADE", "RAGatouille (ColBERT)"],
+      skip: ["Stacking every technique without measuring"],
+      tip: "Hybrid search + a reranker is usually the biggest single quality jump.",
+      projects: [[1, "Retrieval ablation study", "Baseline → +hybrid → +rerank → +rewrite → +contextual; metrics table for each step."], [1, "Hybrid search API", "FastAPI endpoint with BM25 + vector + RRF + rerank, with tunable weights."]] },
+
+    { short: "Generation", t: "Generation & Prompting for RAG", w: 1, group: "core",
+      goal: "Turn retrieved context into faithful, cited, useful answers.",
+      learn: ["Grounded system prompts", "Inline citations", "Abstention (\"not in the docs\")", "Context ordering & lost-in-the-middle", "Context compression", "Handling conflicting sources", "Long-context models vs retrieval", "Streaming answers", "Answer formatting for the UI"],
+      use: ["openai / anthropic", "instructor"], opt: ["LLMLingua-style compression"],
+      skip: ["Dumping 50 chunks into context", "Answers without citations"],
+      projects: [[1, "Citation-verified answers", "Each claim is linked to a chunk, and a verifier step flags unsupported claims."]] },
+
+    { short: "Evaluation", t: "RAG Evaluation", w: 2, group: "adv",
+      goal: "Measure retrieval and generation quality separately, and improve them systematically.",
+      learn: ["Golden datasets (manual)", "Synthetic question generation", "Retrieval metrics: recall@k, precision@k, MRR, nDCG", "Generation metrics: faithfulness, answer relevance", "Context precision & recall", "LLM-as-judge for RAG", "Error analysis: retrieval vs generation failures", "Evals in CI", "Online feedback signals"],
+      use: ["ragas", "pytest", "Langfuse"], opt: ["DeepEval", "TruLens", "Arize Phoenix"],
+      skip: ["Judging by a few demo questions", "BLEU / ROUGE"],
+      projects: [[1, "RAG eval suite + CI gate", "100 questions, retrieval + generation metrics, and a GitHub Action that fails on regressions."]] },
+
+    { short: "Agentic RAG", t: "Agentic & Advanced RAG Architectures", w: 2, group: "adv",
+      goal: "Let the system decide when, where and how to retrieve.",
+      learn: ["Retrieval as a tool", "Query routing across sources", "Self-RAG", "Corrective RAG (grade → re-retrieve / web search)", "Adaptive RAG", "Multi-hop & iterative retrieval", "Conversational RAG (query condensation)", "Text-to-SQL", "Structured + unstructured sources"],
+      use: ["langgraph", "pgvector", "SQLite / Postgres"], opt: ["LlamaIndex", "web search API"],
+      skip: ["Agents for simple single-hop questions"],
+      projects: [[1, "Agentic RAG over 3 sources", "Docs + SQL database + web; routing, grading and re-retrieval; beats plain RAG on multi-hop questions."], [1, "Conversational RAG", "Handles follow-ups (\"what about last year?\") via query rewriting with history."]] },
+
+    { short: "GraphRAG", t: "GraphRAG & Knowledge Graphs", w: 2, group: "adv",
+      goal: "Answer relationship and \"big picture\" questions that vectors miss.",
+      learn: ["Knowledge graph basics", "Entity & relation extraction with LLMs", "Neo4j & Cypher", "Microsoft GraphRAG: communities, local vs global search", "Hybrid graph + vector retrieval", "Entity resolution", "When graphs beat vectors (and when they don't)", "Cost of graph construction"],
+      use: ["neo4j", "graphrag (Microsoft)"], opt: ["networkx", "LlamaIndex PropertyGraph"],
+      skip: ["Building graphs for simple FAQ data"],
+      projects: [[1, "GraphRAG vs vector RAG", "Build a KG from a wiki / papers corpus; compare on 20 relationship and global questions."]] },
+
+    { short: "Multimodal RAG", t: "Multimodal RAG", w: 1, group: "adv",
+      goal: "Retrieve over images, tables, charts, slides and audio.",
+      learn: ["Tables: parsing vs summarizing", "Charts & images: captioning for indexing", "Visual document retrieval (ColPali)", "Slide decks", "Audio / video via transcripts", "Vision LLMs for answering"],
+      use: ["docling", "Vision LLM APIs", "whisper"], opt: ["byaldi / ColPali", "open_clip"],
+      skip: ["OCR-only pipelines for chart-heavy docs"],
+      projects: [[1, "Slide-deck RAG", "Q&A over chart-heavy decks: compare text-only vs visual retrieval."]] },
+
+    { short: "Production RAG", t: "Production RAG", w: 2, group: "adv",
+      goal: "Run RAG at scale: secure, fresh, fast and observable.",
+      learn: ["Document-level access control (ACL-aware retrieval)", "PII handling", "Freshness & re-indexing schedules", "Embedding model migration (blue / green)", "Caching (semantic, results)", "Latency optimization", "Scaling ingestion", "Monitoring & drift", "Cost control", "Security: document poisoning & indirect prompt injection"],
+      use: ["fastapi", "pgvector", "redis", "Langfuse", "Prefect / Dagster"], opt: ["Qdrant cluster", "Kubernetes"],
+      skip: ["Ignoring permissions", "Full re-index on every change"],
+      projects: [[1, "Production RAG service", "ACL-aware retrieval, caching, incremental re-index, tracing and an injection-defense test suite."]] },
+  ],
+  stack: [
+    ["Parsing", "Docling, PyMuPDF, BeautifulSoup", "Unstructured, MarkItDown, OCR", "Naive text extraction"],
+    ["Chunking", "Your own splitter", "langchain-text-splitters, Chonkie", "Fixed size for everything"],
+    ["Embeddings", "sentence-transformers, OpenAI embeddings", "Cohere embed", "Mixing models in one index"],
+    ["Vector DB", "pgvector", "Qdrant, FAISS", "Learning every vector DB"],
+    ["Keyword search", "BM25 (rank_bm25), Postgres FTS", "Elasticsearch / OpenSearch, SPLADE", "—"],
+    ["Reranking", "Cross-encoders", "Cohere Rerank, ColBERT", "No reranker"],
+    ["Framework", "Plain Python first", "LlamaIndex, LangChain, Haystack", "Legacy RetrievalQA chains"],
+    ["Agentic RAG", "LangGraph", "LlamaIndex Workflows", "—"],
+    ["Graph", "Neo4j, MS GraphRAG", "networkx", "Graphs for simple FAQs"],
+    ["Evaluation", "RAGAS + own harness", "DeepEval, TruLens", "Vibe checks"],
+    ["Observability", "Langfuse", "Phoenix, LangSmith", "—"],
+    ["Pipelines", "Prefect or Dagster", "Airflow", "Manual re-indexing"],
+  ],
+  capstone: { weeks: 4,
+    goal: "An enterprise-grade knowledge assistant with measured quality, permissions and monitoring.",
+    req: ["Multi-source ingestion", "Incremental sync", "Structure-aware chunking", "Hybrid + rerank", "Citations + abstention", "ACL-aware retrieval", "Agentic routing", "100+ question eval in CI", "Tracing & dashboards", "Injection defenses"],
+    ideas: [["Engineering Docs Assistant", "Confluence-style docs + Git READMEs + runbooks, with cited answers (sample data)."], ["Policy / HR Q&A", "Strict citations, abstention and version-aware answers over policy documents."], ["Product Catalog Assistant", "Structured catalog (SQL) + reviews + manuals, with multi-hop answers."]],
+    tracks: [["Search Relevance Engineer", "Ranking, hybrid search, learning to rank"], ["Knowledge Graph Engineer", "GraphRAG, ontologies, entity resolution"], ["RAG Platform Engineer", "Ingestion at scale, ACLs, multi-tenancy"], ["Multimodal Retrieval", "Visual documents, video, audio"], ["Next: AI Agents", "Continue to the AI Agents roadmap"]] },
+  resources: [
+    ["Paper", "Retrieval-Augmented Generation (Lewis et al., 2020)", "Fundamentals"],
+    ["Article", "Anthropic: Introducing Contextual Retrieval", "Retrieval"],
+    ["Article", "Jason Liu: Systematically Improving RAG", "Evaluation, Retrieval"],
+    ["Site", "Pinecone Learning Center (concepts)", "Vector DBs, Retrieval"],
+    ["Book", "Introduction to Information Retrieval (Manning et al., free)", "Retrieval, Evaluation"],
+    ["Course", "DeepLearning.AI RAG courses", "Core stages"],
+    ["Paper", "Lost in the Middle (Liu et al.)", "Generation"],
+    ["Paper", "Self-RAG · Corrective RAG (CRAG)", "Agentic RAG"],
+    ["Paper", "From Local to Global: GraphRAG (Microsoft)", "GraphRAG"],
+    ["Paper", "ColPali: Visual Document Retrieval", "Multimodal RAG"],
+    ["Docs", "RAGAS, LlamaIndex, pgvector, Qdrant docs", "All stages"],
+  ],
+};
+</script>
+<script src="assets/roadmap.js"></script>
+</body>
+</html>

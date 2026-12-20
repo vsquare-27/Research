@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trees, BST &amp; Balanced/Multiway Trees · Tech Interview Mastery</title>
+<meta name="description" content="Traversal, path problems, BST contracts, balanced-tree invariants and multiway storage trees.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="data-structures/04-trees-and-bst.html" data-root="../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>Data Structures</summary><ul>
+<li><a href="index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html" class="active">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Data Structures</a></div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><h1 id="trees-bst--balancedmultiway-trees">Trees, BST &amp; Balanced/Multiway Trees</h1>
+<p>Traversal, path problems, BST contracts, balanced-tree invariants and multiway storage trees.</p>
+<p>🔗 <strong>Related pages:</strong> <a href="06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques</a> · <a href="../algorithms/08-dynamic-programming.html">Dynamic Programming</a></p>
+<h2 id="topics-on-this-page">🧭 Topics on this page</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:center">✓</th>
+<th>Topic</th>
+<th style="text-align:center">Priority</th>
+<th style="text-align:center">Subtopics</th>
+<th style="text-align:center">Problems</th>
+<th>Planner weeks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="u:dsa01:E1"></td>
+<td><a href="#e1-binary-tree-basics">E1. Binary Tree Basics</a></td>
+<td style="text-align:center">🔴</td>
+<td style="text-align:center">11</td>
+<td style="text-align:center">43</td>
+<td>📅 <a href="../plan/month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="u:dsa01:E2"></td>
+<td><a href="#e2-binary-tree--path--ancestor-problems">E2. Binary Tree — Path &amp; Ancestor Problems</a></td>
+<td style="text-align:center">🔴</td>
+<td style="text-align:center">8</td>
+<td style="text-align:center">26</td>
+<td>📅 <a href="../plan/month-3/week-11.html">W11</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="u:dsa01:E3"></td>
+<td><a href="#e3-n-ary--general-trees">E3. N-ary &amp; General Trees</a></td>
+<td style="text-align:center">🔴</td>
+<td style="text-align:center">5</td>
+<td style="text-align:center">18</td>
+<td>📅 <a href="../plan/month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="u:dsa01:E4"></td>
+<td><a href="#e4-binary-search-tree">E4. Binary Search Tree</a></td>
+<td style="text-align:center">🔴</td>
+<td style="text-align:center">11</td>
+<td style="text-align:center">33</td>
+<td>📅 <a href="../plan/month-3/week-12.html">W12</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><input type="checkbox" class="chk" data-id="u:dsa01:E5"></td>
+<td><a href="#e5-self-balancing--multiway-search-trees---theory-questions-for-sse--systems-roles">E5. Self-Balancing &amp; Multiway Search Trees   (theory questions for SSE / systems roles)</a></td>
+<td style="text-align:center">🟡</td>
+<td style="text-align:center">9</td>
+<td style="text-align:center">—</td>
+<td>📅 <a href="../plan/month-3/week-12.html">W12</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How to study this page:</strong> read each topic’s subtopics → tick what you can explain <em>and</em> implement → solve the listed problems → write the templates from memory → answer the senior questions aloud. Re-solve misses on day 1 / 3 / 7 / 21.</p>
+<p class="legend"><b>Legend</b> 🔴 must-know (asked very often) · 🟡 should-know · 🟢 advanced / differentiator · 📅 planner week · LeetCode: <span class="dot d1"></span>Easy <span class="dot d2"></span>Medium <span class="dot d3"></span>Hard · 🔒 Premium · tick a problem once and it is ticked everywhere</p>
+<h2 id="topics">Topics</h2>
+<h3 id="e1-binary-tree-basics">E1. Binary Tree Basics 🔴</h3>
+<p><sub>🔴 11 subtopics · 📅 <a href="../plan/month-3/week-11.html">W11</a></sub></p>
+<div class="scard" data-card="dsa01:E1">
+<div class="sc-idea"><span class="sc-k">💡 Key idea</span> Most binary tree problems are a traversal plus a decision about what each node returns to its parent. Pick the order (pre/in/post/level), recursive or iterative, and watch recursion depth on skewed trees.</div>
+<div class="sc-grid">
+<div><div class="sc-h">🔎 Recognise it when</div><ul><li>parent needs children&#x27;s results (height, diameter, balanced) → postorder returning a value</li><li>per-level answers (right view, averages, zigzag) → BFS with a <code>size = queue.size()</code> snapshot</li><li>BST sorted output → inorder</li><li>O(1) extra space traversal demanded → Morris traversal</li><li>rebuild from preorder + inorder → HashMap of inorder indices, recursive range split</li></ul></div>
+<div><div class="sc-h">⚠️ Pitfalls</div><ul><li>Recursion on a skewed 10⁵-node tree overflowing Java&#x27;s stack; use an iterative traversal.</li><li>Recomputing height inside a recursive diameter or balance check, giving O(n²).</li><li>Assuming preorder + postorder uniquely define a tree; only true for full binary trees.</li><li>Serializing without null markers, which makes the tree ambiguous.</li></ul></div>
+</div>
+<div class="sc-cx"><span class="sc-k">⏱ Remember</span> Traversals O(n) time, O(h) stack (h = n skewed, log n balanced); level order O(width) queue; count complete-tree nodes O(log² n).</div>
+<details class="quiz"><summary>🧠 Quiz me — answer aloud, then reveal</summary><ol><li><details><summary>How do you compute a tree&#x27;s diameter in O(n)?</summary><p>Postorder: each call returns its height; at every node update a global max with leftHeight + rightHeight (edges through that node), then return 1 + max(left, right). One pass, O(n) time, O(h) stack.</p></details></li><li><details><summary>How does Morris inorder traversal use O(1) space?</summary><p>For a node with a left child, find its inorder predecessor. If the predecessor&#x27;s right is null, point it to the current node and go left; if it already points back, reset it, visit, and go right. Each edge is walked a constant number of times.</p></details></li><li><details><summary>Follow-up: count nodes of a complete binary tree faster than O(n).</summary><p>Compare leftmost and rightmost depths; if equal the subtree is perfect with 2^h − 1 nodes. Otherwise recurse on both children; only one child per level is non-perfect, giving O(log n) levels × O(log n) depth checks = O(log² n).</p></details></li></ol></details>
+</div>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Terminology &amp; types: full, complete, perfect, balanced, degenerate; array representation of a complete tree (heap indexing)</li>
+<li class="task"><input type="checkbox" class="chk"> Traversals: preorder, inorder, postorder (recursive + <strong>iterative</strong>), level order</li>
+<li class="task"><input type="checkbox" class="chk"> Morris traversal (O(1) space) 🟢; threaded binary trees (concept) </li>
+<li class="task"><input type="checkbox" class="chk"> Height, depth, diameter, balanced check, completeness check (LC <a class="lcref d2" data-lc="958" href="https://leetcode.com/problems/check-completeness-of-a-binary-tree/" target="_blank" rel="noopener" title="Check Completeness of a Binary Tree · Medium">958</a>), count nodes of complete tree in O(log² n) (LC <a class="lcref d2" data-lc="222" href="https://leetcode.com/problems/count-complete-tree-nodes/" target="_blank" rel="noopener" title="Count Complete Tree Nodes · Medium">222</a>)</li>
+<li class="task"><input type="checkbox" class="chk"> Views: left/right/top/bottom; vertical order; zigzag; boundary</li>
+<li class="task"><input type="checkbox" class="chk"> Construct tree from traversals (pre+in, post+in, pre+post LC <a class="lcref d2" data-lc="889" href="https://leetcode.com/problems/construct-binary-tree-from-preorder-and-postorder-traversal/" target="_blank" rel="noopener" title="Construct Binary Tree from Preorder and Postorder Traversal · Medium">889</a>)</li>
+<li class="task"><input type="checkbox" class="chk"> Serialize / deserialize (binary tree &amp; BST)</li>
+<li class="task"><input type="checkbox" class="chk"> Tree comparison: symmetric, flip-equivalent (LC <a class="lcref d2" data-lc="951" href="https://leetcode.com/problems/flip-equivalent-binary-trees/" target="_blank" rel="noopener" title="Flip Equivalent Binary Trees · Medium">951</a>), duplicate subtrees (LC <a class="lcref d2" data-lc="652" href="https://leetcode.com/problems/find-duplicate-subtrees/" target="_blank" rel="noopener" title="Find Duplicate Subtrees · Medium">652</a>), cousins (LC <a class="lcref d1" data-lc="993" href="https://leetcode.com/problems/cousins-in-binary-tree/" target="_blank" rel="noopener" title="Cousins in Binary Tree · Easy">993</a>)</li>
+<li class="task"><input type="checkbox" class="chk"> Representations: pointer nodes, parent pointers, array/heap indexing (<code>2i+1</code>, <code>2i+2</code>), left-child right-sibling; serialization formats (level order with nulls, preorder with null markers) and their ambiguity rules</li>
+<li class="task"><input type="checkbox" class="chk"> Iterative traversal toolkit: preorder with one stack, postorder with last-visited pointer, level order with size snapshot (template 63); recursion-depth contract on skewed trees</li>
+<li class="task"><input type="checkbox" class="chk"> Level-wise aggregates: bottom-left value, largest per row, averages, max level sum, even-odd tree, reverse odd levels</li>
+<li class="plist"><span class="plabel">Core practice</span> <span class="lcs"><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:94" aria-label="Solved LeetCode 94: Binary Tree Inorder Traversal"><a href="https://leetcode.com/problems/binary-tree-inorder-traversal/" target="_blank" rel="noopener" data-lc="94" title="Binary Tree Inorder Traversal · Easy"><b>94</b> Binary Tree Inorder Traversal</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:144" aria-label="Solved LeetCode 144: Binary Tree Preorder Traversal"><a href="https://leetcode.com/problems/binary-tree-preorder-traversal/" target="_blank" rel="noopener" data-lc="144" title="Binary Tree Preorder Traversal · Easy"><b>144</b> Binary Tree Preorder Traversal</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:145" aria-label="Solved LeetCode 145: Binary Tree Postorder Traversal"><a href="https://leetcode.com/problems/binary-tree-postorder-traversal/" target="_blank" rel="noopener" data-lc="145" title="Binary Tree Postorder Traversal · Easy"><b>145</b> Binary Tree Postorder Traversal</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:102" aria-label="Solved LeetCode 102: Binary Tree Level Order Traversal"><a href="https://leetcode.com/problems/binary-tree-level-order-traversal/" target="_blank" rel="noopener" data-lc="102" title="Binary Tree Level Order Traversal · Medium"><b>102</b> Binary Tree Level Order Traversal</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:107" aria-label="Solved LeetCode 107: Binary Tree Level Order Traversal II"><a href="https://leetcode.com/problems/binary-tree-level-order-traversal-ii/" target="_blank" rel="noopener" data-lc="107" title="Binary Tree Level Order Traversal II · Medium"><b>107</b> Binary Tree Level Order Traversal II</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:103" aria-label="Solved LeetCode 103: Binary Tree Zigzag Level Order Traversal"><a href="https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/" target="_blank" rel="noopener" data-lc="103" title="Binary Tree Zigzag Level Order Traversal · Medium"><b>103</b> Binary Tree Zigzag Level Order Traversal</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:104" aria-label="Solved LeetCode 104: Maximum Depth of Binary Tree"><a href="https://leetcode.com/problems/maximum-depth-of-binary-tree/" target="_blank" rel="noopener" data-lc="104" title="Maximum Depth of Binary Tree · Easy"><b>104</b> Maximum Depth of Binary Tree</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:111" aria-label="Solved LeetCode 111: Minimum Depth of Binary Tree"><a href="https://leetcode.com/problems/minimum-depth-of-binary-tree/" target="_blank" rel="noopener" data-lc="111" title="Minimum Depth of Binary Tree · Easy"><b>111</b> Minimum Depth of Binary Tree</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:543" aria-label="Solved LeetCode 543: Diameter of Binary Tree"><a href="https://leetcode.com/problems/diameter-of-binary-tree/" target="_blank" rel="noopener" data-lc="543" title="Diameter of Binary Tree · Easy"><b>543</b> Diameter of Binary Tree</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:110" aria-label="Solved LeetCode 110: Balanced Binary Tree"><a href="https://leetcode.com/problems/balanced-binary-tree/" target="_blank" rel="noopener" data-lc="110" title="Balanced Binary Tree · Easy"><b>110</b> Balanced Binary Tree</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:100" aria-label="Solved LeetCode 100: Same Tree"><a href="https://leetcode.com/problems/same-tree/" target="_blank" rel="noopener" data-lc="100" title="Same Tree · Easy"><b>100</b> Same Tree</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:101" aria-label="Solved LeetCode 101: Symmetric Tree"><a href="https://leetcode.com/problems/symmetric-tree/" target="_blank" rel="noopener" data-lc="101" title="Symmetric Tree · Easy"><b>101</b> Symmetric Tree</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:226" aria-label="Solved LeetCode 226: Invert Binary Tree"><a href="https://leetcode.com/problems/invert-binary-tree/" target="_blank" rel="noopener" data-lc="226" title="Invert Binary Tree · Easy"><b>226</b> Invert Binary Tree</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:572" aria-label="Solved LeetCode 572: Subtree of Another Tree"><a href="https://leetcode.com/problems/subtree-of-another-tree/" target="_blank" rel="noopener" data-lc="572" title="Subtree of Another Tree · Easy"><b>572</b> Subtree of Another Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:199" aria-label="Solved LeetCode 199: Binary Tree Right Side View"><a href="https://leetcode.com/problems/binary-tree-right-side-view/" target="_blank" rel="noopener" data-lc="199" title="Binary Tree Right Side View · Medium"><b>199</b> Binary Tree Right Side View</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:314" aria-label="Solved LeetCode 314: Binary Tree Vertical Order Traversal"><a href="https://leetcode.com/problems/binary-tree-vertical-order-traversal/" target="_blank" rel="noopener" data-lc="314" title="Binary Tree Vertical Order Traversal · Medium · Premium"><b>314</b> Binary Tree Vertical Order Traversal 🔒</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:987" aria-label="Solved LeetCode 987: Vertical Order Traversal of a Binary Tree"><a href="https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/" target="_blank" rel="noopener" data-lc="987" title="Vertical Order Traversal of a Binary Tree · Hard"><b>987</b> Vertical Order Traversal of a Binary Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:662" aria-label="Solved LeetCode 662: Maximum Width of Binary Tree"><a href="https://leetcode.com/problems/maximum-width-of-binary-tree/" target="_blank" rel="noopener" data-lc="662" title="Maximum Width of Binary Tree · Medium"><b>662</b> Maximum Width of Binary Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:105" aria-label="Solved LeetCode 105: Construct Binary Tree from Preorder and Inorder Traversal"><a href="https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/" target="_blank" rel="noopener" data-lc="105" title="Construct Binary Tree from Preorder and Inorder Traversal · Medium"><b>105</b> Construct Binary Tree from Preorder and Inorder Traversal</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:106" aria-label="Solved LeetCode 106: Construct Binary Tree from Inorder and Postorder Traversal"><a href="https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/" target="_blank" rel="noopener" data-lc="106" title="Construct Binary Tree from Inorder and Postorder Traversal · Medium"><b>106</b> Construct Binary Tree from Inorder and Postorder Traversal</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:889" aria-label="Solved LeetCode 889: Construct Binary Tree from Preorder and Postorder Traversal"><a href="https://leetcode.com/problems/construct-binary-tree-from-preorder-and-postorder-traversal/" target="_blank" rel="noopener" data-lc="889" title="Construct Binary Tree from Preorder and Postorder Traversal · Medium"><b>889</b> Construct Binary Tree from Preorder and Postorder Traversal</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:297" aria-label="Solved LeetCode 297: Serialize and Deserialize Binary Tree"><a href="https://leetcode.com/problems/serialize-and-deserialize-binary-tree/" target="_blank" rel="noopener" data-lc="297" title="Serialize and Deserialize Binary Tree · Hard"><b>297</b> Serialize and Deserialize Binary Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:116" aria-label="Solved LeetCode 116: Populating Next Right Pointers in Each Node"><a href="https://leetcode.com/problems/populating-next-right-pointers-in-each-node/" target="_blank" rel="noopener" data-lc="116" title="Populating Next Right Pointers in Each Node · Medium"><b>116</b> Populating Next Right Pointers in Each Node</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:117" aria-label="Solved LeetCode 117: Populating Next Right Pointers in Each Node II"><a href="https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii/" target="_blank" rel="noopener" data-lc="117" title="Populating Next Right Pointers in Each Node II · Medium"><b>117</b> Populating Next Right Pointers in Each Node II</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:958" aria-label="Solved LeetCode 958: Check Completeness of a Binary Tree"><a href="https://leetcode.com/problems/check-completeness-of-a-binary-tree/" target="_blank" rel="noopener" data-lc="958" title="Check Completeness of a Binary Tree · Medium"><b>958</b> Check Completeness of a Binary Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:222" aria-label="Solved LeetCode 222: Count Complete Tree Nodes"><a href="https://leetcode.com/problems/count-complete-tree-nodes/" target="_blank" rel="noopener" data-lc="222" title="Count Complete Tree Nodes · Medium"><b>222</b> Count Complete Tree Nodes</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:951" aria-label="Solved LeetCode 951: Flip Equivalent Binary Trees"><a href="https://leetcode.com/problems/flip-equivalent-binary-trees/" target="_blank" rel="noopener" data-lc="951" title="Flip Equivalent Binary Trees · Medium"><b>951</b> Flip Equivalent Binary Trees</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:993" aria-label="Solved LeetCode 993: Cousins in Binary Tree"><a href="https://leetcode.com/problems/cousins-in-binary-tree/" target="_blank" rel="noopener" data-lc="993" title="Cousins in Binary Tree · Easy"><b>993</b> Cousins in Binary Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1110" aria-label="Solved LeetCode 1110: Delete Nodes And Return Forest"><a href="https://leetcode.com/problems/delete-nodes-and-return-forest/" target="_blank" rel="noopener" data-lc="1110" title="Delete Nodes And Return Forest · Medium"><b>1110</b> Delete Nodes And Return Forest</a></span></span></li>
+<li class="plist"><span class="plabel">More practice</span> <span class="lcs"><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:404" aria-label="Solved LeetCode 404: Sum of Left Leaves"><a href="https://leetcode.com/problems/sum-of-left-leaves/" target="_blank" rel="noopener" data-lc="404" title="Sum of Left Leaves · Easy"><b>404</b> Sum of Left Leaves</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:617" aria-label="Solved LeetCode 617: Merge Two Binary Trees"><a href="https://leetcode.com/problems/merge-two-binary-trees/" target="_blank" rel="noopener" data-lc="617" title="Merge Two Binary Trees · Easy"><b>617</b> Merge Two Binary Trees</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:513" aria-label="Solved LeetCode 513: Find Bottom Left Tree Value"><a href="https://leetcode.com/problems/find-bottom-left-tree-value/" target="_blank" rel="noopener" data-lc="513" title="Find Bottom Left Tree Value · Medium"><b>513</b> Find Bottom Left Tree Value</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:515" aria-label="Solved LeetCode 515: Find Largest Value in Each Tree Row"><a href="https://leetcode.com/problems/find-largest-value-in-each-tree-row/" target="_blank" rel="noopener" data-lc="515" title="Find Largest Value in Each Tree Row · Medium"><b>515</b> Find Largest Value in Each Tree Row</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:637" aria-label="Solved LeetCode 637: Average of Levels in Binary Tree"><a href="https://leetcode.com/problems/average-of-levels-in-binary-tree/" target="_blank" rel="noopener" data-lc="637" title="Average of Levels in Binary Tree · Easy"><b>637</b> Average of Levels in Binary Tree</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:563" aria-label="Solved LeetCode 563: Binary Tree Tilt"><a href="https://leetcode.com/problems/binary-tree-tilt/" target="_blank" rel="noopener" data-lc="563" title="Binary Tree Tilt · Easy"><b>563</b> Binary Tree Tilt</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:606" aria-label="Solved LeetCode 606: Construct String from Binary Tree"><a href="https://leetcode.com/problems/construct-string-from-binary-tree/" target="_blank" rel="noopener" data-lc="606" title="Construct String from Binary Tree · Medium"><b>606</b> Construct String from Binary Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1609" aria-label="Solved LeetCode 1609: Even Odd Tree"><a href="https://leetcode.com/problems/even-odd-tree/" target="_blank" rel="noopener" data-lc="1609" title="Even Odd Tree · Medium"><b>1609</b> Even Odd Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1325" aria-label="Solved LeetCode 1325: Delete Leaves With a Given Value"><a href="https://leetcode.com/problems/delete-leaves-with-a-given-value/" target="_blank" rel="noopener" data-lc="1325" title="Delete Leaves With a Given Value · Medium"><b>1325</b> Delete Leaves With a Given Value</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:2415" aria-label="Solved LeetCode 2415: Reverse Odd Levels of Binary Tree"><a href="https://leetcode.com/problems/reverse-odd-levels-of-binary-tree/" target="_blank" rel="noopener" data-lc="2415" title="Reverse Odd Levels of Binary Tree · Medium"><b>2415</b> Reverse Odd Levels of Binary Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1161" aria-label="Solved LeetCode 1161: Maximum Level Sum of a Binary Tree"><a href="https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree/" target="_blank" rel="noopener" data-lc="1161" title="Maximum Level Sum of a Binary Tree · Medium"><b>1161</b> Maximum Level Sum of a Binary Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1302" aria-label="Solved LeetCode 1302: Deepest Leaves Sum"><a href="https://leetcode.com/problems/deepest-leaves-sum/" target="_blank" rel="noopener" data-lc="1302" title="Deepest Leaves Sum · Medium"><b>1302</b> Deepest Leaves Sum</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:366" aria-label="Solved LeetCode 366: Find Leaves of Binary Tree"><a href="https://leetcode.com/problems/find-leaves-of-binary-tree/" target="_blank" rel="noopener" data-lc="366" title="Find Leaves of Binary Tree · Medium · Premium"><b>366</b> Find Leaves of Binary Tree 🔒</a></span></span></li>
+</ul>
+<h3 id="e2-binary-tree--path--ancestor-problems">E2. Binary Tree — Path &amp; Ancestor Problems 🔴</h3>
+<p><sub>🔴 8 subtopics · 📅 <a href="../plan/month-3/week-11.html">W11</a></sub></p>
+<div class="scard" data-card="dsa01:E2">
+<div class="sc-idea"><span class="sc-k">💡 Key idea</span> Either carry state down (running path sum, ancestor min/max) or return one value up while updating a global answer (max path sum). The LCA is where two targets first split into different subtrees.</div>
+<div class="sc-grid">
+<div><div class="sc-h">🔎 Recognise it when</div><ul><li>path can start and end anywhere, maximize sum → return best downward branch, update global with left+node+right</li><li>count downward paths summing to K → prefix-sum HashMap along the root path, undo on backtrack</li><li>LCA in a BST → walk from the root by value comparisons, O(h)</li><li>nodes at distance K or &#x27;burn the tree&#x27; → add parent pointers (tree → graph), BFS from target</li><li>directions between two nodes (LC 2096) → root-to-node paths, strip the common prefix</li></ul></div>
+<div><div class="sc-h">⚠️ Pitfalls</div><ul><li>Max path sum: returning left+node+right upward instead of node + max(left, right, 0).</li><li>Path Sum III: forgetting to decrement the prefix count after finishing a subtree.</li><li>Initializing the global max to 0 instead of <code>Integer.MIN_VALUE</code>, breaking all-negative trees.</li><li>Generic LCA assumes both nodes exist; clarify, or verify presence separately.</li></ul></div>
+</div>
+<div class="sc-cx"><span class="sc-k">⏱ Remember</span> Most path/LCA problems O(n) time, O(h) space; BST LCA O(h); binary-lifting LCA O(log n) per query after O(n log n).</div>
+<details class="quiz"><summary>🧠 Quiz me — answer aloud, then reveal</summary><ol><li><details><summary>Explain recursive LCA in a binary tree.</summary><p>If root is null or equals p or q, return root. Recurse left and right; if both return non-null, root is the LCA, otherwise return the non-null side. O(n) time, and it assumes both nodes are present.</p></details></li><li><details><summary>Why does Path Sum III use a prefix-sum map, and why remove entries on the way back?</summary><p>A downward path ending at the current node sums to K iff some ancestor prefix equals current−K, giving O(n) instead of O(n²). The map must describe only the current root-to-node path, so decrement when backtracking.</p></details></li><li><details><summary>Follow-up: LCA with parent pointers but no root (LC 1650)?</summary><p>Move two pointers upward; when one passes the root (null), restart it at the other starting node. They meet at the LCA within depth(p)+depth(q) steps, like linked-list intersection. O(h) time, O(1) space.</p></details></li></ol></details>
+</div>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Root-to-leaf paths, path sum (I, II, III via prefix sum)</li>
+<li class="task"><input type="checkbox" class="chk"> Max path sum (any-to-any) — &quot;return one thing, update global another&quot;</li>
+<li class="task"><input type="checkbox" class="chk"> Lowest Common Ancestor (binary tree, BST, with parent pointer, of deepest leaves LC <a class="lcref d2" data-lc="1123" href="https://leetcode.com/problems/lowest-common-ancestor-of-deepest-leaves/" target="_blank" rel="noopener" title="Lowest Common Ancestor of Deepest Leaves · Medium">1123</a>)</li>
+<li class="task"><input type="checkbox" class="chk"> Nodes at distance K (tree → graph conversion)</li>
+<li class="task"><input type="checkbox" class="chk"> Flatten, connect next pointers, boundary traversal</li>
+<li class="task"><input type="checkbox" class="chk"> Path construction from LCA: root→node paths as direction strings (LC <a class="lcref d2" data-lc="2096" href="https://leetcode.com/problems/step-by-step-directions-from-a-binary-tree-node-to-another/" target="_blank" rel="noopener" title="Step-By-Step Directions From a Binary Tree Node to Another · Medium">2096</a>); &quot;return one thing, update global&quot; for coins/zigzag/univalue (LC <a class="lcref d2" data-lc="979" href="https://leetcode.com/problems/distribute-coins-in-binary-tree/" target="_blank" rel="noopener" title="Distribute Coins in Binary Tree · Medium">979</a>, <a class="lcref d2" data-lc="1372" href="https://leetcode.com/problems/longest-zigzag-path-in-a-binary-tree/" target="_blank" rel="noopener" title="Longest ZigZag Path in a Binary Tree · Medium">1372</a>, <a class="lcref d2" data-lc="687" href="https://leetcode.com/problems/longest-univalue-path/" target="_blank" rel="noopener" title="Longest Univalue Path · Medium">687</a>)</li>
+<li class="task"><input type="checkbox" class="chk"> Prefix-sum path counting with backtracking undo of the hash-map entry; ancestor min/max carried down (LC <a class="lcref d2" data-lc="1026" href="https://leetcode.com/problems/maximum-difference-between-node-and-ancestor/" target="_blank" rel="noopener" title="Maximum Difference Between Node and Ancestor · Medium">1026</a>) </li>
+<li class="task"><input type="checkbox" class="chk"> Offline LCA with DSU (Tarjan) and LCA via Euler tour + RMQ (concept) 🟢</li>
+<li class="plist"><span class="plabel">Core practice</span> <span class="lcs"><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:112" aria-label="Solved LeetCode 112: Path Sum"><a href="https://leetcode.com/problems/path-sum/" target="_blank" rel="noopener" data-lc="112" title="Path Sum · Easy"><b>112</b> Path Sum</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:113" aria-label="Solved LeetCode 113: Path Sum II"><a href="https://leetcode.com/problems/path-sum-ii/" target="_blank" rel="noopener" data-lc="113" title="Path Sum II · Medium"><b>113</b> Path Sum II</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:437" aria-label="Solved LeetCode 437: Path Sum III"><a href="https://leetcode.com/problems/path-sum-iii/" target="_blank" rel="noopener" data-lc="437" title="Path Sum III · Medium"><b>437</b> Path Sum III</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:124" aria-label="Solved LeetCode 124: Binary Tree Maximum Path Sum"><a href="https://leetcode.com/problems/binary-tree-maximum-path-sum/" target="_blank" rel="noopener" data-lc="124" title="Binary Tree Maximum Path Sum · Hard"><b>124</b> Binary Tree Maximum Path Sum</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:129" aria-label="Solved LeetCode 129: Sum Root to Leaf Numbers"><a href="https://leetcode.com/problems/sum-root-to-leaf-numbers/" target="_blank" rel="noopener" data-lc="129" title="Sum Root to Leaf Numbers · Medium"><b>129</b> Sum Root to Leaf Numbers</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:257" aria-label="Solved LeetCode 257: Binary Tree Paths"><a href="https://leetcode.com/problems/binary-tree-paths/" target="_blank" rel="noopener" data-lc="257" title="Binary Tree Paths · Easy"><b>257</b> Binary Tree Paths</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:236" aria-label="Solved LeetCode 236: Lowest Common Ancestor of a Binary Tree"><a href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/" target="_blank" rel="noopener" data-lc="236" title="Lowest Common Ancestor of a Binary Tree · Medium"><b>236</b> Lowest Common Ancestor of a Binary Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:235" aria-label="Solved LeetCode 235: Lowest Common Ancestor of a Binary Search Tree"><a href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/" target="_blank" rel="noopener" data-lc="235" title="Lowest Common Ancestor of a Binary Search Tree · Medium"><b>235</b> Lowest Common Ancestor of a Binary Search Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1650" aria-label="Solved LeetCode 1650: Lowest Common Ancestor of a Binary Tree III"><a href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree-iii/" target="_blank" rel="noopener" data-lc="1650" title="Lowest Common Ancestor of a Binary Tree III · Medium · Premium"><b>1650</b> Lowest Common Ancestor of a Binary Tree III 🔒</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1123" aria-label="Solved LeetCode 1123: Lowest Common Ancestor of Deepest Leaves"><a href="https://leetcode.com/problems/lowest-common-ancestor-of-deepest-leaves/" target="_blank" rel="noopener" data-lc="1123" title="Lowest Common Ancestor of Deepest Leaves · Medium"><b>1123</b> Lowest Common Ancestor of Deepest Leaves</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:863" aria-label="Solved LeetCode 863: All Nodes Distance K in Binary Tree"><a href="https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/" target="_blank" rel="noopener" data-lc="863" title="All Nodes Distance K in Binary Tree · Medium"><b>863</b> All Nodes Distance K in Binary Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:114" aria-label="Solved LeetCode 114: Flatten Binary Tree to Linked List"><a href="https://leetcode.com/problems/flatten-binary-tree-to-linked-list/" target="_blank" rel="noopener" data-lc="114" title="Flatten Binary Tree to Linked List · Medium"><b>114</b> Flatten Binary Tree to Linked List</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1448" aria-label="Solved LeetCode 1448: Count Good Nodes in Binary Tree"><a href="https://leetcode.com/problems/count-good-nodes-in-binary-tree/" target="_blank" rel="noopener" data-lc="1448" title="Count Good Nodes in Binary Tree · Medium"><b>1448</b> Count Good Nodes in Binary Tree</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:968" aria-label="Solved LeetCode 968: Binary Tree Cameras"><a href="https://leetcode.com/problems/binary-tree-cameras/" target="_blank" rel="noopener" data-lc="968" title="Binary Tree Cameras · Hard"><b>968</b> Binary Tree Cameras</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:2385" aria-label="Solved LeetCode 2385: Amount of Time for Binary Tree to Be Infected"><a href="https://leetcode.com/problems/amount-of-time-for-binary-tree-to-be-infected/" target="_blank" rel="noopener" data-lc="2385" title="Amount of Time for Binary Tree to Be Infected · Medium"><b>2385</b> Amount of Time for Binary Tree to Be Infected</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:545" aria-label="Solved LeetCode 545: Boundary of Binary Tree"><a href="https://leetcode.com/problems/boundary-of-binary-tree/" target="_blank" rel="noopener" data-lc="545" title="Boundary of Binary Tree · Medium · Premium"><b>545</b> Boundary of Binary Tree 🔒</a></span></span></li>
+<li class="plist"><span class="plabel">More practice</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:2096" aria-label="Solved LeetCode 2096: Step-By-Step Directions From a Binary Tree Node to Another"><a href="https://leetcode.com/problems/step-by-step-directions-from-a-binary-tree-node-to-another/" target="_blank" rel="noopener" data-lc="2096" title="Step-By-Step Directions From a Binary Tree Node to Another · Medium"><b>2096</b> Step-By-Step Directions From a Binary Tree Node to Another</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:979" aria-label="Solved LeetCode 979: Distribute Coins in Binary Tree"><a href="https://leetcode.com/problems/distribute-coins-in-binary-tree/" target="_blank" rel="noopener" data-lc="979" title="Distribute Coins in Binary Tree · Medium"><b>979</b> Distribute Coins in Binary Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:687" aria-label="Solved LeetCode 687: Longest Univalue Path"><a href="https://leetcode.com/problems/longest-univalue-path/" target="_blank" rel="noopener" data-lc="687" title="Longest Univalue Path · Medium"><b>687</b> Longest Univalue Path</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1372" aria-label="Solved LeetCode 1372: Longest ZigZag Path in a Binary Tree"><a href="https://leetcode.com/problems/longest-zigzag-path-in-a-binary-tree/" target="_blank" rel="noopener" data-lc="1372" title="Longest ZigZag Path in a Binary Tree · Medium"><b>1372</b> Longest ZigZag Path in a Binary Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1026" aria-label="Solved LeetCode 1026: Maximum Difference Between Node and Ancestor"><a href="https://leetcode.com/problems/maximum-difference-between-node-and-ancestor/" target="_blank" rel="noopener" data-lc="1026" title="Maximum Difference Between Node and Ancestor · Medium"><b>1026</b> Maximum Difference Between Node and Ancestor</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:865" aria-label="Solved LeetCode 865: Smallest Subtree with all the Deepest Nodes"><a href="https://leetcode.com/problems/smallest-subtree-with-all-the-deepest-nodes/" target="_blank" rel="noopener" data-lc="865" title="Smallest Subtree with all the Deepest Nodes · Medium"><b>865</b> Smallest Subtree with all the Deepest Nodes</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1457" aria-label="Solved LeetCode 1457: Pseudo-Palindromic Paths in a Binary Tree"><a href="https://leetcode.com/problems/pseudo-palindromic-paths-in-a-binary-tree/" target="_blank" rel="noopener" data-lc="1457" title="Pseudo-Palindromic Paths in a Binary Tree · Medium"><b>1457</b> Pseudo-Palindromic Paths in a Binary Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:988" aria-label="Solved LeetCode 988: Smallest String Starting From Leaf"><a href="https://leetcode.com/problems/smallest-string-starting-from-leaf/" target="_blank" rel="noopener" data-lc="988" title="Smallest String Starting From Leaf · Medium"><b>988</b> Smallest String Starting From Leaf</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1315" aria-label="Solved LeetCode 1315: Sum of Nodes with Even-Valued Grandparent"><a href="https://leetcode.com/problems/sum-of-nodes-with-even-valued-grandparent/" target="_blank" rel="noopener" data-lc="1315" title="Sum of Nodes with Even-Valued Grandparent · Medium"><b>1315</b> Sum of Nodes with Even-Valued Grandparent</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:666" aria-label="Solved LeetCode 666: Path Sum IV"><a href="https://leetcode.com/problems/path-sum-iv/" target="_blank" rel="noopener" data-lc="666" title="Path Sum IV · Medium · Premium"><b>666</b> Path Sum IV 🔒</a></span></span></li>
+</ul>
+<h3 id="e3-n-ary--general-trees">E3. N-ary &amp; General Trees 🔴</h3>
+<p><sub>🔴 5 subtopics · 📅 <a href="../plan/month-3/week-12.html">W12</a></sub></p>
+<div class="scard" data-card="dsa01:E3">
+<div class="sc-idea"><span class="sc-k">💡 Key idea</span> A general tree is a connected acyclic graph with V−1 edges. Root it anywhere, traverse while tracking the parent, and use subtree aggregates or rerooting to answer &#x27;for every node as root&#x27; in O(n).</div>
+<div class="sc-grid">
+<div><div class="sc-h">🔎 Recognise it when</div><ul><li>do these edges form a valid tree → exactly n−1 edges and connected (DSU or BFS)</li><li>longest path in an unrooted tree → BFS to farthest node u, then BFS from u</li><li>minimum height trees / tree center → peel leaves layer by layer (LC 310)</li><li>answer for every node as root (sum of distances) → rerooting DP with two DFS passes</li><li>org-chart propagation (time to inform, kill process) → DFS/BFS from the root over children lists</li></ul></div>
+<div><div class="sc-h">⚠️ Pitfalls</div><ul><li>Treating undirected adjacency as children without passing <code>parent</code>, causing infinite recursion.</li><li>Using the double-BFS diameter trick with negative edge weights, where it is invalid.</li><li>Assuming node 0 is the root when edges are given unrooted.</li><li>Deep recursion on path-like trees with 10⁵ nodes; use iterative DFS.</li></ul></div>
+</div>
+<div class="sc-cx"><span class="sc-k">⏱ Remember</span> Traversal, diameter, center finding and rerooting are all O(n); a tree has exactly n−1 edges.</div>
+<pre class="diagram" aria-label="Diagram"> Rerooting (LC 834), root moves p → c:
+   ans[c] = ans[p] - size[c] + (n - size[c])
+
+        p        size[c] nodes: 1 step closer
+        │        n - size[c] nodes: 1 step farther
+        c
+      ┌─┴─┐
+     ...  ...
+ pass 1 (post): size[], ans[root]
+ pass 2 (pre):  ans[child] from ans[parent]</pre>
+<details class="quiz"><summary>🧠 Quiz me — answer aloud, then reveal</summary><ol><li><details><summary>Why does double BFS find a tree&#x27;s diameter?</summary><p>With non-negative weights, the farthest node from any start is an endpoint of some diameter. A second BFS/DFS from that endpoint reaches the other end, so the distance found is the diameter. O(n) total.</p></details></li><li><details><summary>How does LC 310 (minimum height trees) work?</summary><p>Repeatedly remove all current leaves (degree 1), Kahn-style, decrementing neighbors&#x27; degrees. The last one or two remaining nodes are the tree&#x27;s centers, which minimize height. O(n).</p></details></li><li><details><summary>Follow-up: compute the sum of distances from every node in O(n).</summary><p>First DFS computes subtree sizes and the answer for the root. Second DFS pushes down: ans[c] = ans[p] − size[c] + (n − size[c]), since c&#x27;s subtree moves one step closer and the rest one step farther.</p></details></li></ol></details>
+</div>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> N-ary traversals, depth, serialize; tree from parent array; adjacency-list trees</li>
+<li class="task"><input type="checkbox" class="chk"> Tree diameter (two BFS / DFS), tree center, subtree sizes</li>
+<li class="task"><input type="checkbox" class="chk"> Representations &amp; validity: children lists, parent array, adjacency list with parent tracking; a tree is connected and acyclic with V−1 edges (LC <a class="lcref d2" data-lc="261" href="https://leetcode.com/problems/graph-valid-tree/" target="_blank" rel="noopener" title="Graph Valid Tree · Medium · Premium">261</a> P); rooted vs unrooted</li>
+<li class="task"><input type="checkbox" class="chk"> Rerooting DP (sum of distances LC <a class="lcref d3" data-lc="834" href="https://leetcode.com/problems/sum-of-distances-in-tree/" target="_blank" rel="noopener" title="Sum of Distances in Tree · Hard">834</a>), subtree aggregates via DFS order, AHU canonical hashing for tree isomorphism and Prüfer codes (concept) 🟢</li>
+<li class="task"><input type="checkbox" class="chk"> Hierarchy problems: org charts / kill process / time to inform (LC <a class="lcref d2" data-lc="582" href="https://leetcode.com/problems/kill-process/" target="_blank" rel="noopener" title="Kill Process · Medium · Premium">582</a> P, <a class="lcref d2" data-lc="690" href="https://leetcode.com/problems/employee-importance/" target="_blank" rel="noopener" title="Employee Importance · Medium">690</a>, <a class="lcref d2" data-lc="1376" href="https://leetcode.com/problems/time-needed-to-inform-all-employees/" target="_blank" rel="noopener" title="Time Needed to Inform All Employees · Medium">1376</a>), N-ary ↔ binary encoding (LC <a class="lcref d3" data-lc="431" href="https://leetcode.com/problems/encode-n-ary-tree-to-binary-tree/" target="_blank" rel="noopener" title="Encode N-ary Tree to Binary Tree · Hard · Premium">431</a> P), clone N-ary tree (LC <a class="lcref d2" data-lc="1490" href="https://leetcode.com/problems/clone-n-ary-tree/" target="_blank" rel="noopener" title="Clone N-ary Tree · Medium · Premium">1490</a> P)</li>
+<li class="plist"><span class="plabel">Core practice</span> <span class="lcs"><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:589" aria-label="Solved LeetCode 589: N-ary Tree Preorder Traversal"><a href="https://leetcode.com/problems/n-ary-tree-preorder-traversal/" target="_blank" rel="noopener" data-lc="589" title="N-ary Tree Preorder Traversal · Easy"><b>589</b> N-ary Tree Preorder Traversal</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:590" aria-label="Solved LeetCode 590: N-ary Tree Postorder Traversal"><a href="https://leetcode.com/problems/n-ary-tree-postorder-traversal/" target="_blank" rel="noopener" data-lc="590" title="N-ary Tree Postorder Traversal · Easy"><b>590</b> N-ary Tree Postorder Traversal</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:429" aria-label="Solved LeetCode 429: N-ary Tree Level Order Traversal"><a href="https://leetcode.com/problems/n-ary-tree-level-order-traversal/" target="_blank" rel="noopener" data-lc="429" title="N-ary Tree Level Order Traversal · Medium"><b>429</b> N-ary Tree Level Order Traversal</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:559" aria-label="Solved LeetCode 559: Maximum Depth of N-ary Tree"><a href="https://leetcode.com/problems/maximum-depth-of-n-ary-tree/" target="_blank" rel="noopener" data-lc="559" title="Maximum Depth of N-ary Tree · Easy"><b>559</b> Maximum Depth of N-ary Tree</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:428" aria-label="Solved LeetCode 428: Serialize and Deserialize N-ary Tree"><a href="https://leetcode.com/problems/serialize-and-deserialize-n-ary-tree/" target="_blank" rel="noopener" data-lc="428" title="Serialize and Deserialize N-ary Tree · Hard · Premium"><b>428</b> Serialize and Deserialize N-ary Tree 🔒</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1245" aria-label="Solved LeetCode 1245: Tree Diameter"><a href="https://leetcode.com/problems/tree-diameter/" target="_blank" rel="noopener" data-lc="1245" title="Tree Diameter · Medium · Premium"><b>1245</b> Tree Diameter 🔒</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1522" aria-label="Solved LeetCode 1522: Diameter of N-Ary Tree"><a href="https://leetcode.com/problems/diameter-of-n-ary-tree/" target="_blank" rel="noopener" data-lc="1522" title="Diameter of N-Ary Tree · Medium · Premium"><b>1522</b> Diameter of N-Ary Tree 🔒</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:310" aria-label="Solved LeetCode 310: Minimum Height Trees"><a href="https://leetcode.com/problems/minimum-height-trees/" target="_blank" rel="noopener" data-lc="310" title="Minimum Height Trees · Medium"><b>310</b> Minimum Height Trees</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:2246" aria-label="Solved LeetCode 2246: Longest Path With Different Adjacent Characters"><a href="https://leetcode.com/problems/longest-path-with-different-adjacent-characters/" target="_blank" rel="noopener" data-lc="2246" title="Longest Path With Different Adjacent Characters · Hard"><b>2246</b> Longest Path With Different Adjacent Characters</a></span></span></li>
+<li class="plist"><span class="plabel">More practice</span> <span class="lcs"><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:834" aria-label="Solved LeetCode 834: Sum of Distances in Tree"><a href="https://leetcode.com/problems/sum-of-distances-in-tree/" target="_blank" rel="noopener" data-lc="834" title="Sum of Distances in Tree · Hard"><b>834</b> Sum of Distances in Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:690" aria-label="Solved LeetCode 690: Employee Importance"><a href="https://leetcode.com/problems/employee-importance/" target="_blank" rel="noopener" data-lc="690" title="Employee Importance · Medium"><b>690</b> Employee Importance</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1376" aria-label="Solved LeetCode 1376: Time Needed to Inform All Employees"><a href="https://leetcode.com/problems/time-needed-to-inform-all-employees/" target="_blank" rel="noopener" data-lc="1376" title="Time Needed to Inform All Employees · Medium"><b>1376</b> Time Needed to Inform All Employees</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1519" aria-label="Solved LeetCode 1519: Number of Nodes in the Sub-Tree With the Same Label"><a href="https://leetcode.com/problems/number-of-nodes-in-the-sub-tree-with-the-same-label/" target="_blank" rel="noopener" data-lc="1519" title="Number of Nodes in the Sub-Tree With the Same Label · Medium"><b>1519</b> Number of Nodes in the Sub-Tree With the Same Label</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:582" aria-label="Solved LeetCode 582: Kill Process"><a href="https://leetcode.com/problems/kill-process/" target="_blank" rel="noopener" data-lc="582" title="Kill Process · Medium · Premium"><b>582</b> Kill Process 🔒</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:431" aria-label="Solved LeetCode 431: Encode N-ary Tree to Binary Tree"><a href="https://leetcode.com/problems/encode-n-ary-tree-to-binary-tree/" target="_blank" rel="noopener" data-lc="431" title="Encode N-ary Tree to Binary Tree · Hard · Premium"><b>431</b> Encode N-ary Tree to Binary Tree 🔒</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1490" aria-label="Solved LeetCode 1490: Clone N-ary Tree"><a href="https://leetcode.com/problems/clone-n-ary-tree/" target="_blank" rel="noopener" data-lc="1490" title="Clone N-ary Tree · Medium · Premium"><b>1490</b> Clone N-ary Tree 🔒</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1506" aria-label="Solved LeetCode 1506: Find Root of N-Ary Tree"><a href="https://leetcode.com/problems/find-root-of-n-ary-tree/" target="_blank" rel="noopener" data-lc="1506" title="Find Root of N-Ary Tree · Medium · Premium"><b>1506</b> Find Root of N-Ary Tree 🔒</a></span></span></li>
+</ul>
+<h3 id="e4-binary-search-tree">E4. Binary Search Tree 🔴</h3>
+<p><sub>🔴 11 subtopics · 📅 <a href="../plan/month-3/week-12.html">W12</a></sub></p>
+<div class="scard" data-card="dsa01:E4">
+<div class="sc-idea"><span class="sc-k">💡 Key idea</span> Every key in a node&#x27;s left subtree is smaller and every key on the right is larger, so inorder is sorted and search/insert/delete cost O(h). Balance decides whether h is log n or n.</div>
+<div class="sc-grid">
+<div><div class="sc-h">🔎 Recognise it when</div><ul><li>sorted iteration, kth smallest, iterator → inorder (iterative stack gives O(h) memory)</li><li>validate a BST → pass (low, high) bounds down, not just compare with children</li><li>floor/ceiling/closest value → walk from the root, keep the best candidate</li><li>sorted array → balanced BST by choosing the middle as root recursively</li><li>ordered map with floor/ceiling in Java → <code>TreeMap</code> (red-black, O(log n))</li></ul></div>
+<div><div class="sc-h">⚠️ Pitfalls</div><ul><li>Validating only against immediate children; violations can come from distant ancestors.</li><li>Using <code>int</code> bounds when keys can be <code>Integer.MIN_VALUE</code>/<code>MAX_VALUE</code>; use <code>long</code> or nullable bounds.</li><li>Two-child delete: copying the successor but forgetting to delete it from the right subtree.</li><li>Assuming <code>TreeMap</code> offers rank/select; it does not, use a size-augmented tree or Fenwick tree.</li></ul></div>
+</div>
+<div class="sc-cx"><span class="sc-k">⏱ Remember</span> Search/insert/delete O(h): O(log n) balanced, O(n) degenerate; validate/inorder O(n); iterator next() O(1) amortized, O(h) space.</div>
+<pre class="diagram" aria-label="Diagram"> delete 5 (two children): use inorder successor
+          5                      6
+        ┌─┴─┐                  ┌─┴─┐
+        3   8        →         3   8
+          ┌─┴─┐                  ┌─┴─┐
+          6   9                  7   9
+          └─┐
+            7
+ successor 6 = leftmost node of right subtree;
+ its right child 7 takes its old place</pre>
+<details class="quiz"><summary>🧠 Quiz me — answer aloud, then reveal</summary><ol><li><details><summary>Why is checking left &lt; node &lt; right at each node insufficient to validate a BST?</summary><p>The constraint is global: every node in a left subtree must be smaller than all its ancestors on that side. Root 5, left 3, 3&#x27;s right 6 passes local checks but 6 &gt; 5. Pass (low, high) bounds down or check the inorder sequence is strictly increasing.</p></details></li><li><details><summary>How do you answer kth smallest efficiently when the BST changes often?</summary><p>Augment each node with subtree size, maintained on insert, delete and rotations. Descend: if leftSize ≥ k go left; if leftSize + 1 == k return the node; else go right with k − leftSize − 1. O(h) per query.</p></details></li><li><details><summary>Follow-up: how does a BST iterator get O(1) amortized next() with O(h) memory?</summary><p>Keep a stack of the leftmost path. next() pops a node and pushes the leftmost path of its right child. Each node is pushed and popped exactly once over a full traversal, so n calls cost O(n) total.</p></details></li></ol></details>
+</div>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Ordering invariant and duplicate-key policy; search/insert/delete are O(h): O(log n) when balanced, O(n) when degenerate</li>
+<li class="task"><input type="checkbox" class="chk"> Delete all three cases (leaf, one child, two children via successor/predecessor); preserve parent/root links and augmentation metadata</li>
+<li class="task"><input type="checkbox" class="chk"> Insert, delete, search; validate BST</li>
+<li class="task"><input type="checkbox" class="chk"> Inorder = sorted property; kth smallest; BST iterator</li>
+<li class="task"><input type="checkbox" class="chk"> Floor / ceil; inorder successor/predecessor</li>
+<li class="task"><input type="checkbox" class="chk"> Build balanced BST from sorted array/list/preorder; recover swapped nodes</li>
+<li class="task"><input type="checkbox" class="chk"> Count / generate unique BSTs (Catalan) (LC <a class="lcref d2" data-lc="96" href="https://leetcode.com/problems/unique-binary-search-trees/" target="_blank" rel="noopener" title="Unique Binary Search Trees · Medium">96</a>, <a class="lcref d2" data-lc="95" href="https://leetcode.com/problems/unique-binary-search-trees-ii/" target="_blank" rel="noopener" title="Unique Binary Search Trees II · Medium">95</a>)</li>
+<li class="task"><input type="checkbox" class="chk"> Duplicate policies made concrete: count field per node, left ≤ / right &gt; convention, or <code>(key, id)</code> tie-breaker — and how each changes delete, rank and iteration</li>
+<li class="task"><input type="checkbox" class="chk"> Range &amp; proximity queries: trim (LC <a class="lcref d2" data-lc="669" href="https://leetcode.com/problems/trim-a-binary-search-tree/" target="_blank" rel="noopener" title="Trim a Binary Search Tree · Medium">669</a>), greater-sum transform (LC <a class="lcref d2" data-lc="538" href="https://leetcode.com/problems/convert-bst-to-greater-tree/" target="_blank" rel="noopener" title="Convert BST to Greater Tree · Medium">538</a>/<a class="lcref d2" data-lc="1038" href="https://leetcode.com/problems/binary-search-tree-to-greater-sum-tree/" target="_blank" rel="noopener" title="Binary Search Tree to Greater Sum Tree · Medium">1038</a>), closest value / k closest values with two iterators (LC <a class="lcref d1" data-lc="270" href="https://leetcode.com/problems/closest-binary-search-tree-value/" target="_blank" rel="noopener" title="Closest Binary Search Tree Value · Easy · Premium">270</a> P, <a class="lcref d3" data-lc="272" href="https://leetcode.com/problems/closest-binary-search-tree-value-ii/" target="_blank" rel="noopener" title="Closest Binary Search Tree Value II · Hard · Premium">272</a> P)</li>
+<li class="task"><input type="checkbox" class="chk"> Conversions: BST ↔ sorted circular DLL in place (LC <a class="lcref d2" data-lc="426" href="https://leetcode.com/problems/convert-binary-search-tree-to-sorted-doubly-linked-list/" target="_blank" rel="noopener" title="Convert Binary Search Tree to Sorted Doubly Linked List · Medium · Premium">426</a> P), balance a BST via inorder rebuild (LC <a class="lcref d2" data-lc="1382" href="https://leetcode.com/problems/balance-a-binary-search-tree/" target="_blank" rel="noopener" title="Balance a Binary Search Tree · Medium">1382</a>), merge two BSTs (LC <a class="lcref d2" data-lc="1305" href="https://leetcode.com/problems/all-elements-in-two-binary-search-trees/" target="_blank" rel="noopener" title="All Elements in Two Binary Search Trees · Medium">1305</a>), split BST (LC <a class="lcref d2" data-lc="776" href="https://leetcode.com/problems/split-bst/" target="_blank" rel="noopener" title="Split BST · Medium · Premium">776</a> P)</li>
+<li class="task"><input type="checkbox" class="chk"> Augmented BST contract: subtree size / sum / max-end fields must be recomputed on insert, delete and every rotation; Java <code>TreeMap</code>/<code>TreeSet</code> are red-black trees with live <code>subMap</code>/<code>headMap</code>/<code>tailMap</code> views but no rank/select (see template 70)</li>
+<li class="plist"><span class="plabel">Core practice</span> <span class="lcs"><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:700" aria-label="Solved LeetCode 700: Search in a Binary Search Tree"><a href="https://leetcode.com/problems/search-in-a-binary-search-tree/" target="_blank" rel="noopener" data-lc="700" title="Search in a Binary Search Tree · Easy"><b>700</b> Search in a Binary Search Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:701" aria-label="Solved LeetCode 701: Insert into a Binary Search Tree"><a href="https://leetcode.com/problems/insert-into-a-binary-search-tree/" target="_blank" rel="noopener" data-lc="701" title="Insert into a Binary Search Tree · Medium"><b>701</b> Insert into a Binary Search Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:450" aria-label="Solved LeetCode 450: Delete Node in a BST"><a href="https://leetcode.com/problems/delete-node-in-a-bst/" target="_blank" rel="noopener" data-lc="450" title="Delete Node in a BST · Medium"><b>450</b> Delete Node in a BST</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:98" aria-label="Solved LeetCode 98: Validate Binary Search Tree"><a href="https://leetcode.com/problems/validate-binary-search-tree/" target="_blank" rel="noopener" data-lc="98" title="Validate Binary Search Tree · Medium"><b>98</b> Validate Binary Search Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:230" aria-label="Solved LeetCode 230: Kth Smallest Element in a BST"><a href="https://leetcode.com/problems/kth-smallest-element-in-a-bst/" target="_blank" rel="noopener" data-lc="230" title="Kth Smallest Element in a BST · Medium"><b>230</b> Kth Smallest Element in a BST</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:173" aria-label="Solved LeetCode 173: Binary Search Tree Iterator"><a href="https://leetcode.com/problems/binary-search-tree-iterator/" target="_blank" rel="noopener" data-lc="173" title="Binary Search Tree Iterator · Medium"><b>173</b> Binary Search Tree Iterator</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:285" aria-label="Solved LeetCode 285: Inorder Successor in BST"><a href="https://leetcode.com/problems/inorder-successor-in-bst/" target="_blank" rel="noopener" data-lc="285" title="Inorder Successor in BST · Medium · Premium"><b>285</b> Inorder Successor in BST 🔒</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:235" aria-label="Solved LeetCode 235: Lowest Common Ancestor of a Binary Search Tree"><a href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/" target="_blank" rel="noopener" data-lc="235" title="Lowest Common Ancestor of a Binary Search Tree · Medium"><b>235</b> Lowest Common Ancestor of a Binary Search Tree</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:108" aria-label="Solved LeetCode 108: Convert Sorted Array to Binary Search Tree"><a href="https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/" target="_blank" rel="noopener" data-lc="108" title="Convert Sorted Array to Binary Search Tree · Easy"><b>108</b> Convert Sorted Array to Binary Search Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:109" aria-label="Solved LeetCode 109: Convert Sorted List to Binary Search Tree"><a href="https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/" target="_blank" rel="noopener" data-lc="109" title="Convert Sorted List to Binary Search Tree · Medium"><b>109</b> Convert Sorted List to Binary Search Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1008" aria-label="Solved LeetCode 1008: Construct Binary Search Tree from Preorder Traversal"><a href="https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/" target="_blank" rel="noopener" data-lc="1008" title="Construct Binary Search Tree from Preorder Traversal · Medium"><b>1008</b> Construct Binary Search Tree from Preorder Traversal</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:449" aria-label="Solved LeetCode 449: Serialize and Deserialize BST"><a href="https://leetcode.com/problems/serialize-and-deserialize-bst/" target="_blank" rel="noopener" data-lc="449" title="Serialize and Deserialize BST · Medium"><b>449</b> Serialize and Deserialize BST</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:99" aria-label="Solved LeetCode 99: Recover Binary Search Tree"><a href="https://leetcode.com/problems/recover-binary-search-tree/" target="_blank" rel="noopener" data-lc="99" title="Recover Binary Search Tree · Medium"><b>99</b> Recover Binary Search Tree</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:653" aria-label="Solved LeetCode 653: Two Sum IV - Input is a BST"><a href="https://leetcode.com/problems/two-sum-iv-input-is-a-bst/" target="_blank" rel="noopener" data-lc="653" title="Two Sum IV - Input is a BST · Easy"><b>653</b> Two Sum IV - Input is a BST</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:938" aria-label="Solved LeetCode 938: Range Sum of BST"><a href="https://leetcode.com/problems/range-sum-of-bst/" target="_blank" rel="noopener" data-lc="938" title="Range Sum of BST · Easy"><b>938</b> Range Sum of BST</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:530" aria-label="Solved LeetCode 530: Minimum Absolute Difference in BST"><a href="https://leetcode.com/problems/minimum-absolute-difference-in-bst/" target="_blank" rel="noopener" data-lc="530" title="Minimum Absolute Difference in BST · Easy"><b>530</b> Minimum Absolute Difference in BST</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1373" aria-label="Solved LeetCode 1373: Maximum Sum BST in Binary Tree"><a href="https://leetcode.com/problems/maximum-sum-bst-in-binary-tree/" target="_blank" rel="noopener" data-lc="1373" title="Maximum Sum BST in Binary Tree · Hard"><b>1373</b> Maximum Sum BST in Binary Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:96" aria-label="Solved LeetCode 96: Unique Binary Search Trees"><a href="https://leetcode.com/problems/unique-binary-search-trees/" target="_blank" rel="noopener" data-lc="96" title="Unique Binary Search Trees · Medium"><b>96</b> Unique Binary Search Trees</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:95" aria-label="Solved LeetCode 95: Unique Binary Search Trees II"><a href="https://leetcode.com/problems/unique-binary-search-trees-ii/" target="_blank" rel="noopener" data-lc="95" title="Unique Binary Search Trees II · Medium"><b>95</b> Unique Binary Search Trees II</a></span></span></li>
+<li class="plist"><span class="plabel">More practice</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:669" aria-label="Solved LeetCode 669: Trim a Binary Search Tree"><a href="https://leetcode.com/problems/trim-a-binary-search-tree/" target="_blank" rel="noopener" data-lc="669" title="Trim a Binary Search Tree · Medium"><b>669</b> Trim a Binary Search Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:538" aria-label="Solved LeetCode 538: Convert BST to Greater Tree"><a href="https://leetcode.com/problems/convert-bst-to-greater-tree/" target="_blank" rel="noopener" data-lc="538" title="Convert BST to Greater Tree · Medium"><b>538</b> Convert BST to Greater Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1038" aria-label="Solved LeetCode 1038: Binary Search Tree to Greater Sum Tree"><a href="https://leetcode.com/problems/binary-search-tree-to-greater-sum-tree/" target="_blank" rel="noopener" data-lc="1038" title="Binary Search Tree to Greater Sum Tree · Medium"><b>1038</b> Binary Search Tree to Greater Sum Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1382" aria-label="Solved LeetCode 1382: Balance a Binary Search Tree"><a href="https://leetcode.com/problems/balance-a-binary-search-tree/" target="_blank" rel="noopener" data-lc="1382" title="Balance a Binary Search Tree · Medium"><b>1382</b> Balance a Binary Search Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1305" aria-label="Solved LeetCode 1305: All Elements in Two Binary Search Trees"><a href="https://leetcode.com/problems/all-elements-in-two-binary-search-trees/" target="_blank" rel="noopener" data-lc="1305" title="All Elements in Two Binary Search Trees · Medium"><b>1305</b> All Elements in Two Binary Search Trees</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:501" aria-label="Solved LeetCode 501: Find Mode in Binary Search Tree"><a href="https://leetcode.com/problems/find-mode-in-binary-search-tree/" target="_blank" rel="noopener" data-lc="501" title="Find Mode in Binary Search Tree · Easy"><b>501</b> Find Mode in Binary Search Tree</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:783" aria-label="Solved LeetCode 783: Minimum Distance Between BST Nodes"><a href="https://leetcode.com/problems/minimum-distance-between-bst-nodes/" target="_blank" rel="noopener" data-lc="783" title="Minimum Distance Between BST Nodes · Easy"><b>783</b> Minimum Distance Between BST Nodes</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:897" aria-label="Solved LeetCode 897: Increasing Order Search Tree"><a href="https://leetcode.com/problems/increasing-order-search-tree/" target="_blank" rel="noopener" data-lc="897" title="Increasing Order Search Tree · Easy"><b>897</b> Increasing Order Search Tree</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:1569" aria-label="Solved LeetCode 1569: Number of Ways to Reorder Array to Get Same BST"><a href="https://leetcode.com/problems/number-of-ways-to-reorder-array-to-get-same-bst/" target="_blank" rel="noopener" data-lc="1569" title="Number of Ways to Reorder Array to Get Same BST · Hard"><b>1569</b> Number of Ways to Reorder Array to Get Same BST</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:270" aria-label="Solved LeetCode 270: Closest Binary Search Tree Value"><a href="https://leetcode.com/problems/closest-binary-search-tree-value/" target="_blank" rel="noopener" data-lc="270" title="Closest Binary Search Tree Value · Easy · Premium"><b>270</b> Closest Binary Search Tree Value 🔒</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:272" aria-label="Solved LeetCode 272: Closest Binary Search Tree Value II"><a href="https://leetcode.com/problems/closest-binary-search-tree-value-ii/" target="_blank" rel="noopener" data-lc="272" title="Closest Binary Search Tree Value II · Hard · Premium"><b>272</b> Closest Binary Search Tree Value II 🔒</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:426" aria-label="Solved LeetCode 426: Convert Binary Search Tree to Sorted Doubly Linked List"><a href="https://leetcode.com/problems/convert-binary-search-tree-to-sorted-doubly-linked-list/" target="_blank" rel="noopener" data-lc="426" title="Convert Binary Search Tree to Sorted Doubly Linked List · Medium · Premium"><b>426</b> Convert Binary Search Tree to Sorted Doubly Linked List 🔒</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:510" aria-label="Solved LeetCode 510: Inorder Successor in BST II"><a href="https://leetcode.com/problems/inorder-successor-in-bst-ii/" target="_blank" rel="noopener" data-lc="510" title="Inorder Successor in BST II · Medium · Premium"><b>510</b> Inorder Successor in BST II 🔒</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:776" aria-label="Solved LeetCode 776: Split BST"><a href="https://leetcode.com/problems/split-bst/" target="_blank" rel="noopener" data-lc="776" title="Split BST · Medium · Premium"><b>776</b> Split BST 🔒</a></span></span></li>
+</ul>
+<h3 id="e5-self-balancing--multiway-search-trees---theory-questions-for-sse--systems-roles">E5. Self-Balancing &amp; Multiway Search Trees 🟡 (theory questions for SSE / systems roles)</h3>
+<p><sub>🟡 9 subtopics · 📅 <a href="../plan/month-3/week-12.html">W12</a></sub></p>
+<div class="scard" data-card="dsa01:E5">
+<div class="sc-idea"><span class="sc-k">💡 Key idea</span> Self-balancing BSTs keep height O(log n) with rotations: AVL balances strictly (shorter, faster lookups), red-black loosely (fewer rotations per update). B-trees use high fan-out so a node fills a disk page, minimizing I/Os.</div>
+<div class="sc-grid">
+<div><div class="sc-h">🔎 Recognise it when</div><ul><li>read-heavy in-memory ordered set → AVL&#x27;s tighter height helps lookups</li><li>general-purpose ordered map → red-black (Java <code>TreeMap</code>/<code>TreeSet</code>)</li><li>on-disk index with range scans → B+ tree (records in leaves, leaves linked)</li><li>simple randomized balancing or split/merge by key → treap</li><li>rank/select queries → order-statistic tree (size-augmented balanced BST)</li></ul></div>
+<div><div class="sc-h">⚠️ Pitfalls</div><ul><li>Not updating heights or augmented fields bottom-up after a rotation.</li><li>Confusing B-tree with B+ tree: B+ keeps records only in leaves and chains leaves for scans.</li><li>Calling red-black trees &#x27;not really balanced&#x27;; height is still O(log n), just a looser constant.</li><li>Fixing LR/RL cases with a single rotation; they need a double rotation.</li></ul></div>
+</div>
+<div class="sc-cx"><span class="sc-k">⏱ Remember</span> AVL height ≤ ~1.44 log n; red-black height ≤ 2 log n with ≤ 2 rotations per insert, ≤ 3 per delete; B-tree height O(log_t n).</div>
+<pre class="diagram" aria-label="Diagram"> Right rotation at y (fixes the LL case)
+         y                  x
+       ┌─┴─┐              ┌─┴─┐
+       x   C     →        A   y
+     ┌─┴─┐                  ┌─┴─┐
+     A   B                  B   C
+ inorder A x B y C is preserved;
+ update height(y) first, then height(x)</pre>
+<details class="quiz"><summary>🧠 Quiz me — answer aloud, then reveal</summary><ol><li><details><summary>Why do databases use B+ trees instead of red-black trees for indexes?</summary><p>Storage reads whole pages; a B+ tree node holds hundreds of keys, so even billions of rows need only a few levels and thus few I/Os. Linked leaves make range scans sequential. A binary tree would need about log2(n) random page reads.</p></details></li><li><details><summary>AVL or red-black for a lookup-heavy workload?</summary><p>AVL: its height bound (~1.44 log n) is tighter than red-black&#x27;s (2 log n), so lookups touch fewer nodes. Red-black needs O(1) rotations per update, so it is preferred for update-heavy general-purpose maps.</p></details></li><li><details><summary>Follow-up: walk through fixing an LR imbalance in an AVL tree.</summary><p>Node z is left-heavy but its left child y is right-heavy. Left-rotate y (turning it into an LL case), then right-rotate z. Recompute heights of the lowered nodes first, then the new subtree root.</p></details></li></ol></details>
+</div>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> <strong>AVL tree</strong> — invariant <code>|height(left)-height(right)| ≤ 1</code> at every node; LL/RR/LR/RL rotations and height updates</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Red-Black tree</strong> — root/leaf color rules, no red-red edge, equal black-height on every root-to-leaf path; rotations/recoloring give O(log n), and <code>TreeMap</code> uses it</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>B-Tree / B+ Tree</strong> — why databases &amp; filesystems use them (disk pages, fan-out, range scans)</li>
+<li class="task"><input type="checkbox" class="chk"> Splay tree, Treap (randomized BST), 2-3 / 2-3-4 trees (concept) 🟢</li>
+<li class="task"><input type="checkbox" class="chk"> Order-statistic tree (rank / select) (concept) 🟢</li>
+<li class="task"><input type="checkbox" class="chk"> Know: complexities, when to use which, and be able to explain rotations on a whiteboard</li>
+<li class="task"><input type="checkbox" class="chk"> AVL vs red-black trade-off: AVL height ≤ ~1.44 log n (faster lookups); red-black height ≤ 2 log n with O(1) rotations per update (≤ 2 insert, ≤ 3 delete); 2-3-4 ↔ red-black isomorphism; left-leaning RB (concept)</li>
+<li class="task"><input type="checkbox" class="chk"> B-tree invariants: minimum degree t → every non-root node holds t−1..2t−1 keys; proactive vs reactive split, delete via borrow/merge, B+ leaf chaining, B* (⅔ full); cache-line-sized in-memory B-trees vs BSTs</li>
+<li class="task"><input type="checkbox" class="chk"> Treap split / merge and implicit treap (sequence with insert-at-index, range reverse) 🟢; splay amortized O(log n) with working-set property; scapegoat, AA and weight-balanced trees (concept) 🟢</li>
+</ul>
+<h2 id="named-algorithms-catalog">Named algorithms (catalog)</h2>
+<h4 id="37-tree-algorithms">3.7 Tree Algorithms</h4>
+<p><sub>📅 <a href="../plan/month-3/week-13.html">W13</a></sub></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th style="text-align:center">SSE</th>
+<th style="text-align:center">Lead</th>
+<th style="text-align:center">Arch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pre / in / post / level-order (recursive + iterative)</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Morris traversal</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Construct from traversals, serialize/deserialize</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>BST insert/delete/validate/successor</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>AVL rotations, Red-Black insert rules</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>B-Tree / B+ Tree split &amp; merge</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Heapify (O(n)), sift up/down</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+</tr>
+<tr>
+<td>Tree DP &amp; rerooting</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Euler tour flattening, HLD, centroid decomposition</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Huffman tree construction</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+<tr>
+<td>Merkle tree build / proof</td>
+<td style="text-align:center">E</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">E</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="java-templates">Java templates</h2>
+<ul>
+<li class="task" id="t9"><input type="checkbox" class="chk" data-id="u:dsa04:9"> 9. Tree DFS returning info + global answer (e.g., diameter / max path sum)
+<sub>📅 <a href="../plan/month-3/week-11.html">W11</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">int best = Integer.MIN_VALUE;
+int dfs(TreeNode node) {
+    if (node == null) return 0;
+    int left = Math.max(0, dfs(node.left));
+    int right = Math.max(0, dfs(node.right));
+    best = Math.max(best, node.val + left + right);  // path through node
+    return node.val + Math.max(left, right);         // path going up
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t10"><input type="checkbox" class="chk" data-id="u:dsa04:10"> 10. Iterative Inorder
+<sub>📅 <a href="../plan/month-3/week-11.html">W11</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">List&lt;Integer&gt; inorder(TreeNode root) {
+    List&lt;Integer&gt; res = new ArrayList&lt;&gt;();
+    Deque&lt;TreeNode&gt; st = new ArrayDeque&lt;&gt;();
+    TreeNode cur = root;
+    while (cur != null || !st.isEmpty()) {
+        while (cur != null) { st.push(cur); cur = cur.left; }
+        cur = st.pop();
+        res.add(cur.val);
+        cur = cur.right;
+    }
+    return res;
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t63"><input type="checkbox" class="chk" data-id="u:dsa04:63"> 63. Iterative Preorder, Postorder and Level-Order Traversal
+<sub>📅 <a href="../plan/month-3/week-11.html">W11</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">List&lt;Integer&gt; preorder(TreeNode root) {
+    List&lt;Integer&gt; res = new ArrayList&lt;&gt;();
+    Deque&lt;TreeNode&gt; st = new ArrayDeque&lt;&gt;();
+    if (root != null) st.push(root);
+    while (!st.isEmpty()) {
+        TreeNode n = st.pop();
+        res.add(n.val);
+        if (n.right != null) st.push(n.right);          // push right first so left is processed first
+        if (n.left != null) st.push(n.left);
+    }
+    return res;
+}
+List&lt;Integer&gt; postorder(TreeNode root) {                // one stack + last-visited pointer
+    List&lt;Integer&gt; res = new ArrayList&lt;&gt;();
+    Deque&lt;TreeNode&gt; st = new ArrayDeque&lt;&gt;();
+    TreeNode cur = root, last = null;
+    while (cur != null || !st.isEmpty()) {
+        while (cur != null) { st.push(cur); cur = cur.left; }
+        TreeNode top = st.peek();
+        if (top.right != null &amp;&amp; top.right != last) cur = top.right; // right subtree not finished yet
+        else { res.add(top.val); last = st.pop(); }
+    }
+    return res;
+}
+List&lt;List&lt;Integer&gt;&gt; levelOrder(TreeNode root) {
+    List&lt;List&lt;Integer&gt;&gt; res = new ArrayList&lt;&gt;();
+    Deque&lt;TreeNode&gt; q = new ArrayDeque&lt;&gt;();
+    if (root != null) q.offer(root);
+    while (!q.isEmpty()) {
+        List&lt;Integer&gt; level = new ArrayList&lt;&gt;();
+        for (int k = q.size(); k &gt; 0; k--) {            // size snapshot = exactly one level
+            TreeNode n = q.poll();
+            level.add(n.val);
+            if (n.left != null) q.offer(n.left);
+            if (n.right != null) q.offer(n.right);
+        }
+        res.add(level);
+    }
+    return res;
+}
+// Iterative traversals avoid StackOverflowError on skewed trees (depth ~10^5 with the default JVM stack).
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t56"><input type="checkbox" class="chk" data-id="u:dsa04:56"> 56. Binary Search Tree — insert, search, delete
+<sub>📅 <a href="../plan/month-3/week-12.html">W12</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">class BST {
+    static class Node { int key; Node left, right; Node(int key) { this.key = key; } }
+    private Node root;                                  // contract: duplicate keys are ignored
+
+    boolean contains(int key) {
+        Node n = root;
+        while (n != null) {
+            if (key == n.key) return true;
+            n = key &lt; n.key ? n.left : n.right;
+        }
+        return false;
+    }
+    void insert(int key) { root = insert(root, key); }
+    private Node insert(Node n, int key) {
+        if (n == null) return new Node(key);
+        if (key &lt; n.key) n.left = insert(n.left, key);
+        else if (key &gt; n.key) n.right = insert(n.right, key);
+        return n;
+    }
+    void delete(int key) { root = delete(root, key); }
+    private Node delete(Node n, int key) {
+        if (n == null) return null;
+        if (key &lt; n.key) n.left = delete(n.left, key);
+        else if (key &gt; n.key) n.right = delete(n.right, key);
+        else {
+            if (n.left == null) return n.right;
+            if (n.right == null) return n.left;
+            Node successor = n.right;
+            while (successor.left != null) successor = successor.left;
+            n.key = successor.key;
+            n.right = delete(n.right, successor.key);
+        }
+        return n;
+    }
+}
+</code></pre>
+</details>
+<ul>
+<li class="task" id="t57"><input type="checkbox" class="chk" data-id="u:dsa04:57"> 57. AVL Tree — insertion and rotations
+<sub>📅 <a href="../plan/month-3/week-12.html">W12</a></sub></li>
+</ul>
+<details><summary>💻 Code & notes</summary>
+<pre><code class="language-java">class AVLTree {
+    static class Node { int key, height = 1; Node left, right; Node(int key) { this.key = key; } }
+    private Node root;
+
+    void insert(int key) { root = insert(root, key); }
+    private Node insert(Node n, int key) {
+        if (n == null) return new Node(key);
+        if (key &lt; n.key) n.left = insert(n.left, key);
+        else if (key &gt; n.key) n.right = insert(n.right, key);
+        else return n;                                  // duplicate policy: ignore
+        update(n);
+        int balance = height(n.left) - height(n.right);
+        if (balance &gt; 1) {
+            if (key &gt; n.left.key) n.left = rotateLeft(n.left);   // LR
+            return rotateRight(n);                               // LL
+        }
+        if (balance &lt; -1) {
+            if (key &lt; n.right.key) n.right = rotateRight(n.right); // RL
+            return rotateLeft(n);                                  // RR
+        }
+        return n;
+    }
+    private Node rotateRight(Node y) {
+        Node x = y.left, middle = x.right;
+        x.right = y; y.left = middle;
+        update(y); update(x);
+        return x;
+    }
+    private Node rotateLeft(Node x) {
+        Node y = x.right, middle = y.left;
+        y.left = x; x.right = middle;
+        update(x); update(y);
+        return y;
+    }
+    private static int height(Node n) { return n == null ? 0 : n.height; }
+    private static void update(Node n) { n.height = 1 + Math.max(height(n.left), height(n.right)); }
+}
+</code></pre>
+</details>
+<h2 id="extra-practice-sets-classic-24-week-list">Extra practice sets (classic 24-week list)</h2>
+<details><summary>🗓️ Week 11: Binary Trees</summary>
+<p><strong>Week 11: Binary Trees</strong></p>
+<ul>
+<li class="plist"><span class="plabel">Traversals (recursive and iterative)</span> <span class="lcs"><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:94" aria-label="Solved LeetCode 94: Binary Tree Inorder Traversal"><a href="https://leetcode.com/problems/binary-tree-inorder-traversal/" target="_blank" rel="noopener" data-lc="94" title="Binary Tree Inorder Traversal · Easy"><b>94</b> Binary Tree Inorder Traversal</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:144" aria-label="Solved LeetCode 144: Binary Tree Preorder Traversal"><a href="https://leetcode.com/problems/binary-tree-preorder-traversal/" target="_blank" rel="noopener" data-lc="144" title="Binary Tree Preorder Traversal · Easy"><b>144</b> Binary Tree Preorder Traversal</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:145" aria-label="Solved LeetCode 145: Binary Tree Postorder Traversal"><a href="https://leetcode.com/problems/binary-tree-postorder-traversal/" target="_blank" rel="noopener" data-lc="145" title="Binary Tree Postorder Traversal · Easy"><b>145</b> Binary Tree Postorder Traversal</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:102" aria-label="Solved LeetCode 102: Binary Tree Level Order Traversal"><a href="https://leetcode.com/problems/binary-tree-level-order-traversal/" target="_blank" rel="noopener" data-lc="102" title="Binary Tree Level Order Traversal · Medium"><b>102</b> Binary Tree Level Order Traversal</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:103" aria-label="Solved LeetCode 103: Binary Tree Zigzag Level Order Traversal"><a href="https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/" target="_blank" rel="noopener" data-lc="103" title="Binary Tree Zigzag Level Order Traversal · Medium"><b>103</b> Binary Tree Zigzag Level Order Traversal</a></span></span></li>
+<li class="plist"><span class="plabel">Properties</span> <span class="lcs"><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:104" aria-label="Solved LeetCode 104: Maximum Depth of Binary Tree"><a href="https://leetcode.com/problems/maximum-depth-of-binary-tree/" target="_blank" rel="noopener" data-lc="104" title="Maximum Depth of Binary Tree · Easy"><b>104</b> Maximum Depth of Binary Tree</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:111" aria-label="Solved LeetCode 111: Minimum Depth of Binary Tree"><a href="https://leetcode.com/problems/minimum-depth-of-binary-tree/" target="_blank" rel="noopener" data-lc="111" title="Minimum Depth of Binary Tree · Easy"><b>111</b> Minimum Depth of Binary Tree</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:543" aria-label="Solved LeetCode 543: Diameter of Binary Tree"><a href="https://leetcode.com/problems/diameter-of-binary-tree/" target="_blank" rel="noopener" data-lc="543" title="Diameter of Binary Tree · Easy"><b>543</b> Diameter of Binary Tree</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:110" aria-label="Solved LeetCode 110: Balanced Binary Tree"><a href="https://leetcode.com/problems/balanced-binary-tree/" target="_blank" rel="noopener" data-lc="110" title="Balanced Binary Tree · Easy"><b>110</b> Balanced Binary Tree</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:100" aria-label="Solved LeetCode 100: Same Tree"><a href="https://leetcode.com/problems/same-tree/" target="_blank" rel="noopener" data-lc="100" title="Same Tree · Easy"><b>100</b> Same Tree</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:101" aria-label="Solved LeetCode 101: Symmetric Tree"><a href="https://leetcode.com/problems/symmetric-tree/" target="_blank" rel="noopener" data-lc="101" title="Symmetric Tree · Easy"><b>101</b> Symmetric Tree</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:226" aria-label="Solved LeetCode 226: Invert Binary Tree"><a href="https://leetcode.com/problems/invert-binary-tree/" target="_blank" rel="noopener" data-lc="226" title="Invert Binary Tree · Easy"><b>226</b> Invert Binary Tree</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:572" aria-label="Solved LeetCode 572: Subtree of Another Tree"><a href="https://leetcode.com/problems/subtree-of-another-tree/" target="_blank" rel="noopener" data-lc="572" title="Subtree of Another Tree · Easy"><b>572</b> Subtree of Another Tree</a></span></span></li>
+<li class="plist"><span class="plabel">Views/order</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:199" aria-label="Solved LeetCode 199: Binary Tree Right Side View"><a href="https://leetcode.com/problems/binary-tree-right-side-view/" target="_blank" rel="noopener" data-lc="199" title="Binary Tree Right Side View · Medium"><b>199</b> Binary Tree Right Side View</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:314" aria-label="Solved LeetCode 314: Binary Tree Vertical Order Traversal"><a href="https://leetcode.com/problems/binary-tree-vertical-order-traversal/" target="_blank" rel="noopener" data-lc="314" title="Binary Tree Vertical Order Traversal · Medium · Premium"><b>314</b> Binary Tree Vertical Order Traversal 🔒</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:987" aria-label="Solved LeetCode 987: Vertical Order Traversal of a Binary Tree"><a href="https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/" target="_blank" rel="noopener" data-lc="987" title="Vertical Order Traversal of a Binary Tree · Hard"><b>987</b> Vertical Order Traversal of a Binary Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:662" aria-label="Solved LeetCode 662: Maximum Width of Binary Tree"><a href="https://leetcode.com/problems/maximum-width-of-binary-tree/" target="_blank" rel="noopener" data-lc="662" title="Maximum Width of Binary Tree · Medium"><b>662</b> Maximum Width of Binary Tree</a></span></span></li>
+<li class="plist"><span class="plabel">Construction &amp; serialize</span> <span class="lcs"><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:105" aria-label="Solved LeetCode 105: Construct Binary Tree from Preorder and Inorder Traversal"><a href="https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/" target="_blank" rel="noopener" data-lc="105" title="Construct Binary Tree from Preorder and Inorder Traversal · Medium"><b>105</b> Construct Binary Tree from Preorder and Inorder Traversal</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:106" aria-label="Solved LeetCode 106: Construct Binary Tree from Inorder and Postorder Traversal"><a href="https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/" target="_blank" rel="noopener" data-lc="106" title="Construct Binary Tree from Inorder and Postorder Traversal · Medium"><b>106</b> Construct Binary Tree from Inorder and Postorder Traversal</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:297" aria-label="Solved LeetCode 297: Serialize and Deserialize Binary Tree"><a href="https://leetcode.com/problems/serialize-and-deserialize-binary-tree/" target="_blank" rel="noopener" data-lc="297" title="Serialize and Deserialize Binary Tree · Hard"><b>297</b> Serialize and Deserialize Binary Tree</a></span></span></li>
+<li class="plist"><span class="plabel">Paths &amp; LCA</span> <span class="lcs"><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:112" aria-label="Solved LeetCode 112: Path Sum"><a href="https://leetcode.com/problems/path-sum/" target="_blank" rel="noopener" data-lc="112" title="Path Sum · Easy"><b>112</b> Path Sum</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:113" aria-label="Solved LeetCode 113: Path Sum II"><a href="https://leetcode.com/problems/path-sum-ii/" target="_blank" rel="noopener" data-lc="113" title="Path Sum II · Medium"><b>113</b> Path Sum II</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:437" aria-label="Solved LeetCode 437: Path Sum III"><a href="https://leetcode.com/problems/path-sum-iii/" target="_blank" rel="noopener" data-lc="437" title="Path Sum III · Medium"><b>437</b> Path Sum III</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:124" aria-label="Solved LeetCode 124: Binary Tree Maximum Path Sum"><a href="https://leetcode.com/problems/binary-tree-maximum-path-sum/" target="_blank" rel="noopener" data-lc="124" title="Binary Tree Maximum Path Sum · Hard"><b>124</b> Binary Tree Maximum Path Sum</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:236" aria-label="Solved LeetCode 236: Lowest Common Ancestor of a Binary Tree"><a href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/" target="_blank" rel="noopener" data-lc="236" title="Lowest Common Ancestor of a Binary Tree · Medium"><b>236</b> Lowest Common Ancestor of a Binary Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:863" aria-label="Solved LeetCode 863: All Nodes Distance K in Binary Tree"><a href="https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/" target="_blank" rel="noopener" data-lc="863" title="All Nodes Distance K in Binary Tree · Medium"><b>863</b> All Nodes Distance K in Binary Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:114" aria-label="Solved LeetCode 114: Flatten Binary Tree to Linked List"><a href="https://leetcode.com/problems/flatten-binary-tree-to-linked-list/" target="_blank" rel="noopener" data-lc="114" title="Flatten Binary Tree to Linked List · Medium"><b>114</b> Flatten Binary Tree to Linked List</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:1448" aria-label="Solved LeetCode 1448: Count Good Nodes in Binary Tree"><a href="https://leetcode.com/problems/count-good-nodes-in-binary-tree/" target="_blank" rel="noopener" data-lc="1448" title="Count Good Nodes in Binary Tree · Medium"><b>1448</b> Count Good Nodes in Binary Tree</a></span></span></li>
+</ul>
+</details>
+<details><summary>🗓️ Week 12: BST + Heap</summary>
+<p><strong>Week 12: BST + Heap</strong></p>
+<ul>
+<li class="plist"><span class="plabel">BST</span> <span class="lcs"><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:700" aria-label="Solved LeetCode 700: Search in a Binary Search Tree"><a href="https://leetcode.com/problems/search-in-a-binary-search-tree/" target="_blank" rel="noopener" data-lc="700" title="Search in a Binary Search Tree · Easy"><b>700</b> Search in a Binary Search Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:701" aria-label="Solved LeetCode 701: Insert into a Binary Search Tree"><a href="https://leetcode.com/problems/insert-into-a-binary-search-tree/" target="_blank" rel="noopener" data-lc="701" title="Insert into a Binary Search Tree · Medium"><b>701</b> Insert into a Binary Search Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:450" aria-label="Solved LeetCode 450: Delete Node in a BST"><a href="https://leetcode.com/problems/delete-node-in-a-bst/" target="_blank" rel="noopener" data-lc="450" title="Delete Node in a BST · Medium"><b>450</b> Delete Node in a BST</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:98" aria-label="Solved LeetCode 98: Validate Binary Search Tree"><a href="https://leetcode.com/problems/validate-binary-search-tree/" target="_blank" rel="noopener" data-lc="98" title="Validate Binary Search Tree · Medium"><b>98</b> Validate Binary Search Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:230" aria-label="Solved LeetCode 230: Kth Smallest Element in a BST"><a href="https://leetcode.com/problems/kth-smallest-element-in-a-bst/" target="_blank" rel="noopener" data-lc="230" title="Kth Smallest Element in a BST · Medium"><b>230</b> Kth Smallest Element in a BST</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:173" aria-label="Solved LeetCode 173: Binary Search Tree Iterator"><a href="https://leetcode.com/problems/binary-search-tree-iterator/" target="_blank" rel="noopener" data-lc="173" title="Binary Search Tree Iterator · Medium"><b>173</b> Binary Search Tree Iterator</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:235" aria-label="Solved LeetCode 235: Lowest Common Ancestor of a Binary Search Tree"><a href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/" target="_blank" rel="noopener" data-lc="235" title="Lowest Common Ancestor of a Binary Search Tree · Medium"><b>235</b> Lowest Common Ancestor of a Binary Search Tree</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:108" aria-label="Solved LeetCode 108: Convert Sorted Array to Binary Search Tree"><a href="https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/" target="_blank" rel="noopener" data-lc="108" title="Convert Sorted Array to Binary Search Tree · Easy"><b>108</b> Convert Sorted Array to Binary Search Tree</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:99" aria-label="Solved LeetCode 99: Recover Binary Search Tree"><a href="https://leetcode.com/problems/recover-binary-search-tree/" target="_blank" rel="noopener" data-lc="99" title="Recover Binary Search Tree · Medium"><b>99</b> Recover Binary Search Tree</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:653" aria-label="Solved LeetCode 653: Two Sum IV - Input is a BST"><a href="https://leetcode.com/problems/two-sum-iv-input-is-a-bst/" target="_blank" rel="noopener" data-lc="653" title="Two Sum IV - Input is a BST · Easy"><b>653</b> Two Sum IV - Input is a BST</a></span></span></li>
+<li class="task"><input type="checkbox" class="chk"> Implement BST insert/search/delete and AVL LL/RR/LR/RL rotations; state duplicate policy and O(h) bounds</li>
+<li class="task"><input type="checkbox" class="chk"> Implement a binary min-heap with bottom-up O(n) heapify, <code>siftUp</code>, <code>siftDown</code>, duplicates and empty-heap behavior; explain the height-sum proof</li>
+<li class="plist"><span class="plabel">Heap</span> <span class="lcs"><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:703" aria-label="Solved LeetCode 703: Kth Largest Element in a Stream"><a href="https://leetcode.com/problems/kth-largest-element-in-a-stream/" target="_blank" rel="noopener" data-lc="703" title="Kth Largest Element in a Stream · Easy"><b>703</b> Kth Largest Element in a Stream</a></span><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:1046" aria-label="Solved LeetCode 1046: Last Stone Weight"><a href="https://leetcode.com/problems/last-stone-weight/" target="_blank" rel="noopener" data-lc="1046" title="Last Stone Weight · Easy"><b>1046</b> Last Stone Weight</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:215" aria-label="Solved LeetCode 215: Kth Largest Element in an Array"><a href="https://leetcode.com/problems/kth-largest-element-in-an-array/" target="_blank" rel="noopener" data-lc="215" title="Kth Largest Element in an Array · Medium"><b>215</b> Kth Largest Element in an Array</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:347" aria-label="Solved LeetCode 347: Top K Frequent Elements"><a href="https://leetcode.com/problems/top-k-frequent-elements/" target="_blank" rel="noopener" data-lc="347" title="Top K Frequent Elements · Medium"><b>347</b> Top K Frequent Elements</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:973" aria-label="Solved LeetCode 973: K Closest Points to Origin"><a href="https://leetcode.com/problems/k-closest-points-to-origin/" target="_blank" rel="noopener" data-lc="973" title="K Closest Points to Origin · Medium"><b>973</b> K Closest Points to Origin</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:692" aria-label="Solved LeetCode 692: Top K Frequent Words"><a href="https://leetcode.com/problems/top-k-frequent-words/" target="_blank" rel="noopener" data-lc="692" title="Top K Frequent Words · Medium"><b>692</b> Top K Frequent Words</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:23" aria-label="Solved LeetCode 23: Merge k Sorted Lists"><a href="https://leetcode.com/problems/merge-k-sorted-lists/" target="_blank" rel="noopener" data-lc="23" title="Merge k Sorted Lists · Hard"><b>23</b> Merge k Sorted Lists</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:373" aria-label="Solved LeetCode 373: Find K Pairs with Smallest Sums"><a href="https://leetcode.com/problems/find-k-pairs-with-smallest-sums/" target="_blank" rel="noopener" data-lc="373" title="Find K Pairs with Smallest Sums · Medium"><b>373</b> Find K Pairs with Smallest Sums</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:295" aria-label="Solved LeetCode 295: Find Median from Data Stream"><a href="https://leetcode.com/problems/find-median-from-data-stream/" target="_blank" rel="noopener" data-lc="295" title="Find Median from Data Stream · Hard"><b>295</b> Find Median from Data Stream</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:621" aria-label="Solved LeetCode 621: Task Scheduler"><a href="https://leetcode.com/problems/task-scheduler/" target="_blank" rel="noopener" data-lc="621" title="Task Scheduler · Medium"><b>621</b> Task Scheduler</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:767" aria-label="Solved LeetCode 767: Reorganize String"><a href="https://leetcode.com/problems/reorganize-string/" target="_blank" rel="noopener" data-lc="767" title="Reorganize String · Medium"><b>767</b> Reorganize String</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:502" aria-label="Solved LeetCode 502: IPO"><a href="https://leetcode.com/problems/ipo/" target="_blank" rel="noopener" data-lc="502" title="IPO · Hard"><b>502</b> IPO</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:480" aria-label="Solved LeetCode 480: Sliding Window Median"><a href="https://leetcode.com/problems/sliding-window-median/" target="_blank" rel="noopener" data-lc="480" title="Sliding Window Median · Hard"><b>480</b> Sliding Window Median</a></span><span class="lc d3"><input type="checkbox" class="chk" data-id="lc:632" aria-label="Solved LeetCode 632: Smallest Range Covering Elements from K Lists"><a href="https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/" target="_blank" rel="noopener" data-lc="632" title="Smallest Range Covering Elements from K Lists · Hard"><b>632</b> Smallest Range Covering Elements from K Lists</a></span></span></li>
+<li class="task"><input type="checkbox" class="chk"> Theory: AVL rotations, Red-Black properties, <strong>B-Tree / B+ Tree</strong> (why DBs use them), Treap/Splay (concept)</li>
+<li class="plist"><span class="plabel">N-ary trees + Catalan BSTs</span> <span class="lcs"><span class="lc d1"><input type="checkbox" class="chk" data-id="lc:589" aria-label="Solved LeetCode 589: N-ary Tree Preorder Traversal"><a href="https://leetcode.com/problems/n-ary-tree-preorder-traversal/" target="_blank" rel="noopener" data-lc="589" title="N-ary Tree Preorder Traversal · Easy"><b>589</b> N-ary Tree Preorder Traversal</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:429" aria-label="Solved LeetCode 429: N-ary Tree Level Order Traversal"><a href="https://leetcode.com/problems/n-ary-tree-level-order-traversal/" target="_blank" rel="noopener" data-lc="429" title="N-ary Tree Level Order Traversal · Medium"><b>429</b> N-ary Tree Level Order Traversal</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:310" aria-label="Solved LeetCode 310: Minimum Height Trees"><a href="https://leetcode.com/problems/minimum-height-trees/" target="_blank" rel="noopener" data-lc="310" title="Minimum Height Trees · Medium"><b>310</b> Minimum Height Trees</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:96" aria-label="Solved LeetCode 96: Unique Binary Search Trees"><a href="https://leetcode.com/problems/unique-binary-search-trees/" target="_blank" rel="noopener" data-lc="96" title="Unique Binary Search Trees · Medium"><b>96</b> Unique Binary Search Trees</a></span><span class="lc d2"><input type="checkbox" class="chk" data-id="lc:95" aria-label="Solved LeetCode 95: Unique Binary Search Trees II"><a href="https://leetcode.com/problems/unique-binary-search-trees-ii/" target="_blank" rel="noopener" data-lc="95" title="Unique Binary Search Trees II · Medium"><b>95</b> Unique Binary Search Trees II</a></span></span></li>
+</ul>
+</details>
+<h2 id="self-check-before-moving-on">✅ Self-check before moving on</h2>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Iterative + recursive traversals without notes</li>
+<li class="task"><input type="checkbox" class="chk"> N-ary traversal, serialization and diameter of a general tree</li>
+<li class="task"><input type="checkbox" class="chk"> BST validate, insert/delete (two-child case) and duplicate-key policy</li>
+<li class="task"><input type="checkbox" class="chk"> Explain AVL vs red-black rotations and B/B+ tree splits at a whiteboard level</li>
+</ul>
+<h2 id="source-notes-reference">📎 Source notes (reference)</h2>
+<details><summary>From `dsa/01-topics-and-subtopics.md`</summary>
+<p><strong>PART E — TREES</strong></p>
+</details>
+</article>
+<nav class="pn"><a href="03-stacks-queues-deques.html">← Stacks, Monotonic Stacks, Queues &amp; Deques</a><a href="05-heaps-priority-queues.html">Heaps &amp; Priority Queues →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#topics-on-this-page">🧭 Topics on this page</a></li><li class="l2"><a href="#topics">Topics</a></li><li class="l3"><a href="#e1-binary-tree-basics">E1. Binary Tree Basics 🔴</a></li><li class="l3"><a href="#e2-binary-tree--path--ancestor-problems">E2. Binary Tree — Path &amp; Ancestor Problems 🔴</a></li><li class="l3"><a href="#e3-n-ary--general-trees">E3. N-ary &amp; General Trees 🔴</a></li><li class="l3"><a href="#e4-binary-search-tree">E4. Binary Search Tree 🔴</a></li><li class="l3"><a href="#e5-self-balancing--multiway-search-trees---theory-questions-for-sse--systems-roles">E5. Self-Balancing &amp; Multiway Search Trees 🟡 (theory questions for SSE / sys</a></li><li class="l2"><a href="#named-algorithms-catalog">Named algorithms (catalog)</a></li><li class="l2"><a href="#java-templates">Java templates</a></li><li class="l2"><a href="#extra-practice-sets-classic-24-week-list">Extra practice sets (classic 24-week list)</a></li><li class="l2"><a href="#self-check-before-moving-on">✅ Self-check before moving on</a></li><li class="l2"><a href="#source-notes-reference">📎 Source notes (reference)</a></li></ul></aside>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/items.js"></script>
+<script src="../assets/pages.js"></script>
+<script src="../assets/app.js"></script>
+</body></html>

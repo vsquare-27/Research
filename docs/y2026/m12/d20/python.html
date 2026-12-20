@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Roadmap</title>
+<link rel="stylesheet" href="assets/roadmap.css">
+</head>
+<body>
+<script>
+window.ROADMAP = {
+  id: "python", title: "Python", emoji: "🐍",
+  intro: `<p>Go from zero to <b>professional Python engineer</b>, ready for data, ML and AI work.</p>
+          <p>Covers the core language, pro tooling, concurrency, the data stack, APIs and the key AI libraries.</p>`,
+  prereq: "None. Start here.",
+  groups: { core: { label: "Core Python", sub: "Weeks 1–7 · the language and professional habits." },
+            adv:  { label: "Libraries & Frameworks", sub: "Weeks 8–16 · data, APIs, ML libraries and deployment." } },
+  stages: [
+    { short: "Basics", t: "Python Basics", w: 2, group: "core",
+      goal: "Write clean, working scripts with core Python syntax and data structures.",
+      learn: ["Install Python 3.12+ & uv", "Variables & data types", "Strings & f-strings", "Lists, tuples, dicts, sets", "If / for / while", "Functions, args, *args / **kwargs", "List / dict comprehensions", "File I/O (txt, CSV, JSON)", "Exceptions (try / except / finally)", "Modules & packages, imports", "Virtual environments"],
+      use: ["Python 3.12+", "uv", "VS Code or PyCharm"], opt: ["Jupyter", "ipython"],
+      skip: ["Python 2", "Memorizing the whole standard library", "Fancy one-liners"],
+      projects: [[1, "CLI expense tracker", "Add / list / summarize expenses stored in JSON; monthly totals by category."], [1, "Text file analyzer", "Word frequency, longest lines, regex search over a folder of .txt files."], [0, "Quiz game", "Questions loaded from JSON, scoring, high-score file."]] },
+
+    { short: "Intermediate", t: "Intermediate Python", w: 2, group: "core",
+      goal: "Write idiomatic, reusable, typed Python.",
+      learn: ["OOP: classes, inheritance, composition", "Dunder methods (__repr__, __eq__ ...)", "dataclasses & Enum", "Type hints & generics", "Iterators & generators", "Decorators", "Context managers (with)", "collections (Counter, defaultdict, deque)", "itertools & functools", "pathlib", "logging", "Regular expressions"],
+      use: ["dataclasses", "typing", "pathlib", "logging", "re"], opt: ["attrs", "rich"],
+      skip: ["Deep metaclass magic", "Heavy design-pattern books", "Multiple inheritance tricks"],
+      projects: [[1, "Library management system", "OOP + dataclasses: books, members, loans, fines, JSON persistence, type hints throughout."], [1, "Streaming log parser", "Generators to process a 1 GB log file in constant memory; top errors report."], [0, "Utility decorators", "@retry, @timer and @cache decorators with tests."]] },
+
+    { short: "Pro Tooling", t: "Professional Tooling & Testing", w: 1, group: "core",
+      goal: "Work like a professional: reproducible environments, linting, typing, tests, CI.",
+      learn: ["uv projects & pyproject.toml", "ruff (lint + format)", "pyright / mypy type checking", "pytest: fixtures, parametrize", "Mocking (unittest.mock)", "Coverage", "pre-commit hooks", "Debugging (pdb, IDE debugger)", "Profiling (cProfile)", "Git & GitHub Actions CI", "Packaging & publishing"],
+      use: ["uv", "ruff", "pyright", "pytest", "pre-commit", "GitHub Actions"], opt: ["mypy", "hypothesis", "nox"],
+      skip: ["pip + poetry + conda mixing", "black + flake8 + isort combo (ruff replaces them)", "unittest-style test classes"],
+      projects: [[1, "Publish a package", "Small utility library on TestPyPI with tests, types and CI badge."], [1, "Refactor a legacy script", "Take an old messy script, add tests (80%+ coverage), types and lint, then refactor safely."]] },
+
+    { short: "Concurrency", t: "Concurrency & Performance", w: 2, group: "core",
+      goal: "Make Python fast for I/O-bound and CPU-bound work.",
+      learn: ["The GIL (and free-threaded Python awareness)", "threading", "multiprocessing", "concurrent.futures", "asyncio: async / await", "gather, TaskGroup, Semaphore", "Timeouts & cancellation", "Async HTTP with httpx", "Retries with backoff (tenacity)", "Profiling & bottlenecks", "Caching (functools.lru_cache)"],
+      use: ["asyncio", "httpx", "tenacity", "concurrent.futures"], opt: ["aiohttp", "uvloop", "line_profiler"],
+      skip: ["Twisted / gevent", "Premature micro-optimization"],
+      projects: [[1, "Async web scraper", "Fetch 500 pages concurrently with rate limiting, retries and timeouts; save to JSONL."], [1, "Concurrency benchmark", "Threads vs processes vs asyncio on I/O-bound and CPU-bound tasks; chart and explain."]] },
+
+    { short: "NumPy & Pandas", t: "Data Stack: NumPy, Pandas, Polars", w: 3, group: "adv",
+      goal: "Load, clean, transform and analyze data efficiently.",
+      learn: ["NumPy arrays & dtypes", "Broadcasting & vectorization", "Pandas Series & DataFrame", "Indexing: loc / iloc", "Missing data & cleaning", "groupby & aggregation", "merge / join / concat", "pivot & melt", "Time series (resample, rolling)", "CSV, Parquet, JSON, SQL I/O", "Polars (lazy API)", "DuckDB (SQL on files)"],
+      use: ["numpy", "pandas", "polars", "duckdb", "pyarrow"], opt: ["Dask", "ydata-profiling"],
+      skip: ["Looping over DataFrame rows", "Spark (until you have big data)"],
+      projects: [[1, "EDA report", "Explore a public dataset (e.g., NYC taxi, M5 sales): cleaning, 10 insights, written report."], [1, "Pandas vs Polars vs DuckDB", "Same 10M-row analysis in all three; compare speed, memory and code."], [0, "Data cleaning library", "Reusable functions for messy CSVs with tests."]] },
+
+    { short: "Visualization", t: "Data Visualization & Dashboards", w: 1, group: "adv",
+      goal: "Communicate data with clear charts and interactive apps.",
+      learn: ["matplotlib basics (fig, ax)", "seaborn statistical plots", "Plotly interactive charts", "Choosing the right chart", "Streamlit apps & widgets", "Caching & state in Streamlit"],
+      use: ["matplotlib", "seaborn", "plotly", "streamlit"], opt: ["altair", "gradio", "marimo"],
+      skip: ["Bokeh", "Tkinter GUIs", "3D charts for 2D data"],
+      projects: [[1, "Interactive dashboard", "Streamlit app on your EDA dataset with filters, KPIs and 5 charts."]] },
+
+    { short: "Databases & APIs", t: "Databases, HTTP & FastAPI", w: 2, group: "adv",
+      goal: "Build and consume production REST APIs backed by a real database.",
+      learn: ["SQL essentials (joins, indexes)", "PostgreSQL", "SQLAlchemy 2.0 / SQLModel", "Alembic migrations", "Redis basics", "HTTP & REST, calling APIs with httpx", "Pydantic v2 models & validation", "FastAPI routing & dependency injection", "Async endpoints, background tasks", "Auth (OAuth2 / JWT)", "Testing APIs (TestClient)", "OpenAPI docs"],
+      use: ["fastapi", "pydantic", "sqlalchemy", "psycopg", "httpx", "PostgreSQL"], opt: ["sqlmodel", "asyncpg", "redis-py", "Flask"],
+      skip: ["Django (for AI services)", "Raw string-concatenated SQL"],
+      projects: [[1, "REST API with auth", "FastAPI + Postgres: users, JWT auth, CRUD, migrations, tests, Docker Compose."], [1, "API client SDK", "Typed Python client for a public API with retries, pagination and rate-limit handling."]] },
+
+    { short: "AI Libraries", t: "ML & AI Libraries", w: 2, group: "adv",
+      goal: "Get hands-on with the libraries used across ML, DL and GenAI.",
+      learn: ["Jupyter workflow", "scikit-learn: fit / predict / pipelines", "PyTorch tensors & training loop basics", "Hugging Face transformers pipelines", "datasets library", "sentence-transformers embeddings", "OpenAI / Anthropic SDKs", "Structured output with Pydantic", "Ollama for local models", "Where LangChain / LangGraph fit"],
+      use: ["scikit-learn", "torch", "transformers", "openai", "anthropic"], opt: ["xgboost", "sentence-transformers", "langgraph"],
+      skip: ["TensorFlow / Keras", "Legacy LangChain chains"],
+      tip: "This stage is a sampler. The ML, Deep Learning and GenAI roadmaps go deep on each of these.",
+      projects: [[1, "sklearn classifier pipeline", "Preprocessing + model + cross-validation on a tabular dataset."], [1, "Sentiment API", "Hugging Face model served through a FastAPI endpoint with batching."], [0, "LLM-powered CLI", "Summarize files with an LLM API; structured JSON output."]] },
+
+    { short: "Automation & Deploy", t: "Automation, Scraping & Deployment", w: 1, group: "adv",
+      goal: "Automate workflows and ship Python apps anywhere.",
+      learn: ["CLIs with typer", "Config with pydantic-settings & .env", "Structured logging", "Web scraping: httpx + BeautifulSoup", "Browser automation: Playwright", "Scheduling (cron, APScheduler, Prefect)", "Docker for Python apps", "Multi-stage builds, slim images"],
+      use: ["typer", "pydantic-settings", "beautifulsoup4", "playwright", "Docker"], opt: ["Prefect", "structlog", "Scrapy"],
+      skip: ["Selenium", "Scraping sites that forbid it"],
+      projects: [[1, "Scheduled data pipeline", "Scrape → clean → Postgres → Streamlit dashboard, Dockerized and scheduled daily."], [0, "Desktop automation", "Rename / organize files, generate Excel reports with openpyxl."]] },
+  ],
+  stack: [
+    ["Package management", "uv", "pip + venv", "conda / poetry / pip mixing"],
+    ["Lint & format", "ruff", "—", "black + flake8 + isort combo"],
+    ["Types & validation", "Type hints, pyright, Pydantic v2", "mypy, attrs", "—"],
+    ["Testing", "pytest", "hypothesis, nox", "unittest classes"],
+    ["Data", "pandas, NumPy, Polars", "DuckDB, PyArrow", "Dask / Spark (until big data)"],
+    ["Visualization", "matplotlib, seaborn, Plotly", "Altair", "Bokeh"],
+    ["Web / API", "FastAPI", "Flask", "Django for AI services"],
+    ["HTTP", "httpx", "requests, aiohttp", "urllib"],
+    ["Database", "SQLAlchemy 2.0, psycopg", "SQLModel, asyncpg, Redis", "Raw string SQL"],
+    ["CLI", "typer", "click, rich", "argparse for big CLIs"],
+    ["Scraping", "httpx + BeautifulSoup, Playwright", "Scrapy", "Selenium"],
+    ["UI / demos", "Streamlit", "Gradio, marimo", "Tkinter"],
+    ["ML / AI", "scikit-learn, PyTorch, transformers", "XGBoost, LightGBM", "TensorFlow, Keras"],
+    ["Deployment", "Docker", "Prefect, GitHub Actions", "Manual server setup"],
+  ],
+  capstone: { weeks: 3,
+    goal: "One end-to-end data product: ingestion → database → API → dashboard, fully tested and Dockerized.",
+    req: ["Typed, linted code", "pytest 80%+ coverage", "Async data ingestion", "Postgres + migrations", "FastAPI with auth", "Streamlit dashboard", "Docker Compose", "GitHub Actions CI", "README + architecture diagram"],
+    ideas: [["Job Market Tracker", "Scrape job postings daily, extract skills, trend dashboard and API."], ["Personal Finance Analyzer", "Import bank CSVs, auto-categorize, budgets, insights dashboard."], ["Price & News Monitor", "Track product prices / news, alert on changes, history charts."]],
+    tracks: [["Data Engineering", "Pipelines, Polars / DuckDB, orchestration, data quality"], ["Backend / API", "FastAPI at scale, async, caching, auth, databases"], ["ML Engineering", "Continue to the Machine Learning roadmap"], ["Automation", "Scripting, scraping, internal tooling, CLIs"]] },
+  resources: [
+    ["Docs", "Official Python Tutorial (docs.python.org)", "Basics"],
+    ["Book", "Python Crash Course (Eric Matthes)", "Basics"],
+    ["Book", "Fluent Python, 2nd ed. (Luciano Ramalho)", "Intermediate"],
+    ["Book", "Effective Python (Brett Slatkin)", "Intermediate, Pro Tooling"],
+    ["Book", "Python for Data Analysis (Wes McKinney)", "NumPy & Pandas"],
+    ["Book", "Architecture Patterns with Python (Percival & Gregory)", "Databases & APIs"],
+    ["Site", "Real Python (tutorials)", "All stages"],
+    ["Course", "Kaggle Learn: Python, Pandas, Data Viz", "Basics, Data Stack"],
+    ["Video", "Corey Schafer Python series (YouTube)", "Basics, Intermediate"],
+    ["Docs", "FastAPI, Pydantic, uv, pytest official docs", "Pro Tooling, APIs"],
+  ],
+};
+</script>
+<script src="assets/roadmap.js"></script>
+</body>
+</html>

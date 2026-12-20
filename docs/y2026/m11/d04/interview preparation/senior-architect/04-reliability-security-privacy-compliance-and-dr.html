@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for 04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-root="../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp" open><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html" class="active">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../sources/index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../index.html">Home</a> › Senior Architect Curriculum</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><h1 id="04--reliability-security-privacy-compliance-and-disaster-recovery">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery</h1>
+<blockquote>
+<p>These are not five late-stage review lanes. They are overlapping views of customer and enterprise risk across prevention, detection, response, recovery, and learning. Architect-level work makes trade-offs explicit, assigns residual risk, and produces evidence that controls work under realistic failure.</p>
+</blockquote>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>By the end of this page, you should be able to:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Frame reliability, security, privacy, compliance, and DR from business impact and critical journeys.</li>
+<li class="task"><input type="checkbox" class="chk"> Translate risk appetite into quality-attribute scenarios, SLOs, RTO/RPO, and control requirements.</li>
+<li class="task"><input type="checkbox" class="chk"> Build a combined threat, failure, data, and dependency model.</li>
+<li class="task"><input type="checkbox" class="chk"> Design layered preventive, detective, responsive, and recovery controls.</li>
+<li class="task"><input type="checkbox" class="chk"> Decide between multi-AZ, multi-region, active-passive, active-active, restore, and rebuild strategies.</li>
+<li class="task"><input type="checkbox" class="chk"> Define trustworthy evidence through automation, tests, game days, and independent review.</li>
+<li class="task"><input type="checkbox" class="chk"> Prioritize risk using likelihood, impact, exposure, detectability, and control confidence without false precision.</li>
+<li class="task"><input type="checkbox" class="chk"> Make risk acceptance explicit, time-bounded, and accountable.</li>
+<li class="task"><input type="checkbox" class="chk"> Lead incidents and post-incident learning across organizational boundaries.</li>
+<li class="task"><input type="checkbox" class="chk"> Defend safety investments in business, operational, and technical terms.</li>
+</ul>
+<h2 id="1-integrated-assurance-model">1. Integrated assurance model</h2>
+<h3 id="11-start-from-critical-outcomes">1.1 Start from critical outcomes</h3>
+<p>Identify:</p>
+<ul>
+<li><strong>Critical journeys:</strong> customer and operator actions that must work or fail safely.</li>
+<li><strong>Critical assets:</strong> data, identities, money, inventory, intellectual property, infrastructure, models, records.</li>
+<li><strong>Critical obligations:</strong> contractual, regulatory, safety, ethical, and internal policy requirements.</li>
+<li><strong>Critical dependencies:</strong> people, vendors, regions, control planes, DNS, identity, keys, networks, and recovery tooling.</li>
+</ul>
+<p>Then ask for every credible event:</p>
+<ol>
+<li>What harm occurs and to whom?</li>
+<li>How is it prevented?</li>
+<li>How is it detected and how quickly?</li>
+<li>Who decides and responds?</li>
+<li>How is service/data/trust recovered?</li>
+<li>What evidence proves the mechanism works?</li>
+<li>What residual risk remains and who accepts it?</li>
+</ol>
+<h3 id="12-detailed-subtopics">1.2 Detailed subtopics</h3>
+<p><strong>Reliability and resilience</strong></p>
+<ul>
+<li>SLIs, SLOs, SLAs, error budgets, burn rates, and critical-user-journey SLOs.</li>
+<li>Capacity, saturation, queueing, dependency budgets, and overload control.</li>
+<li>Timeouts, retries, jitter, retry budgets, circuit breakers, bulkheads, backpressure, and load shedding.</li>
+<li>Graceful degradation, feature isolation, static stability, cells, and shuffle sharding.</li>
+<li>Observability, incident command, postmortems, and chaos/game days.</li>
+</ul>
+<p><strong>Security</strong></p>
+<ul>
+<li>Threat modeling, trust boundaries, attack surface, abuse cases, and supply chain.</li>
+<li>Identity, workload identity, authentication, authorization, least privilege, and separation of duties.</li>
+<li>Encryption, key management, secrets, network controls, vulnerability management, and secure delivery.</li>
+<li>Detection engineering, incident response, forensics, and break-glass controls.</li>
+</ul>
+<p><strong>Privacy</strong></p>
+<ul>
+<li>Data classification, minimization, purpose limitation, consent, retention, deletion, and residency.</li>
+<li>Data flows through caches, logs, events, replicas, backups, analytics, and ML/AI artifacts.</li>
+<li>Pseudonymization, access transparency, privacy review, and user rights.</li>
+</ul>
+<p><strong>Compliance</strong></p>
+<ul>
+<li>Requirement-to-control mapping, control owners, evidence, frequency, scope, and exceptions.</li>
+<li>Continuous evidence, change impact, third-party assurance, records, and audit trails.</li>
+<li>Compliance as a constraint and evidence system, not a substitute for security or reliability.</li>
+</ul>
+<p><strong>Disaster recovery and continuity</strong></p>
+<ul>
+<li>Business impact analysis, service tiers, maximum tolerable disruption, RTO, RPO, and dependency recovery.</li>
+<li>Backup/restore, pilot light, warm standby, hot standby, active-active, rebuild from code, and manual workaround.</li>
+<li>Regional evacuation, data reconciliation, cyber recovery, ransomware, and loss of control plane/identity.</li>
+<li>Recovery tests, game days, crisis communication, and business continuity.</li>
+</ul>
+<p>Core source references: <a href="../sources/sd/hld/01-topics-and-subtopics.html#part-i-reliability-resilience--disaster-recovery">HLD reliability and DR</a>, <a href="../sources/sd/hld/01-topics-and-subtopics.html#part-l-security">security</a>, <a href="../sources/sd/hld/01-topics-and-subtopics.html#part-m-observability--operations">observability and operations</a>, and <a href="../sources/sd/hld/01-topics-and-subtopics.html#part-v-privacy-trust--safety-compliance-engineering--meta-google-apple-ai-labs-payments">privacy/compliance engineering</a>.</p>
+<h2 id="2-architect-decision-framework-assure">2. Architect decision framework: ASSURE</h2>
+<p>Use <strong>ASSURE</strong> to integrate risk decisions.</p>
+<ol>
+<li><strong>A — Assets and adverse outcomes:</strong> What must be protected, and what harm is credible?</li>
+<li><strong>S — Scenarios and service levels:</strong> Define event, conditions, response, measure, target, RTO, and RPO.</li>
+<li><strong>S — System and dependency model:</strong> Trust, data, failure, control, vendor, and organizational boundaries.</li>
+<li><strong>U — Unified controls:</strong> Prevention, detection, response, recovery, and learning; reduce common-mode failure.</li>
+<li><strong>R — Residual risk and responsibility:</strong> Quantify where useful, state uncertainty, name acceptance authority and expiry.</li>
+<li><strong>E — Evidence and evolution:</strong> Tests, telemetry, game days, audits, incidents, fitness functions, and review triggers.</li>
+</ol>
+<h3 id="21-quality-attribute-scenario-template">2.1 Quality-attribute scenario template</h3>
+<pre><code class="language-text">Source:        &lt;user, attacker, operator, dependency, hazard&gt;
+Stimulus:      &lt;failure, demand spike, misuse, deletion request, regional loss&gt;
+Environment:   &lt;normal, peak, degraded, active incident, recovery&gt;
+Artifact:      &lt;service, data, control plane, organization&gt;
+Response:      &lt;continue, degrade, deny, contain, fail over, restore&gt;
+Measure:       &lt;latency, error, loss, detection time, recovery time, completeness&gt;
+Target:        &lt;number and confidence/test method&gt;
+</code></pre>
+<p>Example:</p>
+<blockquote>
+<p>During peak traffic, loss of one availability zone must not cause checkout availability below 99.9% in any five-minute window; automated traffic shift must complete within two minutes without overselling inventory, and operators must receive actionable detection within one minute.</p>
+</blockquote>
+<p>This is more actionable than “the system must be highly available.”</p>
+<h2 id="3-risk-model-and-prioritization">3. Risk model and prioritization</h2>
+<h3 id="31-unified-scenario-register">3.1 Unified scenario register</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Harm/asset</th>
+<th>Exposure</th>
+<th>Existing controls</th>
+<th>Control confidence</th>
+<th>Detection</th>
+<th>Recovery</th>
+<th>Residual owner</th>
+</tr>
+</thead>
+</table></div>
+<p>Use categories to avoid blind spots:</p>
+<ul>
+<li>Component, zone, region, network, dependency, and control-plane failures.</li>
+<li>Capacity exhaustion, hot partitions, queue buildup, and retry storms.</li>
+<li>Human error, unsafe deployment, misconfiguration, and privilege misuse.</li>
+<li>Credential compromise, data exfiltration, tampering, fraud, and abuse.</li>
+<li>Privacy overcollection, wrong-purpose use, deletion failure, and residency breach.</li>
+<li>Vendor outage, compromise, contract termination, or inaccessible support.</li>
+<li>Data corruption, logical deletion, ransomware, and backup compromise.</li>
+<li>Staff unavailability, knowledge concentration, and communications failure.</li>
+<li>Natural disaster, facility loss, and prolonged infrastructure disruption.</li>
+</ul>
+<h3 id="32-prioritization-without-fake-precision">3.2 Prioritization without fake precision</h3>
+<p>A numeric score can rank work but must not hide uncertainty. Consider:</p>
+<ul>
+<li>Impact across safety, customer, financial, legal, operational, and reputational dimensions.</li>
+<li>Likelihood or exposure frequency.</li>
+<li>Blast radius and concentration.</li>
+<li>Time to detect.</li>
+<li>Time to contain and recover.</li>
+<li>Control confidence based on tested evidence.</li>
+<li>Irreversibility of harm.</li>
+<li>Velocity: how quickly exposure or impact grows.</li>
+</ul>
+<p>Use ranges and confidence. Low-frequency catastrophic risks may require treatment despite uncertain probability.</p>
+<h3 id="33-risk-treatment-choices">3.3 Risk treatment choices</h3>
+<ul>
+<li><strong>Avoid:</strong> stop the activity or remove the hazardous design.</li>
+<li><strong>Reduce:</strong> lower likelihood, impact, blast radius, or duration.</li>
+<li><strong>Transfer/share:</strong> contract or insurance may shift financial burden, not technical or reputational responsibility.</li>
+<li><strong>Accept:</strong> accountable owner explicitly accepts residual risk for a defined scope and period.</li>
+<li><strong>Exploit:</strong> take a calculated opportunity while controlling downside.</li>
+</ul>
+<p>Risk acceptance record:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Scenario and affected assets.</li>
+<li class="task"><input type="checkbox" class="chk"> Current and residual exposure.</li>
+<li class="task"><input type="checkbox" class="chk"> Alternatives and why they are not selected now.</li>
+<li class="task"><input type="checkbox" class="chk"> Compensating controls and monitoring.</li>
+<li class="task"><input type="checkbox" class="chk"> Accountable business/risk owner.</li>
+<li class="task"><input type="checkbox" class="chk"> Expiry or review date.</li>
+<li class="task"><input type="checkbox" class="chk"> Trigger for immediate re-evaluation.</li>
+</ul>
+<h2 id="4-reliability-architecture">4. Reliability architecture</h2>
+<h3 id="41-slo-design">4.1 SLO design</h3>
+<p>Choose SLIs that represent user outcomes:</p>
+<ul>
+<li>Availability of valid responses, not host uptime.</li>
+<li>Latency among successful and all eligible requests.</li>
+<li>Correctness, freshness, completeness, durability, or processing delay.</li>
+<li>Critical flow completion across dependencies.</li>
+</ul>
+<p>SLO steps:</p>
+<ol>
+<li>Identify critical journey and eligible events.</li>
+<li>Define good event precisely.</li>
+<li>Select window and segmentation by tier/region/cohort where useful.</li>
+<li>Set target from customer need and economics—not inherited “nines.”</li>
+<li>Allocate dependency and component budgets.</li>
+<li>Define burn-rate alerts and action policy.</li>
+<li>Test whether telemetry remains available in an incident.</li>
+<li>Review targets against actual customer harm and cost.</li>
+</ol>
+<p>Use the SLO math and capacity concepts in <a href="../sources/dsa/07-sse-lead-architect-syllabus.html#n16-observability--operations-algorithms">systems operations algorithms</a> and <a href="../sources/sd/hld/02-core-concepts-and-tradeoffs.html#7-availability-architecture">availability trade-offs</a>.</p>
+<h3 id="42-resilience-controls-by-failure-stage">4.2 Resilience controls by failure stage</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prevent</td>
+<td>Capacity margin, isolation, safe defaults, validation, least privilege, change controls</td>
+</tr>
+<tr>
+<td>Absorb</td>
+<td>Redundancy, queues, backpressure, caches, cells, bulkheads</td>
+</tr>
+<tr>
+<td>Degrade</td>
+<td>Priority, load shedding, stale reads, reduced features, read-only mode</td>
+</tr>
+<tr>
+<td>Detect</td>
+<td>User-journey SLIs, dependency telemetry, integrity checks, anomaly signals</td>
+</tr>
+<tr>
+<td>Respond</td>
+<td>Incident command, kill switches, traffic control, credential revocation, communication</td>
+</tr>
+<tr>
+<td>Recover</td>
+<td>Failover, restore, replay, reconciliation, rebuild, manual procedures</td>
+</tr>
+<tr>
+<td>Learn</td>
+<td>Postmortem, control update, fitness test, ownership/funding change</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="43-retry-and-timeout-policy">4.3 Retry and timeout policy</h3>
+<ul>
+<li>Propagate end-to-end deadlines.</li>
+<li>Keep child timeout below remaining caller deadline.</li>
+<li>Retry only safe/idempotent operations or provide idempotency.</li>
+<li>Use exponential backoff with jitter.</li>
+<li>Cap attempts and enforce retry budgets.</li>
+<li>Avoid multiplicative retries at many layers.</li>
+<li>Add backpressure and admission control.</li>
+<li>Monitor attempts per original request, not only total success.</li>
+</ul>
+<p>See <a href="../sources/sd/hld/02-core-concepts-and-tradeoffs.html#66-timeouts-retries--circuit-breakers-together">timeouts, retries, and circuit breakers</a>.</p>
+<h3 id="44-blast-radius-design">4.4 Blast-radius design</h3>
+<p>Compare:</p>
+<ul>
+<li>Cells or stamps with independent data/compute.</li>
+<li>Tenant or cohort isolation.</li>
+<li>Regional independence and static stability.</li>
+<li>Shard-aware routing and shuffle sharding.</li>
+<li>Separate control and data planes.</li>
+<li>Independent credentials, keys, deployment waves, and quotas.</li>
+</ul>
+<p>Test common-mode failure: shared DNS, identity, artifact repository, deployment controller, key service, configuration, observability, staff, or vendor can defeat apparent redundancy.</p>
+<h3 id="45-multi-tenancy-isolation-model">4.5 Multi-tenancy isolation model</h3>
+<p>Choose isolation <strong>per layer and per tenant tier</strong>, not once for the whole system.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Description</th>
+<th>Strengths</th>
+<th>Costs and risks</th>
+<th>Typical fit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Silo</td>
+<td>Dedicated stack or account per tenant</td>
+<td>Strongest isolation, per-tenant residency/keys, simple cost attribution</td>
+<td>Highest unit cost, fleet sprawl, slow upgrades</td>
+<td>Regulated or very large tenants</td>
+</tr>
+<tr>
+<td>Pool</td>
+<td>Shared compute and storage; tenant ID on every row/request</td>
+<td>Lowest unit cost, fastest rollout</td>
+<td>Noisy neighbor, cross-tenant leak risk, harder per-tenant restore</td>
+<td>Long-tail/self-serve tenants</td>
+</tr>
+<tr>
+<td>Bridge / hybrid</td>
+<td>Shared control plane; data plane pooled by default, siloed for premium/regulated tenants</td>
+<td>Balances cost and isolation</td>
+<td>Two operating modes to test and support</td>
+<td>Most B2B SaaS and internal platforms</td>
+</tr>
+<tr>
+<td>Cell</td>
+<td>Tenants sharded into independent cells (stamps)</td>
+<td>Bounded blast radius, linear scaling</td>
+<td>Cell placement/migration tooling, cross-cell queries</td>
+<td>Large-scale pooled systems</td>
+</tr>
+</tbody>
+</table></div>
+<p>Isolation dimensions to decide explicitly:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Questions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity and authorization</td>
+<td>Is the tenant context derived from authenticated identity, never from request input? Is it enforced at the data layer (row-level security, per-tenant keys)?</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>Shared schema, schema-per-tenant, or database-per-tenant? Per-tenant encryption keys? Per-tenant backup and restore?</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Per-tenant quotas, rate limits, fair-share scheduling, and shuffle sharding to contain noisy neighbors</td>
+</tr>
+<tr>
+<td>Residency</td>
+<td>Can a tenant be pinned to a region or cell, and can it be moved?</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Is usage metered per tenant so that unit cost and margin per tier are visible?</td>
+</tr>
+<tr>
+<td>Lifecycle</td>
+<td>Onboarding, tier upgrade (pool → silo migration), offboarding with verifiable deletion</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tests: a cross-tenant access test suite run in CI, noisy-tenant load tests, single-tenant restore drills, and tenant-migration rehearsals between cells or tiers.</p>
+<h2 id="5-security-architecture">5. Security architecture</h2>
+<h3 id="51-threat-model-flow">5.1 Threat-model flow</h3>
+<ol>
+<li>Define scope, assets, actors, abuse cases, and assumptions.</li>
+<li>Draw data flows, trust boundaries, identities, stores, admin paths, and third parties.</li>
+<li>Enumerate threats using STRIDE or another systematic method.</li>
+<li>Add business-logic abuse and insider scenarios; frameworks do not replace domain thinking.</li>
+<li>Rate exposure and impact; identify existing controls and confidence.</li>
+<li>Prefer design changes that remove trust or attack surface.</li>
+<li>Assign mitigations, residual acceptance, and validation.</li>
+<li>Revisit on material architecture/data/identity/vendor changes.</li>
+</ol>
+<h3 id="52-identity-and-authorization-questions">5.2 Identity and authorization questions</h3>
+<ul>
+<li>Who or what is the principal?</li>
+<li>How is identity established and rotated?</li>
+<li>What resource/action/context does authorization evaluate?</li>
+<li>Where is policy decided and enforced?</li>
+<li>How are tenant and region boundaries preserved?</li>
+<li>How are privileged and break-glass paths controlled, logged, and reviewed?</li>
+<li>What happens if identity or policy infrastructure is unavailable?</li>
+<li>Can stale permissions persist in caches or tokens?</li>
+<li>How are joiner/mover/leaver and machine lifecycle handled?</li>
+</ul>
+<h3 id="53-data-protection">5.3 Data protection</h3>
+<ul>
+<li>Classify before selecting controls.</li>
+<li>Minimize collection and propagation.</li>
+<li>Encrypt in transit and at rest with managed key lifecycle.</li>
+<li>Separate keys and duties where threat model requires it.</li>
+<li>Tokenize or pseudonymize when full identity is not needed.</li>
+<li>Avoid sensitive data in logs, traces, metrics, test, and lower environments.</li>
+<li>Track exports, derived datasets, caches, model features, and backups.</li>
+<li>Design key loss, compromise, rotation, and recovery scenarios.</li>
+</ul>
+<h3 id="54-supply-chain-and-delivery-controls">5.4 Supply-chain and delivery controls</h3>
+<ul>
+<li>Dependency provenance and scanning.</li>
+<li>SBOM and inventory appropriate to risk.</li>
+<li>Signed artifacts and protected build/release identity.</li>
+<li>Reproducible or traceable builds.</li>
+<li>Isolated secrets and least-privileged CI/CD.</li>
+<li>Policy checks and progressive delivery.</li>
+<li>Emergency patch and rollback path.</li>
+</ul>
+<h2 id="6-privacy-and-compliance-architecture">6. Privacy and compliance architecture</h2>
+<h3 id="61-privacy-by-design-questions">6.1 Privacy-by-design questions</h3>
+<ul>
+<li>Is each data element necessary for a named purpose?</li>
+<li>Can precision, retention, or identifiability be reduced?</li>
+<li>What is the lawful/approved basis and consent behavior where applicable?</li>
+<li>Which downstream uses are allowed, prohibited, or require review?</li>
+<li>Where does data cross tenant, legal entity, or region boundaries?</li>
+<li>Can access, correction, export, restriction, and deletion obligations be fulfilled end to end?</li>
+<li>What remains in immutable logs, backups, models, or legal holds, and how is that explained and controlled?</li>
+</ul>
+<h3 id="62-data-lifecycle-map">6.2 Data lifecycle map</h3>
+<pre><code class="language-text">Collect → validate/classify → use → share/derive → retain/archive → delete
+           |                    |                    |
+        consent/purpose      access/audit       legal hold/backup expiry
+</code></pre>
+<p>For each stage document owner, purpose, stores, regions, identities, controls, retention, and evidence.</p>
+<h3 id="63-deletion-architecture">6.3 Deletion architecture</h3>
+<p>A deletion workflow may need to address:</p>
+<ul>
+<li>Primary transactional stores.</li>
+<li>Search indexes and caches.</li>
+<li>Events, queues, and retry/dead-letter paths.</li>
+<li>Data lake/warehouse and extracts.</li>
+<li>Logs and support systems.</li>
+<li>Derived features, embeddings, indexes, and model/evaluation datasets.</li>
+<li>Replicas, snapshots, and backups under defined expiry.</li>
+<li>Third parties and downstream processors.</li>
+<li>Legal holds and auditable exceptions.</li>
+</ul>
+<p>Controls:</p>
+<ul>
+<li>Idempotent request and identity verification.</li>
+<li>Data-subject/entity graph or discoverable identifiers.</li>
+<li>Workflow state, retry, deadlines, and escalation.</li>
+<li>Per-system attestations and completeness evidence.</li>
+<li>Tombstones/suppression to prevent re-ingestion.</li>
+<li>Monitoring for overdue, failed, or resurrected data.</li>
+</ul>
+<h3 id="64-compliance-control-model">6.4 Compliance control model</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Risk</th>
+<th>Control objective</th>
+<th>Control implementation</th>
+<th>Owner</th>
+<th>Evidence</th>
+<th>Frequency</th>
+<th>Exception</th>
+</tr>
+</thead>
+</table></div>
+<p>A passing audit demonstrates sampled evidence against a scope at a time; it does not prove absence of vulnerability, outage, privacy harm, or future drift. Automate evidence where trustworthy, but protect evidence systems from tampering and blind spots.</p>
+<h3 id="65-regulation-to-architecture-mapping-and-data-residency">6.5 Regulation-to-architecture mapping and data residency</h3>
+<p>Architects are not the legal authority. They translate obligations, confirmed by accountable legal and compliance owners, into design constraints. Verify the current text and applicability of every regime with counsel; the table lists typical architectural implications only.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Regime (examples)</th>
+<th>Typical obligation themes</th>
+<th>Architectural implications</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GDPR / UK GDPR</td>
+<td>Lawful basis, purpose limitation, data-subject rights (access, erasure, portability), cross-border transfer rules, breach notification</td>
+<td>Purpose tags on data, data-subject identity graph, end-to-end deletion workflow, transfer controls by region, DPIA for high-risk processing</td>
+</tr>
+<tr>
+<td>CCPA/CPRA and similar state laws</td>
+<td>Notice, opt-out of sale/share, access/deletion</td>
+<td>Consent/preference service propagated to downstream processors and ad/analytics pipelines</td>
+</tr>
+<tr>
+<td>PCI DSS</td>
+<td>Protect cardholder data; scope everything that touches it</td>
+<td>Tokenization and vaulting to <strong>shrink scope</strong>, network segmentation, key management, audit logging</td>
+</tr>
+<tr>
+<td>HIPAA (US health)</td>
+<td>Safeguards for protected health information, business-associate obligations</td>
+<td>Encryption, access audit, minimum-necessary access, BAA-covered vendors only</td>
+</tr>
+<tr>
+<td>SOX (financial reporting)</td>
+<td>Integrity of financially relevant systems and change control</td>
+<td>Segregation of duties in deploy pipelines, immutable audit trails, controlled access to production data</td>
+</tr>
+<tr>
+<td>Data-localization / sovereignty laws</td>
+<td>Certain data must stay in-country or in-region</td>
+<td>Regional data planes, residency-aware routing, key custody in-region, restricted support/operator access</td>
+</tr>
+<tr>
+<td>Sector resilience rules (e.g., EU DORA for financial entities)</td>
+<td>ICT risk management, incident reporting, third-party concentration oversight</td>
+<td>Tested DR, exit plans for critical vendors, incident-classification workflow</td>
+</tr>
+</tbody>
+</table></div>
+<p>Residency patterns:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Use when</th>
+<th>Watch for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regional cells with a global control plane</td>
+<td>Most data is residency-bound and the control metadata is not</td>
+<td>Control-plane metadata accidentally carrying personal data</td>
+</tr>
+<tr>
+<td>Global data minimized, regional detail</td>
+<td>Global features need only pseudonymous or aggregated data</td>
+<td>Re-identification through joins</td>
+</tr>
+<tr>
+<td>Per-region keys (customer- or region-held)</td>
+<td>Sovereignty or contractual key-custody requirements</td>
+<td>Key loss equals data loss, so design recovery deliberately</td>
+</tr>
+<tr>
+<td>Federated query or analytics</td>
+<td>Cross-region insight without moving raw data</td>
+<td>Query results that leak raw records</td>
+</tr>
+</tbody>
+</table></div>
+<p>Checks: logs, traces, backups, support tooling, ML features, and vendor sub-processors respect the same residency boundary as the primary store.</p>
+<h3 id="66-ai-governance-architecture">6.6 AI governance architecture</h3>
+<p>AI systems add probabilistic behavior, fast-moving model versions, and new regulatory regimes (for example, the EU AI Act's risk-based obligations; verify current applicability with counsel). Govern them with the same risk-tiered, evidence-based system used for other controls. Do not create a separate approval bureaucracy.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it contains</th>
+<th>Enforced by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI use-case inventory</td>
+<td>Use case, owner, model(s), data sources, users affected, decision impact, risk tier, lifecycle state</td>
+<td>Registration required before production access to model endpoints</td>
+</tr>
+<tr>
+<td>Risk tiering</td>
+<td>Low (internal productivity) → medium (customer-facing, human-reviewed) → high (consequential decisions about people, money, safety) → prohibited</td>
+<td>Tier determines required evals, review, and human oversight</td>
+</tr>
+<tr>
+<td>Model and prompt registry</td>
+<td>Model/version/provider, prompt and policy versions, eval results, approved use cases</td>
+<td>Gateway accepts only registered model/prompt versions</td>
+</tr>
+<tr>
+<td>Evaluation gates</td>
+<td>Task quality, safety, bias/fairness slices, groundedness, prompt-injection and jailbreak suites, regression versus the previous version</td>
+<td>CI/CD release gate; canary with rollback criteria</td>
+</tr>
+<tr>
+<td>Data governance</td>
+<td>Training/fine-tune/retrieval data lineage, consent and purpose, retention, deletion propagation to embeddings and caches</td>
+<td>Data catalog + deletion workflow (§6.3)</td>
+</tr>
+<tr>
+<td>Runtime guardrails</td>
+<td>Input/output filtering, PII redaction, tool allowlists with scoped credentials, rate/cost limits per tenant</td>
+<td>AI gateway / policy engine</td>
+</tr>
+<tr>
+<td>Human oversight</td>
+<td>Required human review for high-tier decisions; user ability to contest or correct</td>
+<td>Workflow design, audit trail</td>
+</tr>
+<tr>
+<td>Monitoring</td>
+<td>Drift, quality/safety sampling, incident taxonomy for AI harms, cost per successful task</td>
+<td>Observability + incident process</td>
+</tr>
+<tr>
+<td>Third-party/model supply chain</td>
+<td>Provider terms (data use, retention, residency), model provenance, exit plan</td>
+<td>Vendor diligence (<a href="05-finops-build-vs-buy-and-vendor-strategy.html">05</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Architect signals:</p>
+<ul>
+<li>Separate deterministic platform controls (authz, quotas, logging, data boundaries) from probabilistic model behavior, and never rely on the model to enforce authorization.</li>
+<li>Treat average quality as insufficient. Gate on the worst critical slice.</li>
+<li>Make the AI gateway the paved road: registration, evals, guardrails, metering, and audit come by default, so teams have no reason to bypass it.</li>
+<li>Include developer AI tooling (code assistants) in policy: source-code exposure, license and provenance of generated code, and secrets in prompts.</li>
+</ul>
+<h2 id="7-disaster-recovery-and-business-continuity">7. Disaster recovery and business continuity</h2>
+<h3 id="71-start-with-business-impact">7.1 Start with business impact</h3>
+<p>For each capability define:</p>
+<ul>
+<li>Maximum tolerable disruption.</li>
+<li>Minimum viable service and manual workaround.</li>
+<li>RTO: target time to restore the capability.</li>
+<li>RPO: acceptable data-loss window.</li>
+<li>Recovery sequence and dependencies.</li>
+<li>Peak/seasonal constraints.</li>
+<li>Communication and legal/contract obligations.</li>
+<li>Recovery staffing and decision authority.</li>
+</ul>
+<p>RTO/RPO are business decisions constrained by architecture and cost, not arbitrary technical labels.</p>
+<h3 id="72-strategy-comparison">7.2 Strategy comparison</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Typical strengths</th>
+<th>Key limitations</th>
+<th>Must test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backup and restore</td>
+<td>Lowest standing cost; corruption recovery</td>
+<td>Longer RTO; restore throughput and dependencies</td>
+<td>Full restore, integrity, keys, runbooks</td>
+</tr>
+<tr>
+<td>Rebuild from code/data</td>
+<td>Repeatability and clean environment</td>
+<td>External dependencies and data recovery</td>
+<td>IaC, artifacts, identity, config, quotas</td>
+</tr>
+<tr>
+<td>Pilot light</td>
+<td>Core state ready; moderate cost</td>
+<td>Scale-up time and configuration drift</td>
+<td>Capacity bootstrap and traffic shift</td>
+</tr>
+<tr>
+<td>Warm standby</td>
+<td>Lower RTO; operational validation</td>
+<td>Ongoing cost; may be undersized</td>
+<td>Full-load takeover and failback</td>
+</tr>
+<tr>
+<td>Hot active-passive</td>
+<td>Fast failover, simpler writes than active-active</td>
+<td>Idle/duplicate cost; failover/failback complexity</td>
+<td>Promotion, fencing, data loss</td>
+</tr>
+<tr>
+<td>Active-active</td>
+<td>Low failover time; uses capacity</td>
+<td>Conflict, consistency, common-mode, double capacity assumptions</td>
+<td>Region isolation, conflict, capacity, routing</td>
+</tr>
+<tr>
+<td>Cell-based regional</td>
+<td>Bounded blast radius and evacuation</td>
+<td>Routing/data placement complexity</td>
+<td>Cell failure and cross-cell dependencies</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="73-recovery-dependency-graph">7.3 Recovery dependency graph</h3>
+<p>Recovering an application before identity, keys, DNS, network, configuration, observability, and authoritative data may accomplish nothing. Record:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Depends on</th>
+<th>Recovery owner</th>
+<th style="text-align:right">RTO contribution</th>
+<th>Alternate/manual path</th>
+</tr>
+</thead>
+</table></div>
+<p>Critical paths determine achievable RTO. Parallelize where dependencies permit and test staffing assumptions.</p>
+<h3 id="74-backups-are-not-recovery">7.4 Backups are not recovery</h3>
+<p>Verify:</p>
+<ul>
+<li>Scope and consistency of protected data.</li>
+<li>Encryption key availability and separation.</li>
+<li>Immutability/isolation against ransomware or operator error.</li>
+<li>Restore throughput at realistic data size.</li>
+<li>Application and schema compatibility.</li>
+<li>Point-in-time selection and corruption detection.</li>
+<li>Reconciliation and customer-facing correctness.</li>
+<li>Retention and privacy obligations.</li>
+<li>Restoration into a clean environment.</li>
+<li>Regular test evidence with observed RTO/RPO.</li>
+</ul>
+<h3 id="75-failover-and-failback">7.5 Failover and failback</h3>
+<p>Define:</p>
+<ul>
+<li>Failure declaration authority.</li>
+<li>Traffic and write fencing.</li>
+<li>Data-loss estimate and communication.</li>
+<li>Capacity under surviving-region peak load.</li>
+<li>Dependency and quota readiness.</li>
+<li>Conflict resolution or read-only behavior.</li>
+<li>Failback prerequisites, synchronization, and risk.</li>
+<li>Post-recovery reconciliation.</li>
+</ul>
+<h2 id="8-evidence-testing-and-game-days">8. Evidence, testing, and game days</h2>
+<h3 id="81-assurance-evidence-hierarchy">8.1 Assurance evidence hierarchy</h3>
+<p>From weaker to stronger:</p>
+<ol>
+<li>Design assertion.</li>
+<li>Configuration screenshot or document.</li>
+<li>Automated control/config check.</li>
+<li>Component test.</li>
+<li>Integrated failure/security/privacy test.</li>
+<li>Production-like game day at realistic scale.</li>
+<li>Controlled production exercise.</li>
+<li>Real incident evidence and verified remediation.</li>
+</ol>
+<p>Higher levels are not always safe or necessary; choose evidence proportional to criticality and harm.</p>
+<h3 id="82-game-day-design">8.2 Game-day design</h3>
+<p>A game day should have:</p>
+<ul>
+<li>Hypothesis and assumptions to invalidate.</li>
+<li>Scope, blast-radius controls, abort criteria, and approvals.</li>
+<li>Injected failure/threat and expected signals.</li>
+<li>Observer roles and independent timeline.</li>
+<li>Customer, business, technical, and control success criteria.</li>
+<li>Recovery and reconciliation steps.</li>
+<li>Follow-up owners and retest date.</li>
+</ul>
+<p>Possible scenarios:</p>
+<ul>
+<li>Region unavailable while another region is near seasonal peak.</li>
+<li>Identity provider degraded; privileged access required.</li>
+<li>Silent data corruption discovered after backup retention window begins.</li>
+<li>Compromised credential used for large export.</li>
+<li>Privacy deletion backlog with one unresponsive downstream processor.</li>
+<li>DNS or key-management control plane unavailable.</li>
+<li>Retry storm during dependency brownout.</li>
+<li>Ransomware affecting production and online backups.</li>
+</ul>
+<h2 id="9-incident-leadership-and-learning">9. Incident leadership and learning</h2>
+<h3 id="91-architect-role-during-an-incident">9.1 Architect role during an incident</h3>
+<ul>
+<li>Protect the incident commander’s decision flow; do not seize command without assignment.</li>
+<li>Clarify system model, containment options, and second-order effects.</li>
+<li>Make risk and irreversibility explicit.</li>
+<li>Separate restoration from root-cause work.</li>
+<li>Preserve forensic and reconciliation evidence.</li>
+<li>Bring security, privacy, legal/compliance, vendor, and business owners in based on scenario—not hierarchy.</li>
+<li>Track temporary changes and ensure they expire.</li>
+</ul>
+<h3 id="92-post-incident-review">9.2 Post-incident review</h3>
+<p>Go beyond the triggering bug:</p>
+<ul>
+<li>Why was the action possible?</li>
+<li>Why did prevention not work?</li>
+<li>Why did detection take that long?</li>
+<li>Why was blast radius that large?</li>
+<li>Why did recovery depend on manual knowledge?</li>
+<li>Which organizational incentive or portfolio choice contributed?</li>
+<li>Which control assumption was disproved?</li>
+<li>How will the fix be verified and generalized?</li>
+</ul>
+<h2 id="10-staff-vs-architect-signal-comparisons">10. Staff-vs-Architect signal comparisons</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Strong Staff / Lead</th>
+<th>Architect / Principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SLOs</td>
+<td>Defines and operates service SLOs</td>
+<td>Establishes journey/tier policy and economic trade-offs across dependencies</td>
+</tr>
+<tr>
+<td>Resilience</td>
+<td>Designs failover, retries, and degradation</td>
+<td>Reduces systemic/common-mode risk across portfolios and operating models</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Leads threat model and mitigations</td>
+<td>Sets trust/identity/control direction and accountable residual-risk mechanism</td>
+</tr>
+<tr>
+<td>Privacy</td>
+<td>Implements minimization, retention, and deletion</td>
+<td>Governs data lifecycle across operational, analytics, vendor, and ML ecosystems</td>
+</tr>
+<tr>
+<td>Compliance</td>
+<td>Maps and implements controls</td>
+<td>Rationalizes shared controls and continuous evidence while preserving accountability</td>
+</tr>
+<tr>
+<td>DR</td>
+<td>Builds and tests a service recovery plan</td>
+<td>Aligns business tiers, dependency recovery, funding, crisis decisions, and regional strategy</td>
+</tr>
+<tr>
+<td>Incidents</td>
+<td>Leads technical diagnosis and remediation</td>
+<td>Changes portfolio, ownership, standards, and investment based on systemic learning</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Shows tests and dashboards</td>
+<td>Defines confidence model, game-day program, independent review, and exception expiry</td>
+</tr>
+<tr>
+<td>Trade-offs</td>
+<td>Optimizes service cost and risk</td>
+<td>Makes explicit enterprise risk, concentration, opportunity cost, and acceptance decisions</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="11-scenario-questions-and-adversarial-follow-ups">11. Scenario questions and adversarial follow-ups</h2>
+<h3 id="scenario-a--global-checkout-resilience">Scenario A — global checkout resilience</h3>
+<blockquote>
+<p>A checkout platform needs regional resilience. Inventory is regionally owned, payments use external providers, and leadership requests active-active with near-zero data loss.</p>
+</blockquote>
+<p><strong>Adversarial follow-ups</strong></p>
+<ol>
+<li>Which journeys truly require active-active, and which can degrade?</li>
+<li>Does near-zero RPO require cross-region synchronous writes? What latency/availability cost follows?</li>
+<li>How do you prevent double charge and oversell during partition?</li>
+<li>What common control plane can defeat both regions?</li>
+<li>Can surviving capacity handle peak plus evacuation traffic?</li>
+<li>What is the failback strategy after divergent writes?</li>
+<li>How much does each additional nine cost, and who chooses?</li>
+<li>Which game day would invalidate your biggest assumption?</li>
+</ol>
+<p>Use <a href="../sources/sd/hld/02-core-concepts-and-tradeoffs.html#7-availability-architecture">active-passive vs active-active and RPO/RTO</a>.</p>
+<h3 id="scenario-b--privacy-deletion-across-data-and-ml">Scenario B — privacy deletion across data and ML</h3>
+<blockquote>
+<p>The organization must fulfill deletion requests across operational systems, events, analytics, backups, feature stores, vector indexes, and model evaluation datasets.</p>
+</blockquote>
+<p><strong>Adversarial follow-ups</strong></p>
+<ul>
+<li>How do you discover all derived data?</li>
+<li>Can deletion from immutable logs be reconciled with audit obligations?</li>
+<li>What prevents deleted data from reappearing during replay or restore?</li>
+<li>Do model weights contain personal data, and how will you assess and govern that risk?</li>
+<li>What evidence proves downstream vendors completed deletion?</li>
+<li>What is the SLA when a dependency is unavailable?</li>
+<li>Which exceptions are legal holds rather than engineering failure?</li>
+</ul>
+<h3 id="scenario-c--compliance-deadline-vs-reliability">Scenario C — compliance deadline vs reliability</h3>
+<blockquote>
+<p>A mandatory control rollout will touch every service two weeks before the highest-traffic event of the year.</p>
+</blockquote>
+<p><strong>Adversarial follow-ups</strong></p>
+<ul>
+<li>Can scope or enforcement mode be staged?</li>
+<li>Who can accept delayed compliance or increased reliability risk?</li>
+<li>How do you prove the control works without destabilizing production?</li>
+<li>What compensating controls exist?</li>
+<li>Which services are critical path and which can be isolated?</li>
+<li>What is the rollback if the control itself becomes a common-mode dependency?</li>
+</ul>
+<h3 id="scenario-d--compromised-backup-environment">Scenario D — compromised backup environment</h3>
+<blockquote>
+<p>Production is encrypted by ransomware, and investigation suggests online backups may share compromised credentials.</p>
+</blockquote>
+<p><strong>Adversarial follow-ups</strong></p>
+<ul>
+<li>How do you establish a clean recovery point and environment?</li>
+<li>Can you trust identity, keys, CI/CD, and observability?</li>
+<li>How do RTO promises change during forensic containment?</li>
+<li>What manual business process continues while systems are unavailable?</li>
+<li>How do you prevent restored data from re-triggering compromise?</li>
+<li>Who decides when service can return?</li>
+</ul>
+<h3 id="scenario-e--reliability-investment-challenge">Scenario E — reliability investment challenge</h3>
+<blockquote>
+<p>Executives reject resilience work because the service met its SLA last year.</p>
+</blockquote>
+<p><strong>Adversarial follow-ups</strong></p>
+<ul>
+<li>What evidence shows future exposure rather than fear?</li>
+<li>Quantify expected loss without inventing precision.</li>
+<li>What is the smallest investment that retires the largest uncertainty?</li>
+<li>Which product work is displaced?</li>
+<li>Can the risk be accepted explicitly instead?</li>
+</ul>
+<h2 id="12-artifact-templates-and-examples">12. Artifact templates and examples</h2>
+<h3 id="121-integrated-assurance-case">12.1 Integrated assurance case</h3>
+<pre><code class="language-markdown"># Integrated assurance case: &lt;capability&gt;
+
+## Critical outcomes and scope
+- Customer/business journeys:
+- Assets/data/obligations:
+- In scope / out of scope:
+- Accountable capability owner:
+
+## Service and recovery objectives
+| Journey | SLI/SLO | Degraded mode | RTO | RPO | Business owner |
+|---|---|---|---:|---:|---|
+
+## Scenario register
+| Failure/threat/privacy event | Harm | Prevention | Detection | Response | Recovery | Residual owner |
+|---|---|---|---|---|---|---|
+
+## Architecture and dependencies
+- Trust/data/failure boundaries:
+- Common-mode dependencies:
+- Recovery critical path:
+
+## Controls and evidence
+| Control objective | Implementation | Evidence/test | Owner | Frequency | Confidence |
+|---|---|---|---|---|---|
+
+## Open residual risk
+| Risk | Compensating control | Acceptance owner | Expiry | Re-evaluation trigger |
+|---|---|---|---|---|
+</code></pre>
+<h3 id="122-slo-and-error-budget-policy">12.2 SLO and error-budget policy</h3>
+<pre><code class="language-markdown"># SLO: &lt;critical journey&gt;
+
+Eligible event:
+Good event:
+Window and segmentation:
+Target and rationale:
+Dependencies and allocated budgets:
+
+## Burn response
+| Burn condition | Action | Decision owner |
+|---|---|---|
+| Fast burn | Incident response / freeze risky change | |
+| Slow burn | Reliability review / capacity or defect work | |
+| Budget healthy | Normal delivery and experiments | |
+
+## Known exclusions
+&lt;Only technically necessary exclusions; never remove customer-visible failures for convenience.&gt;
+
+## Review
+Telemetry confidence:
+Customer-harm validation:
+Next review date:
+</code></pre>
+<h3 id="123-threatprivacy-review">12.3 Threat/privacy review</h3>
+<pre><code class="language-markdown"># Threat and privacy review
+
+- [ ] Assets, actors, abuse cases, and trust boundaries mapped
+- [ ] Data elements have purpose, classification, location, and retention
+- [ ] Privileged/admin/break-glass paths included
+- [ ] Third parties and sub-processors included
+- [ ] Logs, analytics, backups, and ML/AI derivatives included
+- [ ] Threats and privacy harms ranked with confidence
+- [ ] Mitigations favor removing exposure before detecting it
+- [ ] Control validation and telemetry specified
+- [ ] Residual risk has owner and expiry
+- [ ] Material change triggers defined
+</code></pre>
+<h3 id="124-dr-game-day-plan">12.4 DR game-day plan</h3>
+<pre><code class="language-markdown"># DR game day: &lt;scenario&gt;
+
+Hypothesis:
+Critical assumption to test:
+Scope and safeguards:
+Abort criteria and authority:
+
+## Expected timeline
+| Time | Inject/expected event | Expected signal | Decision/action | Observer |
+|---|---|---|---|---|
+
+## Success criteria
+- [ ] Customer/degraded journey within target
+- [ ] Detection within target
+- [ ] Recovery within observed RTO
+- [ ] Data loss within observed RPO
+- [ ] Security/privacy/compliance controls preserved
+- [ ] Reconciliation complete
+- [ ] Communications meet obligations
+
+## Follow-up
+| Finding | Severity | Owner | Due | Retest |
+|---|---|---|---|---|
+</code></pre>
+<h3 id="125-example-control-argument">12.5 Example control argument</h3>
+<p><strong>Claim:</strong> Checkout can continue safely through loss of one availability zone.</p>
+<ul>
+<li><strong>Context:</strong> peak load and zone capacity assumptions are quantified.</li>
+<li><strong>Architecture:</strong> compute is spread across zones; data quorum tolerates one-zone loss; queues and caches have independent replicas.</li>
+<li><strong>Controls:</strong> zone-aware placement, admission control, load shedding for noncritical flows, idempotent payment/order commands.</li>
+<li><strong>Evidence:</strong> quarterly zone-failure exercise at representative load; observed SLO and data invariants; alert and incident timeline.</li>
+<li><strong>Residual risk:</strong> correlated cloud control-plane or identity failure remains; degraded/manual path and business acceptance are documented.</li>
+</ul>
+<p>An architecture claim without evidence is a hypothesis.</p>
+<h2 id="13-timed-exercises">13. Timed exercises</h2>
+<h3 id="exercise-1--60-minute-integrated-risk-design">Exercise 1 — 60-minute integrated risk design</h3>
+<ul>
+<li><strong>0–8 min:</strong> Critical journeys, assets, obligations, stakeholders, and assumptions.</li>
+<li><strong>8–18 min:</strong> Quality scenarios, SLO, RTO, RPO, and degraded behavior.</li>
+<li><strong>18–30 min:</strong> Trust/data/failure/dependency model and top scenarios.</li>
+<li><strong>30–42 min:</strong> Prevent, detect, respond, recover, and common-mode controls.</li>
+<li><strong>42–50 min:</strong> Evidence plan, game day, and incident operating model.</li>
+<li><strong>50–56 min:</strong> Cost, alternatives, residual acceptance, and review triggers.</li>
+<li><strong>56–60 min:</strong> Executive summary: exposure, recommendation, investment, accepted risk.</li>
+</ul>
+<p>Completion:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> At least one customer, cyber, privacy, control, and recovery scenario.</li>
+<li class="task"><input type="checkbox" class="chk"> One meaningful degraded mode.</li>
+<li class="task"><input type="checkbox" class="chk"> One common-mode dependency.</li>
+<li class="task"><input type="checkbox" class="chk"> One explicit residual-risk owner.</li>
+<li class="task"><input type="checkbox" class="chk"> One game day that can falsify the design.</li>
+</ul>
+<h3 id="exercise-2--30-minute-dependency-recovery-analysis">Exercise 2 — 30-minute dependency recovery analysis</h3>
+<p>Given a service, draw dependencies and assign recovery times.</p>
+<ul>
+<li><strong>0–10 min:</strong> Identity, keys, DNS, network, data, config, artifacts, observability, vendors, staff.</li>
+<li><strong>10–20 min:</strong> Critical path and parallel recovery; compare with requested RTO.</li>
+<li><strong>20–30 min:</strong> Change architecture, procedure, or business objective until the plan is credible.</li>
+</ul>
+<h3 id="exercise-3--20-minute-risk-acceptance-debate">Exercise 3 — 20-minute risk acceptance debate</h3>
+<p>One person recommends accepting a known control gap for 90 days; another challenges.</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> State affected asset and credible harm.</li>
+<li class="task"><input type="checkbox" class="chk"> Compare avoid/reduce/transfer/accept options.</li>
+<li class="task"><input type="checkbox" class="chk"> Define compensating control and evidence.</li>
+<li class="task"><input type="checkbox" class="chk"> Name accountable owner and expiry.</li>
+<li class="task"><input type="checkbox" class="chk"> State immediate re-evaluation trigger.</li>
+</ul>
+<h3 id="exercise-4--15-minute-executive-defense">Exercise 4 — 15-minute executive defense</h3>
+<p>Explain a resilience/security/privacy investment without deep implementation terms:</p>
+<ol>
+<li>Current exposure and confidence.</li>
+<li>Customer/business consequence.</li>
+<li>Options and opportunity cost.</li>
+<li>Recommended staged investment.</li>
+<li>Evidence gate and residual acceptance.</li>
+</ol>
+<p>Then answer: “What happens if we spend nothing?” and “What can we safely defer?”</p>
+<h2 id="14-self-review-checklist">14. Self-review checklist</h2>
+<h3 id="framing-and-objectives">Framing and objectives</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Critical journeys, assets, harms, and obligations are explicit.</li>
+<li class="task"><input type="checkbox" class="chk"> SLO/RTO/RPO targets come from business impact and customer need.</li>
+<li class="task"><input type="checkbox" class="chk"> Degraded and fail-safe behavior is defined.</li>
+<li class="task"><input type="checkbox" class="chk"> Scope includes people, vendors, and control planes—not only application components.</li>
+</ul>
+<h3 id="architecture-and-controls">Architecture and controls</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Trust, data, failure, and recovery boundaries are mapped.</li>
+<li class="task"><input type="checkbox" class="chk"> Prevention, detection, response, recovery, and learning are all covered.</li>
+<li class="task"><input type="checkbox" class="chk"> Common-mode and concentration risks are challenged.</li>
+<li class="task"><input type="checkbox" class="chk"> Temporary and break-glass controls expire and are reviewed.</li>
+</ul>
+<h3 id="data-privacy-and-compliance">Data, privacy, and compliance</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Data purpose, classification, location, access, retention, and deletion are known.</li>
+<li class="task"><input type="checkbox" class="chk"> Derived data, logs, backups, vendors, and ML/AI artifacts are included.</li>
+<li class="task"><input type="checkbox" class="chk"> Requirements map to control objectives, implementation, owners, and evidence.</li>
+<li class="task"><input type="checkbox" class="chk"> Audit evidence is not treated as proof of complete security or reliability.</li>
+</ul>
+<h3 id="recovery-and-evidence">Recovery and evidence</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Recovery dependency critical path fits the promised RTO.</li>
+<li class="task"><input type="checkbox" class="chk"> Backups have been restored at realistic scale and reconciled.</li>
+<li class="task"><input type="checkbox" class="chk"> Failover includes fencing, capacity, failback, and data consequences.</li>
+<li class="task"><input type="checkbox" class="chk"> Game days test assumptions and create funded, retested actions.</li>
+</ul>
+<h3 id="accountability-and-economics">Accountability and economics</h3>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Residual risk has an accountable owner, expiry, and trigger.</li>
+<li class="task"><input type="checkbox" class="chk"> Cost and opportunity cost are visible.</li>
+<li class="task"><input type="checkbox" class="chk"> The recommendation distinguishes must-do controls from optional maturity work.</li>
+<li class="task"><input type="checkbox" class="chk"> Incident lessons can change portfolio, ownership, and standards.</li>
+</ul>
+<h2 id="15-14-scoring-rubric">15. 1–4 scoring rubric</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:right">Score</th>
+<th>Integrated assurance signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right"><strong>1 — Checklist</strong></td>
+<td>Names common controls and “multi-region/encryption/backups” without scenarios, targets, dependencies, evidence, or residual ownership.</td>
+</tr>
+<tr>
+<td style="text-align:right"><strong>2 — Strong service design</strong></td>
+<td>Sound SLO, threat model, controls, and recovery plan for one system, but weak cross-portfolio dependencies, privacy/compliance lifecycle, economics, or governance.</td>
+</tr>
+<tr>
+<td style="text-align:right"><strong>3 — Architect-ready</strong></td>
+<td>Integrates critical journeys, risk scenarios, layered controls, SLO/RTO/RPO, common-mode analysis, tested evidence, accountability, and business trade-offs.</td>
+</tr>
+<tr>
+<td style="text-align:right"><strong>4 — Principal assurance leadership</strong></td>
+<td>Changes systemic risk and control leverage across a portfolio, links incidents to investment/ownership, quantifies confidence and residual exposure, and proves recovery under adversarial conditions.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dimension scores:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> Business-impact and scenario framing: __ /4</li>
+<li class="task"><input type="checkbox" class="chk"> Reliability and overload design: __ /4</li>
+<li class="task"><input type="checkbox" class="chk"> Security and identity design: __ /4</li>
+<li class="task"><input type="checkbox" class="chk"> Privacy and data lifecycle: __ /4</li>
+<li class="task"><input type="checkbox" class="chk"> Compliance control/evidence model: __ /4</li>
+<li class="task"><input type="checkbox" class="chk"> DR and continuity: __ /4</li>
+<li class="task"><input type="checkbox" class="chk"> Evidence, incidents, and learning: __ /4</li>
+<li class="task"><input type="checkbox" class="chk"> Risk ownership and economics: __ /4</li>
+</ul>
+<p><strong>Pass condition:</strong> no dimension below 3 across two unseen scenarios, one of which combines operational failure with security or privacy constraints.</p>
+<h2 id="16-failure-modes">16. Failure modes</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Failure mode</th>
+<th>Consequence</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Five separate review lanes</td>
+<td>Conflicting controls, gaps, and late redesign</td>
+<td>Use one scenario/data/dependency model and integrated gates</td>
+</tr>
+<tr>
+<td>“Five nines” without journey economics</td>
+<td>Costly target that may not serve customers</td>
+<td>Define eligible/good events and business impact</td>
+</tr>
+<tr>
+<td>Multi-region as a checkbox</td>
+<td>Replicates failures and creates consistency risk</td>
+<td>Model routing, data, capacity, control planes, failback</td>
+</tr>
+<tr>
+<td>Backup success as recovery proof</td>
+<td>Restore may be too slow, corrupt, inaccessible, or incompatible</td>
+<td>Test full recovery and reconciliation at scale</td>
+</tr>
+<tr>
+<td>Audit passed, therefore safe</td>
+<td>Point-in-time sampled compliance hides real exposure</td>
+<td>Continuous telemetry, scenario tests, independent challenge</td>
+</tr>
+<tr>
+<td>Encryption everywhere</td>
+<td>Ignores keys, access, purpose, and propagation</td>
+<td>Design data lifecycle and key/identity controls</td>
+</tr>
+<tr>
+<td>Least privilege without incident path</td>
+<td>Responders cannot recover service safely</td>
+<td>Governed break-glass with logging, expiry, and review</td>
+</tr>
+<tr>
+<td>Retrying for reliability</td>
+<td>Amplifies overload and duplicates effects</td>
+<td>Deadlines, idempotency, budgets, backpressure, shedding</td>
+</tr>
+<tr>
+<td>Active-active by executive request</td>
+<td>Complexity exceeds need and operational maturity</td>
+<td>Compare business tier, degraded mode, RTO/RPO, and TCO</td>
+</tr>
+<tr>
+<td>Privacy stops at primary DB</td>
+<td>Data persists in caches, analytics, backups, vendors, and models</td>
+<td>End-to-end data graph and attested workflow</td>
+</tr>
+<tr>
+<td>Risk score theater</td>
+<td>Numeric totals hide catastrophic uncertainty</td>
+<td>Show ranges, assumptions, irreversibility, and control confidence</td>
+</tr>
+<tr>
+<td>Permanent exception</td>
+<td>Exposure drifts without accountable decision</td>
+<td>Owner, compensating control, expiry, escalation</td>
+</tr>
+<tr>
+<td>Game day as performance</td>
+<td>Tests expected happy recovery and closes no actions</td>
+<td>State falsifiable hypothesis; inject ambiguity; retest fixes</td>
+</tr>
+<tr>
+<td>Incident fix stays local</td>
+<td>Same failure class recurs elsewhere</td>
+<td>Generalize through platform, policy, tooling, and portfolio action</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="17-exit-criteria">17. Exit criteria</h2>
+<p>You complete this page—and the track—when:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> You can produce an integrated assurance case for a critical business capability.</li>
+<li class="task"><input type="checkbox" class="chk"> Critical journeys have justified SLOs, degraded modes, RTOs, RPOs, and owners.</li>
+<li class="task"><input type="checkbox" class="chk"> Trust, data, failure, control, vendor, and recovery dependencies are mapped.</li>
+<li class="task"><input type="checkbox" class="chk"> Top scenarios cover prevention, detection, response, recovery, evidence, and residual risk.</li>
+<li class="task"><input type="checkbox" class="chk"> Security and privacy flows include privileged paths, derived data, backups, third parties, and ML/AI artifacts where relevant.</li>
+<li class="task"><input type="checkbox" class="chk"> Compliance requirements map to controls, owners, evidence, frequency, and exceptions.</li>
+<li class="task"><input type="checkbox" class="chk"> Recovery tests demonstrate observed—not aspirational—RTO/RPO and data reconciliation.</li>
+<li class="task"><input type="checkbox" class="chk"> At least one game day challenges a common-mode assumption under representative load.</li>
+<li class="task"><input type="checkbox" class="chk"> Risk acceptance is explicit, time-bounded, and owned at the appropriate business/risk level.</li>
+<li class="task"><input type="checkbox" class="chk"> You can defend investment and safe deferral in a five-minute executive discussion.</li>
+<li class="task"><input type="checkbox" class="chk"> Two unseen scenarios score 3 or above in every rubric dimension.</li>
+<li class="task"><input type="checkbox" class="chk"> Your case-study evidence connects risk decisions to portfolio changes and durable outcomes.</li>
+</ul>
+<h2 id="related-source-material">Related source material</h2>
+<ul>
+<li><a href="index.html">Track overview and integrated rubric</a></li>
+<li><a href="01-role-bar-and-evidence-map.html">Role bar and evidence map</a></li>
+<li><a href="02-portfolio-strategy-and-multi-year-ownership.html">Portfolio strategy and multi-year ownership</a></li>
+<li><a href="03-modernization-migrations-and-decommissioning.html">Modernization, migrations, and decommissioning</a></li>
+<li><a href="../sources/sd/hld/01-topics-and-subtopics.html">HLD complete topics: reliability, security, operations, and privacy</a></li>
+<li><a href="../sources/sd/hld/02-core-concepts-and-tradeoffs.html">HLD core correctness and availability trade-offs</a></li>
+<li><a href="../sources/sd/hld/04-interview-framework-estimation.html#6-requirements-question-bank-pick-relevant-ones">HLD interview framework and requirements question bank</a></li>
+<li><a href="../sources/dsa/07-sse-lead-architect-syllabus.html#part-n--algorithms-inside-real-systems-lead--architect-level">Systems resilience and observability algorithms</a></li>
+<li><a href="../sources/interview-guide/02-behavioral-and-leadership.html">Behavioral incident and Architect question bank</a></li>
+<li><a href="../sources/interview-guide/03-practical-and-specialized-rounds.html#2-code-review-round">Practical code-review security/reliability/operability checklist</a></li>
+</ul>
+</article>
+<nav class="pn"><a href="03-modernization-migrations-and-decommissioning.html">← 03 — Modernization, Migrations, and Decommissioning</a><a href="05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy →</a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#learning-objectives">Learning objectives</a></li><li class="l2"><a href="#1-integrated-assurance-model">1. Integrated assurance model</a></li><li class="l3"><a href="#11-start-from-critical-outcomes">1.1 Start from critical outcomes</a></li><li class="l3"><a href="#12-detailed-subtopics">1.2 Detailed subtopics</a></li><li class="l2"><a href="#2-architect-decision-framework-assure">2. Architect decision framework: ASSURE</a></li><li class="l3"><a href="#21-quality-attribute-scenario-template">2.1 Quality-attribute scenario template</a></li><li class="l2"><a href="#3-risk-model-and-prioritization">3. Risk model and prioritization</a></li><li class="l3"><a href="#31-unified-scenario-register">3.1 Unified scenario register</a></li><li class="l3"><a href="#32-prioritization-without-fake-precision">3.2 Prioritization without fake precision</a></li><li class="l3"><a href="#33-risk-treatment-choices">3.3 Risk treatment choices</a></li><li class="l2"><a href="#4-reliability-architecture">4. Reliability architecture</a></li><li class="l3"><a href="#41-slo-design">4.1 SLO design</a></li><li class="l3"><a href="#42-resilience-controls-by-failure-stage">4.2 Resilience controls by failure stage</a></li><li class="l3"><a href="#43-retry-and-timeout-policy">4.3 Retry and timeout policy</a></li><li class="l3"><a href="#44-blast-radius-design">4.4 Blast-radius design</a></li><li class="l3"><a href="#45-multi-tenancy-isolation-model">4.5 Multi-tenancy isolation model</a></li><li class="l2"><a href="#5-security-architecture">5. Security architecture</a></li><li class="l3"><a href="#51-threat-model-flow">5.1 Threat-model flow</a></li><li class="l3"><a href="#52-identity-and-authorization-questions">5.2 Identity and authorization questions</a></li><li class="l3"><a href="#53-data-protection">5.3 Data protection</a></li><li class="l3"><a href="#54-supply-chain-and-delivery-controls">5.4 Supply-chain and delivery controls</a></li><li class="l2"><a href="#6-privacy-and-compliance-architecture">6. Privacy and compliance architecture</a></li><li class="l3"><a href="#61-privacy-by-design-questions">6.1 Privacy-by-design questions</a></li><li class="l3"><a href="#62-data-lifecycle-map">6.2 Data lifecycle map</a></li><li class="l3"><a href="#63-deletion-architecture">6.3 Deletion architecture</a></li><li class="l3"><a href="#64-compliance-control-model">6.4 Compliance control model</a></li><li class="l3"><a href="#65-regulation-to-architecture-mapping-and-data-residency">6.5 Regulation-to-architecture mapping and data residency</a></li><li class="l3"><a href="#66-ai-governance-architecture">6.6 AI governance architecture</a></li><li class="l2"><a href="#7-disaster-recovery-and-business-continuity">7. Disaster recovery and business continuity</a></li><li class="l3"><a href="#71-start-with-business-impact">7.1 Start with business impact</a></li><li class="l3"><a href="#72-strategy-comparison">7.2 Strategy comparison</a></li><li class="l3"><a href="#73-recovery-dependency-graph">7.3 Recovery dependency graph</a></li><li class="l3"><a href="#74-backups-are-not-recovery">7.4 Backups are not recovery</a></li><li class="l3"><a href="#75-failover-and-failback">7.5 Failover and failback</a></li><li class="l2"><a href="#8-evidence-testing-and-game-days">8. Evidence, testing, and game days</a></li><li class="l3"><a href="#81-assurance-evidence-hierarchy">8.1 Assurance evidence hierarchy</a></li><li class="l3"><a href="#82-game-day-design">8.2 Game-day design</a></li><li class="l2"><a href="#9-incident-leadership-and-learning">9. Incident leadership and learning</a></li><li class="l3"><a href="#91-architect-role-during-an-incident">9.1 Architect role during an incident</a></li><li class="l3"><a href="#92-post-incident-review">9.2 Post-incident review</a></li><li class="l2"><a href="#10-staff-vs-architect-signal-comparisons">10. Staff-vs-Architect signal comparisons</a></li><li class="l2"><a href="#11-scenario-questions-and-adversarial-follow-ups">11. Scenario questions and adversarial follow-ups</a></li><li class="l3"><a href="#scenario-a--global-checkout-resilience">Scenario A — global checkout resilience</a></li><li class="l3"><a href="#scenario-b--privacy-deletion-across-data-and-ml">Scenario B — privacy deletion across data and ML</a></li><li class="l3"><a href="#scenario-c--compliance-deadline-vs-reliability">Scenario C — compliance deadline vs reliability</a></li><li class="l3"><a href="#scenario-d--compromised-backup-environment">Scenario D — compromised backup environment</a></li><li class="l3"><a href="#scenario-e--reliability-investment-challenge">Scenario E — reliability investment challenge</a></li><li class="l2"><a href="#12-artifact-templates-and-examples">12. Artifact templates and examples</a></li><li class="l3"><a href="#121-integrated-assurance-case">12.1 Integrated assurance case</a></li><li class="l3"><a href="#122-slo-and-error-budget-policy">12.2 SLO and error-budget policy</a></li><li class="l3"><a href="#123-threatprivacy-review">12.3 Threat/privacy review</a></li><li class="l3"><a href="#124-dr-game-day-plan">12.4 DR game-day plan</a></li><li class="l3"><a href="#125-example-control-argument">12.5 Example control argument</a></li><li class="l2"><a href="#13-timed-exercises">13. Timed exercises</a></li><li class="l3"><a href="#exercise-1--60-minute-integrated-risk-design">Exercise 1 — 60-minute integrated risk design</a></li><li class="l3"><a href="#exercise-2--30-minute-dependency-recovery-analysis">Exercise 2 — 30-minute dependency recovery analysis</a></li><li class="l3"><a href="#exercise-3--20-minute-risk-acceptance-debate">Exercise 3 — 20-minute risk acceptance debate</a></li><li class="l3"><a href="#exercise-4--15-minute-executive-defense">Exercise 4 — 15-minute executive defense</a></li><li class="l2"><a href="#14-self-review-checklist">14. Self-review checklist</a></li><li class="l3"><a href="#framing-and-objectives">Framing and objectives</a></li><li class="l3"><a href="#architecture-and-controls">Architecture and controls</a></li><li class="l3"><a href="#data-privacy-and-compliance">Data, privacy, and compliance</a></li><li class="l3"><a href="#recovery-and-evidence">Recovery and evidence</a></li><li class="l3"><a href="#accountability-and-economics">Accountability and economics</a></li><li class="l2"><a href="#15-14-scoring-rubric">15. 1–4 scoring rubric</a></li><li class="l2"><a href="#16-failure-modes">16. Failure modes</a></li><li class="l2"><a href="#17-exit-criteria">17. Exit criteria</a></li><li class="l2"><a href="#related-source-material">Related source material</a></li></ul></aside>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/items.js"></script>
+<script src="../assets/pages.js"></script>
+<script src="../assets/app.js"></script>
+</body></html>

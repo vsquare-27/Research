@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sd/hld/03-problems.md · Tech Interview Mastery</title>
+<meta name="description" content="Interview preparation study guide for sd/hld/03-problems.md.">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('d20.theme')||'light';</script>
+</head><body data-page="sources/sd/hld/03-problems.html" data-root="../../../">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="top">
+  <button class="iconbtn" id="navToggle" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
+  <a class="brand" href="../../../index.html">🎯 Tech Interview Mastery</a>
+  <div class="search"><input id="q" type="search" aria-label="Search all interview-preparation content" aria-expanded="false" placeholder="Search topics, subtopics, problems…  ( / )" autocomplete="off"><div id="results" aria-live="polite"></div></div>
+  <label class="rolesel">Role
+    <select id="role"><option value="all">All content</option><option value="sse">SSE</option><option value="lead">Staff / Lead</option><option value="principal">Principal</option><option value="architect">Architect</option></select>
+  </label>
+  <label class="hidelbl" title="Hide items above the selected role"><input type="checkbox" id="hideAbove"> hide others</label>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" aria-label="Primary navigation"><details class="navgrp" open><summary>Home</summary><ul>
+<li><a href="../../../index.html" data-page="index.html">Dashboard<span class="pct"></span></a></li>
+<li><a href="../../../how-to-use.html" data-page="how-to-use.html">How to use<span class="pct"></span></a></li>
+<li><a href="../../../topic-map.html" data-page="topic-map.html">Topic map<span class="pct"></span></a></li>
+<li><a href="../../../problems.html" data-page="problems.html">Problem tracker<span class="pct"></span></a></li>
+<li><a href="../../../revision.html" data-page="revision.html">Quick revision<span class="pct"></span></a></li>
+<li><a href="../../../flashcards.html" data-page="flashcards.html">Flashcards<span class="pct"></span></a></li>
+<li><a href="../../../progress.html" data-page="progress.html">Progress<span class="pct"></span></a></li>
+<li><a href="../../../start/roadmaps-and-trackers.html" data-page="start/roadmaps-and-trackers.html">Roadmaps &amp; Progress Trackers<span class="pct"></span></a></li>
+<li><a href="../../../start/study-plans.html" data-page="start/study-plans.html">Study Plans (24-week DSA plan, senior track, fast tracks)<span class="pct"></span></a></li>
+<li><a href="../../../start/syllabus-summaries.html" data-page="start/syllabus-summaries.html">Syllabus Summaries &amp; Audit Lists<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>6-Month Plan</summary><ul>
+<li><a href="../../../plan/index.html" data-page="plan/index.html">Plan overview<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/index.html" data-page="plan/month-1/index.html">Month 1<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/week-01.html" data-page="plan/month-1/week-01.html">· W01 Foundations: complexity, Java, math<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/week-02.html" data-page="plan/month-1/week-02.html">· W02 Recursion, bits, simulation<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/week-03.html" data-page="plan/month-1/week-03.html">· W03 Arrays, hashing, prefix sum<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-1/week-04.html" data-page="plan/month-1/week-04.html">· W04 Two pointers &amp; sliding window<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/index.html" data-page="plan/month-2/index.html">Month 2<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/week-05.html" data-page="plan/month-2/week-05.html">· W05 Linked list + strings<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/week-06.html" data-page="plan/month-2/week-06.html">· W06 Stack, monotonic stack, deque, parsing<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/week-07.html" data-page="plan/month-2/week-07.html">· W07 Binary search<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-2/week-08.html" data-page="plan/month-2/week-08.html">· W08 Sorting, intervals, sweep line<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/index.html" data-page="plan/month-3/index.html">Month 3<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-09.html" data-page="plan/month-3/week-09.html">· W09 Core backtracking<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-10.html" data-page="plan/month-3/week-10.html">· W10 Advanced backtracking, D&amp;C, meet-in-th<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-11.html" data-page="plan/month-3/week-11.html">· W11 Binary trees<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-12.html" data-page="plan/month-3/week-12.html">· W12 BST, heaps, n-ary &amp; balanced trees<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-3/week-13.html" data-page="plan/month-3/week-13.html">· W13 Tries, tree hards, spatial &amp; advanced <span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/index.html" data-page="plan/month-4/index.html">Month 4<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/week-14.html" data-page="plan/month-4/week-14.html">· W14 Graphs: BFS/DFS, grids, components<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/week-15.html" data-page="plan/month-4/week-15.html">· W15 Topological sort + Union-Find<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/week-16.html" data-page="plan/month-4/week-16.html">· W16 Shortest paths, MST, advanced graphs<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-4/week-17.html" data-page="plan/month-4/week-17.html">· W17 1D DP + grid DP<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/index.html" data-page="plan/month-5/index.html">Month 5<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-18.html" data-page="plan/month-5/week-18.html">· W18 Knapsack, LIS, stocks<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-19.html" data-page="plan/month-5/week-19.html">· W19 String DP, palindrome DP, interval DP<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-20.html" data-page="plan/month-5/week-20.html">· W20 Tree/graph/bitmask/digit/game DP + opt<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-21.html" data-page="plan/month-5/week-21.html">· W21 Greedy + bit manipulation<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-5/week-22.html" data-page="plan/month-5/week-22.html">· W22 Math, number theory, combinatorics, pr<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/index.html" data-page="plan/month-6/index.html">Month 6<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/week-23.html" data-page="plan/month-6/week-23.html">· W23 Segment tree, Fenwick, ordered sets<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/week-24.html" data-page="plan/month-6/week-24.html">· W24 String algorithms + data-structure des<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/week-25.html" data-page="plan/month-6/week-25.html">· W25 Scale, systems &amp; concurrency DS + inte<span class="pct"></span></a></li>
+<li><a href="../../../plan/month-6/week-26.html" data-page="plan/month-6/week-26.html">· W26 Interview mode + final readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Data Structures</summary><ul>
+<li><a href="../../../data-structures/index.html" data-page="data-structures/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/01-arrays-strings-hashing.html" data-page="data-structures/01-arrays-strings-hashing.html">Arrays, Strings &amp; Hashing<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/02-linked-lists.html" data-page="data-structures/02-linked-lists.html">Linked Lists<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/03-stacks-queues-deques.html" data-page="data-structures/03-stacks-queues-deques.html">Stacks, Monotonic Stacks, Queues &amp; Deques<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/04-trees-and-bst.html" data-page="data-structures/04-trees-and-bst.html">Trees, BST &amp; Balanced/Multiway Trees<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/05-heaps-priority-queues.html" data-page="data-structures/05-heaps-priority-queues.html">Heaps &amp; Priority Queues<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/06-tries-spatial-advanced-trees.html" data-page="data-structures/06-tries-spatial-advanced-trees.html">Tries, Spatial &amp; Advanced Tree Techniques<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/07-graph-representation-union-find.html" data-page="data-structures/07-graph-representation-union-find.html">Graphs: Representation, Traversal, Union-Find &amp; Algorithms<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/08-range-ordered-persistent-structures.html" data-page="data-structures/08-range-ordered-persistent-structures.html">Segment Tree, Fenwick, Sparse Table, Ordered, Persistent &amp; Exotic Structures<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/09-data-structure-design.html" data-page="data-structures/09-data-structure-design.html">Data-Structure Design (LRU, LFU, iterators, …)<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/10-scale-systems-concurrency-ds.html" data-page="data-structures/10-scale-systems-concurrency-ds.html">Scale, Systems &amp; Concurrency Data Structures<span class="pct"></span></a></li>
+<li><a href="../../../data-structures/11-complexity-and-decision-tables.html" data-page="data-structures/11-complexity-and-decision-tables.html">Complexity Master Reference &amp; Requirement → Structure Table<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Algorithms</summary><ul>
+<li><a href="../../../algorithms/01-foundations.html" data-page="algorithms/01-foundations.html">Foundations: Complexity, Java, Math, Recursion<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/02-two-pointers-sliding-window-prefix-sum.html" data-page="algorithms/02-two-pointers-sliding-window-prefix-sum.html">Two Pointers, Sliding Window &amp; Prefix Sum<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/03-string-algorithms-parsing.html" data-page="algorithms/03-string-algorithms-parsing.html">String Algorithms &amp; Parsing<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/04-binary-search.html" data-page="algorithms/04-binary-search.html">Binary Search<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/05-sorting-intervals-sweep-line.html" data-page="algorithms/05-sorting-intervals-sweep-line.html">Sorting, Intervals &amp; Sweep Line<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/06-recursion-backtracking-divide-conquer.html" data-page="algorithms/06-recursion-backtracking-divide-conquer.html">Recursion, Backtracking, Divide &amp; Conquer, Meet-in-the-Middle, Techniques<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/07-graph-algorithms.html" data-page="algorithms/07-graph-algorithms.html">Graph Algorithms — Practice, Templates &amp; Decision Guide<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/08-dynamic-programming.html" data-page="algorithms/08-dynamic-programming.html">Dynamic Programming<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/09-greedy.html" data-page="algorithms/09-greedy.html">Greedy Algorithms<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/10-bit-manipulation.html" data-page="algorithms/10-bit-manipulation.html">Bit Manipulation<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/11-math-probability-geometry.html" data-page="algorithms/11-math-probability-geometry.html">Math, Number Theory, Combinatorics, Probability &amp; Geometry<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/12-np-hard-and-parallel.html" data-page="algorithms/12-np-hard-and-parallel.html">Intractability, Approximation, Online &amp; Parallel Algorithms<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/13-patterns-and-problem-solving.html" data-page="algorithms/13-patterns-and-problem-solving.html">Pattern Recognition &amp; Problem Solving<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/14-python-for-interviews.html" data-page="algorithms/14-python-for-interviews.html">Python Interview Reference: Built-ins, Gotchas &amp; Tested Templates<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/15-interview-adjacent-and-role-addons.html" data-page="algorithms/15-interview-adjacent-and-role-addons.html">Interview-Adjacent Skills &amp; Role-Specific Add-ons<span class="pct"></span></a></li>
+<li><a href="../../../algorithms/16-compression-encoding-hashing-integrity.html" data-page="algorithms/16-compression-encoding-hashing-integrity.html">Compression, Encoding, Hashing, Integrity &amp; Cryptography<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · HLD</summary><ul>
+<li><a href="../../../system-design/hld/01-framework-estimation-foundations.html" data-page="system-design/hld/01-framework-estimation-foundations.html">Interview Framework, Estimation &amp; Foundations<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/02-networking-and-api-design.html" data-page="system-design/hld/02-networking-and-api-design.html">Networking &amp; API Design<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/03-storage-and-databases.html" data-page="system-design/hld/03-storage-and-databases.html">Storage &amp; Databases<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/04-replication-sharding-consistency.html" data-page="system-design/hld/04-replication-sharding-consistency.html">Replication, Sharding &amp; Consistency<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/05-caching.html" data-page="system-design/hld/05-caching.html">Caching<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/06-async-messaging-event-driven.html" data-page="system-design/hld/06-async-messaging-event-driven.html">Async Processing, Messaging &amp; Event-Driven Systems<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/07-distributed-systems-theory.html" data-page="system-design/hld/07-distributed-systems-theory.html">Distributed Systems Theory, IDs &amp; Time<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/08-reliability-resilience-scalability.html" data-page="system-design/hld/08-reliability-resilience-scalability.html">Reliability, Resilience, DR &amp; Scalability<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/09-architecture-styles-and-security.html" data-page="system-design/hld/09-architecture-styles-and-security.html">Architecture Styles, Service Design &amp; Security<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/10-observability-deployment-platform.html" data-page="system-design/hld/10-observability-deployment-platform.html">Observability, Deployment &amp; Platform<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/11-data-engineering-specialized-domains.html" data-page="system-design/hld/11-data-engineering-specialized-domains.html">Data Engineering &amp; Specialized Domains<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/12-ml-llm-infrastructure.html" data-page="system-design/hld/12-ml-llm-infrastructure.html">ML &amp; LLM Infrastructure / ML System Design<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/13-client-edge-privacy.html" data-page="system-design/hld/13-client-edge-privacy.html">Mobile &amp; Frontend, Edge/IoT/Automotive, Privacy &amp; Trust/Safety<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/14-cost-and-architect-leadership.html" data-page="system-design/hld/14-cost-and-architect-leadership.html">Cost/FinOps &amp; Architect Leadership<span class="pct"></span></a></li>
+<li><a href="../../../system-design/hld/15-problem-bank.html" data-page="system-design/hld/15-problem-bank.html">HLD Problem Bank (149 problems + 37 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>System Design · LLD</summary><ul>
+<li><a href="../../../system-design/lld/01-oop-solid-uml.html" data-page="system-design/lld/01-oop-solid-uml.html">OOP, SOLID/GRASP &amp; UML<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/02-design-patterns.html" data-page="system-design/lld/02-design-patterns.html">Design Patterns (23 GoF + beyond) with Java<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/03-concurrency-and-state-machines.html" data-page="system-design/lld/03-concurrency-and-state-machines.html">Concurrency in LLD &amp; State Machines<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/04-api-clean-code-testing.html" data-page="system-design/lld/04-api-clean-code-testing.html">API/Interface Design, Clean Code &amp; Testing<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/05-ddd-persistence-architecture.html" data-page="system-design/lld/05-ddd-persistence-architecture.html">DDD, Persistence &amp; Application Architecture<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/06-extensibility-java-senior.html" data-page="system-design/lld/06-extensibility-java-senior.html">Extensibility, Java Specifics &amp; Senior LLD<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/07-machine-coding-method.html" data-page="system-design/lld/07-machine-coding-method.html">Interview Method, Machine Coding &amp; Worked Example<span class="pct"></span></a></li>
+<li><a href="../../../system-design/lld/08-problem-bank.html" data-page="system-design/lld/08-problem-bank.html">LLD Problem Bank (111 problems + 31 breakdowns)<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interviews</summary><ul>
+<li><a href="../../../interviews/01-coding-round-strategy.html" data-page="interviews/01-coding-round-strategy.html">Coding-Round Strategy<span class="pct"></span></a></li>
+<li><a href="../../../interviews/02-behavioral-and-leadership.html" data-page="interviews/02-behavioral-and-leadership.html">Behavioral &amp; Leadership<span class="pct"></span></a></li>
+<li><a href="../../../interviews/03-practical-rounds.html" data-page="interviews/03-practical-rounds.html">Practical &amp; Specialized Rounds<span class="pct"></span></a></li>
+<li><a href="../../../interviews/04-ml-ai-coding.html" data-page="interviews/04-ml-ai-coding.html">ML / AI-Engineering Coding<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Companies</summary><ul>
+<li><a href="../../../interviews/companies/index.html" data-page="interviews/companies/index.html">Overview<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/walmart-global-tech.html" data-page="interviews/companies/walmart-global-tech.html">Walmart Global Tech<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/google.html" data-page="interviews/companies/google.html">Google<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/microsoft.html" data-page="interviews/companies/microsoft.html">Microsoft<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/meta.html" data-page="interviews/companies/meta.html">Meta<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/amazon.html" data-page="interviews/companies/amazon.html">Amazon<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/uber.html" data-page="interviews/companies/uber.html">Uber<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/tesla.html" data-page="interviews/companies/tesla.html">Tesla<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/anthropic-claude.html" data-page="interviews/companies/anthropic-claude.html">Anthropic (Claude)<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/openai.html" data-page="interviews/companies/openai.html">OpenAI<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/apple.html" data-page="interviews/companies/apple.html">Apple<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/netflix.html" data-page="interviews/companies/netflix.html">Netflix<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/nvidia.html" data-page="interviews/companies/nvidia.html">Nvidia<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/stripe.html" data-page="interviews/companies/stripe.html">Stripe<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/databricks.html" data-page="interviews/companies/databricks.html">Databricks<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/google-deepmind-xai-mistral-other-labs.html" data-page="interviews/companies/google-deepmind-xai-mistral-other-labs.html">Google DeepMind / xAI / Mistral / other labs<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/linkedin.html" data-page="interviews/companies/linkedin.html">LinkedIn<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/salesforce-oracle-adobe-sap.html" data-page="interviews/companies/salesforce-oracle-adobe-sap.html">Salesforce / Oracle / Adobe / SAP<span class="pct"></span></a></li>
+<li><a href="../../../interviews/companies/atlassian.html" data-page="interviews/companies/atlassian.html">Atlassian<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Roles &amp; Levels</summary><ul>
+<li><a href="../../../roles/index.html" data-page="roles/index.html">Roles compared<span class="pct"></span></a></li>
+<li><a href="../../../roles/sse.html" data-page="roles/sse.html">SSE / Senior Engineer<span class="pct"></span></a></li>
+<li><a href="../../../roles/staff-lead.html" data-page="roles/staff-lead.html">Staff / Lead Engineer<span class="pct"></span></a></li>
+<li><a href="../../../roles/principal.html" data-page="roles/principal.html">Principal Engineer<span class="pct"></span></a></li>
+<li><a href="../../../roles/architect.html" data-page="roles/architect.html">Architect<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Senior Architect Curriculum</summary><ul>
+<li><a href="../../../senior-architect/index.html" data-page="senior-architect/index.html">Senior Architect Curriculum — Big-Tech Role Preparation<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/01-role-bar-and-evidence-map.html" data-page="senior-architect/01-role-bar-and-evidence-map.html">01 — Role Bar and Evidence Map<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/02-portfolio-strategy-and-multi-year-ownership.html" data-page="senior-architect/02-portfolio-strategy-and-multi-year-ownership.html">02 — Portfolio Strategy and Multi-Year Ownership<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/03-modernization-migrations-and-decommissioning.html" data-page="senior-architect/03-modernization-migrations-and-decommissioning.html">03 — Modernization, Migrations, and Decommissioning<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/04-reliability-security-privacy-compliance-and-dr.html" data-page="senior-architect/04-reliability-security-privacy-compliance-and-dr.html">04 — Reliability, Security, Privacy, Compliance, and Disaster Recovery<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html" data-page="senior-architect/05-finops-build-vs-buy-and-vendor-strategy.html">FinOps, Build-vs-Buy, and Vendor Strategy<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/06-governance-adrs-standards-and-design-reviews.html" data-page="senior-architect/06-governance-adrs-standards-and-design-reviews.html">Governance: ADRs, Standards, and Design Reviews<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/07-business-alignment-and-executive-communication.html" data-page="senior-architect/07-business-alignment-and-executive-communication.html">Business Alignment and Executive Communication<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html" data-page="senior-architect/08-cross-org-influence-and-staff-principal-mentoring.html">Cross-Org Influence and Staff/Principal Mentoring<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/09-incident-leadership-and-tradeoff-judgment.html" data-page="senior-architect/09-incident-leadership-and-tradeoff-judgment.html">Incident Leadership and Trade-off Judgment<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/10-company-and-domain-expertise.html" data-page="senior-architect/10-company-and-domain-expertise.html">Company and Domain Expertise Dossier<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/11-artifact-templates.html" data-page="senior-architect/11-artifact-templates.html">Architect Artifact Templates<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/12-scenario-bank-and-exercises.html" data-page="senior-architect/12-scenario-bank-and-exercises.html">Scenario Bank and Architect Exercises<span class="pct"></span></a></li>
+<li><a href="../../../senior-architect/13-scoring-rubrics-and-readiness.html" data-page="senior-architect/13-scoring-rubrics-and-readiness.html">Scoring Rubrics and Readiness<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Interview Depth &amp; Specialist Tracks</summary><ul>
+<li><a href="../../../interview-depth/index.html" data-page="interview-depth/index.html">Interview Depth Addendum<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/01-solution-methodology-and-worked-answer-standard.html" data-page="interview-depth/01-solution-methodology-and-worked-answer-standard.html">Solution Methodology and Worked-Answer Standard<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/02-behavioral-model-answers-and-scoring.html" data-page="interview-depth/02-behavioral-model-answers-and-scoring.html">Behavioral Model Answers and Scoring<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/03-sql-interview-track.html" data-page="interview-depth/03-sql-interview-track.html">SQL Interview Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/04-shell-and-linux-track.html" data-page="interview-depth/04-shell-and-linux-track.html">Shell and Linux Interview Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/05-frontend-system-design-track.html" data-page="interview-depth/05-frontend-system-design-track.html">Frontend System Design Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/06-sre-production-engineering-track.html" data-page="interview-depth/06-sre-production-engineering-track.html">SRE and Production Engineering Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/07-specialized-rounds-track.html" data-page="interview-depth/07-specialized-rounds-track.html">Specialized Rounds Track<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/08-company-research-and-validation.html" data-page="interview-depth/08-company-research-and-validation.html">Company Research and Validation<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/09-enterprise-integration-and-data-ha.html" data-page="interview-depth/09-enterprise-integration-and-data-ha.html">Enterprise Integration and Data HA — Primary–Replica, SOAP, and SOA<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/10-dsa-scale-algorithms-and-correctness.html" data-page="interview-depth/10-dsa-scale-algorithms-and-correctness.html">DSA at Scale — Heavy Hitters, Cost Models, and Correctness<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/11-distributed-data-and-global-platform-mechanics.html" data-page="interview-depth/11-distributed-data-and-global-platform-mechanics.html">Distributed Data and Global Platform Mechanics<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/12-java-concurrency-and-software-design-depth.html" data-page="interview-depth/12-java-concurrency-and-software-design-depth.html">Java Concurrency and Software Design — Practical Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/13-computer-systems-fundamentals.html" data-page="interview-depth/13-computer-systems-fundamentals.html">Computer Systems Fundamentals — Causal Interview Depth<span class="pct"></span></a></li>
+<li><a href="../../../interview-depth/14-practical-code-quality-debugging-security-performance.html" data-page="interview-depth/14-practical-code-quality-debugging-security-performance.html">Practical Code Quality, Debugging, Security &amp; Performance Drills<span class="pct"></span></a></li>
+</ul></details>
+<details class="navgrp"><summary>Reference (copies &amp; proofs)</summary><ul>
+<li><a href="../../index.html" data-page="sources/index.html">About these copies<span class="pct"></span></a></li>
+<li><a href="../../../plan/00-coverage-map.html" data-page="plan/00-coverage-map.html">Plan coverage map<span class="pct"></span></a></li>
+<li><a href="../../../handbook/index.html" data-page="handbook/index.html">Handbook (topic-first copy)<span class="pct"></span></a></li>
+<li><a href="../../../handbook/00-topic-map.html" data-page="handbook/00-topic-map.html">Handbook topic map<span class="pct"></span></a></li>
+<li><a href="../../../handbook/99-coverage.html" data-page="handbook/99-coverage.html">Line coverage proof<span class="pct"></span></a></li>
+</ul></details></aside>
+<main class="content" id="main-content" tabindex="-1">
+<div class="crumbs"><a href="../../../index.html">Home</a> › Original sources</div>
+<div class="pagebar"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 / 0</span>
+<button class="smallbtn" id="expandAll">Expand all ▸</button><button class="smallbtn" id="collapseAll">Collapse all</button></div>
+<article><div class="refnote">📚 <b>Reference copy.</b> Study and tick progress on the main pages — <a href="../../../data-structures/index.html">Data Structures</a> · <a href="../../../algorithms/01-foundations.html">Algorithms</a> · <a href="../../../system-design/hld/01-framework-estimation-foundations.html">HLD</a> · <a href="../../../system-design/lld/01-oop-solid-uml.html">LLD</a> · <a href="../../../plan/index.html">6-Month Plan</a>. Ticks on this page are not counted in your totals.</div>
+<h1 id="hld-important-problems-to-solve--understand">HLD: Important Problems to Solve &amp; Understand</h1>
+<p>Tier: <strong>T1</strong> = SSE must-do (asked constantly) · <strong>T2</strong> = Lead/Staff (deeper, more ambiguous) · <strong>T3</strong> = Architect/Principal (platform, org-wide, multi-region, migration)
+Practice order: do all T1 in the order listed, then T2 by category, then T3.</p>
+<hr />
+<h2 id="part-1-problem-catalog-by-category">Part 1: Problem Catalog (by category)</h2>
+<h3 id="11-foundational-building-blocks">1.1 Foundational building blocks</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th>Core concepts it teaches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>URL shortener (TinyURL / bit.ly)</td>
+<td style="text-align:center">T1</td>
+<td>ID generation (base62, counter vs hash), read-heavy caching, redirects 301 vs 302, analytics</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Pastebin</td>
+<td style="text-align:center">T1</td>
+<td>Blob storage + metadata DB, expiry, CDN</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Rate limiter (distributed)</td>
+<td style="text-align:center">T1</td>
+<td>Token bucket / sliding window, Redis + Lua, per-user/tenant limits, fail open vs closed</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Unique ID generator</td>
+<td style="text-align:center">T1</td>
+<td>Snowflake, UUIDv7, ticket server, clock skew</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Key-value store (Dynamo-style)</td>
+<td style="text-align:center">T1</td>
+<td>Consistent hashing, replication, quorums, vector clocks, gossip, hinted handoff, Merkle anti-entropy</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Distributed cache (Redis / Memcached)</td>
+<td style="text-align:center">T1</td>
+<td>Sharding, eviction, replication, hot keys, cache stampede</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Consistent hashing service / load balancer</td>
+<td style="text-align:center">T1</td>
+<td>LB algorithms, health checks, L4 vs L7</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Distributed message queue (Kafka)</td>
+<td style="text-align:center">T2</td>
+<td>Partitioned log, replication/ISR, consumer groups, retention, exactly-once</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Distributed lock service (Chubby / ZooKeeper)</td>
+<td style="text-align:center">T2</td>
+<td>Consensus, leases, fencing tokens, sessions</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Distributed job / task scheduler (cron at scale)</td>
+<td style="text-align:center">T2</td>
+<td>Delayed execution, partitioned timers, at-least-once, leader election, DAGs</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Object storage (S3)</td>
+<td style="text-align:center">T2</td>
+<td>Metadata vs data plane, erasure coding, durability (11 nines), multipart upload</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Distributed file system (GFS / HDFS)</td>
+<td style="text-align:center">T3</td>
+<td>Master/chunk servers, replication, leases, append semantics</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Configuration / feature-flag service</td>
+<td style="text-align:center">T2</td>
+<td>Push vs pull config, caching SDKs, gradual rollout, kill switches</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Service discovery / API gateway</td>
+<td style="text-align:center">T2</td>
+<td>Registry, health, routing, auth, rate limiting</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Distributed SQL database (Spanner-like)</td>
+<td style="text-align:center">T3</td>
+<td>Range sharding, Raft per range, distributed transactions, TrueTime/HLC</td>
+</tr>
+<tr>
+<td>135</td>
+<td>Distributed counter service (likes / views) </td>
+<td style="text-align:center">T1</td>
+<td>Sharded counters, write coalescing, PN-counter CRDT, exact vs approximate, hot keys, reconciliation</td>
+</tr>
+<tr>
+<td>136</td>
+<td>Webhook delivery platform (Stripe / GitHub) </td>
+<td style="text-align:center">T2</td>
+<td>Per-endpoint queues, HMAC signing, backoff, per-endpoint circuit breaking, ordering, DLQ/replay, SSRF egress controls</td>
+</tr>
+<tr>
+<td>137</td>
+<td>Durable workflow engine (Temporal / Step Functions) </td>
+<td style="text-align:center">T3</td>
+<td>Event-history persistence, deterministic replay, durable timers, task queues, sharded history, workflow versioning</td>
+</tr>
+<tr>
+<td>138</td>
+<td>Secrets manager / KMS </td>
+<td style="text-align:center">T3</td>
+<td>Envelope encryption, HSM root keys, leases/rotation, audit, regional availability, caching vs revocation</td>
+</tr>
+<tr>
+<td>139</td>
+<td>Authentication / SSO service </td>
+<td style="text-align:center">T2</td>
+<td>OIDC, passkeys/MFA, token issue/refresh/revoke, session store, JWKS rotation, credential-stuffing defense</td>
+</tr>
+<tr>
+<td>140</td>
+<td>Code deployment system (push builds to 100K hosts) </td>
+<td style="text-align:center">T2</td>
+<td>Artifact distribution (P2P/regional caches), waves, health gates, rollback</td>
+</tr>
+<tr>
+<td>141</td>
+<td>Authoritative DNS / global traffic manager </td>
+<td style="text-align:center">T3</td>
+<td>Anycast, zone propagation, health-checked failover, TTL trade-offs, DDoS</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="12-social-content--communication">1.2 Social, content &amp; communication</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th>Core concepts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16</td>
+<td>News feed (Facebook / Twitter timeline)</td>
+<td style="text-align:center">T1</td>
+<td>Fan-out on write/read/hybrid, ranking, feed cache, celebrity problem</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Twitter / X (post, follow, timeline, search)</td>
+<td style="text-align:center">T1</td>
+<td>Same as above + search indexing, trends</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Instagram (photo sharing)</td>
+<td style="text-align:center">T1</td>
+<td>Upload pipeline, CDN, feed, likes/comments counters</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Chat / messaging (WhatsApp, Messenger)</td>
+<td style="text-align:center">T1</td>
+<td>WebSockets, connection servers, message ordering, delivery receipts, offline storage, group fan-out, presence</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Slack / Discord (channels, large servers)</td>
+<td style="text-align:center">T2</td>
+<td>Channel fan-out, message history storage (Cassandra/Scylla), presence at scale</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Notification system (push / SMS / email)</td>
+<td style="text-align:center">T1</td>
+<td>Fan-out, priority queues, templates, preferences, dedup, rate limits, retries, provider failover</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Comments / Reddit / Hacker News</td>
+<td style="text-align:center">T1</td>
+<td>Nested comments storage, voting, ranking (hot/top), caching</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Live comments / reactions (Facebook Live)</td>
+<td style="text-align:center">T2</td>
+<td>Real-time fan-out to millions, SSE/WebSockets, sampling, pub/sub per video</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Typeahead / search autocomplete</td>
+<td style="text-align:center">T1</td>
+<td>Trie + top-K, offline aggregation pipeline, caching, personalization</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Web crawler</td>
+<td style="text-align:center">T1</td>
+<td>BFS frontier, politeness, dedup (URL + content hash), DNS caching, distributed workers</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Search engine (Google search, simplified)</td>
+<td style="text-align:center">T2</td>
+<td>Crawling, inverted index, sharding by doc/term, ranking (BM25/PageRank), serving tree</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Email service (Gmail)</td>
+<td style="text-align:center">T2</td>
+<td>SMTP ingestion, storage, search, spam filtering, threading</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Video conferencing (Zoom)</td>
+<td style="text-align:center">T3</td>
+<td>WebRTC, SFU vs MCU, TURN/STUN, global media routing</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Social graph / People You May Know</td>
+<td style="text-align:center">T2</td>
+<td>Graph storage (TAO), friends-of-friends computation, batch + online</td>
+</tr>
+<tr>
+<td>30</td>
+<td>LinkedIn-style profile + connections degree</td>
+<td style="text-align:center">T2</td>
+<td>BFS on graph at scale, caching degrees</td>
+</tr>
+<tr>
+<td>142</td>
+<td>Dating app (Tinder) </td>
+<td style="text-align:center">T2</td>
+<td>Geo-filtered candidate decks, swipe write volume, atomic mutual-match detection, precomputed stacks</td>
+</tr>
+<tr>
+<td>143</td>
+<td>Short-video feed (TikTok For You) </td>
+<td style="text-align:center">T2</td>
+<td>Real-time engagement signals into ranking, prefetch/CDN preload, cold-start content</td>
+</tr>
+<tr>
+<td>144</td>
+<td>Multiplayer game backend + matchmaking </td>
+<td style="text-align:center">T2</td>
+<td>Skill/latency matchmaking, stateful game servers, session allocation, authoritative tick server, regional fleets</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="13-media--files">1.3 Media &amp; files</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th>Core concepts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>31</td>
+<td>YouTube / Netflix (upload + streaming)</td>
+<td style="text-align:center">T1</td>
+<td>Upload, transcoding DAG, adaptive bitrate (HLS/DASH), CDN, metadata, view counts</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Dropbox / Google Drive (file sync)</td>
+<td style="text-align:center">T1</td>
+<td>Chunking, dedup, delta sync, metadata DB, notification service, conflict handling</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Google Photos (storage + search)</td>
+<td style="text-align:center">T2</td>
+<td>Blob tiers, ML tagging pipeline, search index</td>
+</tr>
+<tr>
+<td>34</td>
+<td>Spotify (music streaming)</td>
+<td style="text-align:center">T2</td>
+<td>Catalog, CDN/P2P, playlists, recommendations</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Image hosting / thumbnail service</td>
+<td style="text-align:center">T1</td>
+<td>Async processing, CDN, on-the-fly resizing</td>
+</tr>
+<tr>
+<td>145</td>
+<td>Live video streaming (Twitch / YouTube Live) </td>
+<td style="text-align:center">T2</td>
+<td>Ingest, real-time transcode, LL-HLS/CMAF, latency vs CDN cacheability, chat fan-out</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="14-location--mobility">1.4 Location &amp; mobility</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th>Core concepts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>36</td>
+<td>Uber / Lyft (ride hailing)</td>
+<td style="text-align:center">T1</td>
+<td>Location updates, geo-index (geohash/H3), matching, trip state machine, surge pricing</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Proximity service (Yelp / nearby places)</td>
+<td style="text-align:center">T1</td>
+<td>Geohash/quadtree, read-heavy, caching by cell</td>
+</tr>
+<tr>
+<td>38</td>
+<td>Google Maps (routing + ETA)</td>
+<td style="text-align:center">T2</td>
+<td>Graph partitioning, contraction hierarchies, traffic ingestion, tile serving</td>
+</tr>
+<tr>
+<td>39</td>
+<td>Food delivery (DoorDash / Uber Eats)</td>
+<td style="text-align:center">T2</td>
+<td>Order lifecycle, dispatch/matching, ETA, multi-party state</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Find my friends / live location sharing</td>
+<td style="text-align:center">T2</td>
+<td>High-frequency writes, pub/sub per user, battery-aware updates</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="15-commerce-booking--money">1.5 Commerce, booking &amp; money</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th>Core concepts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>41</td>
+<td>E-commerce platform (Amazon / Walmart.com)</td>
+<td style="text-align:center">T1</td>
+<td>Catalog, search, cart, checkout, orders, inventory, payments, microservices boundaries</td>
+</tr>
+<tr>
+<td>42</td>
+<td>Shopping cart</td>
+<td style="text-align:center">T1</td>
+<td>Guest vs logged-in carts, merge, persistence, availability vs consistency</td>
+</tr>
+<tr>
+<td>43</td>
+<td>Inventory management / reservation</td>
+<td style="text-align:center">T1</td>
+<td>Oversell prevention, reservations with TTL, per-SKU contention, multi-warehouse</td>
+</tr>
+<tr>
+<td>44</td>
+<td>Flash sale / Black Friday system</td>
+<td style="text-align:center">T2</td>
+<td>Virtual waiting room, queue-based admission, pre-allocated inventory tokens, cache-first</td>
+</tr>
+<tr>
+<td>45</td>
+<td>Payment system (Stripe-like / checkout payments)</td>
+<td style="text-align:center">T1</td>
+<td>Idempotency keys, payment state machine, PSP integration, ledger, reconciliation, retries</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Digital wallet / money transfer</td>
+<td style="text-align:center">T2</td>
+<td>Double-entry ledger, balance consistency, exactly-once transfers, sagas</td>
+</tr>
+<tr>
+<td>47</td>
+<td>Ticketmaster / BookMyShow (seat booking)</td>
+<td style="text-align:center">T1</td>
+<td>Seat holds with TTL, concurrency control, waiting room, hot events</td>
+</tr>
+<tr>
+<td>48</td>
+<td>Hotel / Airbnb booking</td>
+<td style="text-align:center">T1</td>
+<td>Availability search, date-range inventory, overbooking, double-booking prevention</td>
+</tr>
+<tr>
+<td>49</td>
+<td>Stock exchange / order matching engine</td>
+<td style="text-align:center">T2</td>
+<td>Order book, single-threaded matching per symbol, sequencer, low latency, market data fan-out</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Price tracker / price alerts (CamelCamelCamel)</td>
+<td style="text-align:center">T2</td>
+<td>Crawling/feeds, change detection, alert fan-out</td>
+</tr>
+<tr>
+<td>51</td>
+<td>Coupon / promotion engine</td>
+<td style="text-align:center">T2</td>
+<td>Rule evaluation, stacking rules, budget limits, idempotent redemption</td>
+</tr>
+<tr>
+<td>52</td>
+<td>Auction system (eBay)</td>
+<td style="text-align:center">T2</td>
+<td>Bid ordering, real-time updates, closing semantics, anti-sniping</td>
+</tr>
+<tr>
+<td>53</td>
+<td>Subscription billing (Walmart+ / Netflix billing)</td>
+<td style="text-align:center">T2</td>
+<td>Recurring jobs, proration, retries/dunning, invoices</td>
+</tr>
+<tr>
+<td>146</td>
+<td>Brokerage app (Robinhood) </td>
+<td style="text-align:center">T2</td>
+<td>Order routing to venues, market-data fan-out to millions, order state machine, risk checks, ledger</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="16-data-analytics--infrastructure">1.6 Data, analytics &amp; infrastructure</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th>Core concepts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>54</td>
+<td>Metrics monitoring &amp; alerting (Datadog / Prometheus)</td>
+<td style="text-align:center">T1</td>
+<td>Time-series ingestion, downsampling, retention, query, alert evaluation</td>
+</tr>
+<tr>
+<td>55</td>
+<td>Distributed logging (ELK / Splunk)</td>
+<td style="text-align:center">T2</td>
+<td>Agents, buffering (Kafka), indexing, retention tiers, search</td>
+</tr>
+<tr>
+<td>56</td>
+<td>Ad click aggregator</td>
+<td style="text-align:center">T1</td>
+<td>Stream aggregation (Flink), windows, dedup, exactly-once, reconciliation with batch</td>
+</tr>
+<tr>
+<td>57</td>
+<td>Top-K heavy hitters (trending hashtags / top songs)</td>
+<td style="text-align:center">T1</td>
+<td>Count-Min sketch, windows, MapReduce vs streaming</td>
+</tr>
+<tr>
+<td>58</td>
+<td>Leaderboard (gaming)</td>
+<td style="text-align:center">T1</td>
+<td>Redis sorted sets, sharded leaderboards, rank queries</td>
+</tr>
+<tr>
+<td>59</td>
+<td>Distributed tracing system</td>
+<td style="text-align:center">T2</td>
+<td>Span ingestion, sampling (head/tail), storage, trace assembly</td>
+</tr>
+<tr>
+<td>60</td>
+<td>Analytics platform / data warehouse ingestion</td>
+<td style="text-align:center">T2</td>
+<td>CDC, batch + stream, lakehouse, partitioning</td>
+</tr>
+<tr>
+<td>61</td>
+<td>Recommendation system</td>
+<td style="text-align:center">T2</td>
+<td>Candidate generation + ranking, feature store, offline/online, A/B</td>
+</tr>
+<tr>
+<td>62</td>
+<td>A/B testing / experimentation platform</td>
+<td style="text-align:center">T2</td>
+<td>Assignment (hashing), exposure logging, metrics pipeline, stats</td>
+</tr>
+<tr>
+<td>63</td>
+<td>Online judge (LeetCode)</td>
+<td style="text-align:center">T2</td>
+<td>Sandboxed execution, queues, autoscaling workers, results streaming</td>
+</tr>
+<tr>
+<td>64</td>
+<td>CI/CD system (GitHub Actions / Looper)</td>
+<td style="text-align:center">T2</td>
+<td>Job queue, runners, artifact storage, logs streaming</td>
+</tr>
+<tr>
+<td>65</td>
+<td>Container orchestrator / cluster scheduler (Borg / K8s)</td>
+<td style="text-align:center">T3</td>
+<td>Bin packing, desired-state reconciliation, etcd, failure handling</td>
+</tr>
+<tr>
+<td>66</td>
+<td>Content moderation pipeline</td>
+<td style="text-align:center">T2</td>
+<td>Async ML scoring, human review queues, appeals</td>
+</tr>
+<tr>
+<td>147</td>
+<td>Ad serving / real-time bidding exchange </td>
+<td style="text-align:center">T2</td>
+<td>&lt; 100 ms auction budget, bidder fan-out with timeouts, budget pacing, frequency capping, win/impression logging</td>
+</tr>
+<tr>
+<td>148</td>
+<td>Web / product analytics (Google Analytics / Amplitude) </td>
+<td style="text-align:center">T2</td>
+<td>SDK batching, sessionization, HLL uniques, funnels on columnar OLAP, sampling, consent</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="17-collaboration--productivity">1.7 Collaboration &amp; productivity</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th>Core concepts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>67</td>
+<td>Google Docs (collaborative editor)</td>
+<td style="text-align:center">T2</td>
+<td>OT vs CRDT, presence, versioning, WebSockets, document sharding</td>
+</tr>
+<tr>
+<td>68</td>
+<td>Calendar (Google Calendar)</td>
+<td style="text-align:center">T2</td>
+<td>Recurring events, time zones, free/busy, notifications</td>
+</tr>
+<tr>
+<td>69</td>
+<td>Jira / issue tracker</td>
+<td style="text-align:center">T2</td>
+<td>Multi-tenant data model, search, workflows, permissions</td>
+</tr>
+<tr>
+<td>70</td>
+<td>Code hosting (GitHub)</td>
+<td style="text-align:center">T3</td>
+<td>Git storage, PR workflows, webhooks, search</td>
+</tr>
+<tr>
+<td>71</td>
+<td>Collaborative whiteboard (Miro / Figma)</td>
+<td style="text-align:center">T3</td>
+<td>CRDT, real-time sync, large canvases</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="18-ai--llm-era-systems-increasingly-common-in-20252026">1.8 AI / LLM-era systems (increasingly common in 2025–2026)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th>Core concepts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>72</td>
+<td>RAG chatbot over enterprise documents</td>
+<td style="text-align:center">T2</td>
+<td>Ingestion, chunking, embeddings, vector DB, hybrid retrieval, reranking, ACL-aware retrieval, evaluation</td>
+</tr>
+<tr>
+<td>73</td>
+<td>LLM gateway / AI platform</td>
+<td style="text-align:center">T2</td>
+<td>Model routing, quotas/token rate limiting, fallbacks, semantic caching, cost tracking, PII redaction</td>
+</tr>
+<tr>
+<td>74</td>
+<td>ChatGPT-like conversational service</td>
+<td style="text-align:center">T2</td>
+<td>Streaming tokens (SSE), conversation storage, GPU serving, batching, queueing</td>
+</tr>
+<tr>
+<td>75</td>
+<td>Semantic / vector search service</td>
+<td style="text-align:center">T2</td>
+<td>ANN indexes (HNSW, IVF-PQ), sharding, freshness, filters</td>
+</tr>
+<tr>
+<td>76</td>
+<td>ML feature store</td>
+<td style="text-align:center">T3</td>
+<td>Offline/online consistency, point-in-time correctness, low-latency serving</td>
+</tr>
+<tr>
+<td>77</td>
+<td>Model training &amp; serving platform</td>
+<td style="text-align:center">T3</td>
+<td>Pipelines, registry, canary models, autoscaling GPUs, monitoring drift</td>
+</tr>
+<tr>
+<td>78</td>
+<td>AI agent orchestration platform (tool-calling runtime focus; see #122 for durable long-running orchestration)</td>
+<td style="text-align:center">T3</td>
+<td>Tool calling, workflow state, sandboxing, guardrails, observability, human-in-the-loop</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="19-walmart-domain-problems-very-likely-for-walmart-global-tech--retail-interviews">1.9 Walmart-domain problems (very likely for Walmart Global Tech / retail interviews)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th>Core concepts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>79</td>
+<td>Real-time inventory availability across 4,600+ stores + DCs</td>
+<td style="text-align:center">T2</td>
+<td>Event ingestion from POS/WMS, per-store per-SKU counts, eventual consistency, safety stock, cache</td>
+</tr>
+<tr>
+<td>80</td>
+<td>Online grocery pickup &amp; delivery slot booking</td>
+<td style="text-align:center">T1</td>
+<td>Capacity per slot per store, holds with TTL, contention at peak, fairness</td>
+</tr>
+<tr>
+<td>81</td>
+<td>Order management system (OMS)</td>
+<td style="text-align:center">T2</td>
+<td>Order state machine, sagas across payment/fulfillment, split shipments, cancellations/returns</td>
+</tr>
+<tr>
+<td>82</td>
+<td>Pricing engine (store/online prices, rollbacks, markdowns)</td>
+<td style="text-align:center">T2</td>
+<td>Rule evaluation, effective dating, propagation to stores/ESLs, caching</td>
+</tr>
+<tr>
+<td>83</td>
+<td>Product catalog ingestion (marketplace sellers)</td>
+<td style="text-align:center">T2</td>
+<td>Bulk ingestion pipelines, validation, dedup/matching, search indexing</td>
+</tr>
+<tr>
+<td>84</td>
+<td>E-commerce search &amp; browse</td>
+<td style="text-align:center">T2</td>
+<td>Query understanding, indexing, ranking, facets, personalization</td>
+</tr>
+<tr>
+<td>85</td>
+<td>Checkout at Black Friday scale</td>
+<td style="text-align:center">T2</td>
+<td>Peak capacity, queues, graceful degradation, payment idempotency</td>
+</tr>
+<tr>
+<td>86</td>
+<td>Last-mile delivery routing &amp; dispatch</td>
+<td style="text-align:center">T3</td>
+<td>VRP heuristics, driver assignment, real-time re-routing</td>
+</tr>
+<tr>
+<td>87</td>
+<td>Supply chain replenishment / demand forecasting platform</td>
+<td style="text-align:center">T3</td>
+<td>Batch ML forecasts, DC → store flows, data platform</td>
+</tr>
+<tr>
+<td>88</td>
+<td>Returns processing</td>
+<td style="text-align:center">T2</td>
+<td>Workflow/state machine, refunds, restocking, fraud checks</td>
+</tr>
+<tr>
+<td>89</td>
+<td>Store associate app (offline-first)</td>
+<td style="text-align:center">T2</td>
+<td>Local storage, sync &amp; conflict resolution, intermittent connectivity</td>
+</tr>
+<tr>
+<td>90</td>
+<td>Retail media / ads platform (Walmart Connect)</td>
+<td style="text-align:center">T3</td>
+<td>Ad serving, auctions, attribution, budget pacing, privacy</td>
+</tr>
+<tr>
+<td>91</td>
+<td>POS transaction sync from stores to cloud</td>
+<td style="text-align:center">T2</td>
+<td>Store edge, store-and-forward, idempotency, batching, reconciliation</td>
+</tr>
+<tr>
+<td>92</td>
+<td>Customer 360 / loyalty (Walmart+)</td>
+<td style="text-align:center">T2</td>
+<td>Identity resolution, profile store, entitlements</td>
+</tr>
+<tr>
+<td>149</td>
+<td>Order / shipment tracking </td>
+<td style="text-align:center">T2</td>
+<td>Carrier EDI/webhook ingestion, event-sourced timeline, out-of-order dedup, ETA, notification fan-out</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="110-architect--principal-problems-t3-open-ended">1.10 Architect / Principal problems (T3, open-ended)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>What's evaluated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>93</td>
+<td>Make an existing service multi-region active-active</td>
+<td>Data partitioning/home region, conflict resolution, traffic routing, failover drills, cost</td>
+</tr>
+<tr>
+<td>94</td>
+<td>Migrate a monolith to microservices (strangler fig)</td>
+<td>Domain decomposition, data ownership split, incremental rollout, org alignment</td>
+</tr>
+<tr>
+<td>95</td>
+<td>Migrate on-prem Oracle → cloud distributed DB with zero downtime</td>
+<td>CDC, dual writes, verification, cutover, rollback, risk plan</td>
+</tr>
+<tr>
+<td>96</td>
+<td>Design an internal developer platform (golden paths)</td>
+<td>Self-service, templates, CI/CD, observability defaults, governance</td>
+</tr>
+<tr>
+<td>97</td>
+<td>Design a multi-tenant SaaS platform</td>
+<td>Tenant isolation models, noisy neighbors, per-tenant config/billing, data residency</td>
+</tr>
+<tr>
+<td>98</td>
+<td>Cell-based architecture for blast-radius reduction</td>
+<td>Cell routing, shuffle sharding, control plane vs data plane</td>
+</tr>
+<tr>
+<td>99</td>
+<td>Company-wide observability platform</td>
+<td>Ingestion at PB scale, sampling, cost controls, SLO tooling</td>
+</tr>
+<tr>
+<td>100</td>
+<td>Enterprise event-streaming backbone</td>
+<td>Kafka multi-cluster, schema governance, data contracts, DR</td>
+</tr>
+<tr>
+<td>101</td>
+<td>Disaster recovery strategy for a critical system</td>
+<td>RPO/RTO tiers, backups, failover automation, game days</td>
+</tr>
+<tr>
+<td>102</td>
+<td>Global identity &amp; access platform (SSO, Zanzibar authZ)</td>
+<td>OAuth/OIDC, policy evaluation latency, consistency (zookies)</td>
+</tr>
+<tr>
+<td>103</td>
+<td>Data platform / lakehouse for the company</td>
+<td>Ingestion, governance, lineage, cost, self-service analytics</td>
+</tr>
+<tr>
+<td>104</td>
+<td>Global CDN / edge platform</td>
+<td>PoP placement, cache hierarchy, routing (anycast), purge at scale</td>
+</tr>
+<tr>
+<td>105</td>
+<td>Enterprise AI platform (RAG + agents + governance)</td>
+<td>Model catalog, guardrails, eval, data access controls, cost governance</td>
+</tr>
+<tr>
+<td>106</td>
+<td>Payments platform across countries</td>
+<td>Multi-PSP routing, currency, compliance, ledger, reconciliation</td>
+</tr>
+<tr>
+<td>107</td>
+<td>Reduce infra cost by 30% without hurting SLOs</td>
+<td>Cost attribution, right-sizing, tiering, architecture changes</td>
+</tr>
+<tr>
+<td>108</td>
+<td>Design the API strategy for an organization</td>
+<td>Gateway, standards, versioning, discovery, governance, security</td>
+</tr>
+<tr>
+<td>109</td>
+<td>Real-time fraud detection platform</td>
+<td>Streaming features, low-latency scoring, rules + ML, feedback loops</td>
+</tr>
+<tr>
+<td>110</td>
+<td>Present &amp; defend a system YOU built (architecture review)</td>
+<td>Depth, trade-offs, failures, what you'd change: always asked at Staff+</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="111-ai-lab-problems-anthropic-openai-google-deepmind-xai-nvidia-ai-infra-startups">1.11 AI-lab problems (Anthropic, OpenAI, Google DeepMind, xAI, Nvidia, AI-infra startups)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th>Core concepts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>111</td>
+<td><strong>LLM inference serving platform</strong> (public API at global scale)</td>
+<td style="text-align:center">T2</td>
+<td>Continuous batching, KV cache, GPU autoscaling, token rate limits, routing, streaming, multi-region</td>
+</tr>
+<tr>
+<td>112</td>
+<td><strong>Token-based rate limiting &amp; quota system</strong> for an AI API</td>
+<td style="text-align:center">T2</td>
+<td>Per-org/per-key limits on requests + input/output tokens, distributed counters, priority tiers, fairness</td>
+</tr>
+<tr>
+<td>113</td>
+<td><strong>Batch inference API</strong> (async jobs, 24 h SLA, cheaper)</td>
+<td style="text-align:center">T2</td>
+<td>Job queue, scheduling into idle GPU capacity, partial results, retries, storage of results</td>
+</tr>
+<tr>
+<td>114</td>
+<td><strong>Prompt / context caching service</strong></td>
+<td style="text-align:center">T2</td>
+<td>Prefix hashing, KV-cache reuse across requests, eviction, tenant isolation, cache-hit pricing</td>
+</tr>
+<tr>
+<td>115</td>
+<td><strong>Model evaluation platform</strong></td>
+<td style="text-align:center">T2</td>
+<td>Eval datasets/versioning, distributed eval jobs, LLM-as-judge, dashboards, regression gates for releases</td>
+</tr>
+<tr>
+<td>116</td>
+<td><strong>Distributed training job orchestrator &amp; checkpointing</strong></td>
+<td style="text-align:center">T3</td>
+<td>Gang scheduling, failure detection, sharded async checkpoints, restart, cluster utilization</td>
+</tr>
+<tr>
+<td>117</td>
+<td><strong>GPU cluster scheduler / capacity planner</strong></td>
+<td style="text-align:center">T3</td>
+<td>Quotas, preemption, priorities, bin packing GPUs, fairness across research teams</td>
+</tr>
+<tr>
+<td>118</td>
+<td><strong>Training data pipeline</strong> (crawl → filter → dedup → tokenize → shard)</td>
+<td style="text-align:center">T3</td>
+<td>MinHash dedup, quality classifiers, PII filtering, lineage, reproducibility</td>
+</tr>
+<tr>
+<td>119</td>
+<td><strong>Human feedback / preference data collection platform</strong></td>
+<td style="text-align:center">T2</td>
+<td>Task routing to labelers, quality control, consensus, privacy, throughput</td>
+</tr>
+<tr>
+<td>120</td>
+<td><strong>Safety classifier &amp; policy-enforcement pipeline</strong> for model traffic</td>
+<td style="text-align:center">T2</td>
+<td>Low-latency pre/post-processing classifiers, async deep review, audit, false-positive handling</td>
+</tr>
+<tr>
+<td>121</td>
+<td><strong>Code-execution sandbox for AI agents/tools</strong></td>
+<td style="text-align:center">T3</td>
+<td>Isolation (gVisor/Firecracker microVMs), resource limits, network egress control, snapshots, multi-tenancy</td>
+</tr>
+<tr>
+<td>122</td>
+<td><strong>Agent orchestration platform</strong> (tools, memory, long-running tasks)</td>
+<td style="text-align:center">T3</td>
+<td>Durable workflow state, tool registry, budgets/timeouts, human approval, observability</td>
+</tr>
+<tr>
+<td>123</td>
+<td><strong>Conversation storage &amp; retrieval for a chat assistant</strong> (history, search, sharing, retention)</td>
+<td style="text-align:center">T2</td>
+<td>Sharded storage, encryption, retention/deletion, search, export</td>
+</tr>
+<tr>
+<td>124</td>
+<td><strong>Model rollout &amp; A/B system</strong> (canary new model versions safely)</td>
+<td style="text-align:center">T2</td>
+<td>Traffic splitting, guardrail metrics, automatic rollback, eval gates</td>
+</tr>
+<tr>
+<td>125</td>
+<td><strong>Embedding service + vector index at billions of vectors</strong></td>
+<td style="text-align:center">T2</td>
+<td>Batch embedding, ANN sharding, freshness, filtering, recall/latency trade-offs</td>
+</tr>
+<tr>
+<td>126</td>
+<td><strong>Usage metering &amp; billing for an AI API</strong></td>
+<td style="text-align:center">T2</td>
+<td>Exactly-once usage events, aggregation, invoicing, reconciliation, fraud</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="112-tesla--automotive--energy--iot-problems">1.12 Tesla / automotive / energy / IoT problems</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th style="text-align:center">Tier</th>
+<th>Core concepts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>127</td>
+<td><strong>Vehicle fleet telemetry ingestion</strong> (millions of cars streaming signals)</td>
+<td style="text-align:center">T2</td>
+<td>Edge batching, intermittent connectivity, Kafka, time-series storage, downsampling, hot/cold paths</td>
+</tr>
+<tr>
+<td>128</td>
+<td><strong>OTA software update system</strong></td>
+<td style="text-align:center">T2</td>
+<td>Staged rollouts, cohorts, signing, delta updates, rollback, bandwidth scheduling, monitoring</td>
+</tr>
+<tr>
+<td>129</td>
+<td><strong>Supercharger network: availability, queueing &amp; reservations</strong></td>
+<td style="text-align:center">T2</td>
+<td>Real-time stall status, geo search, queue/ETA prediction, payments, pricing by time/congestion</td>
+</tr>
+<tr>
+<td>130</td>
+<td><strong>Remote vehicle commands</strong> (unlock, climate, summon) via mobile app</td>
+<td style="text-align:center">T2</td>
+<td>AuthN/Z, low latency via persistent connections, offline vehicles, idempotency, audit</td>
+</tr>
+<tr>
+<td>131</td>
+<td><strong>Autopilot data engine</strong> (trigger-based clip upload, labeling, training loop)</td>
+<td style="text-align:center">T3</td>
+<td>On-device triggers, upload scheduling, petabyte storage, auto-labeling, dataset curation</td>
+</tr>
+<tr>
+<td>132</td>
+<td><strong>Factory manufacturing execution system (MES)</strong></td>
+<td style="text-align:center">T3</td>
+<td>Station events, traceability (VIN genealogy), real-time dashboards, edge reliability</td>
+</tr>
+<tr>
+<td>133</td>
+<td><strong>Virtual power plant</strong> (Powerwall fleet responding to grid events)</td>
+<td style="text-align:center">T3</td>
+<td>Device command fan-out, forecasting, constraints, latency, reliability</td>
+</tr>
+<tr>
+<td>134</td>
+<td><strong>Ride-hailing / robotaxi fleet dispatch</strong></td>
+<td style="text-align:center">T3</td>
+<td>Matching, routing, vehicle state, remote assistance, safety</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="113-product-flavored-problems-by-company-practice-the-ones-matching-your-target">1.13 Product-flavored problems by company (practice the ones matching your target)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Company</th>
+<th>Problems</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google</td>
+<td>YouTube, Google Maps, Google Docs, Gmail, Google Drive, Search &amp; autocomplete, Google Photos, Calendar, Ads click aggregation, Spanner-like DB, Borg-like scheduler</td>
+</tr>
+<tr>
+<td>Meta</td>
+<td>News feed, Messenger/WhatsApp, Instagram feed &amp; stories, Facebook Live comments, Search typeahead, Ads ranking, Privacy-aware deletion pipeline, Proximity (Nearby friends), Top-K trending</td>
+</tr>
+<tr>
+<td>Microsoft</td>
+<td>Teams chat &amp; presence, Teams meetings (concept), OneDrive sync, Outlook calendar/scheduling, Azure Blob storage, Azure VM provisioning control plane, Xbox Live matchmaking &amp; leaderboards, Copilot-style AI assistant</td>
+</tr>
+<tr>
+<td>Amazon</td>
+<td>Amazon.com checkout, order pipeline, recommendations, Prime Video, S3, DynamoDB-like KV, notification service, warehouse robotics task allocation (concept)</td>
+</tr>
+<tr>
+<td>Apple</td>
+<td>iMessage, iCloud Photos sync, App Store (search, downloads, payments), Find My, Apple Pay tokenization, Siri request pipeline</td>
+</tr>
+<tr>
+<td>Netflix</td>
+<td>Streaming + Open Connect CDN, personalized homepage, viewing history, A/B platform, chaos engineering platform</td>
+</tr>
+<tr>
+<td>Uber / Lyft / DoorDash</td>
+<td>Ride matching, surge pricing, ETA, food delivery dispatch, payments, maps</td>
+</tr>
+<tr>
+<td>Stripe</td>
+<td>Payments API, idempotency, ledger, webhooks delivery, subscriptions billing, fraud (Radar-like)</td>
+</tr>
+<tr>
+<td>LinkedIn</td>
+<td>Feed, connections degrees, People You May Know, job recommendations, messaging, notifications</td>
+</tr>
+<tr>
+<td>Anthropic / OpenAI</td>
+<td>§1.11 problems + chat assistant, API platform, batch API, evaluation, safety pipelines</td>
+</tr>
+<tr>
+<td>Tesla</td>
+<td>§1.12 problems</td>
+</tr>
+<tr>
+<td>Walmart</td>
+<td>§1.9 problems</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="part-2-detailed-breakdowns-understand-these-deeply">Part 2: Detailed Breakdowns (understand these deeply)</h2>
+<blockquote>
+<p>Format: <strong>Requirements → Scale → Core design → Deep dives → Key trade-offs / pitfalls</strong>. Practice drawing each in 35–45 min.</p>
+</blockquote>
+<h3 id="p1-url-shortener-t1">P1. URL Shortener (T1)</h3>
+<ul>
+<li><strong>Req:</strong> shorten URL, redirect, custom alias, expiry, click analytics. Read:write ≈ 100:1.</li>
+<li><strong>Scale:</strong> 100M new URLs/month → ~40 writes/s, ~4K reads/s; 5 years × 100M × 12 × ~500 B ≈ 3 TB.</li>
+<li><strong>Core:</strong> API → app servers → ID generator → KV/SQL store (<code>short_code → long_url, expiry, owner</code>) → Redis cache → 302 redirect. Analytics via async events → Kafka → aggregation.</li>
+<li><strong>Deep dives:</strong> code generation (counter + base62 vs hash + collision check vs pre-generated key service); 7 chars base62 ≈ 3.5 trillion codes; 301 (cacheable, loses analytics) vs 302; hot links caching; abuse/spam checks.</li>
+<li><strong>Pitfalls:</strong> hash truncation collisions; a single counter as a SPOF (use range allocation per server).</li>
+</ul>
+<h3 id="p2-distributed-rate-limiter-t1">P2. Distributed Rate Limiter (T1)</h3>
+<ul>
+<li><strong>Req:</strong> limit requests per user/IP/API key across a fleet; low latency (&lt;1–2 ms overhead); configurable rules.</li>
+<li><strong>Core:</strong> middleware/gateway → rules cache → Redis (token bucket per key via Lua for atomicity) → allow or 429 with <code>Retry-After</code>.</li>
+<li><strong>Deep dives:</strong> algorithm choice (token bucket for bursts, sliding window counter for accuracy/memory); race conditions (Lua/atomic ops); Redis failure → fail open vs fail closed; multi-region (local limits + async global sync); hot keys; rule distribution.</li>
+<li><strong>Trade-offs:</strong> accuracy vs memory vs latency; centralized vs local approximations.</li>
+</ul>
+<h3 id="p3-key-value-store-dynamo-style-t1">P3. Key-Value Store (Dynamo-style) (T1)</h3>
+<ul>
+<li><strong>Req:</strong> <code>get/put</code>, highly available, horizontally scalable, tunable consistency.</li>
+<li><strong>Core:</strong> consistent hashing ring with vnodes → replicate to N successors → coordinator handles quorum (R, W) → storage engine (LSM: memtable + SSTables + WAL).</li>
+<li><strong>Deep dives:</strong> conflict resolution (vector clocks vs LWW), hinted handoff, read repair, Merkle-tree anti-entropy, gossip membership, failure detection, compaction, Bloom filters.</li>
+<li><strong>Trade-offs:</strong> AP vs CP; consistency level per request.</li>
+</ul>
+<h3 id="p4-news-feed--twitter-timeline-t1">P4. News Feed / Twitter Timeline (T1)</h3>
+<ul>
+<li><strong>Req:</strong> post, follow, home timeline (ranked or reverse-chronological), low latency reads.</li>
+<li><strong>Scale:</strong> 300M DAU, ~600M posts/day, read:write ≈ 100:1; heavy fan-out.</li>
+<li><strong>Core:</strong> Post service → posts DB (sharded by post_id/user_id) + media in blob/CDN → fan-out service (Kafka) → timeline cache (Redis list of post IDs per user) → timeline service hydrates posts + user info from caches.</li>
+<li><strong>Deep dives:</strong> <strong>hybrid fan-out</strong> (push for normal users, pull for celebrities merged at read); ranking pipeline (candidate gen → features → model); cache sizing (keep last ~800 IDs per active user); inactive users skip push; pagination with cursors.</li>
+<li><strong>Pitfalls:</strong> pushing celebrity posts to 100M timelines; N+1 hydration calls.</li>
+</ul>
+<h3 id="p5-chat-system-whatsapp-t1">P5. Chat System (WhatsApp) (T1)</h3>
+<ul>
+<li><strong>Req:</strong> 1:1 + group chat, online presence, delivery/read receipts, offline delivery, history, multi-device.</li>
+<li><strong>Core:</strong> clients ↔ <strong>WebSocket gateway</strong> (stateful connection servers) → chat service → message store (Cassandra/HBase partitioned by <code>conversation_id</code>, clustered by message sequence) → session registry (user → connection server, in Redis) → push notifications for offline users.</li>
+<li><strong>Deep dives:</strong> message ordering (per-conversation sequence numbers from the server), idempotent client message IDs, group fan-out (small groups push, large groups pull), presence (heartbeats + pub/sub with TTL), reconnect &amp; sync from last seen sequence, E2E encryption (Signal protocol, concept).</li>
+<li><strong>Trade-offs:</strong> WebSocket server scaling (connections per node ~100K+), sticky routing, regional gateways.</li>
+</ul>
+<h3 id="p6-notification-system-t1">P6. Notification System (T1)</h3>
+<ul>
+<li><strong>Req:</strong> send push/SMS/email/in-app; templates; user preferences; scheduling; at-least-once with dedup; priorities.</li>
+<li><strong>Core:</strong> API → validation + preference/opt-out check → priority queues per channel (Kafka topics) → channel workers → providers (APNs, FCM, Twilio, SES) → status tracking DB → retries with backoff, DLQ.</li>
+<li><strong>Deep dives:</strong> dedup with idempotency keys; rate limiting per user and per provider; provider failover; scheduled/time-zone aware sends; bulk campaign fan-out; tracking opens/clicks.</li>
+</ul>
+<h3 id="p7-typeahead--autocomplete-t1">P7. Typeahead / Autocomplete (T1)</h3>
+<ul>
+<li><strong>Req:</strong> top 5–10 suggestions per prefix in &lt;100 ms; trending updates hourly/daily.</li>
+<li><strong>Core:</strong> query logs → offline aggregation (Spark) → build <strong>trie with top-K cached per node</strong> (or prefix → top-K KV map) → serve from memory, shard by prefix range → CDN/browser caching for short prefixes.</li>
+<li><strong>Deep dives:</strong> update strategy (rebuild + swap vs incremental), personalization layer, filtering offensive terms, multi-language, fuzzy matching.</li>
+</ul>
+<h3 id="p8-web-crawler-t1">P8. Web Crawler (T1)</h3>
+<ul>
+<li><strong>Req:</strong> crawl billions of pages, politeness, freshness, dedup, extensibility.</li>
+<li><strong>Core:</strong> seed URLs → <strong>URL frontier</strong> (priority queues + per-host politeness queues) → fetchers (DNS cache, robots.txt) → content parser → dedup (content hash/SimHash) → URL extractor → URL filter + seen-set (Bloom filter) → back to frontier; content to blob storage.</li>
+<li><strong>Deep dives:</strong> politeness (one connection per host, delays), priority (PageRank, freshness), traps (infinite calendars), distributed frontier partitioned by host hash, recrawl scheduling.</li>
+</ul>
+<h3 id="p9-youtube--netflix-t1">P9. YouTube / Netflix (T1)</h3>
+<ul>
+<li><strong>Req:</strong> upload, transcode, stream at adaptive bitrates globally, metadata, search, view counts.</li>
+<li><strong>Core:</strong> upload via pre-signed URLs (resumable, chunked) → blob store → event → <strong>transcoding DAG</strong> (split into segments, parallel encode multiple resolutions/codecs) → output segments + manifests (HLS/DASH) → <strong>CDN</strong> (Netflix Open Connect) → player picks bitrate adaptively.</li>
+<li><strong>Deep dives:</strong> cost (storage of N renditions, CDN egress dominates), popular vs long-tail content placement, view counting (approximate, batched), resume playback, DRM (concept).</li>
+</ul>
+<h3 id="p10-dropbox--google-drive-t1">P10. Dropbox / Google Drive (T1)</h3>
+<ul>
+<li><strong>Req:</strong> upload/download, sync across devices, versioning, sharing, offline edits.</li>
+<li><strong>Core:</strong> client splits files into <strong>chunks (~4 MB)</strong> → hashes → upload only missing chunks (dedup) to block storage → metadata service (files, versions, chunk lists; SQL, sharded by user/namespace) → notification service (long polling/WebSocket) tells other devices to sync.</li>
+<li><strong>Deep dives:</strong> delta sync, conflict resolution (&quot;conflicted copy&quot;), strong consistency for metadata, cold storage tiering, sharing ACLs.</li>
+</ul>
+<h3 id="p11-uber--ride-hailing-t1">P11. Uber / Ride Hailing (T1)</h3>
+<ul>
+<li><strong>Req:</strong> riders request, drivers stream location every ~4 s, match nearby driver, ETA, trip tracking, payments, surge.</li>
+<li><strong>Scale:</strong> millions of drivers × updates every 4 s → hundreds of thousands of writes/s.</li>
+<li><strong>Core:</strong> location service (in-memory geo-index: geohash/H3 cells → driver sets, Redis or custom) → matching/dispatch service (find candidates in nearby cells, rank by ETA) → trip service (state machine: requested → accepted → arrived → in-trip → completed) → payment via async saga.</li>
+<li><strong>Deep dives:</strong> geo-index sharding by city/cell, hot cells (downtown), driver offer locking (avoid double assignment: conditional writes/lease), ETA via routing engine, surge computed per cell from supply/demand streams.</li>
+</ul>
+<h3 id="p12-proximity-service-yelp-t1">P12. Proximity Service (Yelp) (T1)</h3>
+<ul>
+<li><strong>Req:</strong> search businesses within radius; read-heavy; business data changes rarely.</li>
+<li><strong>Core:</strong> businesses DB (source of truth) → geo-index (geohash prefix / quadtree in memory, replicated read servers) → search radius = neighboring cells → rank → cache popular cells.</li>
+<li><strong>Deep dives:</strong> geohash edge cases (neighbors), precision choice vs radius, quadtree build and update, sharding not needed for index (fits in memory, replicate), filtering by category/open hours.</li>
+</ul>
+<h3 id="p13-e-commerce-checkout--inventory-walmartamazon-t1">P13. E-commerce Checkout + Inventory (Walmart/Amazon) (T1)</h3>
+<ul>
+<li><strong>Req:</strong> cart → checkout → reserve inventory → pay → create order; no overselling; handle peak (Black Friday).</li>
+<li><strong>Core:</strong> cart service (Redis/DynamoDB) → checkout orchestrator (saga/workflow) → inventory service (reserve with TTL, atomic conditional decrement per SKU-location) → payment service (idempotency key, PSP) → order service (state machine, outbox → events) → fulfillment.</li>
+<li><strong>Deep dives:</strong> oversell prevention (DB conditional update <code>available &gt;= qty</code>, or single-writer partition per SKU, or pre-allocated tokens for flash sales); compensation on payment failure (release reservation); idempotent retries end-to-end; inventory reads served from cache/eventual, writes strongly consistent; waiting room for spikes.</li>
+<li><strong>Pitfalls:</strong> distributed transactions across services (use saga), long DB locks, cache showing false availability.</li>
+</ul>
+<h3 id="p14-payment-system-t1">P14. Payment System (T1)</h3>
+<ul>
+<li><strong>Req:</strong> accept payments via PSPs, never double-charge, track state, refunds, reconciliation, PCI scope minimization.</li>
+<li><strong>Core:</strong> payment API (idempotency key required) → payment service (state machine: created → authorized → captured → settled / failed / refunded) → PSP adapters (tokenized cards; PSP hosts card data) → <strong>double-entry ledger</strong> (immutable entries) → webhooks from PSP → reconciliation jobs vs PSP settlement files.</li>
+<li><strong>Deep dives:</strong> idempotency storage (key → request hash → result), retries with unknown outcome (query PSP before retrying), exactly-once ledger posting, currency/rounding, fraud checks, audit.</li>
+</ul>
+<h3 id="p15-ticketmaster--seat-booking-t1">P15. Ticketmaster / Seat Booking (T1)</h3>
+<ul>
+<li><strong>Req:</strong> browse events, view seat map, hold seats while paying (e.g., 10 min), no double booking, handle hot on-sales with millions of users.</li>
+<li><strong>Core:</strong> event/venue catalog (cache/CDN) → seat inventory (per event, SQL with row-level status + version) → hold = conditional update <code>status=available → held(user, expires_at)</code> (or Redis with TTL) → payment → confirm <code>held → booked</code> → expiry sweeper releases holds.</li>
+<li><strong>Deep dives:</strong> <strong>virtual waiting room</strong> (queue + admit N users/sec), seat map real-time updates (SSE), preventing bots, sharding by event, hot event isolation.</li>
+</ul>
+<h3 id="p16-metrics-monitoring--alerting-t1">P16. Metrics Monitoring &amp; Alerting (T1)</h3>
+<ul>
+<li><strong>Req:</strong> ingest millions of metrics/s from agents, dashboards, alerts, retention (raw 7 d, rolled-up 1 y).</li>
+<li><strong>Core:</strong> agents → collectors → Kafka → time-series DB (sharded by metric+tags hash; Gorilla compression) → downsampling jobs → query service → alert evaluator (rules on streams/queries) → notification system.</li>
+<li><strong>Deep dives:</strong> cardinality explosion (tag limits), push vs pull (Prometheus pulls), hot/cold storage, alert dedup/grouping, meta-monitoring.</li>
+</ul>
+<h3 id="p17-ad-click-aggregator-t1">P17. Ad Click Aggregator (T1)</h3>
+<ul>
+<li><strong>Req:</strong> count clicks per ad per minute for billing + dashboards; exactly-once-ish accuracy; late events; query recent aggregates fast.</li>
+<li><strong>Core:</strong> click tracker (redirect service) → Kafka → stream processor (Flink: dedup by click ID, tumbling 1-min windows, watermarks) → OLAP store (Druid/Pinot/ClickHouse) → query API; raw events to data lake → <strong>batch reconciliation</strong> job corrects stream results.</li>
+<li><strong>Deep dives:</strong> idempotency/dedup, hot ads (key salting + 2-stage aggregation), late data handling, exactly-once sinks, fraud filtering.</li>
+</ul>
+<h3 id="p18-distributed-job-scheduler-t2">P18. Distributed Job Scheduler (T2)</h3>
+<ul>
+<li><strong>Req:</strong> schedule one-off and recurring jobs (cron), millions of jobs, execute at-least-once on time, retries, visibility.</li>
+<li><strong>Core:</strong> job API → job store (SQL/NoSQL with <code>next_run_time</code> index, partitioned) → scheduler workers own partitions (lease-based) → poll due jobs / timing wheel → enqueue to execution queue (Kafka/SQS) → executors → status updates; DAG support via dependency tracking.</li>
+<li><strong>Deep dives:</strong> avoiding double execution (leases + idempotent jobs + fencing), clock skew, thundering herds at the top of the hour (jitter), long-running jobs, priorities and quotas per tenant.</li>
+</ul>
+<h3 id="p19-google-docs-t2">P19. Google Docs (T2)</h3>
+<ul>
+<li><strong>Req:</strong> real-time multi-user editing, cursors/presence, version history, offline edits, comments.</li>
+<li><strong>Core:</strong> clients ↔ WebSocket collaboration servers (one authoritative server per document via consistent hashing) → <strong>OT</strong> (server transforms concurrent ops) or <strong>CRDT</strong> → ops log + periodic snapshots (storage) → presence via pub/sub.</li>
+<li><strong>Deep dives:</strong> OT vs CRDT trade-offs, document sharding &amp; failover of the owning server, large docs, permissions, version history compaction.</li>
+</ul>
+<h3 id="p20-rag-chatbot--enterprise-ai-assistant-t2">P20. RAG Chatbot / Enterprise AI Assistant (T2)</h3>
+<ul>
+<li><strong>Req:</strong> answer questions over company documents with citations; respect document permissions; low latency streaming; cost control.</li>
+<li><strong>Core:</strong> ingestion pipeline (connectors → parse → chunk → embed → vector DB + keyword index, with ACL metadata) → query service (rewrite query → hybrid retrieval BM25 + ANN with ACL filters → rerank → prompt assembly) → <strong>LLM gateway</strong> (routing, quotas, fallbacks, caching, PII redaction) → stream tokens via SSE → feedback + evaluation pipeline.</li>
+<li><strong>Deep dives:</strong> chunking strategy, freshness (incremental re-embedding via CDC), permission-aware retrieval, hallucination mitigation (citations, grounding checks), semantic caching, eval (offline golden sets + online feedback), cost per query, prompt-injection defenses.</li>
+</ul>
+<h3 id="p21-llm-inference-serving-platform-t2">P21. LLM Inference Serving Platform (T2)</h3>
+<ul>
+<li><strong>Req:</strong> public API for chat/completions with streaming; multiple model sizes; p99 TTFT targets; per-org quotas (requests &amp; tokens/min); high availability; cost efficiency.</li>
+<li><strong>Scale hints:</strong> QPS × average (input + output) tokens → tokens/s → GPU count via measured tokens/s per GPU per model; peak 2–3×.</li>
+<li><strong>Core:</strong> API gateway (auth, org lookup) → <strong>token-aware rate limiter</strong> (pre-check estimated input tokens, reconcile actual output tokens after) → <strong>router</strong> (model, region, priority tier) → per-model <strong>scheduler/queue</strong> → inference servers with <strong>continuous batching</strong> + <strong>KV-cache management</strong> (paged) + prefix caching → streaming back via SSE → usage metering events (Kafka) → billing.</li>
+<li><strong>Deep dives:</strong> batching vs latency trade-off; admission control &amp; load shedding when GPUs saturate (queue limits, 429 with <code>Retry-After</code>, priority for paid tiers); prefix/prompt caching hit rates; autoscaling with slow model load times (warm pools, pre-loaded weights); multi-region failover; long-context requests isolation; cancellation propagation; observability (TTFT, TPOT, queue time, GPU utilization, cache hit rate).</li>
+<li><strong>Trade-offs:</strong> utilization vs tail latency; one big shared pool vs per-tier pools; cost per token vs SLO.</li>
+</ul>
+<h3 id="p22-vehicle-fleet-telemetry-ingestion-t2-tesla-style">P22. Vehicle Fleet Telemetry Ingestion (T2, Tesla-style)</h3>
+<ul>
+<li><strong>Req:</strong> millions of vehicles send signals (speed, battery, faults) at varying rates; vehicles go offline; real-time alerts for faults; historical analytics; OTA cohort monitoring.</li>
+<li><strong>Scale hints:</strong> 5M vehicles × 1 msg/10 s × 1 KB ≈ 500K msgs/s ≈ 0.5 GB/s ingest (~40 TB/day before compression).</li>
+<li><strong>Core:</strong> vehicle edge agent (buffer, batch, compress, store-and-forward) → regional ingestion gateways (mTLS, device identity) → Kafka (partition by VIN) → stream processing (Flink: fault detection rules, aggregations) → hot store (time-series DB, recent days) + cold store (data lake, Parquet) → alerting &amp; dashboards; per-vehicle latest-state store (KV) for apps.</li>
+<li><strong>Deep dives:</strong> backpressure and reconnect storms (jittered reconnects); schema evolution of signals; dedup/out-of-order events (event time + watermarks); downsampling; cost of storage; privacy (location data retention); security of the device channel.</li>
+</ul>
+<h3 id="p23-ota-update-system-t2">P23. OTA Update System (T2)</h3>
+<ul>
+<li><strong>Req:</strong> deliver signed software updates to millions of devices/vehicles; staged rollout by cohort; pause/rollback; monitor health; bandwidth-aware; resumable downloads.</li>
+<li><strong>Core:</strong> release service (build artifacts + signatures) → rollout controller (cohorts, percentages, eligibility rules: model, region, hardware) → device check-in service (devices poll or get push hints) → CDN for artifacts (delta packages) → device installs to inactive partition (A/B) → reports status → health metrics feed rollout gates (auto-pause on error spikes).</li>
+<li><strong>Deep dives:</strong> idempotent state machine per device (available → downloading → installed → verified / failed → rolled back); thundering herd on release (randomized check-ins); signing/key management; regional compliance; telemetry-based automated gating.</li>
+</ul>
+<h3 id="p24-pastebin-t1">P24. Pastebin (T1)</h3>
+<ul>
+<li><strong>Req:</strong> create text paste (up to ~10 MB), get by short key, optional expiry (10 min / 1 day / never), burn-after-read, public/unlisted/private, syntax highlighting, raw view. Read:write ≈ 10:1.</li>
+<li><strong>Scale:</strong> 1M pastes/day → ~12 writes/s (peak ~50), ~120 reads/s (viral pastes spike far higher); avg 10 KB → 10 GB/day ≈ 3.6 TB/year content + ~1 KB metadata/paste (~0.4 TB/year).</li>
+<li><strong>Core:</strong> API → app servers → key service (pre-generated 8-char base62 keys, ~218 trillion space) → content to <strong>object store</strong> (S3, key = paste_id or SHA-256 for dedup) + metadata DB (<code>paste_id → blob_ref, owner, visibility, expires_at, size, language, burn_flag</code>) → Redis for hot metadata/small content → CDN for public raw content.</li>
+<li><strong>Deep dives:</strong> inline small pastes (&lt;~4 KB) directly in the metadata row to skip a blob round-trip vs always blob (uniform path); content-addressed dedup (same hash → one blob, refcount for deletion); expiry = lazy check on read (<code>expires_at &lt; now</code> → 404) + background sweeper on an <code>expires_at</code> index + S3 lifecycle rules; burn-after-read via atomic conditional delete (<code>DELETE ... WHERE id=? RETURNING</code>) so two concurrent readers cannot both see it; render highlighting client-side to keep servers stateless.</li>
+<li><strong>Trade-offs:</strong> CDN caching vs expiry/deletion correctness (set <code>Cache-Control: max-age</code> ≤ remaining TTL, purge on delete; never CDN-cache private pastes, serve via signed short-lived URLs); random keys (unguessable, needed for unlisted) vs sequential counter (enumerable).</li>
+<li><strong>Pitfalls:</strong> abuse (malware, leaked credentials, phishing) needs rate limits per IP/account, size caps, secret scanning and takedown flow; refcounted dedup leaking blobs if counts drift (periodic mark-and-sweep GC).</li>
+</ul>
+<h3 id="p25-unique-id-generator-t1">P25. Unique ID Generator (T1)</h3>
+<ul>
+<li><strong>Req:</strong> globally unique 64-bit (or 128-bit) IDs, roughly time-ordered (k-sortable), no central bottleneck, ~1M IDs/s fleet-wide, survives node failure, &lt;1 ms generation.</li>
+<li><strong>Core (Snowflake):</strong> <code>1 sign | 41 bits ms since custom epoch (~69 years) | 10 bits machine (5 DC + 5 worker = 1,024 nodes) | 12 bits sequence (4,096/ms/node ≈ 4M IDs/s/node)</code>; generated in-process, no network hop. Sequence overflow within a ms → spin until next ms.</li>
+<li><strong>Alternatives:</strong> <strong>UUIDv7</strong> (48-bit Unix ms + 4 ver + 12 rand_a + 2 var + 62 rand_b; 128-bit, no coordination, time-ordered so B-tree inserts stay append-mostly unlike UUIDv4 random page splits); <strong>ticket server</strong> (Flickr: two MySQL with <code>auto_increment_increment=2</code>, offsets 1/2 – simple, but DB on the hot path); <strong>segment/range allocation</strong> (Meituan Leaf: DB hands out blocks of 1,000–100,000 IDs, double-buffered prefetch so the next block is ready before exhaustion); Instagram variant <code>41 ms | 13 logical shard | 10 seq</code> generated inside Postgres.</li>
+<li><strong>Deep dives:</strong> worker-ID assignment (ZooKeeper ephemeral sequential nodes / etcd leases; two nodes sharing a worker ID = silent duplicates, so fence on lease loss); <strong>clock skew</strong> – NTP stepping backwards: refuse to issue (or wait) if <code>now &lt; last_ts</code>, alert if drift &gt; few ms, persist last timestamp to survive restarts, use slew-only NTP; leap seconds; custom epoch to maximize lifetime.</li>
+<li><strong>Trade-offs:</strong> 64-bit (fits BIGINT, index-friendly) vs 128-bit (no coordination); k-sortable IDs leak creation time and volume (competitors can estimate growth) vs random; strictly monotonic global order is impossible without a single sequencer – Snowflake gives per-node monotonic, global approximate order.</li>
+<li><strong>Pitfalls:</strong> 64-bit IDs exceed JavaScript's 2^53 safe integer – serialize as strings in JSON; range allocation loses unused IDs on crash (gaps, fine unless gapless is required, e.g., invoice numbers need a DB sequence).</li>
+</ul>
+<h3 id="p26-distributed-cache-redis--memcached-t1">P26. Distributed Cache (Redis / Memcached) (T1)</h3>
+<ul>
+<li><strong>Req:</strong> <code>get/set/delete</code> with TTL, sub-ms p99, horizontally scalable, HA, tolerate node loss without overloading the database.</li>
+<li><strong>Scale:</strong> 1M+ QPS, 10 TB working set → ~100 shards at ~100 GB usable each (×2 with replicas); Redis ~100K–200K ops/s per single-threaded shard (more with pipelining/IO threads), Memcached multi-threaded ~1M ops/s/node.</li>
+<li><strong>Core:</strong> app → client library (routing) → shard primaries + async replicas. Redis Cluster: <strong>16,384 hash slots</strong> via CRC16(key) mod 16384, gossip, MOVED/ASK redirects, hash tags <code>{user:42}</code> for multi-key ops; Memcached: client-side consistent hashing (ketama), slab allocator, no replication. Patterns: cache-aside (default), write-through, write-behind.</li>
+<li><strong>Deep dives:</strong> eviction (Redis approximated LRU/LFU by sampling, <code>allkeys-lfu</code> vs <code>volatile-ttl</code>; Memcached per-slab LRU and slab calcification); invalidation (delete-after-DB-commit, or CDC from binlog → invalidation stream, Facebook mcsqueal-style); <strong>stampede</strong> prevention (singleflight/request coalescing, Memcache <strong>leases</strong>, probabilistic early refresh XFetch, TTL jitter ±10%); <strong>hot keys</strong> (L1 in-process cache with short TTL, replicate key as <code>k#1..k#N</code> and read random copy); big keys (&gt;1 MB values or huge collections block the event loop – split).</li>
+<li><strong>Failure modes:</strong> shard loss → miss storm on DB (Facebook &quot;gutter&quot; pool, circuit breakers, warm replicas); async replication + failover loses acknowledged writes (Sentinel/Cluster promotion); split brain mitigated with <code>min-replicas-to-write</code>; cold start after full restart → gradual warm-up / traffic ramp.</li>
+<li><strong>Trade-offs:</strong> consistency – race between &quot;read miss → DB read → set&quot; and a concurrent &quot;write → delete&quot; can install stale data forever (fix: leases/version check, short TTL as safety net); Redis (data structures, persistence RDB/AOF, replication) vs Memcached (simpler, multi-threaded, pure cache); memory fragmentation and per-key overhead (~50–90 B) dominate for tiny values.</li>
+</ul>
+<h3 id="p27-consistent-hashing-service--load-balancer-t1">P27. Consistent Hashing Service / Load Balancer (T1)</h3>
+<ul>
+<li><strong>Req:</strong> spread traffic across backends, add/remove backends with minimal key/connection remapping, health checking, L4 and L7 modes, no single point of failure, millions of RPS.</li>
+<li><strong>Scale:</strong> 1M RPS, 10M concurrent connections; software L4 on commodity NICs with kernel bypass (DPDK/XDP, e.g., Maglev, Katran) handles ~10M pps per node.</li>
+<li><strong>Core:</strong> DNS (GeoDNS) → <strong>anycast VIP</strong> announced via BGP → routers ECMP-spread to <strong>L4 tier</strong> (hash 5-tuple, connection tracking, direct server return so responses bypass LB) → <strong>L7 tier</strong> (Envoy/HAProxy/NGINX: TLS termination, routing by host/path/header, retries, timeouts) → backends; control plane pushes backend sets from service discovery + health checker.</li>
+<li><strong>Deep dives:</strong> hash ring with <strong>virtual nodes</strong> (100–200 per server cuts load std-dev to a few %; adding a node moves only ~K/N keys); <strong>rendezvous/HRW</strong> hashing (O(N) per lookup, no ring state, perfect minimal disruption); <strong>jump consistent hash</strong> (O(ln N), zero memory, but only supports removing the last bucket); <strong>Maglev hashing</strong> (prime-sized lookup table e.g., 65,537 entries, O(1) lookup, near-even load, small disruption); <strong>consistent hashing with bounded loads</strong> (cap each server at c × average, c ≈ 1.25, overflow to next on ring) to stop hot keys melting one server.</li>
+<li><strong>LB algorithms:</strong> round-robin / weighted RR (homogeneous, short requests), least-connections / least-outstanding-requests (long-lived or variable), <strong>power of two choices</strong> (sample 2 random, pick less loaded – near-optimal, no global state), EWMA latency (Finagle); consistent hashing when affinity matters (caches, sticky sessions).</li>
+<li><strong>Pitfalls/Trade-offs:</strong> ECMP rehash on router/LB change breaks in-flight TCP flows (consistent hashing + shared connection tracking); active health checks from many LBs = N×M probe load (passive outlier detection + subsetting); slow-start new backends to avoid cold-cache overload; retries amplifying outages (retry budgets ~10%); connection draining on deploys; L4 (fast, protocol-agnostic, no content routing) vs L7 (smart routing, observability, higher CPU/latency).</li>
+</ul>
+<h3 id="p28-distributed-counter-service-likes--views-t1">P28. Distributed Counter Service (likes / views) (T1)</h3>
+<ul>
+<li><strong>Req:</strong> increment/decrement counts per item (likes, views, shares), one like per user (unlike allowed), &quot;did I like this?&quot;, display within seconds; likes eventually exact, views may be approximate.</li>
+<li><strong>Scale:</strong> 1B views/day ≈ 12K/s avg, but a viral item can take <strong>100K–1M increments/s on one key</strong>; 100M likes/day ≈ 1.2K/s; billions of counters.</li>
+<li><strong>Core:</strong> client → counter API → Kafka (partition by item_id) → aggregators coalesce in memory and flush deltas every 1–5 s (<code>INCRBY item:123 +4,812</code>) → counter store (Redis for serving + durable store: Cassandra/DynamoDB/sharded SQL) → read path from cache. Likes additionally write the <strong>edge</strong> <code>(user_id, item_id)</code> with a unique key – source of truth for dedup and &quot;did I like&quot;.</li>
+<li><strong>Deep dives:</strong> <strong>sharded counters</strong> (hot key split into N sub-counters <code>item:123:s{0..N-1}</code>, write random shard, read sums N; grow N dynamically for hot items); <strong>write coalescing</strong> turns 1M writes/s into 1 write/s per key per aggregator; <strong>PN-counter CRDT</strong> for multi-region active-active (per-region P and N vectors, merge = element-wise max, value = ΣP − ΣN); <strong>HyperLogLog</strong> for unique viewers (12 KB per counter, ~0.81% std error) vs exact sets.</li>
+<li><strong>Exactly-once concerns:</strong> consumer replay double-counts unless offsets and aggregated state commit atomically (Flink checkpoints / transactional sink) or deltas carry idempotency IDs; Cassandra counters are not idempotent (timeout + retry = over-count); like/unlike ordering races resolved by the edge table state, not by blind ±1.</li>
+<li><strong>Trade-offs/Pitfalls:</strong> freshness vs write amplification (flush interval); periodic <strong>reconciliation</strong> recomputes like counts from the edge table to correct drift; display rounding (&quot;1.2M&quot;) hides approximation; hot key on a single Redis shard if not sharded/coalesced; never use read-modify-write <code>GET</code> + <code>SET</code> for increments.</li>
+</ul>
+<h3 id="p29-twitter--x--post-follow-timeline-search-t1">P29. Twitter / X – Post, Follow, Timeline, Search (T1)</h3>
+<ul>
+<li><strong>Req (beyond P4):</strong> full-text search over tweets with real-time freshness (searchable within ~10 s), filters (from:, hashtags, lang, date), ranked &quot;Top&quot; vs &quot;Latest&quot;; trending topics per country/city; timeline as in P4.</li>
+<li><strong>Scale:</strong> 500M tweets/day ≈ 6K/s avg, ~20K/s peak (events spike 5×+); search ~50K+ QPS; index of hundreds of billions of tweets – recent days are queried far more than the archive.</li>
+<li><strong>Timeline recap:</strong> hybrid fan-out (push to follower timelines in Redis, pull and merge for accounts with &gt;~1M followers) – see P4; celebrity tweets also cached hot since they are read by millions.</li>
+<li><strong>Search core:</strong> tweet write → Kafka → ingestion (tokenize, normalize, language detect, extract hashtags/mentions/URLs, spam score) → <strong>real-time index</strong> (Earlybird-style: in-memory inverted index, document-partitioned by tweet ID/time, append-only postings in reverse-chronological order so &quot;latest&quot; is a prefix scan) → older segments flushed to <strong>archive index</strong> on SSD (Lucene) → <strong>broker/blender</strong> scatter-gathers all partitions of the relevant time tiers → merge top-K by score (BM25 + recency + engagement + author reputation) → hydrate tweets/users from cache.</li>
+<li><strong>Deep dives:</strong> document-partitioning (every query hits all shards, even load) vs term-partitioning (one shard per term – hot terms like &quot;#WorldCup&quot; melt one node); engagement counts change after indexing → keep them in a separate updatable column store, not re-indexed postings; deletes via tombstone bitmaps filtered at query time; replicas per partition for QPS; <strong>tail latency</strong> of scatter-gather to 100+ shards (hedged requests, per-shard timeouts, return partial results).</li>
+<li><strong>Trends:</strong> stream of hashtags/n-grams → per-region sliding windows (e.g., 5-min buckets) with count-min sketch + top-K heap (see P35) → score by <strong>velocity vs baseline</strong> (z-score of current rate vs historical rate, so evergreen terms like &quot;good morning&quot; don't trend) → filter spam/bot clusters and policy terms → trends cache refreshed every 1–5 min per location.</li>
+<li><strong>Pitfalls:</strong> coordinated bot campaigns gaming trends (account-quality weighting, unique-author counts via HLL instead of raw tweet counts); reindexing the archive for a new analyzer is a multi-day batch job – version indexes and dual-serve.</li>
+</ul>
+<h3 id="p30-instagram-photo-sharing-t1">P30. Instagram (Photo Sharing) (T1)</h3>
+<ul>
+<li><strong>Req:</strong> upload photos/short videos with captions, follow, home feed, likes/comments, stories (24 h TTL), profile grid; fast media loads worldwide.</li>
+<li><strong>Scale:</strong> 500M DAU, 100M uploads/day ≈ 1.2K/s (peaks 3–5×); ~2 MB per original → ~200 TB/day raw, plus renditions (e.g., 150/320/640/1080 px, WebP/AVIF) ≈ +30–50%; reads ≫ writes (feed loads ~50 images each).</li>
+<li><strong>Core:</strong> client compresses/resizes before upload → upload service issues <strong>pre-signed URL</strong> → resumable upload to object store → client commits post metadata (Postgres sharded by user_id across thousands of logical shards) → event → <strong>media pipeline</strong> (decode, resize, transcode video, strip EXIF/GPS, perceptual hash, moderation ML) → renditions to CDN-backed storage → post state <code>processing → published</code> → fan-out to follower feeds (hybrid, P4) → ranked feed service.</li>
+<li><strong>Deep dives:</strong> Instagram ID <code>41 bits ms | 13 bits logical shard | 10 bits per-shard sequence</code> (generated in a PL/pgSQL function – time-sortable and shard-routable, see P25); logical-to-physical shard mapping allows moving shards without re-keying; media storage à la Facebook <strong>Haystack</strong> (pack many photos into large volume files to avoid per-file inode/metadata lookups) and <strong>f4</strong> warm storage with erasure coding (~2.1× vs 3× replication) for older, rarely viewed photos.</li>
+<li><strong>Counters &amp; social:</strong> like/comment counts via P28 (denormalized counters, async aggregation); stories in a separate TTL store with &quot;seen&quot; state per viewer and tray ordering by affinity; explore/recommendations from offline embeddings + candidate retrieval.</li>
+<li><strong>Trade-offs:</strong> eager rendition generation (fast first view, storage cost) vs lazy (P32); optimistic UI (show post locally before processing finishes) vs consistency; CDN egress dominates cost – serve device-appropriate sizes and modern formats.</li>
+<li><strong>Pitfalls:</strong> feed referencing posts whose media is not yet processed (gate on <code>published</code>); leaking location via EXIF; hot celebrity posts concentrating like/comment writes on one shard (sharded counters, comment pagination).</li>
+</ul>
+<h3 id="p31-comments--reddit--hacker-news-t1">P31. Comments / Reddit / Hacker News (T1)</h3>
+<ul>
+<li><strong>Req:</strong> submit posts, threaded comments of arbitrary depth, one up/down vote per user per item, rank posts (hot, top, new, rising) and comments (best, top, new), collapse/&quot;load more&quot; deep threads.</li>
+<li><strong>Scale:</strong> 50M DAU, 1M posts/day, 10M comments/day ≈ 120/s, 100M votes/day ≈ 1.2K/s (peaks 5×); reads ~100:1; viral threads with 50K+ comments.</li>
+<li><strong>Core:</strong> post service → posts DB; comments DB <strong>partitioned by post_id</strong> (a whole thread lives on one shard) with <code>comment_id, post_id, parent_id, path, author, score, created_at</code>; vote service (votes table PK <code>(user_id, target_id)</code> value ±1 → Kafka → score aggregator updates denormalized ups/downs) → ranking service maintains per-community hot lists in <strong>Redis ZSETs</strong> → thread cache (pre-rendered top-N comment tree per post, invalidated/patched on new comments).</li>
+<li><strong>Tree storage:</strong> adjacency list (<code>parent_id</code> + recursive CTE – simple writes, expensive deep reads); <strong>materialized path</strong> (<code>0001.0004.0012</code>, subtree = prefix scan, sort by path for DFS order); closure table (ancestor, descendant, depth – O(depth) rows per insert, fast subtree queries); nested sets (bad for frequent inserts). Practical: fetch all (or top-N per level) comments for a post by post_id, assemble the tree in app memory, paginate subtrees with cursors.</li>
+<li><strong>Ranking:</strong> Reddit <strong>hot</strong> = <code>sign(s)·log10(max(|s|,1)) + (t_post − 1134028003)/45000</code> with s = ups − downs – 10× votes ≈ 12.5 h of recency, and the score only changes on a vote (no periodic recompute, ideal for ZSET updates); <strong>HN</strong> = <code>(P−1)/(T+2)^1.8</code> decays with time so it needs periodic recompute over the active window; comment <strong>best</strong> = <strong>Wilson score lower bound</strong> (z = 1.96) of the upvote proportion – a 5/0 comment doesn't beat a 500/20 one; controversial = high volume with balanced ups/downs.</li>
+<li><strong>Trade-offs:</strong> exact live vote counts vs async aggregation (counts eventually consistent, Reddit also fuzzes displayed counts to frustrate bots); only rank posts in an active window (e.g., last 48 h) instead of the whole corpus.</li>
+<li><strong>Pitfalls:</strong> recursive SQL on a hot 50K-comment thread per page view (cache the tree); vote brigading/sockpuppets (rate limits, account-age weighting, shadow bans, vote-ring detection); deleting a parent must keep children visible (&quot;[deleted]&quot; placeholder).</li>
+</ul>
+<h3 id="p32-image-hosting--thumbnail-service-t1">P32. Image Hosting / Thumbnail Service (T1)</h3>
+<ul>
+<li><strong>Req:</strong> upload images, serve arbitrary sizes/crops/formats (thumbnails, WebP/AVIF) via URL parameters, low latency globally, hotlink/abuse protection, delete/takedown.</li>
+<li><strong>Scale:</strong> 10M uploads/day ≈ 115/s, ~3 MB avg → ~30 TB/day originals; serving 1M req/s with 95–99% CDN hit ratio → 10K–50K origin req/s, of which a fraction need a fresh resize.</li>
+<li><strong>Core:</strong> pre-signed upload → object store (originals, immutable, keyed by content hash) → event → <strong>eager</strong> generation of 3–5 common presets → derived bucket; uncommon variants <strong>on-the-fly</strong>: CDN → <strong>origin shield</strong> → resize service (libvips – streaming, ~5–10× lower memory than ImageMagick) → write derived variant back to object store → respond with long <code>Cache-Control: immutable</code>.</li>
+<li><strong>Deep dives:</strong> URL scheme <code>/img/{id}/w_320,h_240,c_fill,f_auto?sig=HMAC(...)</code> – <strong>signed or whitelisted</strong> transforms prevent attackers generating unbounded variants (cache-busting DoS); format negotiation via <code>Accept</code> (requires <code>Vary: Accept</code>, fragments cache) or normalized <code>f_auto</code> bucket keys at the CDN edge; origin shield + request collapsing so a cold popular image triggers one resize, not thousands; EXIF orientation fix + metadata strip; SHA-256 dedup; perceptual hashing (PhotoDNA-style) for abuse matching.</li>
+<li><strong>Trade-offs:</strong> eager (higher storage, zero first-request latency) vs lazy (cheap storage, first request ~100–500 ms); derived variants are regenerable → treat as cache with lifecycle deletion after N days without access, keep originals in standard (or infrequent-access) tier; resize at edge (compute@edge, low latency) vs central (cheaper, simpler).</li>
+<li><strong>Pitfalls:</strong> decompression bombs (cap pixel count e.g., 50 MP and file size before decoding, sandbox decoders – image libs are a frequent CVE source); CDN-wide purge causing a resize thundering herd; private images on public CDN URLs (use signed, expiring URLs); takedown must purge CDN + all derived variants.</li>
+</ul>
+<h3 id="p33-shopping-cart-t1">P33. Shopping Cart (T1)</h3>
+<ul>
+<li><strong>Req:</strong> add/remove/update quantity, persist across sessions/devices, guest carts, merge on login, show current price/availability/promotions, &quot;save for later&quot;; adds must essentially never fail (lost cart = lost revenue).</li>
+<li><strong>Scale:</strong> 100M active carts × ~2 KB ≈ 200 GB; peak ~50K cart writes/s and ~200K cart reads/s on Black Friday; carts expire after ~30–90 days of inactivity.</li>
+<li><strong>Core:</strong> client → cart service → cart store (DynamoDB/Cassandra keyed by cart_id; <code>user_id → cart_id</code> mapping; guest cart keyed by signed cookie/device token with TTL) → on read, <strong>hydrate</strong> from catalog (title, image), pricing/promotions engine (current price, discounts), inventory (availability hint) → totals cached per cart version. Cart stores only <code>sku, qty, added_at, price_at_add</code> (for &quot;price dropped&quot; messaging), never authoritative prices.</li>
+<li><strong>Deep dives:</strong> <strong>guest → logged-in merge</strong> (union by SKU; qty = sum vs max is a product decision; enforce per-SKU limits; idempotent so a retried login doesn't double quantities); multi-device concurrency – per-line-item rows <code>(cart_id, sku)</code> avoid whole-document conflicts, or optimistic version on a cart document with conditional writes; Dynamo paper cart (AP, vector clocks, union of siblings) resurrects deleted items → <strong>OR-Set CRDT</strong> with tombstones fixes add/remove semantics.</li>
+<li><strong>Trade-offs:</strong> availability over consistency for cart writes (multi-region active-active, e.g., DynamoDB global tables, LWW per line item) but strong consistency at checkout; cart is <strong>not</strong> an inventory reservation – reserve at checkout (P13); re-validate price, promo eligibility and stock at checkout and surface diffs.</li>
+<li><strong>Pitfalls:</strong> caching computed totals without invalidation on promo/price change; treating &quot;added to cart&quot; as a hold (phantom out-of-stock or oversell); unbounded carts (cap line items, e.g., 100–500); abandoned-cart events → Kafka → marketing must respect consent.</li>
+</ul>
+<h3 id="p34-hotel--airbnb-booking-t1">P34. Hotel / Airbnb Booking (T1)</h3>
+<ul>
+<li><strong>Req:</strong> search by location + date range + guests + filters, listing calendars, book a date range with <strong>no double booking</strong>, hold during payment, cancellations/modifications; hotels sell N rooms per room type (controlled overbooking), Airbnb sells a single unit (instant book or host approval).</li>
+<li><strong>Scale:</strong> 10M listings; search ~10K QPS peak, ~1M bookings/day ≈ 12/s (look-to-book ≈ 1000:1); calendar = listings × 365 days ≈ 3.6B date rows.</li>
+<li><strong>Core:</strong> search service (Elasticsearch: geo filter + facets + ranking; availability via per-listing <strong>365-bit availability bitmap</strong> or min-stay rules indexed alongside, updated async from booking events) → listing detail (cache/CDN) → booking service → inventory DB (SQL, <strong>sharded by listing/hotel_id</strong> so a stay is a single-shard transaction): hotels <code>room_inventory(hotel_id, room_type_id, date, total, reserved)</code>, Airbnb <code>calendar(listing_id, date, status, booking_id)</code> → payment saga → confirmation → events (search index, notifications, host).</li>
+<li><strong>Deep dives:</strong> atomic multi-night reservation – one transaction <code>UPDATE room_inventory SET reserved = reserved + 1 WHERE hotel_id=? AND room_type_id=? AND date &gt;= ? AND date &lt; ? AND reserved &lt; total * overbook_factor</code>, commit only if affected rows = nights, else rollback; or <code>SELECT ... FOR UPDATE</code> in <strong>date order</strong> to avoid deadlocks; single-unit listings: Postgres exclusion constraint <code>EXCLUDE USING gist (listing_id WITH =, stay WITH &amp;&amp;)</code> on a <code>daterange</code>; holds as <code>pending</code> rows with <code>expires_at</code> (10–15 min) + sweeper; idempotency key on reserve for double-clicks/retries.</li>
+<li><strong>Trade-offs:</strong> search availability eventually consistent (seconds stale, final check at booking – show &quot;just booked&quot; gracefully); intentional hotel overbooking (~5–10% based on no-show models) vs guaranteed rooms; request-to-book state machine (<code>requested → accepted/declined/expired after 24 h</code>) holds dates tentatively vs instant book.</li>
+<li><strong>Pitfalls:</strong> external channel-manager/OTA sync lag (Booking.com, Expedia) causing double sells – use push APIs and short sync intervals, reconcile; storing availability as free-form ranges (hard to query/merge) instead of per-night rows/bitmaps; cross-shard transactions if dates or rooms of one property are split across shards; time zones (check-in date is local to the property).</li>
+</ul>
+<h3 id="p35-top-k-heavy-hitters-trending-hashtags--top-songs-t1">P35. Top-K Heavy Hitters (trending hashtags / top songs) (T1)</h3>
+<ul>
+<li><strong>Req:</strong> top K (e.g., 100) items by frequency over windows (last 1 min / 1 h / 24 h), global and per region, results within ~1 min; approximate acceptable for real-time, exact for daily reports/royalties.</li>
+<li><strong>Scale:</strong> 1M events/s, ~100M distinct keys/day; exact hash map ≈ 100M × ~50 B ≈ 5 GB per window per region – too much to keep for many windows × regions, and a single node can't ingest 1M/s.</li>
+<li><strong>Core:</strong> producers → Kafka → stream job (Flink): stage 1 pre-aggregates per partition (count-min sketch + min-heap of size K, or Space-Saving) → emits local candidates (K' ≫ K, e.g., 1K–10K) every few seconds → stage 2 global merger → top-K per window in Redis ZSET/KV → API; batch path (Spark over the data lake) computes exact daily counts and overwrites (lambda), or a single Kappa pipeline with replay.</li>
+<li><strong>Deep dives:</strong> <strong>count-min sketch</strong> – d rows × w counters, error ≤ εN with probability 1 − δ where w = ⌈e/ε⌉, d = ⌈ln 1/δ⌉ (w = 2,718, d = 5 → ≤0.1% of N at 99.3% confidence in ~54 KB); always over-estimates (collisions), never under; pair with a heap to track candidates. <strong>Space-Saving / Misra-Gries</strong> – k counters, deterministic error bound N/k, mergeable summaries. <strong>Partitioning:</strong> random partitioning + merging local top-Ks misses items moderately frequent everywhere but top nowhere (hence K' ≫ K); key-hash partitioning makes each worker exact for its disjoint key subset but hot keys skew partitions → two-stage (salted pre-aggregation, then key-partitioned final).</li>
+<li><strong>Windows:</strong> keep tumbling 1-min sketches in a ring buffer; sliding 1 h = sum of last 60 (CMS is additive/linear) – heaps cannot subtract expired counts, so recompute top-K over the union of recent candidate sets; 24 h from 1-h rollups; late events via watermarks with allowed lateness.</li>
+<li><strong>Trade-offs/Pitfalls:</strong> memory vs accuracy (ε, δ); approximate real-time vs exact batch; &quot;top&quot; (absolute volume) ≠ &quot;trending&quot; (velocity vs baseline, see P29); CMS error is relative to total N, so counts for small items are meaningless – only trust the head.</li>
+</ul>
+<h3 id="p36-leaderboard-gaming-t1">P36. Leaderboard (Gaming) (T1)</h3>
+<ul>
+<li><strong>Req:</strong> submit scores, global top-N, a player's exact rank and neighbors (±5), friends leaderboard, time-scoped boards (daily/weekly/season), deterministic tie-breaks, real-time updates.</li>
+<li><strong>Scale:</strong> 500M players, 50M DAU; ~50K score updates/s peak, ~100K rank reads/s; Redis ZSET ≈ ~100 B/entry (skiplist + hash) → 500M entries ≈ 50 GB in one key – too large and too hot for one single-threaded shard.</li>
+<li><strong>Core:</strong> game servers (authoritative; clients never submit raw scores) → score service (validation, anti-cheat signals) → Kafka (durable log) → <strong>Redis sorted set</strong> per board: <code>ZADD lb GT score user</code> (keep personal best) or <code>ZINCRBY</code> (cumulative), <code>ZREVRANGE lb 0 99 WITHSCORES</code> for top-100, <code>ZREVRANK</code> O(log N) for rank, <code>ZREVRANGE lb r-5 r+5</code> for neighbors → durable score store (DB) for rebuilds and history.</li>
+<li><strong>Deep dives:</strong> <strong>sharding</strong> – by user hash: top-N = merge each shard's top-N (scatter-gather), but global rank = Σ over shards <code>ZCOUNT (score +inf</code> (O(shards × log N)); by <strong>score range</strong> (shard i holds [a_i, b_i)): rank = cached sizes of higher shards + local rank, but needs rebalancing as score distributions shift and creates hot top shards. Hybrid: exact ZSET for the top ~100K, <strong>approximate percentile</strong> (&quot;top 3%&quot;) for the long tail from a score histogram/t-digest refreshed periodically.</li>
+<li><strong>Tie-breaks &amp; periods:</strong> composite score <code>score × 2^k + (MAX_TS − ts)</code> so earlier achievers rank higher – ZSET scores are IEEE doubles, so the combined value must stay under 2^53 for exactness; time-scoped boards via key rotation <code>lb:weekly:2026-W43</code> with <code>EXPIRE</code> after archival, never mass deletes; friends board = fetch friend IDs (~200) → <code>ZMSCORE</code> in one call → sort in the service (no per-user ZSETs).</li>
+<li><strong>Failure/Trade-offs:</strong> async replication means failover can drop recent updates → replay from Kafka offsets or rebuild from DB; AOF <code>everysec</code> bounds loss to ~1 s; push real-time rank changes only for top boards/followed players (WebSocket) – polling elsewhere.</li>
+<li><strong>Pitfalls:</strong> SQL <code>SELECT COUNT(*) WHERE score &gt; ?</code> for rank is O(N) per query at this scale; trusting client-reported scores; hot top-N reads (cache top-100 for 1–2 s in front of Redis).</li>
+</ul>
+<h3 id="p37-online-grocery-pickup--delivery-slot-booking-t1">P37. Online Grocery Pickup &amp; Delivery Slot Booking (T1)</h3>
+<ul>
+<li><strong>Req:</strong> customers pick a pickup or delivery window (e.g., 1-hour slots, next 7 days) for a store/address; slot capacity bounded by picker labor, staging (ambient/chilled/frozen totes) and delivery van/driver capacity; hold a slot while shopping (e.g., 60 min, extendable) then bind it to the order; edit order until cutoff; no overbooking; fairness during surges (holidays, storms, mass slot releases).</li>
+<li><strong>Scale:</strong> ~4,500 stores × 7 days × ~14 slots/day × 2 modes ≈ 900K slot instances, capacity ~10–30 orders each; availability reads ~50K QPS; peak <strong>~10K reserve attempts/s concentrated on a handful of popular slots</strong> (Thanksgiving week, 6 AM daily release).</li>
+<li><strong>Core:</strong> slot availability service (per store/zone, 7-day grid; cached with short TTL, staleness tolerated) → reservation service (strongly consistent: conditional update <code>reserved + held &lt; capacity</code> on the slot row in a SQL/Spanner-like store, or Redis Lua per slot backed by durable DB) → reservation record <code>(customer, slot, status=HELD, expires_at)</code> → checkout converts <code>HELD → BOOKED</code> atomically with order creation → order events → store fulfillment (pick waves, labor planning) → <strong>capacity planner</strong> recomputes capacity from labor schedules, historical pick rates and staging limits.</li>
+<li><strong>Deep dives:</strong> capacity is <strong>multi-dimensional</strong> – weight orders by units/picker-minutes rather than counting orders, track cold-chain tote limits separately; delivery availability depends on the address (zone-level capacity as a simplification, or route-insertion feasibility check against current van routes via VRP heuristics); hold lifecycle (TTL sweeper, extend on cart activity, one active hold per customer, release on cart abandonment); cutoffs (slot closes N hours before for picking lead time; order edits that add many units re-check capacity).</li>
+<li><strong>Contention &amp; fairness:</strong> partition by store-day so all slot ops are single-shard; split a hot slot's capacity into N token buckets to reduce row-lock contention; <strong>virtual waiting room</strong> for mass releases; per-customer rate limits and bot detection; optional priority windows (Walmart+ members, vulnerable customers) and dynamic slot pricing/incentives to shift demand to off-peak windows.</li>
+<li><strong>Trade-offs:</strong> utilization vs on-time rate (overbooking by expected hold-abandon rate fills stores but risks late orders); fine-grained slots (better customer choice) vs more contention and fragmented capacity; cached availability (fast, sometimes shows filled slots) vs live reads (expensive) – resolve at reserve time and offer nearest alternatives on failure.</li>
+<li><strong>Pitfalls:</strong> Redis-only holds lost on failover (double booking) – DB is source of truth; store closures/weather/labor shortfalls require bulk capacity reduction + rebook/cancel workflows with notifications; time zones and DST shifting slot boundaries; holds never released due to sweeper lag silently shrinking capacity (reconciliation of held vs booked counts).</li>
+</ul>
+<hr />
+<h2 id="part-3-what-to-practice-per-problem-checklist">Part 3: What to Practice per Problem (checklist)</h2>
+<p>For each problem, you should be able to:</p>
+<ul>
+<li class="task"><input type="checkbox" class="chk"> List 4–6 functional + 4–6 non-functional requirements and state what's out of scope</li>
+<li class="task"><input type="checkbox" class="chk"> Do the estimation (QPS avg/peak, storage, bandwidth, cache size) in &lt; 5 min</li>
+<li class="task"><input type="checkbox" class="chk"> Define the core APIs and data model (tables/keys, partition keys)</li>
+<li class="task"><input type="checkbox" class="chk"> Draw the high-level design with <strong>read path and write path</strong></li>
+<li class="task"><input type="checkbox" class="chk"> Go deep on 2–3 components with <strong>specific technologies and why</strong></li>
+<li class="task"><input type="checkbox" class="chk"> Identify bottlenecks, SPOFs and failure scenarios, and fix them</li>
+<li class="task"><input type="checkbox" class="chk"> Discuss scaling 10× and multi-region</li>
+<li class="task"><input type="checkbox" class="chk"> Mention observability (key metrics/SLOs), security, and cost</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Lead/Staff:</strong> propose evolution path (v1 → v2), quantify trade-offs, cover operational concerns</li>
+<li class="task"><input type="checkbox" class="chk"> <strong>Architect:</strong> tie to business goals, migration from current state, team/ownership boundaries, governance, TCO</li>
+</ul>
+</article>
+<nav class="pn"><span></span><span></span></nav>
+</main>
+<aside class="toc" aria-label="On this page"><div class="tochead">On this page</div><ul><li class="l2"><a href="#part-1-problem-catalog-by-category">Part 1: Problem Catalog (by category)</a></li><li class="l3"><a href="#11-foundational-building-blocks">1.1 Foundational building blocks</a></li><li class="l3"><a href="#12-social-content--communication">1.2 Social, content &amp; communication</a></li><li class="l3"><a href="#13-media--files">1.3 Media &amp; files</a></li><li class="l3"><a href="#14-location--mobility">1.4 Location &amp; mobility</a></li><li class="l3"><a href="#15-commerce-booking--money">1.5 Commerce, booking &amp; money</a></li><li class="l3"><a href="#16-data-analytics--infrastructure">1.6 Data, analytics &amp; infrastructure</a></li><li class="l3"><a href="#17-collaboration--productivity">1.7 Collaboration &amp; productivity</a></li><li class="l3"><a href="#18-ai--llm-era-systems-increasingly-common-in-20252026">1.8 AI / LLM-era systems (increasingly common in 2025–2026)</a></li><li class="l3"><a href="#19-walmart-domain-problems-very-likely-for-walmart-global-tech--retail-interviews">1.9 Walmart-domain problems (very likely for Walmart Global Tech / retail interv</a></li><li class="l3"><a href="#110-architect--principal-problems-t3-open-ended">1.10 Architect / Principal problems (T3, open-ended)</a></li><li class="l3"><a href="#111-ai-lab-problems-anthropic-openai-google-deepmind-xai-nvidia-ai-infra-startups">1.11 AI-lab problems (Anthropic, OpenAI, Google DeepMind, xAI, Nvidia, AI-infra </a></li><li class="l3"><a href="#112-tesla--automotive--energy--iot-problems">1.12 Tesla / automotive / energy / IoT problems</a></li><li class="l3"><a href="#113-product-flavored-problems-by-company-practice-the-ones-matching-your-target">1.13 Product-flavored problems by company (practice the ones matching your targe</a></li><li class="l2"><a href="#part-2-detailed-breakdowns-understand-these-deeply">Part 2: Detailed Breakdowns (understand these deeply)</a></li><li class="l3"><a href="#p1-url-shortener-t1">P1. URL Shortener (T1)</a></li><li class="l3"><a href="#p2-distributed-rate-limiter-t1">P2. Distributed Rate Limiter (T1)</a></li><li class="l3"><a href="#p3-key-value-store-dynamo-style-t1">P3. Key-Value Store (Dynamo-style) (T1)</a></li><li class="l3"><a href="#p4-news-feed--twitter-timeline-t1">P4. News Feed / Twitter Timeline (T1)</a></li><li class="l3"><a href="#p5-chat-system-whatsapp-t1">P5. Chat System (WhatsApp) (T1)</a></li><li class="l3"><a href="#p6-notification-system-t1">P6. Notification System (T1)</a></li><li class="l3"><a href="#p7-typeahead--autocomplete-t1">P7. Typeahead / Autocomplete (T1)</a></li><li class="l3"><a href="#p8-web-crawler-t1">P8. Web Crawler (T1)</a></li><li class="l3"><a href="#p9-youtube--netflix-t1">P9. YouTube / Netflix (T1)</a></li><li class="l3"><a href="#p10-dropbox--google-drive-t1">P10. Dropbox / Google Drive (T1)</a></li><li class="l3"><a href="#p11-uber--ride-hailing-t1">P11. Uber / Ride Hailing (T1)</a></li><li class="l3"><a href="#p12-proximity-service-yelp-t1">P12. Proximity Service (Yelp) (T1)</a></li><li class="l3"><a href="#p13-e-commerce-checkout--inventory-walmartamazon-t1">P13. E-commerce Checkout + Inventory (Walmart/Amazon) (T1)</a></li><li class="l3"><a href="#p14-payment-system-t1">P14. Payment System (T1)</a></li><li class="l3"><a href="#p15-ticketmaster--seat-booking-t1">P15. Ticketmaster / Seat Booking (T1)</a></li><li class="l3"><a href="#p16-metrics-monitoring--alerting-t1">P16. Metrics Monitoring &amp; Alerting (T1)</a></li><li class="l3"><a href="#p17-ad-click-aggregator-t1">P17. Ad Click Aggregator (T1)</a></li><li class="l3"><a href="#p18-distributed-job-scheduler-t2">P18. Distributed Job Scheduler (T2)</a></li><li class="l3"><a href="#p19-google-docs-t2">P19. Google Docs (T2)</a></li><li class="l3"><a href="#p20-rag-chatbot--enterprise-ai-assistant-t2">P20. RAG Chatbot / Enterprise AI Assistant (T2)</a></li><li class="l3"><a href="#p21-llm-inference-serving-platform-t2">P21. LLM Inference Serving Platform (T2)</a></li><li class="l3"><a href="#p22-vehicle-fleet-telemetry-ingestion-t2-tesla-style">P22. Vehicle Fleet Telemetry Ingestion (T2, Tesla-style)</a></li><li class="l3"><a href="#p23-ota-update-system-t2">P23. OTA Update System (T2)</a></li><li class="l3"><a href="#p24-pastebin-t1">P24. Pastebin (T1)</a></li><li class="l3"><a href="#p25-unique-id-generator-t1">P25. Unique ID Generator (T1)</a></li><li class="l3"><a href="#p26-distributed-cache-redis--memcached-t1">P26. Distributed Cache (Redis / Memcached) (T1)</a></li><li class="l3"><a href="#p27-consistent-hashing-service--load-balancer-t1">P27. Consistent Hashing Service / Load Balancer (T1)</a></li><li class="l3"><a href="#p28-distributed-counter-service-likes--views-t1">P28. Distributed Counter Service (likes / views) (T1)</a></li><li class="l3"><a href="#p29-twitter--x--post-follow-timeline-search-t1">P29. Twitter / X – Post, Follow, Timeline, Search (T1)</a></li><li class="l3"><a href="#p30-instagram-photo-sharing-t1">P30. Instagram (Photo Sharing) (T1)</a></li><li class="l3"><a href="#p31-comments--reddit--hacker-news-t1">P31. Comments / Reddit / Hacker News (T1)</a></li><li class="l3"><a href="#p32-image-hosting--thumbnail-service-t1">P32. Image Hosting / Thumbnail Service (T1)</a></li><li class="l3"><a href="#p33-shopping-cart-t1">P33. Shopping Cart (T1)</a></li><li class="l3"><a href="#p34-hotel--airbnb-booking-t1">P34. Hotel / Airbnb Booking (T1)</a></li><li class="l3"><a href="#p35-top-k-heavy-hitters-trending-hashtags--top-songs-t1">P35. Top-K Heavy Hitters (trending hashtags / top songs) (T1)</a></li><li class="l3"><a href="#p36-leaderboard-gaming-t1">P36. Leaderboard (Gaming) (T1)</a></li><li class="l3"><a href="#p37-online-grocery-pickup--delivery-slot-booking-t1">P37. Online Grocery Pickup &amp; Delivery Slot Booking (T1)</a></li><li class="l2"><a href="#part-3-what-to-practice-per-problem-checklist">Part 3: What to Practice per Problem (checklist)</a></li></ul></aside>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/items.js"></script>
+<script src="../../../assets/pages.js"></script>
+<script src="../../../assets/app.js"></script>
+</body></html>
